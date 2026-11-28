@@ -1,24 +1,32 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
 import { Leader, UserRating } from './types';
 import { INITIAL_LEADERS } from './data/leaders';
 import {
   loadCustomLeaders,
-  loadUserRatings,
   saveCustomLeader,
-  saveUserRating,
-  removeUserRating,
 } from './utils/scoring';
+import { auth, googleProvider } from './firebase';
+import {
+  applyVotePassPurchase,
+  castOrUpdateLeaderVote,
+  ensureUserWallet,
+  subscribeToWalletAndVotes,
+  type UserWallet,
+  type VotePurchaseRecord,
+} from './services/voteWalletService';
 import { Navbar, NavTab } from './components/Navbar';
 import { LeaderDetailModal } from './components/LeaderDetailModal';
 import { ComparisonView } from './components/ComparisonView';
 import { TierListView } from './components/TierListView';
 import { AddLeaderModal } from './components/AddLeaderModal';
+import { VotePassModal } from './components/VotePassModal';
 import { GiantsView } from './components/GiantsView';
 import { CountryPortalView } from './components/CountryPortalView';
 import { GlobalRankingsView } from './components/GlobalRankingsView';
 import { AudioPlayerBar } from './components/AudioPlayerBar';
 import { culturalAudio, CultureKey } from './audio/culturalAudioEngine';
-import { Swords } from 'lucide-react';
+import { CheckCircle2, Swords, X } from 'lucide-react';
 
 const ZOOM_STORAGE_KEY = 'historank_ui_zoom_v1';
 const MIN_ZOOM = 70;
@@ -70,12 +78,51 @@ export default function App() {
     const custom = loadCustomLeaders();
     return [...custom, ...INITIAL_LEADERS];
   });
-  const [userRatings, setUserRatings] = useState<Record<string, UserRating>>(() =>
-    loadUserRatings()
-  );
+  const [authUser, setAuthUser] = useState<User | null>(null);
+  const [wallet, setWallet] = useState<UserWallet | null>(null);
+  const [purchases, setPurchases] = useState<VotePurchaseRecord[]>([]);
+  const [userRatings, setUserRatings] = useState<Record<string, UserRating>>({});
 
   const [selectedLeader, setSelectedLeader] = useState<Leader | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [isVotePassOpen, setIsVotePassOpen] = useState(false);
+  const [isSavingVote, setIsSavingVote] = useState(false);
+  const [voteError, setVoteError] = useState<string | null>(null);
+  const [checkoutBanner, setCheckoutBanner] = useState<string | null>(null);
+
+  useEffect(() => {
+    let unsubFirestore: (() => void) | null = null;
+    const unsubAuth = onAuthStateChanged(auth, async (user) => {
+      if (unsubFirestore) {
+        unsubFirestore();
+        unsubFirestore = null;
+      }
+      setAuthUser(user);
+      if (!user) {
+        setWallet(null);
+        setUserRatings({});
+        setPurchases([]);
+        return;
+      }
+      await ensureUserWallet(user);
+      unsubFirestore = subscribeToWalletAndVotes(
+        user.uid,
+        (nextWallet) => setWallet(nextWallet),
+        (nextRatings) => setUserRatings(nextRatings),
+        (nextPurchases) => setPurchases(nextPurchases)
+      );
+    });
+    return () => {
+      unsubAuth();
+      if (unsubFirestore) unsubFirestore();
+    };
+  }, []);
+
+  const remainingVotes = wallet
+    ? Math.max(0, wallet.creditsPurchased - wallet.votesUsed)
+    : 0;
+  const isSpectator = !authUser || remainingVotes === 0;
+
   const [zoomPercent, setZoomPercent] = useState<number>(() => {
     try {
       const saved = Number(localStorage.getItem(ZOOM_STORAGE_KEY));
@@ -105,21 +152,163 @@ export default function App() {
     'napoleon',
   ]);
 
-  const handleSaveRating = (rating: UserRating) => {
-    saveUserRating(rating);
-    setUserRatings((prev) => ({
-      ...prev,
-      [rating.leaderId]: rating,
-    }));
+  const handleSignIn = async () => {
+    await signInWithPopup(auth, googleProvider);
   };
 
-  const handleResetRating = (leaderId: string) => {
-    removeUserRating(leaderId);
-    setUserRatings((prev) => {
-      const copy = { ...prev };
-      delete copy[leaderId];
-      return copy;
+  const handleSignOut = async () => {
+    await signOut(auth);
+  };
+
+  const handleVerifyStripeSession = useCallback(
+    async (sessionId: string): Promise<number> => {
+      if (!authUser || !wallet) {
+        throw new Error('Please sign in first to verify your Vote Pass.');
+      }
+      const idToken = await authUser.getIdToken();
+      const res = await fetch('/api/payments/verify-session', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${idToken}`,
+        },
+        body: JSON.stringify({ sessionId }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data?.error || 'Could not verify Stripe session.');
+      }
+      const applied = await applyVotePassPurchase(authUser.uid, wallet, {
+        purchaseId: data.purchaseId,
+        euros: data.euros,
+        credits: data.credits,
+        provider: 'stripe',
+        paymentRef: data.paymentRef,
+      });
+      return applied ? Number(data.credits) : 0;
+    },
+    [authUser, wallet]
+  );
+
+  useEffect(() => {
+    if (!authUser || !wallet) return;
+    const params = new URLSearchParams(window.location.search);
+    const sessionId = params.get('checkout_session_id');
+    if (!sessionId) return;
+
+    const cleanUrl = `${window.location.pathname}${window.location.hash}`;
+    window.history.replaceState({}, '', cleanUrl);
+
+    void handleVerifyStripeSession(sessionId)
+      .then((added) => {
+        if (added > 0) {
+          setCheckoutBanner(`Vote Pass activated! +${added} vote credits added to your account.`);
+        }
+      })
+      .catch((err) => {
+        setCheckoutBanner(
+          err instanceof Error ? err.message : 'Unable to verify completed payment.'
+        );
+      });
+  }, [authUser, wallet, handleVerifyStripeSession]);
+
+  const handlePurchasePass = async (euros: number) => {
+    if (!authUser || !wallet) {
+      throw new Error('Please sign in with Google before purchasing a Vote Pass.');
+    }
+    const idToken = await authUser.getIdToken();
+    const res = await fetch('/api/payments/create-checkout-session', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${idToken}`,
+      },
+      body: JSON.stringify({ euros }),
     });
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data?.error || 'Unable to start Vote Pass checkout.');
+    }
+
+    if (data.mode === 'stripe') {
+      return {
+        mode: 'stripe' as const,
+        checkoutUrl: String(data.url),
+        sessionId: String(data.sessionId),
+      };
+    }
+
+    await applyVotePassPurchase(authUser.uid, wallet, {
+      purchaseId: String(data.purchaseId),
+      euros: Number(data.euros),
+      credits: Number(data.credits),
+      provider: 'preview_sandbox',
+      paymentRef: String(data.paymentRef),
+    });
+
+    return {
+      mode: 'preview_sandbox' as const,
+      creditsAdded: Number(data.credits),
+    };
+  };
+
+  const handleSaveRating = async (rating: UserRating) => {
+    setVoteError(null);
+    if (!authUser || !wallet) {
+      setIsVotePassOpen(true);
+      return;
+    }
+    const alreadyVoted = Boolean(userRatings[rating.leaderId]);
+    if (!alreadyVoted && remainingVotes <= 0) {
+      setIsVotePassOpen(true);
+      return;
+    }
+
+    setIsSavingVote(true);
+    try {
+      await castOrUpdateLeaderVote(
+        authUser.uid,
+        wallet,
+        rating.leaderId,
+        rating.scores,
+        rating.notes,
+        alreadyVoted
+      );
+    } catch (err: unknown) {
+      if (err instanceof Error && err.message === 'NO_VOTE_CREDITS') {
+        setIsVotePassOpen(true);
+      } else {
+        setVoteError(
+          err instanceof Error ? err.message : 'Unable to save your vote right now.'
+        );
+      }
+    } finally {
+      setIsSavingVote(false);
+    }
+  };
+
+  const handleResetRating = async (leaderId: string) => {
+    if (!authUser || !wallet || !userRatings[leaderId]) return;
+    const leaderObj = leaders.find((l) => l.id === leaderId);
+    if (!leaderObj) return;
+    setIsSavingVote(true);
+    setVoteError(null);
+    try {
+      await castOrUpdateLeaderVote(
+        authUser.uid,
+        wallet,
+        leaderId,
+        leaderObj.defaultScores,
+        '',
+        true
+      );
+    } catch (err: unknown) {
+      setVoteError(
+        err instanceof Error ? err.message : 'Unable to reset your vote.'
+      );
+    } finally {
+      setIsSavingVote(false);
+    }
   };
 
   const handleAddLeader = (newLeader: Leader) => {
@@ -230,12 +419,34 @@ export default function App() {
         onZoomIn={handleZoomIn}
         onZoomOut={handleZoomOut}
         onZoomReset={handleZoomReset}
+        isSpectator={isSpectator}
+        remainingVotes={remainingVotes}
+        onOpenVotePassModal={() => setIsVotePassOpen(true)}
       />
 
       <AudioPlayerBar
         currentCulture={currentCulture}
         onSelectCulture={handleSelectCulture}
       />
+
+      {checkoutBanner && (
+        <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-4">
+          <div className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-emerald-950/40 border border-emerald-700/50 text-xs text-emerald-300">
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+              <span>{checkoutBanner}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setCheckoutBanner(null)}
+              className="p-1 text-emerald-300 hover:text-white"
+              aria-label="Dismiss notification"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
         {activeTab === 'global' && (
@@ -314,15 +525,25 @@ export default function App() {
         </div>
       )}
 
-      <LeaderDetailModal
-        leader={selectedLeader}
-        userRating={selectedLeader ? userRatings[selectedLeader.id] : undefined}
-        onClose={() => setSelectedLeader(null)}
-        onSaveRating={handleSaveRating}
-        onResetRating={handleResetRating}
-        isCompared={selectedLeader ? comparedLeaderIds.includes(selectedLeader.id) : false}
-        onToggleCompare={handleToggleCompare}
-      />
+      {selectedLeader && (
+        <LeaderDetailModal
+          leader={selectedLeader}
+          userRating={userRatings[selectedLeader.id]}
+          onClose={() => {
+            setSelectedLeader(null);
+            setVoteError(null);
+          }}
+          onSaveRating={handleSaveRating}
+          onResetRating={handleResetRating}
+          isCompared={comparedLeaderIds.includes(selectedLeader.id)}
+          onToggleCompare={handleToggleCompare}
+          isSpectator={isSpectator}
+          remainingVotes={remainingVotes}
+          isSavingVote={isSavingVote}
+          voteError={voteError}
+          onOpenVotePassModal={() => setIsVotePassOpen(true)}
+        />
+      )}
 
       {isAddModalOpen && (
         <AddLeaderModal
@@ -330,6 +551,18 @@ export default function App() {
           onAddLeader={handleAddLeader}
         />
       )}
+
+      <VotePassModal
+        isOpen={isVotePassOpen}
+        onClose={() => setIsVotePassOpen(false)}
+        user={authUser}
+        wallet={wallet}
+        purchases={purchases}
+        onSignIn={handleSignIn}
+        onSignOut={handleSignOut}
+        onPurchasePass={handlePurchasePass}
+        onVerifyStripeSession={handleVerifyStripeSession}
+      />
 
       <footer className="border-t border-stone-800/80 bg-stone-950 mt-14 text-xs text-stone-500 py-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">

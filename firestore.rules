@@ -1,0 +1,183 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: deny all access by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidScore(val) {
+      return val is int && val >= 0 && val <= 100;
+    }
+
+    function isValidWallet(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'creditsPurchased', 'votesUsed', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'photoURL',
+          'creditsPurchased',
+          'votesUsed',
+          'lastPurchaseId',
+          'lastVotedLeaderId',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 500))
+        && (!('lastPurchaseId' in data) || isValidId(data.lastPurchaseId))
+        && (!('lastVotedLeaderId' in data) || isValidId(data.lastVotedLeaderId))
+        && data.creditsPurchased is int && data.creditsPurchased >= 0 && data.creditsPurchased <= 100000
+        && data.votesUsed is int && data.votesUsed >= 0 && data.votesUsed <= data.creditsPurchased
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidVote(data, userId, leaderId) {
+      return data.keys().hasAll(['uid', 'leaderId', 'military', 'economy', 'societal', 'diplomacy', 'leadership', 'legacy', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'leaderId', 'military', 'economy', 'societal', 'diplomacy', 'leadership', 'legacy', 'notes', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && data.leaderId is string && data.leaderId == leaderId && isValidId(data.leaderId)
+        && isValidScore(data.military)
+        && isValidScore(data.economy)
+        && isValidScore(data.societal)
+        && isValidScore(data.diplomacy)
+        && isValidScore(data.leadership)
+        && isValidScore(data.legacy)
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPurchase(data, userId, purchaseId) {
+      return data.keys().hasAll(['uid', 'purchaseId', 'euros', 'creditsAdded', 'provider', 'paymentRef', 'status', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'purchaseId', 'euros', 'creditsAdded', 'provider', 'paymentRef', 'status', 'createdAt'])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && data.purchaseId is string && data.purchaseId == purchaseId && isValidId(data.purchaseId)
+        && data.euros is int && data.euros >= 1 && data.euros <= 500
+        && data.creditsAdded is int && data.creditsAdded == data.euros * 10
+        && data.provider in ['stripe', 'preview_sandbox']
+        && data.paymentRef is string && data.paymentRef.size() >= 1 && data.paymentRef.size() <= 200
+        && data.status == 'completed'
+        && data.createdAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidWallet(incoming(), userId)
+        && incoming().creditsPurchased == 0
+        && incoming().votesUsed == 0
+        && !('lastPurchaseId' in incoming())
+        && !('lastVotedLeaderId' in incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidWallet(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action 1: Profile metadata sync only
+          (incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoURL', 'updatedAt'])
+            && incoming().creditsPurchased == existing().creditsPurchased
+            && incoming().votesUsed == existing().votesUsed)
+          ||
+          // Action 2: Top up vote credits atomically with a new purchase receipt (1 EUR = 10 votes)
+          (incoming().diff(existing()).affectedKeys().hasOnly(['creditsPurchased', 'lastPurchaseId', 'updatedAt'])
+            && 'lastPurchaseId' in incoming()
+            && incoming().votesUsed == existing().votesUsed
+            && incoming().creditsPurchased > existing().creditsPurchased
+            && (incoming().creditsPurchased - existing().creditsPurchased) % 10 == 0
+            && (incoming().creditsPurchased - existing().creditsPurchased) <= 5000
+            && !exists(/databases/$(database)/documents/users/$(userId)/purchases/$(incoming().lastPurchaseId))
+            && existsAfter(/databases/$(database)/documents/users/$(userId)/purchases/$(incoming().lastPurchaseId))
+            && getAfter(/databases/$(database)/documents/users/$(userId)/purchases/$(incoming().lastPurchaseId)).data.creditsAdded
+               == (incoming().creditsPurchased - existing().creditsPurchased))
+          ||
+          // Action 3: Consume exactly 1 vote credit atomically with casting a new figure vote
+          (incoming().diff(existing()).affectedKeys().hasOnly(['votesUsed', 'lastVotedLeaderId', 'updatedAt'])
+            && 'lastVotedLeaderId' in incoming()
+            && incoming().creditsPurchased == existing().creditsPurchased
+            && incoming().votesUsed == existing().votesUsed + 1
+            && incoming().votesUsed <= existing().creditsPurchased
+            && !exists(/databases/$(database)/documents/users/$(userId)/votes/$(incoming().lastVotedLeaderId))
+            && existsAfter(/databases/$(database)/documents/users/$(userId)/votes/$(incoming().lastVotedLeaderId)))
+        );
+
+      allow delete: if false;
+
+      match /votes/{leaderId} {
+        allow get: if isValidId(userId) && isValidId(leaderId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.uid == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(leaderId)
+          && isOwner(userId)
+          && isValidVote(incoming(), userId, leaderId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && getAfter(/databases/$(database)/documents/users/$(userId)).data.votesUsed
+             == get(/databases/$(database)/documents/users/$(userId)).data.votesUsed + 1
+          && getAfter(/databases/$(database)/documents/users/$(userId)).data.votesUsed
+             <= get(/databases/$(database)/documents/users/$(userId)).data.creditsPurchased;
+
+        allow update: if isValidId(userId)
+          && isValidId(leaderId)
+          && isOwner(userId)
+          && isValidVote(incoming(), userId, leaderId)
+          && incoming().uid == existing().uid
+          && incoming().leaderId == existing().leaderId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['military', 'economy', 'societal', 'diplomacy', 'leadership', 'legacy', 'notes', 'updatedAt']);
+
+        allow delete: if false;
+      }
+
+      match /purchases/{purchaseId} {
+        allow get: if isValidId(userId) && isValidId(purchaseId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.uid == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(purchaseId)
+          && isOwner(userId)
+          && isValidPurchase(incoming(), userId, purchaseId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && getAfter(/databases/$(database)/documents/users/$(userId)).data.creditsPurchased
+             == get(/databases/$(database)/documents/users/$(userId)).data.creditsPurchased + incoming().creditsAdded;
+
+        allow update: if false;
+        allow delete: if false;
+      }
+    }
+  }
+}

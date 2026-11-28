@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
-import { ArrowLeft, Plus, Search, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { ArrowLeft, Eye, Plus, Search, Ticket, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { Leader, UserRating } from '../types';
 import { calculateOverallScore, getEffectiveScores, getTierForScore } from '../utils/scoring';
 import { FlagIcon } from './FlagIcon';
@@ -22,6 +22,9 @@ interface NavbarProps {
   onZoomIn: () => void;
   onZoomOut: () => void;
   onZoomReset: () => void;
+  isSpectator: boolean;
+  remainingVotes: number;
+  onOpenVotePassModal: () => void;
 }
 
 function normalizeSearchText(str: string): string {
@@ -62,6 +65,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   onZoomIn,
   onZoomOut,
   onZoomReset,
+  isSpectator,
+  remainingVotes,
+  onOpenVotePassModal,
 }) => {
   const [query, setQuery] = useState('');
   const [isOpen, setIsOpen] = useState(false);
@@ -326,6 +332,30 @@ export const Navbar: React.FC<NavbarProps> = ({
               <ZoomIn className="w-3.5 h-3.5" />
             </button>
           </div>
+
+          {isSpectator ? (
+            <button
+              type="button"
+              onClick={onOpenVotePassModal}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-stone-700 text-stone-200 text-xs font-semibold transition-colors whitespace-nowrap"
+              title="Spectator Mode — Unlock 10 votes for €1 (€2 = 20 votes)"
+            >
+              <Eye className="w-3.5 h-3.5 text-stone-400" />
+              <span>Spectator</span>
+              <span className="text-[11px] font-bold text-amber-400">· €1 = 10</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={onOpenVotePassModal}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-950/60 hover:bg-emerald-900/60 border border-emerald-700/60 text-emerald-300 text-xs font-semibold transition-colors whitespace-nowrap"
+              title="Manage Vote Pass & Buy More Votes"
+            >
+              <Ticket className="w-3.5 h-3.5 text-emerald-400" />
+              <span className="font-mono font-bold tabular-nums">{remainingVotes}</span>
+              <span className="hidden sm:inline">Votes</span>
+            </button>
+          )}
 
           <button
             onClick={onOpenAddModal}

@@ -1,0 +1,213 @@
+{
+  "entities": {
+    "UserWallet": {
+      "title": "UserWallet",
+      "description": "Tracks a user's purchased Euro vote credits and consumed unique figure votes.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the wallet owner",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public display name for the user",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional profile avatar URL",
+          "maxLength": 500
+        },
+        "creditsPurchased": {
+          "type": "integer",
+          "description": "Total vote credits unlocked via Euro passes (1 EUR = 10 votes)"
+        },
+        "votesUsed": {
+          "type": "integer",
+          "description": "Number of unique historical figures rated by this user"
+        },
+        "lastPurchaseId": {
+          "type": "string",
+          "description": "ID of the most recent VotePurchase receipt",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lastVotedLeaderId": {
+          "type": "string",
+          "description": "ID of the most recently voted historical figure",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "creditsPurchased",
+        "votesUsed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserVote": {
+      "title": "UserVote",
+      "description": "A user's 6-dimension evaluation for a specific historical figure.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "leaderId": {
+          "type": "string",
+          "description": "Identifier of the historical figure",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "military": {
+          "type": "integer",
+          "description": "Military & Strategic Genius score (0-100)"
+        },
+        "economy": {
+          "type": "integer",
+          "description": "Economy & Prosperity score (0-100)"
+        },
+        "societal": {
+          "type": "integer",
+          "description": "Societal & Legal Reform score (0-100)"
+        },
+        "diplomacy": {
+          "type": "integer",
+          "description": "Diplomacy & Geopolitics score (0-100)"
+        },
+        "leadership": {
+          "type": "integer",
+          "description": "Leadership & Crisis Management score (0-100)"
+        },
+        "legacy": {
+          "type": "integer",
+          "description": "Historical Legacy & Durability score (0-100)"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional personal historical notes",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp"
+        }
+      },
+      "required": [
+        "uid",
+        "leaderId",
+        "military",
+        "economy",
+        "societal",
+        "diplomacy",
+        "leadership",
+        "legacy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VotePurchase": {
+      "title": "VotePurchase",
+      "description": "Immutable ledger entry of a Euro vote-pass purchase (1 EUR = 10 vote credits).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "purchaseId": {
+          "type": "string",
+          "description": "Unique purchase/receipt ID",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "euros": {
+          "type": "integer",
+          "description": "Whole Euro amount paid (1-500)"
+        },
+        "creditsAdded": {
+          "type": "integer",
+          "description": "Vote credits granted (must equal euros * 10)"
+        },
+        "provider": {
+          "type": "string",
+          "enum": ["stripe", "preview_sandbox"],
+          "description": "Payment processor used"
+        },
+        "paymentRef": {
+          "type": "string",
+          "description": "External Stripe session or preview reference",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "status": {
+          "type": "string",
+          "enum": ["completed"],
+          "description": "Terminal status of the purchase"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        }
+      },
+      "required": [
+        "uid",
+        "purchaseId",
+        "euros",
+        "creditsAdded",
+        "provider",
+        "paymentRef",
+        "status",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserWallet" },
+      "description": "User vote credit wallet storing purchased credits and used votes"
+    },
+    "/users/{userId}/votes/{leaderId}": {
+      "schema": { "$ref": "#/entities/UserVote" },
+      "description": "Individual figure ratings cast by the user (1 credit per unique figure)"
+    },
+    "/users/{userId}/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/VotePurchase" },
+      "description": "Immutable Euro vote-pass purchase receipts"
+    }
+  }
+}

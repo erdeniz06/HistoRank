@@ -1,6 +1,11 @@
-import express, { type Request, type Response } from 'express';
+import express, { type NextFunction, type Request, type Response } from 'express';
 import { GoogleGenAI } from '@google/genai';
+import { getApp, getApps, initializeApp, type App as FirebaseAdminApp } from 'firebase-admin/app';
+import { getAuth } from 'firebase-admin/auth';
+import Stripe from 'stripe';
+import crypto from 'crypto';
 import dotenv from 'dotenv';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -13,7 +18,230 @@ const app = express();
 const rawPort = process.env.DEFAULT_APP_PORT || process.env.PORT || '3000';
 const PORT = rawPort === '8080' ? 3000 : Number(rawPort) || 3000;
 
-app.use(express.json());
+app.use(express.json({ limit: '64kb' }));
+
+// Load Firebase projectId (for ID token verification only — needs no IAM)
+function getFirebaseProjectId(): string | null {
+  try {
+    const configPath = path.join(__dirname, 'firebase-applet-config.json');
+    if (!fs.existsSync(configPath)) return null;
+    const raw = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+    if (raw?.projectId && raw.projectId !== 'remixed-project-id') {
+      return String(raw.projectId);
+    }
+  } catch (err) {
+    console.error('Failed to read firebase-applet-config.json:', err);
+  }
+  return null;
+}
+
+function getFirebaseAdminApp(): FirebaseAdminApp | null {
+  const projectId = getFirebaseProjectId();
+  if (!projectId) return null;
+  return getApps().length ? getApp() : initializeApp({ projectId });
+}
+
+const rawStripeKey = process.env.STRIPE_SECRET_KEY?.trim();
+const stripeClient =
+  rawStripeKey && rawStripeKey !== 'MY_STRIPE_SECRET_KEY'
+    ? new Stripe(rawStripeKey)
+    : null;
+
+const VOTES_PER_EURO = 10;
+const MIN_EUROS = 1;
+const MAX_EUROS = 500;
+
+interface AuthenticatedRequest extends Request {
+  authUid?: string;
+}
+
+async function requireFirebaseAuth(
+  req: AuthenticatedRequest,
+  res: Response,
+  next: NextFunction
+) {
+  const header = req.headers.authorization;
+  if (!header || !header.startsWith('Bearer ')) {
+    return res.status(401).json({ error: 'Authentication required. Please sign in first.' });
+  }
+  const token = header.slice('Bearer '.length).trim();
+  if (!token) {
+    return res.status(401).json({ error: 'Missing authentication token.' });
+  }
+
+  const adminApp = getFirebaseAdminApp();
+  if (!adminApp) {
+    return res.status(503).json({ error: 'Authentication service is not initialized.' });
+  }
+
+  try {
+    const decoded = await getAuth(adminApp).verifyIdToken(token);
+    if (!decoded.uid || decoded.email_verified !== true) {
+      return res.status(403).json({ error: 'A verified Google account is required.' });
+    }
+    req.authUid = decoded.uid;
+    return next();
+  } catch {
+    return res.status(401).json({ error: 'Invalid or expired session. Please sign in again.' });
+  }
+}
+
+function resolveSafeBaseUrl(req: Request): string {
+  const envUrl = process.env.APP_URL?.trim();
+  if (envUrl && envUrl !== 'MY_APP_URL') {
+    try {
+      const parsed = new URL(envUrl);
+      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+        return parsed.origin;
+      }
+    } catch {
+      // fall through
+    }
+  }
+  const originHeader = req.get('origin');
+  if (originHeader) {
+    try {
+      const parsed = new URL(originHeader);
+      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+        return parsed.origin;
+      }
+    } catch {
+      // fall through
+    }
+  }
+  const host = req.get('x-forwarded-host') || req.get('host') || `localhost:${PORT}`;
+  const proto = req.get('x-forwarded-proto') === 'https' ? 'https' : 'http';
+  return `${proto}://${host}`;
+}
+
+// Payment config endpoint (never exposes secrets)
+app.get('/api/payments/config', (_req: Request, res: Response) => {
+  const stripeConfigured = Boolean(stripeClient);
+  const previewSandboxEnabled = !stripeConfigured && process.env.NODE_ENV !== 'production';
+  res.json({
+    stripeConfigured,
+    previewSandboxEnabled,
+    votesPerEuro: VOTES_PER_EURO,
+    currency: 'EUR',
+    minEuros: MIN_EUROS,
+    maxEuros: MAX_EUROS,
+  });
+});
+
+// Create Stripe Checkout Session (or preview sandbox receipt when unconfigured in dev)
+app.post(
+  '/api/payments/create-checkout-session',
+  requireFirebaseAuth,
+  async (req: AuthenticatedRequest, res: Response) => {
+    const euros = Number(req.body?.euros);
+    if (!Number.isInteger(euros) || euros < MIN_EUROS || euros > MAX_EUROS) {
+      return res.status(400).json({
+        error: `Euro amount must be a whole number between €${MIN_EUROS} and €${MAX_EUROS}.`,
+      });
+    }
+
+    const credits = euros * VOTES_PER_EURO;
+    const uid = req.authUid!;
+
+    if (stripeClient) {
+      try {
+        const baseUrl = resolveSafeBaseUrl(req);
+        const session = await stripeClient.checkout.sessions.create({
+          mode: 'payment',
+          line_items: [
+            {
+              price_data: {
+                currency: 'eur',
+                product_data: {
+                  name: `Historank Vote Pass — ${credits} Votes`,
+                  description: `Unlock ratings for ${credits} unique historical figures (€1 = 10 votes)`,
+                },
+                unit_amount: 100, // €1.00 in cents
+              },
+              quantity: euros,
+            },
+          ],
+          metadata: {
+            uid,
+            euros: String(euros),
+            credits: String(credits),
+          },
+          success_url: `${baseUrl}/?checkout_session_id={CHECKOUT_SESSION_ID}`,
+          cancel_url: `${baseUrl}/?checkout_cancelled=1`,
+        });
+
+        return res.json({
+          mode: 'stripe',
+          url: session.url,
+          sessionId: session.id,
+          euros,
+          credits,
+        });
+      } catch (err) {
+        console.error('Stripe checkout session error:', err);
+        return res.status(502).json({ error: 'Unable to start Stripe Checkout session.' });
+      }
+    }
+
+    if (process.env.NODE_ENV !== 'production') {
+      const purchaseId = `preview_${crypto.randomBytes(12).toString('hex')}`;
+      return res.json({
+        mode: 'preview_sandbox',
+        purchaseId,
+        euros,
+        credits,
+        paymentRef: `preview_eur_${euros}_${Date.now()}`,
+        provider: 'preview_sandbox',
+      });
+    }
+
+    return res.status(503).json({
+      error: 'Payment processing is not configured yet. Please configure STRIPE_SECRET_KEY.',
+    });
+  }
+);
+
+// Verify completed Stripe Checkout Session on redirect return
+app.post(
+  '/api/payments/verify-session',
+  requireFirebaseAuth,
+  async (req: AuthenticatedRequest, res: Response) => {
+    const sessionId = typeof req.body?.sessionId === 'string' ? req.body.sessionId.trim() : '';
+    if (!/^cs_[a-zA-Z0-9_]+$/.test(sessionId)) {
+      return res.status(400).json({ error: 'Invalid checkout session identifier.' });
+    }
+    if (!stripeClient) {
+      return res.status(503).json({ error: 'Stripe is not configured on the server.' });
+    }
+
+    try {
+      const session = await stripeClient.checkout.sessions.retrieve(sessionId);
+      if (session.payment_status !== 'paid') {
+        return res.status(402).json({ error: 'Checkout session has not been paid yet.' });
+      }
+      if (session.metadata?.uid !== req.authUid) {
+        return res.status(403).json({ error: 'Checkout session belongs to a different account.' });
+      }
+
+      const euros = Number(session.metadata?.euros);
+      if (!Number.isInteger(euros) || euros < MIN_EUROS || euros > MAX_EUROS) {
+        return res.status(400).json({ error: 'Invalid vote pass metadata on session.' });
+      }
+
+      return res.json({
+        verified: true,
+        purchaseId: session.id.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 128),
+        euros,
+        credits: euros * VOTES_PER_EURO,
+        paymentRef: session.id,
+        provider: 'stripe',
+      });
+    } catch (err) {
+      console.error('Stripe verify session error:', err);
+      return res.status(502).json({ error: 'Failed to verify Stripe payment session.' });
+    }
+  }
+);
 
 // API route for AI Historical Critique
 app.post('/api/historical-critique', async (req: Request, res: Response) => {
@@ -21,10 +249,9 @@ app.post('/api/historical-critique', async (req: Request, res: Response) => {
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
-    // Provide a smart historical commentary fallback
     return res.json({
       critique: `Historians avoid one-dimensional judgments when evaluating "${leaderName}". The tension between military prowess (${scores.military}/100) and institutional/legal legacy (${scores.societal}/100) must be read through the geopolitical crises of their era. Your assigned scores reflect the historical balance between this leader's pragmatic use of power and visionary reforms.`,
-      source: 'offline-scholar'
+      source: 'offline-scholar',
     });
   }
 
@@ -56,7 +283,7 @@ Use a crisp, scholarly, and engaging tone with clear structure.`;
     console.error('Gemini error:', error);
     return res.json({
       critique: `The user ratings for "${leaderName}" (${scores.military} military, ${scores.economy} economy, ${scores.societal} reform) parallel the central debates in modern historiography. Their decisions under crisis continue to be studied as key case studies in political science.`,
-      source: 'fallback'
+      source: 'fallback',
     });
   }
 });

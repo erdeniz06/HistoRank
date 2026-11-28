@@ -29,17 +29,25 @@ import {
   Globe,
   Crown,
   Hourglass,
-  Layers
+  Layers,
+  Lock,
+  Ticket,
+  Eye
 } from 'lucide-react';
 
 interface LeaderDetailModalProps {
   leader: Leader | null;
   userRating?: UserRating;
   onClose: () => void;
-  onSaveRating: (rating: UserRating) => void;
-  onResetRating: (leaderId: string) => void;
+  onSaveRating: (rating: UserRating) => Promise<void> | void;
+  onResetRating: (leaderId: string) => Promise<void> | void;
   isCompared: boolean;
   onToggleCompare: (leader: Leader) => void;
+  isSpectator: boolean;
+  remainingVotes: number;
+  isSavingVote?: boolean;
+  voteError?: string | null;
+  onOpenVotePassModal: () => void;
 }
 
 export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
@@ -50,8 +58,16 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
   onResetRating,
   isCompared,
   onToggleCompare,
+  isSpectator,
+  remainingVotes,
+  isSavingVote = false,
+  voteError = null,
+  onOpenVotePassModal,
 }) => {
   if (!leader) return null;
+
+  const hasAlreadyVoted = Boolean(userRating);
+  const canEditScoring = !isSpectator || hasAlreadyVoted;
 
   const [currentScores, setCurrentScores] = useState<LeaderScores>({
     ...getEffectiveScores(leader, userRating ? { [leader.id]: userRating } : {})
@@ -77,28 +93,36 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
   const defaultOverallScore = calculateOverallScore(leader.defaultScores);
 
   const handleSliderChange = (key: keyof LeaderScores, val: number) => {
+    if (!canEditScoring) return;
     setCurrentScores((prev) => ({
       ...prev,
       [key]: val,
     }));
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
+    if (!canEditScoring) {
+      onOpenVotePassModal();
+      return;
+    }
     const rating: UserRating = {
       leaderId: leader.id,
       scores: currentScores,
       notes: userNotes.trim() ? userNotes.trim() : undefined,
       updatedAt: Date.now(),
     };
-    onSaveRating(rating);
+    await onSaveRating(rating);
     setSaveSuccess(true);
     setTimeout(() => setSaveSuccess(false), 2500);
   };
 
-  const handleReset = () => {
+  const handleReset = async () => {
+    if (!canEditScoring) return;
     setCurrentScores({ ...leader.defaultScores });
     setUserNotes('');
-    onResetRating(leader.id);
+    if (hasAlreadyVoted) {
+      await onResetRating(leader.id);
+    }
   };
 
   const handleRequestAiCritique = async () => {
@@ -276,17 +300,28 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
             <div className="lg:col-span-7 space-y-5">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-base font-semibold text-stone-200">
-                    Score Across 6 Dimensions
+                  <h3 className="text-base font-semibold text-stone-200 flex items-center gap-2">
+                    <span>Score Across 6 Dimensions</span>
+                    {!canEditScoring && (
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-stone-800 text-stone-300 text-[11px] font-medium">
+                        <Lock className="w-3 h-3 text-amber-400" />
+                        Spectator Lock
+                      </span>
+                    )}
                   </h3>
                   <p className="text-xs text-stone-400 mt-0.5">
-                    Adjust sliders to customize your evaluation (0 – 100)
+                    {!canEditScoring
+                      ? 'Spectators view historical consensus scores. Unlock a Vote Pass to rate.'
+                      : hasAlreadyVoted
+                      ? 'You already voted on this figure — editing your scores is free.'
+                      : `Adjust sliders to cast your vote (uses 1 of ${remainingVotes} remaining votes).`}
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
-                    onClick={handleReset}
-                    className="flex items-center gap-1 px-2.5 py-1 text-xs text-stone-400 hover:text-stone-200 hover:bg-stone-800 rounded transition-colors"
+                    onClick={() => void handleReset()}
+                    disabled={!canEditScoring || isSavingVote}
+                    className="flex items-center gap-1 px-2.5 py-1 text-xs text-stone-400 hover:text-stone-200 hover:bg-stone-800 rounded transition-colors disabled:opacity-40 disabled:pointer-events-none"
                     title="Reset to consensus scores"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
@@ -294,6 +329,30 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
                   </button>
                 </div>
               </div>
+
+              {!canEditScoring && (
+                <div className="p-3.5 rounded-xl bg-amber-950/25 border border-amber-600/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex items-start gap-2.5">
+                    <Eye className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                    <div className="text-xs">
+                      <div className="font-semibold text-amber-300">
+                        Spectator Mode Active
+                      </div>
+                      <p className="text-stone-300 mt-0.5">
+                        Unlock 10 figure votes for €1 (€2 = 20 votes, etc.) to submit your own ratings.
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={onOpenVotePassModal}
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs transition-colors shrink-0"
+                  >
+                    <Ticket className="w-3.5 h-3.5" />
+                    <span>Unlock (€1 = 10)</span>
+                  </button>
+                </div>
+              )}
 
               {/* Sliders list */}
               <div className="space-y-4">
@@ -340,11 +399,14 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
                         min="0"
                         max="100"
                         step="1"
+                        disabled={!canEditScoring}
                         value={val}
                         onChange={(e) =>
                           handleSliderChange(dim.key, parseInt(e.target.value, 10))
                         }
-                        className="w-full h-1.5 bg-stone-800 rounded-lg appearance-none cursor-pointer accent-amber-500 focus:outline-none"
+                        className={`w-full h-1.5 bg-stone-800 rounded-lg appearance-none accent-amber-500 focus:outline-none ${
+                          canEditScoring ? 'cursor-pointer' : 'cursor-not-allowed opacity-55'
+                        }`}
                       />
                     </div>
                   );
@@ -358,30 +420,59 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
                 </label>
                 <textarea
                   value={userNotes}
+                  disabled={!canEditScoring}
                   onChange={(e) => setUserNotes(e.target.value)}
-                  placeholder="Your personal assessment on their policies, successes, or failures..."
+                  placeholder={
+                    canEditScoring
+                      ? 'Your personal assessment on their policies, successes, or failures...'
+                      : 'Unlock a Vote Pass (€1 = 10 votes) to add personal commentary...'
+                  }
                   rows={2}
-                  className="w-full px-3 py-2 text-xs text-stone-200 bg-stone-950/70 border border-stone-800 rounded-lg focus:outline-none focus:border-amber-500 resize-none placeholder:text-stone-600"
+                  className="w-full px-3 py-2 text-xs text-stone-200 bg-stone-950/70 border border-stone-800 rounded-lg focus:outline-none focus:border-amber-500 resize-none placeholder:text-stone-600 disabled:opacity-55 disabled:cursor-not-allowed"
                 />
               </div>
+
+              {voteError && (
+                <div className="p-2.5 rounded-lg bg-rose-950/40 border border-rose-800/60 text-xs text-rose-300">
+                  {voteError}
+                </div>
+              )}
 
               {/* Save Button Row */}
               <div className="flex items-center justify-between pt-2">
                 <div className="text-xs text-stone-500">
                   {saveSuccess && (
                     <span className="text-emerald-400 font-medium">
-                      ✓ Your rating has been saved locally!
+                      ✓ Your vote has been saved to your account!
                     </span>
                   )}
                 </div>
 
-                <button
-                  onClick={handleSave}
-                  className="flex items-center gap-2 px-4 py-2 bg-amber-500 hover:bg-amber-600 text-stone-950 font-semibold text-xs rounded-lg transition-colors shadow-md shadow-amber-950/30"
-                >
-                  <Save className="w-3.5 h-3.5" />
-                  <span>Save My Rating</span>
-                </button>
+                {canEditScoring ? (
+                  <button
+                    onClick={() => void handleSave()}
+                    disabled={isSavingVote}
+                    className="flex items-center gap-2 px-4 py-2 bg-amber-500 hover:bg-amber-600 text-stone-950 font-semibold text-xs rounded-lg transition-colors shadow-md shadow-amber-950/30 disabled:opacity-60"
+                  >
+                    <Save className="w-3.5 h-3.5" />
+                    <span>
+                      {isSavingVote
+                        ? 'Saving Vote...'
+                        : hasAlreadyVoted
+                        ? 'Update My Vote'
+                        : 'Cast Vote (1 Credit)'}
+                    </span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={onOpenVotePassModal}
+                    className="flex items-center gap-2 px-4 py-2 bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs rounded-lg transition-colors shadow-md shadow-amber-950/30"
+                  >
+                    <Ticket className="w-3.5 h-3.5" />
+                    <span>Unlock 10 Votes for €1</span>
+                  </button>
+                )}
               </div>
             </div>
 
