@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
-import { ArrowLeft, Eye, Plus, Search, Ticket, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { ArrowLeft, Crown, Eye, Plus, Search, Ticket, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { Leader, UserRating } from '../types';
 import { calculateOverallScore, getEffectiveScores, getTierForScore } from '../utils/scoring';
 import { FlagIcon } from './FlagIcon';
@@ -23,6 +23,7 @@ interface NavbarProps {
   onZoomOut: () => void;
   onZoomReset: () => void;
   isSpectator: boolean;
+  isFounder: boolean;
   remainingVotes: number;
   onOpenVotePassModal: () => void;
 }
@@ -66,6 +67,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onZoomOut,
   onZoomReset,
   isSpectator,
+  isFounder,
   remainingVotes,
   onOpenVotePassModal,
 }) => {
@@ -333,7 +335,18 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           </div>
 
-          {isSpectator ? (
+          {isFounder ? (
+            <button
+              type="button"
+              onClick={onOpenVotePassModal}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/50 text-amber-300 text-xs font-semibold transition-colors whitespace-nowrap"
+              title="Founder Account — Unlimited voting rights active"
+            >
+              <Crown className="w-3.5 h-3.5 text-amber-400" />
+              <span>Founder</span>
+              <span className="hidden sm:inline text-[11px] text-amber-400">· Unlimited</span>
+            </button>
+          ) : isSpectator ? (
             <button
               type="button"
               onClick={onOpenVotePassModal}

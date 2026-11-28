@@ -11,6 +11,7 @@ import {
   applyVotePassPurchase,
   castOrUpdateLeaderVote,
   ensureUserWallet,
+  isFounderUser,
   subscribeToWalletAndVotes,
   type UserWallet,
   type VotePurchaseRecord,
@@ -118,10 +119,11 @@ export default function App() {
     };
   }, []);
 
+  const isFounder = isFounderUser(authUser);
   const remainingVotes = wallet
     ? Math.max(0, wallet.creditsPurchased - wallet.votesUsed)
     : 0;
-  const isSpectator = !authUser || remainingVotes === 0;
+  const isSpectator = !isFounder && (!authUser || remainingVotes === 0);
 
   const [zoomPercent, setZoomPercent] = useState<number>(() => {
     try {
@@ -259,7 +261,7 @@ export default function App() {
       return;
     }
     const alreadyVoted = Boolean(userRatings[rating.leaderId]);
-    if (!alreadyVoted && remainingVotes <= 0) {
+    if (!isFounder && !alreadyVoted && remainingVotes <= 0) {
       setIsVotePassOpen(true);
       return;
     }
@@ -272,7 +274,8 @@ export default function App() {
         rating.leaderId,
         rating.scores,
         rating.notes,
-        alreadyVoted
+        alreadyVoted,
+        isFounder
       );
     } catch (err: unknown) {
       if (err instanceof Error && err.message === 'NO_VOTE_CREDITS') {
@@ -300,7 +303,8 @@ export default function App() {
         leaderId,
         leaderObj.defaultScores,
         '',
-        true
+        true,
+        isFounder
       );
     } catch (err: unknown) {
       setVoteError(
@@ -420,6 +424,7 @@ export default function App() {
         onZoomOut={handleZoomOut}
         onZoomReset={handleZoomReset}
         isSpectator={isSpectator}
+        isFounder={isFounder}
         remainingVotes={remainingVotes}
         onOpenVotePassModal={() => setIsVotePassOpen(true)}
       />
@@ -538,6 +543,7 @@ export default function App() {
           isCompared={comparedLeaderIds.includes(selectedLeader.id)}
           onToggleCompare={handleToggleCompare}
           isSpectator={isSpectator}
+          isFounder={isFounder}
           remainingVotes={remainingVotes}
           isSavingVote={isSavingVote}
           voteError={voteError}
@@ -557,6 +563,7 @@ export default function App() {
         onClose={() => setIsVotePassOpen(false)}
         user={authUser}
         wallet={wallet}
+        isFounder={isFounder}
         purchases={purchases}
         onSignIn={handleSignIn}
         onSignOut={handleSignOut}

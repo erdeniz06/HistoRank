@@ -44,6 +44,7 @@ interface LeaderDetailModalProps {
   isCompared: boolean;
   onToggleCompare: (leader: Leader) => void;
   isSpectator: boolean;
+  isFounder: boolean;
   remainingVotes: number;
   isSavingVote?: boolean;
   voteError?: string | null;
@@ -59,6 +60,7 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
   isCompared,
   onToggleCompare,
   isSpectator,
+  isFounder,
   remainingVotes,
   isSavingVote = false,
   voteError = null,
@@ -67,7 +69,7 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
   if (!leader) return null;
 
   const hasAlreadyVoted = Boolean(userRating);
-  const canEditScoring = !isSpectator || hasAlreadyVoted;
+  const canEditScoring = isFounder || !isSpectator || hasAlreadyVoted;
 
   const [currentScores, setCurrentScores] = useState<LeaderScores>({
     ...getEffectiveScores(leader, userRating ? { [leader.id]: userRating } : {})
@@ -314,6 +316,8 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
                       ? 'Spectators view historical consensus scores. Unlock a Vote Pass to rate.'
                       : hasAlreadyVoted
                       ? 'You already voted on this figure — editing your scores is free.'
+                      : isFounder
+                      ? 'Founder Access active — unlimited voting unlocked.'
                       : `Adjust sliders to cast your vote (uses 1 of ${remainingVotes} remaining votes).`}
                   </p>
                 </div>
@@ -460,6 +464,8 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
                         ? 'Saving Vote...'
                         : hasAlreadyVoted
                         ? 'Update My Vote'
+                        : isFounder
+                        ? 'Cast Vote (Founder)'
                         : 'Cast Vote (1 Credit)'}
                     </span>
                   </button>

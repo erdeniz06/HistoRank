@@ -26,6 +26,12 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid == userId;
     }
 
+    function isFounder() {
+      return isSignedIn()
+        && request.auth.token.email == 'erdeniztaslicukur@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
     function isValidScore(val) {
       return val is int && val >= 0 && val <= 100;
     }
@@ -49,7 +55,8 @@ service cloud.firestore {
         && (!('lastPurchaseId' in data) || isValidId(data.lastPurchaseId))
         && (!('lastVotedLeaderId' in data) || isValidId(data.lastVotedLeaderId))
         && data.creditsPurchased is int && data.creditsPurchased >= 0 && data.creditsPurchased <= 100000
-        && data.votesUsed is int && data.votesUsed >= 0 && data.votesUsed <= data.creditsPurchased
+        && data.votesUsed is int && data.votesUsed >= 0 && data.votesUsed <= 100000
+        && (isFounder() || data.votesUsed <= data.creditsPurchased)
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
@@ -121,12 +128,12 @@ service cloud.firestore {
             && getAfter(/databases/$(database)/documents/users/$(userId)/purchases/$(incoming().lastPurchaseId)).data.creditsAdded
                == (incoming().creditsPurchased - existing().creditsPurchased))
           ||
-          // Action 3: Consume exactly 1 vote credit atomically with casting a new figure vote
+          // Action 3: Consume 1 vote credit (or record founder vote) atomically with casting a new figure vote
           (incoming().diff(existing()).affectedKeys().hasOnly(['votesUsed', 'lastVotedLeaderId', 'updatedAt'])
             && 'lastVotedLeaderId' in incoming()
             && incoming().creditsPurchased == existing().creditsPurchased
             && incoming().votesUsed == existing().votesUsed + 1
-            && incoming().votesUsed <= existing().creditsPurchased
+            && (isFounder() || incoming().votesUsed <= existing().creditsPurchased)
             && !exists(/databases/$(database)/documents/users/$(userId)/votes/$(incoming().lastVotedLeaderId))
             && existsAfter(/databases/$(database)/documents/users/$(userId)/votes/$(incoming().lastVotedLeaderId)))
         );
@@ -146,8 +153,9 @@ service cloud.firestore {
           && exists(/databases/$(database)/documents/users/$(userId))
           && getAfter(/databases/$(database)/documents/users/$(userId)).data.votesUsed
              == get(/databases/$(database)/documents/users/$(userId)).data.votesUsed + 1
-          && getAfter(/databases/$(database)/documents/users/$(userId)).data.votesUsed
-             <= get(/databases/$(database)/documents/users/$(userId)).data.creditsPurchased;
+          && (isFounder()
+             || getAfter(/databases/$(database)/documents/users/$(userId)).data.votesUsed
+                <= get(/databases/$(database)/documents/users/$(userId)).data.creditsPurchased);
 
         allow update: if isValidId(userId)
           && isValidId(leaderId)

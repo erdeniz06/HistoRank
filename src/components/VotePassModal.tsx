@@ -3,6 +3,7 @@ import type { User } from 'firebase/auth';
 import {
   CheckCircle2,
   CreditCard,
+  Crown,
   Eye,
   ExternalLink,
   LogIn,
@@ -30,6 +31,7 @@ interface VotePassModalProps {
   onClose: () => void;
   user: User | null;
   wallet: UserWallet | null;
+  isFounder: boolean;
   purchases: VotePurchaseRecord[];
   onSignIn: () => Promise<void>;
   onSignOut: () => Promise<void>;
@@ -54,6 +56,7 @@ export const VotePassModal: React.FC<VotePassModalProps> = ({
   onClose,
   user,
   wallet,
+  isFounder,
   purchases,
   onSignIn,
   onSignOut,
@@ -100,7 +103,7 @@ export const VotePassModal: React.FC<VotePassModalProps> = ({
   const creditsPurchased = wallet?.creditsPurchased ?? 0;
   const votesUsed = wallet?.votesUsed ?? 0;
   const remainingVotes = Math.max(0, creditsPurchased - votesUsed);
-  const isSpectator = !user || remainingVotes === 0;
+  const isSpectator = !isFounder && (!user || remainingVotes === 0);
   const previewVotes = selectedEuros * paymentConfig.votesPerEuro;
 
   const handleEuroChange = (next: number) => {
@@ -219,10 +222,12 @@ export const VotePassModal: React.FC<VotePassModalProps> = ({
         </div>
 
         <div className="p-6 space-y-6 max-h-[82vh] overflow-y-auto">
-          {/* Current Status Strip: Spectator vs Active Voter */}
+          {/* Current Status Strip: Founder vs Spectator vs Active Voter */}
           <div
             className={`p-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
-              isSpectator
+              isFounder
+                ? 'bg-amber-950/25 border-amber-500/50'
+                : isSpectator
                 ? 'bg-stone-950/80 border-stone-800'
                 : 'bg-emerald-950/25 border-emerald-700/40'
             }`}
@@ -230,12 +235,16 @@ export const VotePassModal: React.FC<VotePassModalProps> = ({
             <div className="flex items-start gap-3">
               <div
                 className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
-                  isSpectator
+                  isFounder
+                    ? 'bg-amber-500/20 text-amber-400'
+                    : isSpectator
                     ? 'bg-stone-800 text-stone-300'
                     : 'bg-emerald-500/20 text-emerald-400'
                 }`}
               >
-                {isSpectator ? (
+                {isFounder ? (
+                  <Crown className="w-4 h-4" />
+                ) : isSpectator ? (
                   <Eye className="w-4 h-4" />
                 ) : (
                   <ShieldCheck className="w-4 h-4" />
@@ -244,20 +253,28 @@ export const VotePassModal: React.FC<VotePassModalProps> = ({
               <div>
                 <div className="flex items-center gap-2">
                   <span className="text-sm font-bold text-stone-100">
-                    {isSpectator ? 'Spectator Mode (View-Only)' : 'Active Voter'}
+                    {isFounder
+                      ? 'Founder Access (Unlimited)'
+                      : isSpectator
+                      ? 'Spectator Mode (View-Only)'
+                      : 'Active Voter'}
                   </span>
                   <span
                     className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded ${
-                      isSpectator
+                      isFounder
+                        ? 'bg-amber-500/20 text-amber-300'
+                        : isSpectator
                         ? 'bg-stone-800 text-stone-300'
                         : 'bg-emerald-500/20 text-emerald-300'
                     }`}
                   >
-                    {remainingVotes} votes left
+                    {isFounder ? 'Unlimited' : `${remainingVotes} votes left`}
                   </span>
                 </div>
                 <p className="text-xs text-stone-400 mt-1">
-                  {isSpectator
+                  {isFounder
+                    ? `Automatic unlimited voting rights active for ${user?.email}. You have rated ${votesUsed} figure${votesUsed === 1 ? '' : 's'} so far.`
+                    : isSpectator
                     ? 'You can browse all 1,100+ historical profiles and rankings freely. Purchase a Vote Pass (€1 = 10 figures) to cast ratings.'
                     : `You have ${remainingVotes} unused vote credits (${votesUsed} of ${creditsPurchased} used). Re-editing figures you already rated is free.`}
                 </p>

@@ -16,6 +16,13 @@ import {
 import { db, handleFirestoreError, OperationType } from '../firebase';
 import type { LeaderScores, UserRating } from '../types';
 
+export const FOUNDER_EMAIL = 'erdeniztaslicukur@gmail.com';
+
+export function isFounderUser(user: User | null | undefined): boolean {
+  if (!user || !user.email || !user.emailVerified) return false;
+  return user.email.trim().toLowerCase() === FOUNDER_EMAIL;
+}
+
 export interface UserWallet {
   uid: string;
   displayName: string;
@@ -193,7 +200,8 @@ export async function castOrUpdateLeaderVote(
   leaderId: string,
   scores: LeaderScores,
   notes: string | undefined,
-  alreadyVoted: boolean
+  alreadyVoted: boolean,
+  isFounder = false
 ): Promise<void> {
   const sanitizedNotes = notes ? notes.trim().slice(0, 1000) : '';
   const safeScores = {
@@ -231,7 +239,7 @@ export async function castOrUpdateLeaderVote(
       ? Number(freshWalletSnap.data().votesUsed || 0)
       : wallet.votesUsed;
 
-    if (freshCredits - freshVotesUsed <= 0) {
+    if (!isFounder && freshCredits - freshVotesUsed <= 0) {
       throw new Error('NO_VOTE_CREDITS');
     }
 
