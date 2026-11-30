@@ -86,6 +86,10 @@ export const LeaderPortrait: React.FC<LeaderPortraitProps> = ({
       setLiveUrl(staticUrl);
       return;
     }
+    if (!leader.isCustom) {
+      setLiveUrl(null);
+      return;
+    }
     const cached = livePortraitCache.get(cacheKey);
     if (cached !== undefined) {
       setLiveUrl(cached);
@@ -101,7 +105,7 @@ export const LeaderPortrait: React.FC<LeaderPortraitProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [leader.id, leader.name, leader.originalName, leader.country, staticUrl, cacheKey]);
+  }, [leader.id, leader.name, leader.originalName, leader.country, leader.isCustom, staticUrl, cacheKey]);
 
   const activeUrl = staticUrl || liveUrl;
   const showImage = Boolean(activeUrl) && !imgError;
@@ -116,6 +120,8 @@ export const LeaderPortrait: React.FC<LeaderPortraitProps> = ({
           src={activeUrl!}
           alt={leader.name}
           loading="lazy"
+          decoding="async"
+          fetchPriority="low"
           referrerPolicy="no-referrer"
           onError={() => setImgError(true)}
           className="w-full h-full object-cover object-top"

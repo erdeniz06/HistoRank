@@ -258,11 +258,12 @@ export interface UserRating {
   updatedAt: number;
 }
 
-export type TierLevel = 'S' | 'A' | 'B' | 'C' | 'D';
+export type TierLevel = 'LEGENDS' | 'S' | 'A' | 'B' | 'C' | 'TRASH';
 
 export interface TierConfig {
   tier: TierLevel;
   label: string;
+  rangeLabel?: string;
   minScore: number;
   color: string;
   bgColor: string;

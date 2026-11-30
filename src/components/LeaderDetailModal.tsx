@@ -3,6 +3,7 @@ import { Leader, LeaderScores, UserRating } from '../types';
 import { DIMENSIONS } from '../data/leaders';
 import {
   calculateOverallScore,
+  formatTierBadge,
   getEffectiveScores,
   getLeaderPopularityScore,
   getLeaderPopularityTier,
@@ -505,7 +506,7 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
                       border: `1px solid ${tier.borderColor}`,
                     }}
                   >
-                    {tier.tier} TIER
+                    {formatTierBadge(tier.tier)}
                   </div>
                   <span className="text-[11px] text-stone-400 block">
                     {tierSubtitle}

@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { ArrowLeft, Crown, Eye, Plus, Search, Ticket, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { Leader, UserRating } from '../types';
-import { calculateOverallScore, getEffectiveScores, getTierForScore } from '../utils/scoring';
+import { calculateOverallScore, formatTierBadge, getEffectiveScores, getTierForScore } from '../utils/scoring';
 import { FlagIcon } from './FlagIcon';
 import { LeaderPortrait } from './LeaderPortrait';
 
@@ -215,7 +215,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                               borderColor: tier.borderColor,
                             }}
                           >
-                            {tier.tier} TIER
+                            {formatTierBadge(tier.tier)}
                           </span>
                           <span
                             className="text-sm font-mono font-black tabular-nums"

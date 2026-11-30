@@ -109,7 +109,7 @@ export const LEADER_PORTRAITS: Record<string, string> = {
   "armin-laschet": "https://upload.wikimedia.org/wikipedia/commons/1/19/Armin_Laschet_2021_%28cropped%29.jpg",
   "ashoka-the-great": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Ashoka%27s_visit_to_the_Ramagrama_stupa_Sanchi_Stupa_1_Southern_gateway.jpg/500px-Ashoka%27s_visit_to_the_Ramagrama_stupa_Sanchi_Stupa_1_Southern_gateway.jpg",
   "askar-akayev": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Askar_Akaev_MoscowRia_08-2016_%28cropped_2%29.jpg/500px-Askar_Akaev_MoscowRia_08-2016_%28cropped_2%29.jpg",
-  "ataturk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Ataturk1930s.jpg/500px-Ataturk1930s.jpg",
+  "ataturk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Mustafa_Kemal02.jpg/500px-Mustafa_Kemal02.jpg",
   "attila": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Eugene_Ferdinand_Victor_Delacroix_Attila_fragment_%28cropped%29.jpg/500px-Eugene_Ferdinand_Victor_Delacroix_Attila_fragment_%28cropped%29.jpg",
   "august-bebel": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/August_Bebel_c1900.jpg/500px-August_Bebel_c1900.jpg",
   "auguste-beernaert": "https://upload.wikimedia.org/wikipedia/commons/4/47/Auguste_Beernaert%2803%29.jpg",

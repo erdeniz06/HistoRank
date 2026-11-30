@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { Leader, LeaderboardScope, UserRating, EraKey, GeographicRegion } from '../types';
 import {
   calculateOverallScore,
+  formatTierBadge,
   getEffectiveScores,
   getLeaderPopularityScore,
   getTierForScore,
@@ -1025,7 +1026,7 @@ export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
                                     borderColor: tier.borderColor,
                                   }}
                                 >
-                                  {tier.tier}
+                                  {formatTierBadge(tier.tier, true)}
                                 </span>
                                 <span className="font-mono font-bold text-stone-200 tabular-nums w-6 text-right">
                                   {score}

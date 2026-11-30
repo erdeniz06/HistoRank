@@ -3,6 +3,7 @@ import { Leader, LeaderboardScope, TierLevel, UserRating } from '../types';
 import { TIERS } from '../data/leaders';
 import {
   calculateOverallScore,
+  formatTierBadge,
   getEffectiveScores,
   getLeaderPopularityScore,
   getLeaderTierSubtitle,
@@ -70,6 +71,7 @@ export const TierListView: React.FC<TierListViewProps> = ({
   const [useUserRatings, setUseUserRatings] = useState<boolean>(true);
   const [scope, setScope] = useState<LeaderboardScope>('famous-rulers');
   const [selectedCountry, setSelectedCountry] = useState<string>('all');
+  const [expandedTiers, setExpandedTiers] = useState<Record<string, boolean>>({});
 
   const countryFilteredLeaders = useMemo(() => {
     if (selectedCountry === 'all') return leaders;
@@ -95,7 +97,14 @@ export const TierListView: React.FC<TierListViewProps> = ({
   }, [countryFilteredLeaders, scope]);
 
   const buckets = useMemo(() => {
-    const map: Record<TierLevel, Leader[]> = { S: [], A: [], B: [], C: [], D: [] };
+    const map: Record<TierLevel, Leader[]> = {
+      LEGENDS: [],
+      S: [],
+      A: [],
+      B: [],
+      C: [],
+      TRASH: [],
+    };
     visibleLeaders.forEach((leader) => {
       const scores = getEffectiveScores(leader, userRatings, useUserRatings);
       const overall = calculateOverallScore(scores);
@@ -221,10 +230,18 @@ export const TierListView: React.FC<TierListViewProps> = ({
         </div>
       </div>
 
-      {/* Single Clean S–D Tier Table */}
+      {/* 6-Bracket LEGENDS – TRASH Tier Table */}
       <div className="space-y-3.5">
         {TIERS.map((tierConfig) => {
           const leadersInTier = buckets[tierConfig.tier];
+          const isExpanded = !!expandedTiers[tierConfig.tier];
+          const INITIAL_TIER_CAP = 72;
+          const visibleTierLeaders =
+            isExpanded || leadersInTier.length <= INITIAL_TIER_CAP
+              ? leadersInTier
+              : leadersInTier.slice(0, INITIAL_TIER_CAP);
+          const hiddenCount = leadersInTier.length - visibleTierLeaders.length;
+          const isLongLabel = tierConfig.tier === 'LEGENDS' || tierConfig.tier === 'TRASH';
 
           return (
             <div
@@ -232,75 +249,101 @@ export const TierListView: React.FC<TierListViewProps> = ({
               className="rounded-2xl bg-stone-900 border border-stone-800 overflow-hidden flex flex-col md:flex-row items-stretch"
             >
               <div
-                className="w-full md:w-36 p-4 flex md:flex-col items-center justify-between md:justify-center text-center shrink-0 border-b md:border-b-0 md:border-r border-stone-800"
+                className="w-full md:w-44 p-4 flex md:flex-col items-center justify-between md:justify-center text-center shrink-0 border-b md:border-b-0 md:border-r border-stone-800"
                 style={{ backgroundColor: tierConfig.bgColor }}
               >
                 <div
-                  className="text-3xl sm:text-4xl font-extrabold font-serif tracking-tight"
+                  className={`${
+                    isLongLabel ? 'text-xl sm:text-2xl' : 'text-3xl sm:text-4xl'
+                  } font-extrabold font-serif tracking-tight leading-none`}
                   style={{ color: tierConfig.color }}
                 >
-                  {tierConfig.tier} TIER
+                  {formatTierBadge(tierConfig.tier)}
                 </div>
-                <div className="text-xs font-bold text-stone-200 uppercase tracking-wider mt-1">
-                  {tierConfig.minScore}+ Pts
+                <div className="text-xs font-bold text-stone-200 uppercase tracking-wider mt-1.5">
+                  {tierConfig.rangeLabel || `${tierConfig.minScore}+ Pts`}
                 </div>
-                <div className="text-[11px] text-stone-300 max-w-[115px] hidden md:block mt-1 leading-tight">
+                <div className="text-[11px] text-stone-300 max-w-[140px] hidden md:block mt-1 leading-tight">
                   {tierConfig.label}
+                </div>
+                <div className="text-[10px] font-mono text-stone-400 md:mt-1.5">
+                  {leadersInTier.length} {leadersInTier.length === 1 ? 'figure' : 'figures'}
                 </div>
               </div>
 
-              <div className="flex-1 p-4 min-h-[84px] flex items-center">
+              <div className="flex-1 p-4 min-h-[84px] flex flex-col justify-center gap-3">
                 {leadersInTier.length === 0 ? (
                   <div className="text-xs text-stone-600 italic py-2">
                     No figures in this tier under current selection.
                   </div>
                 ) : (
-                  <div className="flex flex-wrap gap-2.5">
-                    {leadersInTier.map((leader) => {
-                      const scores = getEffectiveScores(leader, userRatings, useUserRatings);
-                      const overall = calculateOverallScore(scores);
-                      const tierSubtitle = getLeaderTierSubtitle(leader, scores, tierConfig.tier);
-                      const statusLabel = getSimpleStatusLabel(leader);
+                  <>
+                    <div className="flex flex-wrap gap-2.5">
+                      {visibleTierLeaders.map((leader) => {
+                        const scores = getEffectiveScores(leader, userRatings, useUserRatings);
+                        const overall = calculateOverallScore(scores);
+                        const tierSubtitle = getLeaderTierSubtitle(leader, scores, tierConfig.tier);
+                        const statusLabel = getSimpleStatusLabel(leader);
 
-                      return (
-                        <div
-                          key={leader.id}
-                          onClick={() => onSelectLeader(leader)}
-                          className="group flex items-center gap-2.5 pl-2 pr-2 py-1.5 rounded-xl bg-stone-950 border border-stone-800 hover:border-amber-500/60 cursor-pointer transition-colors"
-                          title={`${leader.name} — ${overall}/100 (${tierSubtitle}) · ${statusLabel}`}
-                        >
-                          <LeaderPortrait leader={leader} size="sm" />
+                        return (
+                          <div
+                            key={leader.id}
+                            onClick={() => onSelectLeader(leader)}
+                            className="group flex items-center gap-2.5 pl-2 pr-2 py-1.5 rounded-xl bg-stone-950 border border-stone-800 hover:border-amber-500/60 cursor-pointer transition-colors [content-visibility:auto] [contain-intrinsic-size:210px_52px]"
+                            title={`${leader.name} — ${overall}/100 (${tierSubtitle}) · ${statusLabel}`}
+                          >
+                            <LeaderPortrait leader={leader} size="sm" />
 
-                          <div className="min-w-0 max-w-[160px]">
-                            <h4 className="text-xs font-semibold text-stone-100 group-hover:text-amber-400 transition-colors truncate">
-                              {leader.name}
-                            </h4>
-                            <div className="text-[10px] text-stone-400 truncate flex items-center gap-1 mt-0.5">
-                              <FlagIcon
-                                flag={leader.flag}
-                                countryCode={leader.countryCode}
-                                category={leader.category}
-                                size="xs"
-                                title={leader.country}
-                              />
-                              <span className="truncate">{leader.country}</span>
+                            <div className="min-w-0 max-w-[160px]">
+                              <h4 className="text-xs font-semibold text-stone-100 group-hover:text-amber-400 transition-colors truncate">
+                                {leader.name}
+                              </h4>
+                              <div className="text-[10px] text-stone-400 truncate flex items-center gap-1 mt-0.5">
+                                <FlagIcon
+                                  flag={leader.flag}
+                                  countryCode={leader.countryCode}
+                                  category={leader.category}
+                                  size="xs"
+                                  title={leader.country}
+                                />
+                                <span className="truncate">{leader.country}</span>
+                              </div>
+                            </div>
+
+                            <div
+                              className="ml-1 px-2 py-1 rounded-lg font-mono font-extrabold text-xs tabular-nums shrink-0 border"
+                              style={{
+                                color: tierConfig.color,
+                                backgroundColor: tierConfig.bgColor,
+                                borderColor: tierConfig.borderColor,
+                              }}
+                            >
+                              {overall}
                             </div>
                           </div>
+                        );
+                      })}
+                    </div>
 
-                          <div
-                            className="ml-1 px-2 py-1 rounded-lg font-mono font-extrabold text-xs tabular-nums shrink-0 border"
-                            style={{
-                              color: tierConfig.color,
-                              backgroundColor: tierConfig.bgColor,
-                              borderColor: tierConfig.borderColor,
-                            }}
-                          >
-                            {overall}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
+                    {leadersInTier.length > INITIAL_TIER_CAP && (
+                      <div className="pt-1">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setExpandedTiers((prev) => ({
+                              ...prev,
+                              [tierConfig.tier]: !prev[tierConfig.tier],
+                            }))
+                          }
+                          className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-950 hover:bg-stone-800 text-stone-300 border border-stone-800 transition-colors"
+                        >
+                          {isExpanded
+                            ? `Show Top ${INITIAL_TIER_CAP} Only`
+                            : `Show All ${leadersInTier.length} Figures (+${hiddenCount} more)`}
+                        </button>
+                      </div>
+                    )}
+                  </>
                 )}
               </div>
             </div>

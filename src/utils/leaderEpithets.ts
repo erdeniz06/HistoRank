@@ -765,15 +765,17 @@ export function getLeaderTierSubtitle(
     leader.defaultScores.legacy;
   const defaultOverall = Math.round(defaultSum / 6);
   const defaultTier: TierLevel =
-    defaultOverall >= 90
+    defaultOverall >= 95
+      ? 'LEGENDS'
+      : defaultOverall >= 85
       ? 'S'
-      : defaultOverall >= 80
+      : defaultOverall >= 75
       ? 'A'
-      : defaultOverall >= 70
+      : defaultOverall >= 60
       ? 'B'
-      : defaultOverall >= 55
+      : defaultOverall >= 30
       ? 'C'
-      : 'D';
+      : 'TRASH';
 
   if (tier === defaultTier && LEADER_TIER_EPITHETS[leader.id]) {
     return LEADER_TIER_EPITHETS[leader.id];
@@ -790,6 +792,18 @@ export function getLeaderTierSubtitle(
       scores.legacy) /
       6
   );
+
+  if (tier === 'LEGENDS') {
+    if (top1 === 'military' || (top1 === 'leadership' && top2 === 'military')) {
+      return role === 'monarch'
+        ? 'Mythic World Conqueror & Immortal Sovereign'
+        : 'All-Time Military Legend & Strategist';
+    }
+    if (top1 === 'societal' || top2 === 'societal') {
+      return 'Immortal Lawgiver & Civilization Architect';
+    }
+    return 'All-Time Legend & Titan of World History';
+  }
 
   if (tier === 'S') {
     if (top1 === 'military' || (top1 === 'leadership' && top2 === 'military')) {
@@ -879,15 +893,15 @@ export function getLeaderTierSubtitle(
     return 'Crisis-Ridden & Constrained Tenure';
   }
 
-  // D TIER
+  // TRASH TIER (< 30)
   if (overall <= 15) {
-    return 'Historically Catastrophic & Destructive Legacy';
+    return "History's Hall of Shame · Certified Zero-Star Catastrophe";
   }
   if (scores.military >= 55 && scores.societal <= 30) {
-    return 'Authoritarian Repression & Heavy Human Toll';
+    return 'Pure Tyranny, Zero Governance · Walking Disaster';
   }
   if (scores.economy <= 35 && scores.leadership <= 40) {
-    return 'Economic Collapse & Governance Failure';
+    return "Total Collapse · Should've Stayed Home";
   }
-  return 'Turbulent Tenure & Severe Historical Toll';
+  return 'Certified History Flop · Dumpster Fire Legacy';
 }

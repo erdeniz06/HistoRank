@@ -111,11 +111,12 @@ export const ERAS: EraInfo[] = [
 ];
 
 export const TIERS: TierConfig[] = [
-  { tier: 'S', label: 'Epoch-Defining Apex Leaders', minScore: 90, color: '#f59e0b', bgColor: 'rgba(245, 158, 11, 0.12)', borderColor: '#b45309' },
-  { tier: 'A', label: 'Great Statesmen & Reformers', minScore: 80, color: '#10b981', bgColor: 'rgba(16, 185, 129, 0.12)', borderColor: '#047857' },
-  { tier: 'B', label: 'Capable & Steady Administrators', minScore: 70, color: '#3b82f6', bgColor: 'rgba(59, 130, 246, 0.12)', borderColor: '#1d4ed8' },
-  { tier: 'C', label: 'Contested & Constrained Tenures', minScore: 55, color: '#eab308', bgColor: 'rgba(234, 179, 8, 0.12)', borderColor: '#a16207' },
-  { tier: 'D', label: 'Destructive & Crisis-Torn Legacies', minScore: 0, color: '#ef4444', bgColor: 'rgba(239, 68, 68, 0.12)', borderColor: '#b91c1c' },
+  { tier: 'LEGENDS', label: 'Immortal Titans of World History', rangeLabel: '95–100 Pts', minScore: 95, color: '#fde047', bgColor: 'rgba(250, 204, 21, 0.16)', borderColor: '#eab308' },
+  { tier: 'S', label: 'Epoch-Defining Apex Leaders', rangeLabel: '85–94 Pts', minScore: 85, color: '#f59e0b', bgColor: 'rgba(245, 158, 11, 0.12)', borderColor: '#b45309' },
+  { tier: 'A', label: 'Great Statesmen & Reformers', rangeLabel: '75–84 Pts', minScore: 75, color: '#10b981', bgColor: 'rgba(16, 185, 129, 0.12)', borderColor: '#047857' },
+  { tier: 'B', label: 'Capable & Steady Administrators', rangeLabel: '60–74 Pts', minScore: 60, color: '#3b82f6', bgColor: 'rgba(59, 130, 246, 0.12)', borderColor: '#1d4ed8' },
+  { tier: 'C', label: 'Mediocre, Contested & Constrained Tenures', rangeLabel: '30–59 Pts', minScore: 30, color: '#f97316', bgColor: 'rgba(249, 115, 22, 0.12)', borderColor: '#c2410c' },
+  { tier: 'TRASH', label: "History's Trash Bin · Should've Stayed Home", rangeLabel: '0–29 Pts', minScore: 0, color: '#fb7185', bgColor: 'rgba(225, 29, 72, 0.15)', borderColor: '#be123c' },
 ];
 
 const RAW_INITIAL_LEADERS: Leader[] = [

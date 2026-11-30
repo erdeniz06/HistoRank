@@ -3,6 +3,7 @@ import { EraKey, GeographicRegion, Leader, LeaderboardScope, UserRating } from '
 import { ERAS, DIMENSIONS } from '../data/leaders';
 import {
   calculateOverallScore,
+  formatTierBadge,
   getEffectiveScores,
   getLeaderPopularityScore,
   getSimpleStatusLabel,
@@ -479,7 +480,7 @@ export const GlobalRankingsView: React.FC<GlobalRankingsViewProps> = ({
                                 borderColor: tier.borderColor,
                               }}
                             >
-                              {tier.tier}
+                              {formatTierBadge(tier.tier, true)}
                             </span>
                             <span
                               className="text-sm font-mono font-black tabular-nums"

@@ -10,6 +10,7 @@ import {
 } from '../utils/communityScoring';
 import {
   calculateOverallScore,
+  formatTierBadge,
   getLeaderPopularityScore,
   getLeaderPopularityTier,
   getPopularityLeagueInfo,
@@ -346,7 +347,7 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
                       borderColor: f1Tier.borderColor,
                     }}
                   >
-                    {f1Tier.tier} TIER
+                    {formatTierBadge(f1Tier.tier)}
                   </span>
                   <span className="text-[10px] text-stone-500">
                     ({f1Data.entryCount > 0 ? `${f1Data.entryCount} ${f1Data.entryCount === 1 ? 'Entry' : 'Entries'}` : 'Symbolic'})
@@ -445,7 +446,7 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
                       borderColor: f2Tier.borderColor,
                     }}
                   >
-                    {f2Tier.tier} TIER
+                    {formatTierBadge(f2Tier.tier)}
                   </span>
                   <span className="text-[10px] text-stone-500">
                     ({f2Data.entryCount > 0 ? `${f2Data.entryCount} ${f2Data.entryCount === 1 ? 'Entry' : 'Entries'}` : 'Symbolic'})
@@ -700,7 +701,7 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
                               borderColor: tier.borderColor,
                             }}
                           >
-                            {tier.tier} TIER
+                            {formatTierBadge(tier.tier)}
                           </span>
                           <span className="text-[11px] font-medium text-stone-200 truncate">
                             {tier.label}

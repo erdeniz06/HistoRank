@@ -33,6 +33,12 @@ export function getTierForScore(score: number): TierConfig {
   return TIERS[TIERS.length - 1];
 }
 
+export function formatTierBadge(tier: TierLevel, compact = false): string {
+  if (tier === 'LEGENDS') return compact ? '👑 LGD' : '👑 LEGENDS';
+  if (tier === 'TRASH') return compact ? '🗑️ TRASH' : '🗑️ TRASH';
+  return compact ? tier : `${tier} TIER`;
+}
+
 export function getEffectiveScores(
   leader: Leader,
   userRatings: Record<string, UserRating>,

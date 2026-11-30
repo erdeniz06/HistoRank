@@ -2,6 +2,7 @@ import React from 'react';
 import { Leader, UserRating } from '../types';
 import {
   calculateOverallScore,
+  formatTierBadge,
   getEffectiveScores,
   getLeaderPopularityScore,
   getLeaderTierSubtitle,
@@ -154,7 +155,7 @@ export const LeaderCard: React.FC<LeaderCardProps> = ({
                   {activeDim.shortLabel}
                 </span>
                 <span className="text-[11px] font-medium text-stone-300 truncate font-mono">
-                  Overall: {overallScore} ({tier.tier})
+                  Overall: {overallScore} ({formatTierBadge(tier.tier, true)})
                 </span>
               </>
             ) : activeSortKey === 'popularity' ? (
@@ -163,7 +164,7 @@ export const LeaderCard: React.FC<LeaderCardProps> = ({
                   Fame
                 </span>
                 <span className="text-[11px] font-medium text-stone-300 truncate font-mono">
-                  Overall: {overallScore} ({tier.tier})
+                  Overall: {overallScore} ({formatTierBadge(tier.tier, true)})
                 </span>
               </>
             ) : (
@@ -175,7 +176,7 @@ export const LeaderCard: React.FC<LeaderCardProps> = ({
                     borderColor: tier.borderColor,
                   }}
                 >
-                  {tier.tier} TIER
+                  {formatTierBadge(tier.tier)}
                 </span>
                 <span className="text-[11px] font-medium text-stone-200 truncate">
                   {tierSubtitle}

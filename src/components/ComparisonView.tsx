@@ -3,6 +3,7 @@ import { Leader, UserRating } from '../types';
 import { DIMENSIONS } from '../data/leaders';
 import {
   calculateOverallScore,
+  formatTierBadge,
   getEffectiveScores,
   getLeaderPopularityScore,
   getLeaderPopularityTier,
@@ -304,7 +305,7 @@ export const ComparisonView: React.FC<ComparisonViewProps> = ({
                               className="font-bold font-mono px-1.5 py-0.5 rounded text-[10px]"
                               style={{ color: tier.color, backgroundColor: tier.bgColor }}
                             >
-                              {tier.tier}
+                              {formatTierBadge(tier.tier, true)}
                             </span>
                           </div>
                           <div className="flex items-center gap-2.5 mt-1">
