@@ -13,6 +13,7 @@ import {
 import { DIMENSIONS } from '../data/leaders';
 import { Check, Plus } from 'lucide-react';
 import { FlagIcon } from './FlagIcon';
+import { LeaderPortrait } from './LeaderPortrait';
 
 export type LeaderCardSortKey =
   | 'overall'
@@ -87,41 +88,48 @@ export const LeaderCard: React.FC<LeaderCardProps> = ({
           </span>
         </div>
 
-        {/* Name & Title */}
-        <div className="mb-3">
-          <h3 className="text-base font-bold text-stone-100 group-hover:text-amber-400 transition-colors truncate">
-            {leader.name}
-          </h3>
-          <p className="text-xs text-stone-400 line-clamp-1 mt-0.5">
-            {leader.title}
-          </p>
-          <div className="flex items-center flex-wrap gap-x-2 gap-y-1 text-[11px] mt-1.5">
-            <span
-              className={`inline-flex items-center gap-1 font-medium ${
-                !governed
-                  ? 'text-sky-400/90'
-                  : famous
-                  ? 'text-amber-400/95'
-                  : 'text-emerald-400/90'
-              }`}
-            >
+        {/* Portrait + Name & Title */}
+        <div className="flex items-start gap-3 mb-3">
+          <LeaderPortrait
+            leader={leader}
+            size="md"
+            className="mt-0.5 ring-1 ring-stone-700/60 group-hover:border-amber-500/60 transition-colors"
+          />
+          <div className="min-w-0 flex-1">
+            <h3 className="text-base font-bold text-stone-100 group-hover:text-amber-400 transition-colors truncate">
+              {leader.name}
+            </h3>
+            <p className="text-xs text-stone-400 line-clamp-1 mt-0.5">
+              {leader.title}
+            </p>
+            <div className="flex items-center flex-wrap gap-x-2 gap-y-1 text-[11px] mt-1.5">
               <span
-                className={`w-1.5 h-1.5 rounded-full ${
-                  !governed ? 'bg-sky-400' : famous ? 'bg-amber-400' : 'bg-emerald-400'
+                className={`inline-flex items-center gap-1 font-medium ${
+                  !governed
+                    ? 'text-sky-400/90'
+                    : famous
+                    ? 'text-amber-400/95'
+                    : 'text-emerald-400/90'
                 }`}
-              />
-              {statusLabel}
-            </span>
-            <span className="text-stone-600" aria-hidden="true">·</span>
-            <span className="text-stone-400 font-mono text-[10px]" title="Global Recognition">
-              Fame {popScore}
-            </span>
-            {hasUserScore && (
-              <span className="text-amber-400 font-semibold">· ✓ My Rating</span>
-            )}
-            {leader.isCustom && (
-              <span className="text-cyan-400 font-medium">· Custom</span>
-            )}
+              >
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${
+                    !governed ? 'bg-sky-400' : famous ? 'bg-amber-400' : 'bg-emerald-400'
+                  }`}
+                />
+                {statusLabel}
+              </span>
+              <span className="text-stone-600" aria-hidden="true">·</span>
+              <span className="text-stone-400 font-mono text-[10px]" title="Global Recognition">
+                Fame {popScore}
+              </span>
+              {hasUserScore && (
+                <span className="text-amber-400 font-semibold">· ✓ My Rating</span>
+              )}
+              {leader.isCustom && (
+                <span className="text-cyan-400 font-medium">· Custom</span>
+              )}
+            </div>
           </div>
         </div>
 

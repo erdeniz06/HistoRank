@@ -11,6 +11,7 @@ import {
   matchesLeaderboardScope,
 } from '../utils/scoring';
 import { FlagIcon } from './FlagIcon';
+import { LeaderPortrait } from './LeaderPortrait';
 
 interface TierListViewProps {
   leaders: Leader[];
@@ -265,23 +266,24 @@ export const TierListView: React.FC<TierListViewProps> = ({
                         <div
                           key={leader.id}
                           onClick={() => onSelectLeader(leader)}
-                          className="group flex items-center gap-2.5 pl-3 pr-2 py-2 rounded-xl bg-stone-950 border border-stone-800 hover:border-amber-500/60 cursor-pointer transition-colors"
+                          className="group flex items-center gap-2.5 pl-2 pr-2 py-1.5 rounded-xl bg-stone-950 border border-stone-800 hover:border-amber-500/60 cursor-pointer transition-colors"
                           title={`${leader.name} — ${overall}/100 (${tierSubtitle}) · ${statusLabel}`}
                         >
-                          <FlagIcon
-                            flag={leader.flag}
-                            countryCode={leader.countryCode}
-                            category={leader.category}
-                            size="md"
-                            title={leader.country}
-                          />
+                          <LeaderPortrait leader={leader} size="sm" />
 
                           <div className="min-w-0 max-w-[160px]">
                             <h4 className="text-xs font-semibold text-stone-100 group-hover:text-amber-400 transition-colors truncate">
                               {leader.name}
                             </h4>
-                            <div className="text-[10px] text-stone-400 truncate">
-                              {leader.country}
+                            <div className="text-[10px] text-stone-400 truncate flex items-center gap-1 mt-0.5">
+                              <FlagIcon
+                                flag={leader.flag}
+                                countryCode={leader.countryCode}
+                                category={leader.category}
+                                size="xs"
+                                title={leader.country}
+                              />
+                              <span className="truncate">{leader.country}</span>
                             </div>
                           </div>
 

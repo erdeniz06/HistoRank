@@ -15,6 +15,7 @@ import {
 } from '../utils/scoring';
 import { RadarChart } from './RadarChart';
 import { FlagIcon } from './FlagIcon';
+import { LeaderPortrait } from './LeaderPortrait';
 import {
   X,
   RotateCcw,
@@ -236,15 +237,11 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
         <div className="flex-1 overflow-y-auto p-6 space-y-8">
           {/* Hero Profile Block */}
           <div className="flex flex-col sm:flex-row gap-5 items-start">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl shrink-0 bg-stone-950 border border-stone-800 flex items-center justify-center shadow-inner">
-              <FlagIcon
-                flag={leader.flag}
-                countryCode={leader.countryCode}
-                category={leader.category}
-                size="xl"
-                title={leader.country}
-              />
-            </div>
+            <LeaderPortrait
+              leader={leader}
+              size="xl"
+              className="border-amber-500/30 shadow-lg"
+            />
 
             <div className="flex-1 min-w-0">
               <div className="flex flex-wrap items-baseline gap-3 mb-1">

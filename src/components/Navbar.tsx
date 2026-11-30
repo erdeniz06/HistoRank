@@ -3,6 +3,7 @@ import { ArrowLeft, Crown, Eye, Plus, Search, Ticket, X, ZoomIn, ZoomOut } from 
 import { Leader, UserRating } from '../types';
 import { calculateOverallScore, getEffectiveScores, getTierForScore } from '../utils/scoring';
 import { FlagIcon } from './FlagIcon';
+import { LeaderPortrait } from './LeaderPortrait';
 
 export type NavTab = 'global' | 'portals' | 'tierlist' | 'giants' | 'compare';
 
@@ -188,19 +189,20 @@ export const Navbar: React.FC<NavbarProps> = ({
                         className="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 text-left hover:bg-stone-800/80 transition-colors"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <FlagIcon
-                            flag={leader.flag}
-                            countryCode={leader.countryCode}
-                            category={leader.category}
-                            size="md"
-                            title={leader.country}
-                          />
+                          <LeaderPortrait leader={leader} size="sm" />
                           <div className="min-w-0">
                             <div className="text-xs font-semibold text-stone-100 truncate">
                               {leader.name}
                             </div>
-                            <div className="text-[11px] text-stone-400 truncate">
-                              {leader.country} · {leader.century}
+                            <div className="text-[11px] text-stone-400 truncate flex items-center gap-1.5 mt-0.5">
+                              <FlagIcon
+                                flag={leader.flag}
+                                countryCode={leader.countryCode}
+                                category={leader.category}
+                                size="xs"
+                                title={leader.country}
+                              />
+                              <span className="truncate">{leader.country} · {leader.century}</span>
                             </div>
                           </div>
                         </div>

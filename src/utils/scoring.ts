@@ -499,6 +499,13 @@ export const CABINET_OR_COMMANDER_IDS = new Set<string>([
   'matteo-piantedosi',
   'marco-minniti',
   'roberto-maroni',
+  'subutai',
+  'jebe',
+  'yelu-chucai',
+  'mamai',
+  'edigu',
+  'kitbuqa',
+  'damdin-sukhbaatar',
 ]);
 
 export function getLeaderAuthorityTier(leader: Leader): AuthorityTier {

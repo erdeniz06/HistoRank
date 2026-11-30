@@ -577,6 +577,52 @@ export const LEADER_TIER_EPITHETS: Record<string, string> = {
   'ambiorix': 'Chieftain of the Belgae Who Shattered Roman Cohorts',
   'herman-van-rompuy': 'First Permanent President of the European Council',
   'paul-vanden-boeynants': 'Two-Time Brussels PM & Scandal-Marred Powerbroker',
+
+  // --- MONGOL EMPIRE & THE FOUR KHANATES ---
+  'ogedei-khan': 'Builder of Karakorum, Yam Network & Second Great Khagan',
+  'tolui-khan': 'Guardian of the Hearth, Regent & Toluid Progenitor',
+  'guyuk-khan': 'Third Great Khagan & Defiant Correspondent to Rome',
+  'mongke-khan': 'Fourth Great Khagan & Last Unifier of the Mongol Empire',
+  'ariq-boke': 'Traditionalist Contender of the Toluid Civil War',
+  'subutai': 'Greatest Steppe Strategist & Conqueror Across Eurasia',
+  'jebe': 'Genghis Khan’s Swift Arrow & Caspian Raid Commander',
+  'yelu-chucai': 'Khitan Grand Chancellor Who Civilized Imperial Tax Rule',
+  'temur-khan-yuan': 'Yuan Emperor Chengzong & 1304 Pax Mongolica Broker',
+  'toghon-temur': 'Last Yuan Emperor of China & Northern Yuan Founder',
+  'dayan-khan': 'Reunifier of the Eastern Mongols & Six Tumen Architect',
+  'mandukhai-khatun': 'Wise Warrior Queen Who Preserved the Golden Lineage',
+  'altan-khan': 'Founder of Hohhot & Patron of the First Dalai Lama Title',
+  'jochi-khan': 'Eldest Son of Genghis Khan & Golden Horde Progenitor',
+  'batu-khan': 'Founder of the Golden Horde & Master of the Volga Steppe',
+  'berke-khan': 'First Muslim Mongol Khan & Mamluk Strategic Ally',
+  'nogai-khan': 'Danube Kingmaker & Namesake of the Nogai Horde',
+  'toqta-khan': 'Restorer of Central Golden Horde Authority',
+  'ozbeg-khan': 'Golden Age Sovereign of the Golden Horde at New Sarai',
+  'jani-beg': 'Conqueror of Tabriz & Commander at the Siege of Caffa',
+  'mamai': 'Kingmaker Emir & Commander at Kulikovo Field',
+  'tokhtamysh-khan': 'Reunifier of the Golden Horde & Rival of Timur',
+  'edigu': 'Victor at the Vorskla River & Nogai Horde Founder',
+  'ulugh-muhammad': 'Golden Horde Sovereign & Founder of the Kazan Khanate',
+  'akhmat-khan': 'Last Great Horde Khan at the 1480 Stand on the Ugra',
+  'chagatai-khan': 'Guardian of the Yassa & Founder of the Chagatai Khanate',
+  'kaidu-khan': 'Forty-Year Champion of Central Asian Steppe Autonomy',
+  'duwa-khan': 'Longest-Reigning Chagatai Khan & 1304 Peace Architect',
+  'kebek-khan': 'Qarshi Palace Builder & Kebeki Silver Coinage Reformer',
+  'tarmashirin-khan': 'First Muslim Chagatai Khan & Transoxian Reformer',
+  'tughlugh-timur': 'First Khan of Moghulistan & Brief Chagatai Unifier',
+  'hulagu-khan': 'Founder of the Ilkhanate & Destroyer of Baghdad',
+  'abaqa-khan': 'Second Ilkhan & Architect of Euro-Mongol Diplomacy',
+  'arghun-khan': 'Fourth Ilkhan & Patron of Rabban Bar Sauma’s Embassy',
+  'ghazan-khan': 'Great Reformer of Persia & Patron of Rashid al-Din',
+  'oljaitu-khan': 'Builder of Soltaniyeh & Patron of Persian Arts',
+  'abu-said-ilkhan': 'Treaty of Aleppo Peacemaker & Last Unified Ilkhan',
+  'kitbuqa': 'Vanguard Ilkhanate General at Damascus & Ain Jalut',
+  'bogd-khan': '1911 Independence Monarch of Outer Mongolia',
+  'damdin-sukhbaatar': 'Hero of the 1921 Revolution & Modern Mongolia Founder',
+  'khorloogiin-choibalsan': 'Khalkhin Gol Marshal & Stalinist-Era Premier',
+  'yumjaagiin-tsedenbal': 'UN-Era Modernizer & Longest-Serving Cold War Leader',
+  'tsakhiagiin-elbegdorj': '1990 Democratic Revolution Leader & Reform President',
+  'ukhnaagiin-khurelsukh': 'Modern Multi-Pillar Diplomacy President of Mongolia',
 };
 
 type RoleArchetype =
@@ -636,6 +682,9 @@ function detectRoleArchetype(leader: Leader): RoleArchetype {
     sub === 'ancient-rome' ||
     sub === 'ancient-greece' ||
     sub === 'mn-leader' ||
+    sub === 'mn-golden-horde' ||
+    sub === 'mn-chagatai' ||
+    sub === 'mn-ilkhanate' ||
     sub === 'christian-pope' ||
     titleLower.includes('padişah') ||
     titleLower.includes('sultan') ||

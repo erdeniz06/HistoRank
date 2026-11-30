@@ -17,6 +17,7 @@ import {
 } from '../utils/scoring';
 import { RadarChart, RadarDataset } from './RadarChart';
 import { FlagIcon } from './FlagIcon';
+import { LeaderPortrait } from './LeaderPortrait';
 import {
   Flame,
   Swords,
@@ -312,15 +313,11 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
             </div>
 
             <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-xl bg-stone-900 border border-amber-500/40 shrink-0 flex items-center justify-center">
-                <FlagIcon
-                  flag={fighter1.flag}
-                  countryCode={fighter1.countryCode}
-                  category={fighter1.category}
-                  size="lg"
-                  title={fighter1.country}
-                />
-              </div>
+              <LeaderPortrait
+                leader={fighter1}
+                size="md"
+                className="border-amber-500/50"
+              />
 
               <div className="min-w-0">
                 <h3 className="text-base font-bold text-stone-100 truncate">
@@ -415,15 +412,11 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
             </div>
 
             <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-xl bg-stone-900 border border-cyan-500/40 shrink-0 flex items-center justify-center">
-                <FlagIcon
-                  flag={fighter2.flag}
-                  countryCode={fighter2.countryCode}
-                  category={fighter2.category}
-                  size="lg"
-                  title={fighter2.country}
-                />
-              </div>
+              <LeaderPortrait
+                leader={fighter2}
+                size="md"
+                className="border-cyan-500/50"
+              />
 
               <div className="min-w-0">
                 <h3 className="text-base font-bold text-stone-100 truncate">
@@ -662,14 +655,12 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
                   <div className="flex items-start gap-3 mb-3">
                     <div
                       onClick={() => onSelectLeader(leader)}
-                      className="w-11 h-11 rounded-xl bg-stone-950 border border-stone-800 shrink-0 cursor-pointer flex items-center justify-center hover:border-amber-500/50 transition-colors"
+                      className="shrink-0 cursor-pointer"
                     >
-                      <FlagIcon
-                        flag={leader.flag}
-                        countryCode={leader.countryCode}
-                        category={leader.category}
-                        size="lg"
-                        title={leader.country}
+                      <LeaderPortrait
+                        leader={leader}
+                        size="md"
+                        className="hover:border-amber-500/60 transition-colors"
                       />
                     </div>
 
@@ -817,12 +808,13 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
                 <span className="text-xs text-amber-500 font-semibold uppercase tracking-wider block">
                   Live Rating Entry
                 </span>
-                <h3 className="text-xl font-serif font-bold text-stone-100 flex items-center gap-2.5 mt-0.5">
+                <h3 className="text-xl font-serif font-bold text-stone-100 flex items-center gap-2.5 mt-1">
+                  <LeaderPortrait leader={votingLeader} size="sm" />
                   <FlagIcon
                     flag={votingLeader.flag}
                     countryCode={votingLeader.countryCode}
                     category={votingLeader.category}
-                    size="md"
+                    size="sm"
                     title={votingLeader.country}
                   />
                   <span>{votingLeader.name}</span>

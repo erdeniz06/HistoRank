@@ -11,6 +11,7 @@ import {
 } from '../utils/scoring';
 import { RadarChart, RadarDataset } from './RadarChart';
 import { FlagIcon } from './FlagIcon';
+import { LeaderPortrait } from './LeaderPortrait';
 import { Swords, X, Trophy, Plus, Sparkles } from 'lucide-react';
 
 interface ComparisonViewProps {
@@ -103,9 +104,10 @@ export const ComparisonView: React.FC<ComparisonViewProps> = ({
                 className="flex items-center gap-2.5 pl-3 pr-2 py-1.5 rounded-lg bg-stone-950 border border-stone-800 text-xs"
               >
                 <span
-                  className="w-2.5 h-2.5 rounded-full"
+                  className="w-2.5 h-2.5 rounded-full shrink-0"
                   style={{ backgroundColor: color.stroke }}
                 />
+                <LeaderPortrait leader={leader} size="xs" />
                 <FlagIcon
                   flag={leader.flag}
                   countryCode={leader.countryCode}
@@ -305,20 +307,25 @@ export const ComparisonView: React.FC<ComparisonViewProps> = ({
                               {tier.tier}
                             </span>
                           </div>
-                          <h5 className="font-semibold text-sm text-stone-200">
-                            {leader.name}
-                          </h5>
-                          <span className="inline-flex items-center gap-1.5 text-[11px] text-stone-300 mt-0.5">
-                            <FlagIcon
-                              flag={leader.flag}
-                              countryCode={leader.countryCode}
-                              category={leader.category}
-                              size="xs"
-                              title={leader.country}
-                            />
-                            <span>{leader.country}</span>
-                          </span>
-                          <span className={`text-[10px] font-medium block mt-1 ${popLeague.textClass}`}>
+                          <div className="flex items-center gap-2.5 mt-1">
+                            <LeaderPortrait leader={leader} size="sm" />
+                            <div className="min-w-0">
+                              <h5 className="font-semibold text-sm text-stone-200 truncate">
+                                {leader.name}
+                              </h5>
+                              <span className="inline-flex items-center gap-1.5 text-[11px] text-stone-300 mt-0.5">
+                                <FlagIcon
+                                  flag={leader.flag}
+                                  countryCode={leader.countryCode}
+                                  category={leader.category}
+                                  size="xs"
+                                  title={leader.country}
+                                />
+                                <span className="truncate">{leader.country}</span>
+                              </span>
+                            </div>
+                          </div>
+                          <span className={`text-[10px] font-medium block mt-1.5 ${popLeague.textClass}`}>
                             {popLeague.icon} {popLeague.shortLabel} ({popScore})
                           </span>
                         </div>

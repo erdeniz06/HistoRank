@@ -243,6 +243,69 @@ app.post(
   }
 );
 
+const portraitCache = new Map<string, string | null>();
+const WIKI_UA = 'HistorankApp/1.0 (https://historank.app)';
+
+function isValidWikiPortraitUrl(url: string | undefined, w?: number, h?: number): boolean {
+  if (!url) return false;
+  const lower = url.toLowerCase();
+  if (!lower.startsWith('https://')) return false;
+  if (lower.endsWith('.svg') || lower.includes('.svg/')) return false;
+  if (
+    /flag_of|coat_of_arms|map_of|location_of|seal_of|emblem_of|blank_map|stub|question_book|ambox|commons-logo|symbol_|icon_|logo_of|replace_this_image|no_free_portrait|silhouette/i.test(
+      lower
+    )
+  ) {
+    return false;
+  }
+  if (w && w < 80) return false;
+  if (h && h < 80) return false;
+  return true;
+}
+
+// Live Wikipedia/Wikimedia Commons portrait lookup for custom or uncached figures (never mock/AI)
+app.get('/api/leader-portrait', async (req: Request, res: Response) => {
+  const rawName = typeof req.query.name === 'string' ? req.query.name.trim() : '';
+  const rawCountry = typeof req.query.country === 'string' ? req.query.country.trim() : '';
+  if (!rawName || rawName.length > 120) {
+    return res.status(400).json({ imageUrl: null });
+  }
+
+  const cleanName = rawName.replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim() || rawName;
+  const cacheKey = `${cleanName.toLowerCase()}::${rawCountry.toLowerCase()}`;
+  if (portraitCache.has(cacheKey)) {
+    return res.json({ imageUrl: portraitCache.get(cacheKey) ?? null });
+  }
+
+  try {
+    const searchQuery = rawCountry ? `${cleanName} ${rawCountry}` : cleanName;
+    const wikiUrl = `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(
+      searchQuery
+    )}&gsrlimit=2&prop=pageimages|pageprops&piprop=thumbnail&pithumbsize=360&format=json`;
+    const wikiRes = await fetch(wikiUrl, { headers: { 'User-Agent': WIKI_UA } });
+    if (!wikiRes.ok) {
+      return res.json({ imageUrl: null });
+    }
+    const data: any = await wikiRes.json();
+    const pages = Object.values(data?.query?.pages || {}) as any[];
+    pages.sort((a, b) => (a.index || 0) - (b.index || 0));
+
+    let found: string | null = null;
+    for (const p of pages) {
+      if (p.pageprops && p.pageprops.disambiguation !== undefined) continue;
+      if (p.thumbnail && isValidWikiPortraitUrl(p.thumbnail.source, p.thumbnail.width, p.thumbnail.height)) {
+        found = p.thumbnail.source;
+        break;
+      }
+    }
+
+    portraitCache.set(cacheKey, found);
+    return res.json({ imageUrl: found });
+  } catch {
+    return res.json({ imageUrl: null });
+  }
+});
+
 // API route for AI Historical Critique
 app.post('/api/historical-critique', async (req: Request, res: Response) => {
   const { leaderName, scores, userNotes } = req.body;
