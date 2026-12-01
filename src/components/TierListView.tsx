@@ -1,10 +1,18 @@
 import React, { useState, useMemo } from 'react';
-import { Leader, LeaderboardScope, TierLevel, UserRating } from '../types';
+import {
+  Leader,
+  LeaderboardScope,
+  LeaderCommunityStats,
+  LeaderOverride,
+  TierLevel,
+  UserRating,
+} from '../types';
 import { TIERS } from '../data/leaders';
 import {
   calculateOverallScore,
   formatTierBadge,
   getEffectiveScores,
+  getInitialAiOverallScore,
   getLeaderPopularityScore,
   getLeaderTierSubtitle,
   getSimpleStatusLabel,
@@ -17,6 +25,8 @@ import { LeaderPortrait } from './LeaderPortrait';
 interface TierListViewProps {
   leaders: Leader[];
   userRatings: Record<string, UserRating>;
+  leaderStatsMap: Record<string, LeaderCommunityStats>;
+  leaderOverridesMap: Record<string, LeaderOverride>;
   onSelectLeader: (leader: Leader) => void;
 }
 
@@ -66,9 +76,11 @@ const COUNTRY_OPTIONS = [
 export const TierListView: React.FC<TierListViewProps> = ({
   leaders,
   userRatings,
+  leaderStatsMap,
+  leaderOverridesMap,
   onSelectLeader,
 }) => {
-  const [useUserRatings, setUseUserRatings] = useState<boolean>(true);
+  const [useUserRatings, setUseUserRatings] = useState<boolean>(false);
   const [scope, setScope] = useState<LeaderboardScope>('famous-rulers');
   const [selectedCountry, setSelectedCountry] = useState<string>('all');
   const [expandedTiers, setExpandedTiers] = useState<Record<string, boolean>>({});
@@ -106,21 +118,31 @@ export const TierListView: React.FC<TierListViewProps> = ({
       TRASH: [],
     };
     visibleLeaders.forEach((leader) => {
-      const scores = getEffectiveScores(leader, userRatings, useUserRatings);
+      const scores = getEffectiveScores(
+        leader,
+        userRatings,
+        useUserRatings,
+        leaderStatsMap[leader.id],
+        leaderOverridesMap[leader.id]
+      );
       const overall = calculateOverallScore(scores);
       const tier = getTierForScore(overall);
       map[tier.tier].push(leader);
     });
     (Object.keys(map) as TierLevel[]).forEach((t) => {
       map[t].sort((a, b) => {
-        const sa = calculateOverallScore(getEffectiveScores(a, userRatings, useUserRatings));
-        const sb = calculateOverallScore(getEffectiveScores(b, userRatings, useUserRatings));
+        const sa = calculateOverallScore(
+          getEffectiveScores(a, userRatings, useUserRatings, leaderStatsMap[a.id], leaderOverridesMap[a.id])
+        );
+        const sb = calculateOverallScore(
+          getEffectiveScores(b, userRatings, useUserRatings, leaderStatsMap[b.id], leaderOverridesMap[b.id])
+        );
         if (sb !== sa) return sb - sa;
         return getLeaderPopularityScore(b) - getLeaderPopularityScore(a);
       });
     });
     return map;
-  }, [visibleLeaders, userRatings, useUserRatings]);
+  }, [visibleLeaders, userRatings, useUserRatings, leaderStatsMap, leaderOverridesMap]);
 
   return (
     <div className="space-y-6">
@@ -162,17 +184,6 @@ export const TierListView: React.FC<TierListViewProps> = ({
             <div className="flex items-center gap-1 p-1 bg-stone-950 rounded-lg border border-stone-800 text-xs">
               <button
                 type="button"
-                onClick={() => setUseUserRatings(true)}
-                className={`px-3 py-1 rounded-md font-medium transition-colors ${
-                  useUserRatings
-                    ? 'bg-amber-500 text-stone-950 font-semibold'
-                    : 'text-stone-400 hover:text-white'
-                }`}
-              >
-                My Ratings
-              </button>
-              <button
-                type="button"
                 onClick={() => setUseUserRatings(false)}
                 className={`px-3 py-1 rounded-md font-medium transition-colors ${
                   !useUserRatings
@@ -180,7 +191,18 @@ export const TierListView: React.FC<TierListViewProps> = ({
                     : 'text-stone-400 hover:text-white'
                 }`}
               >
-                Consensus
+                Live Blend (AI + Users)
+              </button>
+              <button
+                type="button"
+                onClick={() => setUseUserRatings(true)}
+                className={`px-3 py-1 rounded-md font-medium transition-colors ${
+                  useUserRatings
+                    ? 'bg-amber-500 text-stone-950 font-semibold'
+                    : 'text-stone-400 hover:text-white'
+                }`}
+              >
+                My Personal Votes
               </button>
             </div>
           </div>
@@ -280,8 +302,15 @@ export const TierListView: React.FC<TierListViewProps> = ({
                   <>
                     <div className="flex flex-wrap gap-2.5">
                       {visibleTierLeaders.map((leader) => {
-                        const scores = getEffectiveScores(leader, userRatings, useUserRatings);
+                        const scores = getEffectiveScores(
+                          leader,
+                          userRatings,
+                          useUserRatings,
+                          leaderStatsMap[leader.id],
+                          leaderOverridesMap[leader.id]
+                        );
                         const overall = calculateOverallScore(scores);
+                        const initialAiOverall = getInitialAiOverallScore(leader);
                         const tierSubtitle = getLeaderTierSubtitle(leader, scores, tierConfig.tier);
                         const statusLabel = getSimpleStatusLabel(leader);
 
@@ -290,7 +319,7 @@ export const TierListView: React.FC<TierListViewProps> = ({
                             key={leader.id}
                             onClick={() => onSelectLeader(leader)}
                             className="group flex items-center gap-2.5 pl-2 pr-2 py-1.5 rounded-xl bg-stone-950 border border-stone-800 hover:border-amber-500/60 cursor-pointer transition-colors [content-visibility:auto] [contain-intrinsic-size:210px_52px]"
-                            title={`${leader.name} — ${overall}/100 (${tierSubtitle}) · ${statusLabel}`}
+                            title={`${leader.name} — ${overall}/100 (AI: ${initialAiOverall}) · ${tierSubtitle} · ${statusLabel}`}
                           >
                             <LeaderPortrait leader={leader} size="sm" />
 
@@ -311,14 +340,17 @@ export const TierListView: React.FC<TierListViewProps> = ({
                             </div>
 
                             <div
-                              className="ml-1 px-2 py-1 rounded-lg font-mono font-extrabold text-xs tabular-nums shrink-0 border"
+                              className="ml-1 px-2 py-1 rounded-lg font-mono font-extrabold text-xs tabular-nums shrink-0 border flex items-baseline gap-1"
                               style={{
                                 color: tierConfig.color,
                                 backgroundColor: tierConfig.bgColor,
                                 borderColor: tierConfig.borderColor,
                               }}
                             >
-                              {overall}
+                              <span>{overall}</span>
+                              <span className="text-[9px] text-sky-400/90 font-normal">
+                                (AI:{initialAiOverall})
+                              </span>
                             </div>
                           </div>
                         );

@@ -1,7 +1,13 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { ArrowLeft, Crown, Eye, Plus, Search, Ticket, X, ZoomIn, ZoomOut } from 'lucide-react';
-import { Leader, UserRating } from '../types';
-import { calculateOverallScore, formatTierBadge, getEffectiveScores, getTierForScore } from '../utils/scoring';
+import { Leader, LeaderCommunityStats, LeaderOverride, UserRating } from '../types';
+import {
+  calculateOverallScore,
+  formatTierBadge,
+  getEffectiveScores,
+  getInitialAiOverallScore,
+  getTierForScore,
+} from '../utils/scoring';
 import { FlagIcon } from './FlagIcon';
 import { LeaderPortrait } from './LeaderPortrait';
 
@@ -14,6 +20,8 @@ interface NavbarProps {
   comparedCount: number;
   leaders: Leader[];
   userRatings: Record<string, UserRating>;
+  leaderStatsMap?: Record<string, LeaderCommunityStats>;
+  leaderOverridesMap?: Record<string, LeaderOverride>;
   onSelectLeader: (leader: Leader) => void;
   showCountryBackButton?: boolean;
   onBackFromCountry?: () => void;
@@ -58,6 +66,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   comparedCount,
   leaders,
   userRatings,
+  leaderStatsMap = {},
+  leaderOverridesMap = {},
   onSelectLeader,
   showCountryBackButton,
   onBackFromCountry,
@@ -179,7 +189,15 @@ export const Navbar: React.FC<NavbarProps> = ({
               ) : (
                 <div className="divide-y divide-stone-800/70 max-h-80 overflow-y-auto">
                   {searchResults.map((leader) => {
-                    const score = calculateOverallScore(getEffectiveScores(leader, userRatings));
+                    const scores = getEffectiveScores(
+                      leader,
+                      userRatings,
+                      false,
+                      leaderStatsMap[leader.id],
+                      leaderOverridesMap[leader.id]
+                    );
+                    const score = calculateOverallScore(scores);
+                    const initialAi = getInitialAiOverallScore(leader);
                     const tier = getTierForScore(score);
                     return (
                       <button
@@ -222,6 +240,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                             style={{ color: tier.color }}
                           >
                             {score}
+                          </span>
+                          <span className="text-[10px] font-mono text-sky-400">
+                            (AI:{initialAi})
                           </span>
                         </div>
                       </button>

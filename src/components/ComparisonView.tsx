@@ -1,10 +1,11 @@
 import React from 'react';
-import { Leader, UserRating } from '../types';
+import { Leader, LeaderCommunityStats, LeaderOverride, UserRating } from '../types';
 import { DIMENSIONS } from '../data/leaders';
 import {
   calculateOverallScore,
   formatTierBadge,
   getEffectiveScores,
+  getInitialAiOverallScore,
   getLeaderPopularityScore,
   getLeaderPopularityTier,
   getPopularityLeagueInfo,
@@ -19,6 +20,8 @@ interface ComparisonViewProps {
   allLeaders: Leader[];
   comparedLeaders: Leader[];
   userRatings: Record<string, UserRating>;
+  leaderStatsMap: Record<string, LeaderCommunityStats>;
+  leaderOverridesMap: Record<string, LeaderOverride>;
   onRemoveLeader: (leaderId: string) => void;
   onAddLeader: (leader: Leader) => void;
   onSelectDuelPreset: (leaderIds: string[]) => void;
@@ -34,6 +37,8 @@ export const ComparisonView: React.FC<ComparisonViewProps> = ({
   allLeaders,
   comparedLeaders,
   userRatings,
+  leaderStatsMap,
+  leaderOverridesMap,
   onRemoveLeader,
   onAddLeader,
   onSelectDuelPreset,
@@ -48,7 +53,13 @@ export const ComparisonView: React.FC<ComparisonViewProps> = ({
   ];
 
   const datasets: RadarDataset[] = comparedLeaders.map((leader, idx) => {
-    const scores = getEffectiveScores(leader, userRatings);
+    const scores = getEffectiveScores(
+      leader,
+      userRatings,
+      false,
+      leaderStatsMap[leader.id],
+      leaderOverridesMap[leader.id]
+    );
     const color = COLOR_PALETTES[idx % COLOR_PALETTES.length];
     return {
       label: leader.name,
@@ -96,7 +107,13 @@ export const ComparisonView: React.FC<ComparisonViewProps> = ({
         <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-stone-800/80">
           {comparedLeaders.map((leader, idx) => {
             const color = COLOR_PALETTES[idx % COLOR_PALETTES.length];
-            const scores = getEffectiveScores(leader, userRatings);
+            const scores = getEffectiveScores(
+              leader,
+              userRatings,
+              false,
+              leaderStatsMap[leader.id],
+              leaderOverridesMap[leader.id]
+            );
             const overall = calculateOverallScore(scores);
 
             return (
@@ -282,13 +299,24 @@ export const ComparisonView: React.FC<ComparisonViewProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {[...comparedLeaders]
                   .sort((a, b) => {
-                    const sa = calculateOverallScore(getEffectiveScores(a, userRatings));
-                    const sb = calculateOverallScore(getEffectiveScores(b, userRatings));
+                    const sa = calculateOverallScore(
+                      getEffectiveScores(a, userRatings, false, leaderStatsMap[a.id], leaderOverridesMap[a.id])
+                    );
+                    const sb = calculateOverallScore(
+                      getEffectiveScores(b, userRatings, false, leaderStatsMap[b.id], leaderOverridesMap[b.id])
+                    );
                     return sb - sa;
                   })
                   .map((leader, rank) => {
-                    const scores = getEffectiveScores(leader, userRatings);
+                    const scores = getEffectiveScores(
+                      leader,
+                      userRatings,
+                      false,
+                      leaderStatsMap[leader.id],
+                      leaderOverridesMap[leader.id]
+                    );
                     const overall = calculateOverallScore(scores);
+                    const initialAi = getInitialAiOverallScore(leader);
                     const tier = getTierForScore(overall);
                     const popScore = getLeaderPopularityScore(leader);
                     const popLeague = getPopularityLeagueInfo(getLeaderPopularityTier(leader));
@@ -331,7 +359,7 @@ export const ComparisonView: React.FC<ComparisonViewProps> = ({
                           </span>
                         </div>
 
-                        <div className="flex items-baseline gap-1 mt-3">
+                        <div className="flex items-baseline gap-1.5 mt-3">
                           <span
                             className="text-2xl font-bold font-mono"
                             style={{ color: tier.color }}
@@ -339,6 +367,9 @@ export const ComparisonView: React.FC<ComparisonViewProps> = ({
                             {overall}
                           </span>
                           <span className="text-xs text-stone-500">/ 100</span>
+                          <span className="text-[11px] font-mono text-sky-400">
+                            (AI: {initialAi})
+                          </span>
                         </div>
                       </div>
                     );

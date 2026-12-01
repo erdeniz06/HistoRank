@@ -1,4 +1,14 @@
-import { AuthorityTier, Leader, LeaderboardScope, LeaderScores, TierConfig, TierLevel, UserRating } from '../types';
+import {
+  AuthorityTier,
+  Leader,
+  LeaderboardScope,
+  LeaderCommunityStats,
+  LeaderOverride,
+  LeaderScores,
+  TierConfig,
+  TierLevel,
+  UserRating,
+} from '../types';
 import { TIERS } from '../data/leaders';
 import { getLeaderPopularityScore } from './popularity';
 export { getLeaderTierSubtitle } from './leaderEpithets';
@@ -9,6 +19,7 @@ export {
   getPopularityLeagueInfo,
 } from './popularity';
 export { GIANTS_IDS, GIANTS_ID_SET, isGiantLeader } from './communityScoring';
+export { getDimensionScoreRationale } from './scoreRationales';
 
 const RATINGS_STORAGE_KEY = 'pantheon_user_ratings_v1';
 const CUSTOM_LEADERS_KEY = 'pantheon_custom_leaders_v1';
@@ -39,15 +50,112 @@ export function formatTierBadge(tier: TierLevel, compact = false): string {
   return compact ? tier : `${tier} TIER`;
 }
 
+export function getInitialAiScores(leader: Leader): LeaderScores {
+  return leader.defaultScores;
+}
+
+export function getInitialAiOverallScore(leader: Leader): number {
+  return calculateOverallScore(leader.defaultScores);
+}
+
+export function getCommunityUserWeight(voteCount: number): number {
+  if (!Number.isFinite(voteCount) || voteCount <= 0) return 0;
+  // AI remains dominant (75%-100%); community scales smoothly from 5% (1 vote) toward a 25% cap.
+  return Math.min(0.25, (0.25 * voteCount) / (voteCount + 4));
+}
+
+export interface BlendedScoreBreakdown {
+  scores: LeaderScores;
+  overall: number;
+  initialAiScores: LeaderScores;
+  initialAiOverall: number;
+  officialBaseScores: LeaderScores;
+  officialBaseOverall: number;
+  communityAvgScores: LeaderScores | null;
+  voteCount: number;
+  aiWeightPct: number;
+  communityWeightPct: number;
+  hasFounderOverride: boolean;
+  isPureAi: boolean;
+  sourceBadgeText: string;
+}
+
+export function getBlendedScoreBreakdown(
+  leader: Leader,
+  stats?: LeaderCommunityStats,
+  override?: LeaderOverride
+): BlendedScoreBreakdown {
+  const initialAiScores = leader.defaultScores;
+  const initialAiOverall = calculateOverallScore(initialAiScores);
+  const officialBaseScores = override ? override.scores : initialAiScores;
+  const officialBaseOverall = calculateOverallScore(officialBaseScores);
+  const voteCount = stats && stats.voteCount > 0 ? stats.voteCount : 0;
+  const userWeight = getCommunityUserWeight(voteCount);
+  const aiWeight = 1 - userWeight;
+  const aiWeightPct = Math.round(aiWeight * 100);
+  const communityWeightPct = 100 - aiWeightPct;
+
+  let communityAvgScores: LeaderScores | null = null;
+  let scores: LeaderScores = officialBaseScores;
+
+  if (voteCount > 0 && stats) {
+    communityAvgScores = {
+      military: Math.round(stats.sums.military / voteCount),
+      economy: Math.round(stats.sums.economy / voteCount),
+      societal: Math.round(stats.sums.societal / voteCount),
+      diplomacy: Math.round(stats.sums.diplomacy / voteCount),
+      leadership: Math.round(stats.sums.leadership / voteCount),
+      legacy: Math.round(stats.sums.legacy / voteCount),
+    };
+    scores = {
+      military: Math.round(officialBaseScores.military * aiWeight + (stats.sums.military / voteCount) * userWeight),
+      economy: Math.round(officialBaseScores.economy * aiWeight + (stats.sums.economy / voteCount) * userWeight),
+      societal: Math.round(officialBaseScores.societal * aiWeight + (stats.sums.societal / voteCount) * userWeight),
+      diplomacy: Math.round(officialBaseScores.diplomacy * aiWeight + (stats.sums.diplomacy / voteCount) * userWeight),
+      leadership: Math.round(officialBaseScores.leadership * aiWeight + (stats.sums.leadership / voteCount) * userWeight),
+      legacy: Math.round(officialBaseScores.legacy * aiWeight + (stats.sums.legacy / voteCount) * userWeight),
+    };
+  }
+
+  const overall = calculateOverallScore(scores);
+  const hasFounderOverride = Boolean(override);
+  const isPureAi = voteCount === 0 && !hasFounderOverride;
+
+  const sourceBadgeText =
+    voteCount === 0
+      ? hasFounderOverride
+        ? 'Founder Edited · 0 user votes'
+        : 'AI-Generated · 0 user votes'
+      : `${aiWeightPct}% ${hasFounderOverride ? 'Founder/AI' : 'AI'} · ${communityWeightPct}% Community (${voteCount} ${voteCount === 1 ? 'vote' : 'votes'})`;
+
+  return {
+    scores,
+    overall,
+    initialAiScores,
+    initialAiOverall,
+    officialBaseScores,
+    officialBaseOverall,
+    communityAvgScores,
+    voteCount,
+    aiWeightPct,
+    communityWeightPct,
+    hasFounderOverride,
+    isPureAi,
+    sourceBadgeText,
+  };
+}
+
 export function getEffectiveScores(
   leader: Leader,
   userRatings: Record<string, UserRating>,
-  preferUser = true
+  preferUser = true,
+  stats?: LeaderCommunityStats,
+  override?: LeaderOverride
 ): LeaderScores {
   if (preferUser && userRatings[leader.id]) {
     return userRatings[leader.id].scores;
   }
-  return leader.defaultScores;
+  return getBlendedScoreBreakdown(leader, stats, override).scores;
 }
 
 export function loadUserRatings(): Record<string, UserRating> {

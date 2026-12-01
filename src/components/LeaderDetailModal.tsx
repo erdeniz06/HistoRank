@@ -1,10 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import { Leader, LeaderScores, UserRating } from '../types';
+import {
+  DimensionKey,
+  Leader,
+  LeaderCommunityStats,
+  LeaderOverride,
+  LeaderScores,
+  UserRating,
+} from '../types';
 import { DIMENSIONS } from '../data/leaders';
 import {
   calculateOverallScore,
   formatTierBadge,
-  getEffectiveScores,
+  getBlendedScoreBreakdown,
+  getDimensionScoreRationale,
   getLeaderPopularityScore,
   getLeaderPopularityTier,
   getLeaderTierSubtitle,
@@ -40,9 +48,20 @@ import {
 interface LeaderDetailModalProps {
   leader: Leader | null;
   userRating?: UserRating;
+  communityStats?: LeaderCommunityStats;
+  leaderOverride?: LeaderOverride;
   onClose: () => void;
   onSaveRating: (rating: UserRating) => Promise<void> | void;
   onResetRating: (leaderId: string) => Promise<void> | void;
+  onSaveOfficialOverride?: (
+    leaderId: string,
+    scores: LeaderScores,
+    options?: {
+      summary?: string;
+      scoreRationales?: Partial<Record<DimensionKey, string>>;
+    }
+  ) => Promise<void>;
+  onRevertOfficialOverride?: (leaderId: string) => Promise<void>;
   isCompared: boolean;
   onToggleCompare: (leader: Leader) => void;
   isSpectator: boolean;
@@ -56,9 +75,13 @@ interface LeaderDetailModalProps {
 export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
   leader,
   userRating,
+  communityStats,
+  leaderOverride,
   onClose,
   onSaveRating,
   onResetRating,
+  onSaveOfficialOverride,
+  onRevertOfficialOverride,
   isCompared,
   onToggleCompare,
   isSpectator,
@@ -72,29 +95,46 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
 
   const hasAlreadyVoted = Boolean(userRating);
   const canEditScoring = isFounder || !isSpectator || hasAlreadyVoted;
+  const blended = getBlendedScoreBreakdown(leader, communityStats, leaderOverride);
 
   const [currentScores, setCurrentScores] = useState<LeaderScores>({
-    ...getEffectiveScores(leader, userRating ? { [leader.id]: userRating } : {})
+    ...(userRating ? userRating.scores : blended.officialBaseScores),
   });
   const [userNotes, setUserNotes] = useState<string>(userRating?.notes || '');
   const [showConsensusOverlay, setShowConsensusOverlay] = useState<boolean>(true);
   const [aiCritique, setAiCritique] = useState<string | null>(null);
   const [isLoadingAi, setIsLoadingAi] = useState<boolean>(false);
-  const [saveSuccess, setSaveSuccess] = useState<boolean>(false);
+  const [saveSuccess, setSaveSuccess] = useState<string | null>(null);
+  const [isEditingOfficialDetails, setIsEditingOfficialDetails] = useState<boolean>(false);
+  const [draftSummary, setDraftSummary] = useState<string>(
+    leaderOverride?.summary || leader.summary
+  );
+  const [draftRationales, setDraftRationales] = useState<Partial<Record<DimensionKey, string>>>({});
 
   useEffect(() => {
+    const nextBlended = getBlendedScoreBreakdown(leader, communityStats, leaderOverride);
     setCurrentScores({
-      ...getEffectiveScores(leader, userRating ? { [leader.id]: userRating } : {})
+      ...(userRating ? userRating.scores : nextBlended.officialBaseScores),
     });
     setUserNotes(userRating?.notes || '');
     setAiCritique(null);
-    setSaveSuccess(false);
-  }, [leader, userRating]);
+    setSaveSuccess(null);
+    setIsEditingOfficialDetails(false);
+    setDraftSummary(leaderOverride?.summary || leader.summary);
+    setDraftRationales({
+      military: leaderOverride?.scoreRationales?.military || '',
+      economy: leaderOverride?.scoreRationales?.economy || '',
+      societal: leaderOverride?.scoreRationales?.societal || '',
+      diplomacy: leaderOverride?.scoreRationales?.diplomacy || '',
+      leadership: leaderOverride?.scoreRationales?.leadership || '',
+      legacy: leaderOverride?.scoreRationales?.legacy || '',
+    });
+  }, [leader, userRating, leaderOverride]);
 
-  const overallScore = calculateOverallScore(currentScores);
-  const tier = getTierForScore(overallScore);
-  const tierSubtitle = getLeaderTierSubtitle(leader, currentScores, tier.tier);
-  const defaultOverallScore = calculateOverallScore(leader.defaultScores);
+  const sliderOverallScore = calculateOverallScore(currentScores);
+  const displayOverallScore = blended.overall;
+  const tier = getTierForScore(displayOverallScore);
+  const tierSubtitle = getLeaderTierSubtitle(leader, blended.scores, tier.tier);
 
   const handleSliderChange = (key: keyof LeaderScores, val: number) => {
     if (!canEditScoring) return;
@@ -116,13 +156,31 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
       updatedAt: Date.now(),
     };
     await onSaveRating(rating);
-    setSaveSuccess(true);
-    setTimeout(() => setSaveSuccess(false), 2500);
+    setSaveSuccess('Your community vote has been recorded!');
+    setTimeout(() => setSaveSuccess(null), 2800);
+  };
+
+  const handlePublishOfficial = async () => {
+    if (!isFounder || !onSaveOfficialOverride) return;
+    await onSaveOfficialOverride(leader.id, currentScores, {
+      summary: draftSummary.trim() !== leader.summary ? draftSummary.trim() : leaderOverride?.summary,
+      scoreRationales: draftRationales,
+    });
+    setSaveSuccess('Official global baseline & rationales published for all users!');
+    setTimeout(() => setSaveSuccess(null), 3200);
+  };
+
+  const handleRevertOfficial = async () => {
+    if (!isFounder || !onRevertOfficialOverride || !leaderOverride) return;
+    await onRevertOfficialOverride(leader.id);
+    setCurrentScores({ ...leader.defaultScores });
+    setSaveSuccess('Reverted to original launch AI baseline.');
+    setTimeout(() => setSaveSuccess(null), 2800);
   };
 
   const handleReset = async () => {
     if (!canEditScoring) return;
-    setCurrentScores({ ...leader.defaultScores });
+    setCurrentScores({ ...blended.officialBaseScores });
     setUserNotes('');
     if (hasAlreadyVoted) {
       await onResetRating(leader.id);
@@ -280,7 +338,7 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
                 })()}
               </div>
               <p className="text-sm text-stone-300 leading-relaxed max-w-2xl">
-                {leader.summary}
+                {leaderOverride?.summary || leader.summary}
               </p>
 
               {leader.famousQuote && (
@@ -311,26 +369,91 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
                   </h3>
                   <p className="text-xs text-stone-400 mt-0.5">
                     {!canEditScoring
-                      ? 'Spectators view historical consensus scores. Unlock a Vote Pass to rate.'
+                      ? 'Spectators view live scores & rationales. Unlock a Vote Pass to rate.'
                       : hasAlreadyVoted
-                      ? 'You already voted on this figure — editing your scores is free.'
+                      ? 'You already voted on this figure — editing your vote is free.'
                       : isFounder
-                      ? 'Founder Access active — unlimited voting unlocked.'
+                      ? 'Founder Access active — you can cast a vote or publish global official edits.'
                       : `Adjust sliders to cast your vote (uses 1 of ${remainingVotes} remaining votes).`}
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
+                  {isFounder && (
+                    <button
+                      type="button"
+                      onClick={() => setIsEditingOfficialDetails((v) => !v)}
+                      className={`px-2.5 py-1 text-xs font-semibold rounded border transition-colors ${
+                        isEditingOfficialDetails
+                          ? 'bg-amber-500/20 border-amber-500/60 text-amber-300'
+                          : 'bg-stone-950 border-stone-700 text-stone-300 hover:border-amber-500/50'
+                      }`}
+                    >
+                      {isEditingOfficialDetails ? 'Hide Rationale Editor' : 'Edit Rationales'}
+                    </button>
+                  )}
                   <button
                     onClick={() => void handleReset()}
                     disabled={!canEditScoring || isSavingVote}
                     className="flex items-center gap-1 px-2.5 py-1 text-xs text-stone-400 hover:text-stone-200 hover:bg-stone-800 rounded transition-colors disabled:opacity-40 disabled:pointer-events-none"
-                    title="Reset to consensus scores"
+                    title="Reset sliders to official baseline"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>Reset</span>
                   </button>
                 </div>
               </div>
+
+              {isFounder && (
+                <div className="p-3.5 rounded-xl bg-amber-950/25 border border-amber-500/40 space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 text-xs font-bold text-amber-300">
+                      <Crown className="w-4 h-4 text-amber-400" />
+                      <span>Founder Global Edit Permission Active</span>
+                    </div>
+                    <span className="text-[11px] font-mono text-stone-400">
+                      Slider Overall: {sliderOverallScore} (Initial AI: {blended.initialAiOverall})
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-stone-300 leading-relaxed">
+                    Adjust any slider or click <strong className="text-amber-300">Edit Rationales</strong>, then publish globally so all users see your updated official baseline while preserving the original AI launch score in parentheses.
+                  </p>
+                  {isEditingOfficialDetails && (
+                    <div className="pt-1 space-y-2">
+                      <label className="block text-[11px] font-semibold text-amber-200">
+                        Official Biography Summary (Founder Edit)
+                      </label>
+                      <textarea
+                        value={draftSummary}
+                        onChange={(e) => setDraftSummary(e.target.value)}
+                        rows={2}
+                        className="w-full px-3 py-2 text-xs text-stone-200 bg-stone-950 border border-stone-700 rounded-lg focus:outline-none focus:border-amber-500"
+                      />
+                    </div>
+                  )}
+                  <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                    <button
+                      type="button"
+                      onClick={() => void handlePublishOfficial()}
+                      disabled={isSavingVote}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs transition-colors disabled:opacity-60"
+                    >
+                      <Crown className="w-3.5 h-3.5" />
+                      <span>Publish Official Global Edit</span>
+                    </button>
+                    {leaderOverride && (
+                      <button
+                        type="button"
+                        onClick={() => void handleRevertOfficial()}
+                        disabled={isSavingVote}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-stone-700 text-stone-300 font-medium text-xs transition-colors disabled:opacity-60"
+                      >
+                        <RotateCcw className="w-3 h-3" />
+                        <span>Revert Official Override</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
 
               {!canEditScoring && (
                 <div className="p-3.5 rounded-xl bg-amber-950/25 border border-amber-600/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -356,26 +479,30 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
                 </div>
               )}
 
-              {/* Sliders list */}
+              {/* Sliders list + Per-Dimension Why Rationales */}
               <div className="space-y-4">
                 {DIMENSIONS.map((dim) => {
                   const val = currentScores[dim.key];
-                  const defaultVal = leader.defaultScores[dim.key];
-                  const diff = val - defaultVal;
+                  const initialAiVal = leader.defaultScores[dim.key];
+                  const officialVal = blended.officialBaseScores[dim.key];
+                  const liveBlendedVal = blended.scores[dim.key];
+                  const communityDimAvg = blended.communityAvgScores?.[dim.key];
+                  const diff = val - officialVal;
+                  const rationale = getDimensionScoreRationale(leader, dim.key, leaderOverride);
 
                   return (
                     <div
                       key={dim.key}
                       className="p-3.5 rounded-xl bg-stone-950/50 border border-stone-800/80 hover:border-stone-700 transition-colors"
                     >
-                      <div className="flex items-center justify-between mb-1.5">
-                        <div className="flex items-center gap-2">
+                      <div className="flex items-center justify-between gap-2 mb-1.5">
+                        <div className="flex items-center gap-2 min-w-0">
                           {getDimensionIcon(dim.iconName)}
-                          <span className="text-sm font-medium text-stone-200">
+                          <span className="text-sm font-medium text-stone-200 truncate">
                             {dim.label}
                           </span>
                         </div>
-                        <div className="flex items-baseline gap-2">
+                        <div className="flex items-baseline gap-1.5 shrink-0">
                           {diff !== 0 && (
                             <span
                               className={`text-[11px] font-mono font-medium ${
@@ -386,9 +513,15 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
                             </span>
                           )}
                           <span className="text-base font-bold font-mono tabular-nums text-amber-400">
-                            {val}
+                            {canEditScoring ? val : liveBlendedVal}
                           </span>
                           <span className="text-xs text-stone-500">/100</span>
+                          <span
+                            className="text-[11px] font-mono text-sky-400/90"
+                            title="Initial AI score at app launch"
+                          >
+                            (AI: {initialAiVal})
+                          </span>
                         </div>
                       </div>
 
@@ -410,6 +543,36 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
                           canEditScoring ? 'cursor-pointer' : 'cursor-not-allowed opacity-55'
                         }`}
                       />
+
+                      {/* Why This Score Was Given */}
+                      <div className="mt-2.5 p-2.5 rounded-lg bg-stone-900/90 border border-stone-800/90 text-[11px] leading-relaxed text-stone-300">
+                        <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                          <span className="font-semibold text-amber-300/95">
+                            Why {officialVal}/100 {blended.hasFounderOverride && officialVal !== initialAiVal ? `(Initial AI: ${initialAiVal})` : ''}:
+                          </span>
+                          {communityDimAvg !== undefined && (
+                            <span className="text-[10px] font-mono text-emerald-400">
+                              Users avg: {communityDimAvg}/100 ({blended.voteCount})
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-stone-300">{rationale}</p>
+
+                        {isFounder && isEditingOfficialDetails && (
+                          <textarea
+                            value={draftRationales[dim.key] || ''}
+                            onChange={(e) =>
+                              setDraftRationales((prev) => ({
+                                ...prev,
+                                [dim.key]: e.target.value,
+                              }))
+                            }
+                            placeholder="Optional Founder custom rationale for this dimension (leave blank to keep default)..."
+                            rows={2}
+                            className="mt-2 w-full px-2.5 py-1.5 text-[11px] text-stone-200 bg-stone-950 border border-stone-700 rounded focus:outline-none focus:border-amber-500"
+                          />
+                        )}
+                      </div>
                     </div>
                   );
                 })}
@@ -445,7 +608,7 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
                 <div className="text-xs text-stone-500">
                   {saveSuccess && (
                     <span className="text-emerald-400 font-medium">
-                      ✓ Your vote has been saved to your account!
+                      ✓ {saveSuccess}
                     </span>
                   )}
                 </div>
@@ -463,7 +626,7 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
                         : hasAlreadyVoted
                         ? 'Update My Vote'
                         : isFounder
-                        ? 'Cast Vote (Founder)'
+                        ? 'Cast Community Vote (Founder)'
                         : 'Cast Vote (1 Credit)'}
                     </span>
                   </button>
@@ -482,35 +645,72 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
 
             {/* Right Column: Radar Chart & Tier & AI Analysis */}
             <div className="lg:col-span-5 flex flex-col items-center space-y-6 bg-stone-950/40 p-5 rounded-2xl border border-stone-800/80">
-              {/* Overall Score Badge */}
-              <div className="w-full flex items-center justify-between p-3.5 rounded-xl bg-stone-900 border border-stone-800">
-                <div>
-                  <span className="text-xs text-stone-400 block">Calculated Overall Score</span>
-                  <div className="flex items-baseline gap-1.5 mt-0.5">
-                    <span
-                      className="text-3xl font-extrabold font-mono tabular-nums"
-                      style={{ color: tier.color }}
-                    >
-                      {overallScore}
+              {/* Overall Score Badge + Parenthetical Initial AI Score + AI/User Weight Strip */}
+              <div className="w-full space-y-2.5">
+                <div className="w-full flex items-center justify-between p-3.5 rounded-xl bg-stone-900 border border-stone-800">
+                  <div>
+                    <span className="text-xs text-stone-400 block">
+                      {blended.voteCount === 0
+                        ? 'Official Overall Score'
+                        : 'Weighted Live Score'}
                     </span>
-                    <span className="text-xs text-stone-500">/ 100</span>
+                    <div className="flex items-baseline gap-1.5 mt-0.5 flex-wrap">
+                      <span
+                        className="text-3xl font-extrabold font-mono tabular-nums"
+                        style={{ color: tier.color }}
+                      >
+                        {displayOverallScore}
+                      </span>
+                      <span className="text-xs text-stone-500">/ 100</span>
+                      <span
+                        className="text-xs font-mono font-semibold text-sky-400"
+                        title="Initial AI score at app launch"
+                      >
+                        (AI: {blended.initialAiOverall})
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="text-right">
+                    <div
+                      className="inline-block px-2.5 py-1 rounded text-xs font-bold tracking-wider uppercase mb-0.5"
+                      style={{
+                        backgroundColor: tier.bgColor,
+                        color: tier.color,
+                        border: `1px solid ${tier.borderColor}`,
+                      }}
+                    >
+                      {formatTierBadge(tier.tier)}
+                    </div>
+                    <span className="text-[11px] text-stone-400 block">
+                      {tierSubtitle}
+                    </span>
                   </div>
                 </div>
 
-                <div className="text-right">
-                  <div
-                    className="inline-block px-2.5 py-1 rounded text-xs font-bold tracking-wider uppercase mb-0.5"
-                    style={{
-                      backgroundColor: tier.bgColor,
-                      color: tier.color,
-                      border: `1px solid ${tier.borderColor}`,
-                    }}
-                  >
-                    {formatTierBadge(tier.tier)}
+                {/* Weighting Provenance Card */}
+                <div className="w-full px-3.5 py-2.5 rounded-xl bg-stone-900/80 border border-stone-800/80 text-[11px] space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`font-semibold ${
+                        blended.voteCount === 0
+                          ? blended.hasFounderOverride
+                            ? 'text-amber-300'
+                            : 'text-sky-300'
+                          : 'text-emerald-300'
+                      }`}
+                    >
+                      {blended.sourceBadgeText}
+                    </span>
+                    <span className="font-mono text-stone-400">
+                      Initial AI: ({blended.initialAiOverall})
+                    </span>
                   </div>
-                  <span className="text-[11px] text-stone-400 block">
-                    {tierSubtitle}
-                  </span>
+                  <p className="text-stone-400 leading-snug">
+                    {blended.voteCount === 0
+                      ? '0 user votes submitted so far — score is currently 100% AI-generated (initial launch baseline shown in parentheses).'
+                      : `AI keeps primary weight (${blended.aiWeightPct}%), while ${blended.voteCount} user ${blended.voteCount === 1 ? 'vote carries' : 'votes carry'} ${blended.communityWeightPct}% weight (Community avg: ${calculateOverallScore(blended.communityAvgScores!)}/100).`}
+                  </p>
                 </div>
               </div>
 

@@ -36,6 +36,10 @@ service cloud.firestore {
       return val is int && val >= 0 && val <= 100;
     }
 
+    function isValidRationaleField(data, fieldName) {
+      return !(fieldName in data) || (data[fieldName] is string && data[fieldName].size() <= 600);
+    }
+
     function isValidWallet(data, userId) {
       return data.keys().hasAll(['uid', 'displayName', 'creditsPurchased', 'votesUsed', 'createdAt', 'updatedAt'])
         && data.keys().hasOnly([
@@ -88,6 +92,91 @@ service cloud.firestore {
         && data.paymentRef is string && data.paymentRef.size() >= 1 && data.paymentRef.size() <= 200
         && data.status == 'completed'
         && data.createdAt is timestamp;
+    }
+
+    function isValidLeaderStats(data, leaderId) {
+      return data.keys().hasAll([
+          'leaderId',
+          'voteCount',
+          'sumMilitary',
+          'sumEconomy',
+          'sumSocietal',
+          'sumDiplomacy',
+          'sumLeadership',
+          'sumLegacy',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'leaderId',
+          'voteCount',
+          'sumMilitary',
+          'sumEconomy',
+          'sumSocietal',
+          'sumDiplomacy',
+          'sumLeadership',
+          'sumLegacy',
+          'updatedAt'
+        ])
+        && data.leaderId is string && data.leaderId == leaderId && isValidId(data.leaderId)
+        && data.voteCount is int && data.voteCount >= 1 && data.voteCount <= 10000000
+        && data.sumMilitary is int && data.sumMilitary >= 0 && data.sumMilitary <= data.voteCount * 100
+        && data.sumEconomy is int && data.sumEconomy >= 0 && data.sumEconomy <= data.voteCount * 100
+        && data.sumSocietal is int && data.sumSocietal >= 0 && data.sumSocietal <= data.voteCount * 100
+        && data.sumDiplomacy is int && data.sumDiplomacy >= 0 && data.sumDiplomacy <= data.voteCount * 100
+        && data.sumLeadership is int && data.sumLeadership >= 0 && data.sumLeadership <= data.voteCount * 100
+        && data.sumLegacy is int && data.sumLegacy >= 0 && data.sumLegacy <= data.voteCount * 100
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLeaderOverride(data, leaderId) {
+      return data.keys().hasAll([
+          'leaderId',
+          'military',
+          'economy',
+          'societal',
+          'diplomacy',
+          'leadership',
+          'legacy',
+          'updatedByEmail',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'leaderId',
+          'military',
+          'economy',
+          'societal',
+          'diplomacy',
+          'leadership',
+          'legacy',
+          'summary',
+          'rationaleMilitary',
+          'rationaleEconomy',
+          'rationaleSocietal',
+          'rationaleDiplomacy',
+          'rationaleLeadership',
+          'rationaleLegacy',
+          'updatedByEmail',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.leaderId is string && data.leaderId == leaderId && isValidId(data.leaderId)
+        && isValidScore(data.military)
+        && isValidScore(data.economy)
+        && isValidScore(data.societal)
+        && isValidScore(data.diplomacy)
+        && isValidScore(data.leadership)
+        && isValidScore(data.legacy)
+        && (!('summary' in data) || (data.summary is string && data.summary.size() <= 2000))
+        && isValidRationaleField(data, 'rationaleMilitary')
+        && isValidRationaleField(data, 'rationaleEconomy')
+        && isValidRationaleField(data, 'rationaleSocietal')
+        && isValidRationaleField(data, 'rationaleDiplomacy')
+        && isValidRationaleField(data, 'rationaleLeadership')
+        && isValidRationaleField(data, 'rationaleLegacy')
+        && data.updatedByEmail is string && data.updatedByEmail == 'erdeniztaslicukur@gmail.com'
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
     }
 
     match /users/{userId} {
@@ -186,6 +275,102 @@ service cloud.firestore {
         allow update: if false;
         allow delete: if false;
       }
+    }
+
+    match /leader_stats/{leaderId} {
+      allow get: if isValidId(leaderId);
+      allow list: if resource.data.voteCount is int && resource.data.voteCount >= 0;
+
+      allow create: if isValidId(leaderId)
+        && isSignedIn()
+        && isValidLeaderStats(incoming(), leaderId)
+        && incoming().voteCount == 1
+        && incoming().updatedAt == request.time
+        && existsAfter(/databases/$(database)/documents/users/$(request.auth.uid)/votes/$(leaderId))
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/votes/$(leaderId)).data.military == incoming().sumMilitary
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/votes/$(leaderId)).data.economy == incoming().sumEconomy
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/votes/$(leaderId)).data.societal == incoming().sumSocietal
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/votes/$(leaderId)).data.diplomacy == incoming().sumDiplomacy
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/votes/$(leaderId)).data.leadership == incoming().sumLeadership
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/votes/$(leaderId)).data.legacy == incoming().sumLegacy;
+
+      allow update: if isValidId(leaderId)
+        && isSignedIn()
+        && isValidLeaderStats(incoming(), leaderId)
+        && incoming().leaderId == existing().leaderId
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'voteCount',
+          'sumMilitary',
+          'sumEconomy',
+          'sumSocietal',
+          'sumDiplomacy',
+          'sumLeadership',
+          'sumLegacy',
+          'updatedAt'
+        ])
+        && (
+          // Action A: First-time vote on this figure by this user
+          (!exists(/databases/$(database)/documents/users/$(request.auth.uid)/votes/$(leaderId))
+            && existsAfter(/databases/$(database)/documents/users/$(request.auth.uid)/votes/$(leaderId))
+            && incoming().voteCount == existing().voteCount + 1
+            && (incoming().sumMilitary - existing().sumMilitary) == getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/votes/$(leaderId)).data.military
+            && (incoming().sumEconomy - existing().sumEconomy) == getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/votes/$(leaderId)).data.economy
+            && (incoming().sumSocietal - existing().sumSocietal) == getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/votes/$(leaderId)).data.societal
+            && (incoming().sumDiplomacy - existing().sumDiplomacy) == getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/votes/$(leaderId)).data.diplomacy
+            && (incoming().sumLeadership - existing().sumLeadership) == getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/votes/$(leaderId)).data.leadership
+            && (incoming().sumLegacy - existing().sumLegacy) == getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/votes/$(leaderId)).data.legacy)
+          ||
+          // Action B: Updating an existing vote by the same user
+          (exists(/databases/$(database)/documents/users/$(request.auth.uid)/votes/$(leaderId))
+            && existsAfter(/databases/$(database)/documents/users/$(request.auth.uid)/votes/$(leaderId))
+            && incoming().voteCount == existing().voteCount
+            && (incoming().sumMilitary - existing().sumMilitary) == (getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/votes/$(leaderId)).data.military - get(/databases/$(database)/documents/users/$(request.auth.uid)/votes/$(leaderId)).data.military)
+            && (incoming().sumEconomy - existing().sumEconomy) == (getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/votes/$(leaderId)).data.economy - get(/databases/$(database)/documents/users/$(request.auth.uid)/votes/$(leaderId)).data.economy)
+            && (incoming().sumSocietal - existing().sumSocietal) == (getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/votes/$(leaderId)).data.societal - get(/databases/$(database)/documents/users/$(request.auth.uid)/votes/$(leaderId)).data.societal)
+            && (incoming().sumDiplomacy - existing().sumDiplomacy) == (getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/votes/$(leaderId)).data.diplomacy - get(/databases/$(database)/documents/users/$(request.auth.uid)/votes/$(leaderId)).data.diplomacy)
+            && (incoming().sumLeadership - existing().sumLeadership) == (getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/votes/$(leaderId)).data.leadership - get(/databases/$(database)/documents/users/$(request.auth.uid)/votes/$(leaderId)).data.leadership)
+            && (incoming().sumLegacy - existing().sumLegacy) == (getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/votes/$(leaderId)).data.legacy - get(/databases/$(database)/documents/users/$(request.auth.uid)/votes/$(leaderId)).data.legacy))
+        );
+
+      allow delete: if false;
+    }
+
+    match /leader_overrides/{leaderId} {
+      allow get: if isValidId(leaderId);
+      allow list: if resource.data.updatedByEmail == 'erdeniztaslicukur@gmail.com';
+
+      allow create: if isValidId(leaderId)
+        && isFounder()
+        && isValidLeaderOverride(incoming(), leaderId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(leaderId)
+        && isFounder()
+        && isValidLeaderOverride(incoming(), leaderId)
+        && incoming().leaderId == existing().leaderId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'military',
+          'economy',
+          'societal',
+          'diplomacy',
+          'leadership',
+          'legacy',
+          'summary',
+          'rationaleMilitary',
+          'rationaleEconomy',
+          'rationaleSocietal',
+          'rationaleDiplomacy',
+          'rationaleLeadership',
+          'rationaleLegacy',
+          'updatedByEmail',
+          'updatedAt'
+        ]);
+
+      allow delete: if isValidId(leaderId) && isFounder();
     }
   }
 }

@@ -1,9 +1,18 @@
 import React, { useState, useMemo } from 'react';
-import { EraKey, GeographicRegion, Leader, LeaderboardScope, UserRating } from '../types';
+import {
+  EraKey,
+  GeographicRegion,
+  Leader,
+  LeaderboardScope,
+  LeaderCommunityStats,
+  LeaderOverride,
+  UserRating,
+} from '../types';
 import { ERAS, DIMENSIONS } from '../data/leaders';
 import {
   calculateOverallScore,
   formatTierBadge,
+  getBlendedScoreBreakdown,
   getEffectiveScores,
   getLeaderPopularityScore,
   getSimpleStatusLabel,
@@ -19,6 +28,8 @@ import { FlagIcon } from './FlagIcon';
 interface GlobalRankingsViewProps {
   leaders: Leader[];
   userRatings: Record<string, UserRating>;
+  leaderStatsMap: Record<string, LeaderCommunityStats>;
+  leaderOverridesMap: Record<string, LeaderOverride>;
   comparedLeaders: Leader[];
   onToggleCompare: (leader: Leader) => void;
   onSelectLeader: (leader: Leader) => void;
@@ -39,12 +50,14 @@ const normalizeText = (s: string) =>
 export const GlobalRankingsView: React.FC<GlobalRankingsViewProps> = ({
   leaders,
   userRatings,
+  leaderStatsMap,
+  leaderOverridesMap,
   comparedLeaders,
   onToggleCompare,
   onSelectLeader,
 }) => {
   const [scope, setScope] = useState<LeaderboardScope>('famous-rulers');
-  const [useUserRatings, setUseUserRatings] = useState<boolean>(true);
+  const [useUserRatings, setUseUserRatings] = useState<boolean>(false);
   const [selectedRegion, setSelectedRegion] = useState<GeographicRegion>('all');
   const [selectedEra, setSelectedEra] = useState<EraKey>('all');
   const [sortBy, setSortBy] = useState<
@@ -103,8 +116,20 @@ export const GlobalRankingsView: React.FC<GlobalRankingsViewProps> = ({
   const rankedLeaders = useMemo(() => {
     const scoped = baseFiltered.filter((l) => matchesLeaderboardScope(l, scope));
     return [...scoped].sort((a, b) => {
-      const scoresA = getEffectiveScores(a, userRatings, useUserRatings);
-      const scoresB = getEffectiveScores(b, userRatings, useUserRatings);
+      const scoresA = getEffectiveScores(
+        a,
+        userRatings,
+        useUserRatings,
+        leaderStatsMap[a.id],
+        leaderOverridesMap[a.id]
+      );
+      const scoresB = getEffectiveScores(
+        b,
+        userRatings,
+        useUserRatings,
+        leaderStatsMap[b.id],
+        leaderOverridesMap[b.id]
+      );
 
       if (sortBy === 'popularity') {
         const diff = getLeaderPopularityScore(b) - getLeaderPopularityScore(a);
@@ -120,7 +145,7 @@ export const GlobalRankingsView: React.FC<GlobalRankingsViewProps> = ({
       if (dimDiff !== 0) return dimDiff;
       return calculateOverallScore(scoresB) - calculateOverallScore(scoresA);
     });
-  }, [baseFiltered, scope, userRatings, useUserRatings, sortBy]);
+  }, [baseFiltered, scope, userRatings, useUserRatings, leaderStatsMap, leaderOverridesMap, sortBy]);
 
   const displayedLeaders = rankedLeaders.slice(0, visibleLimit);
 
@@ -134,7 +159,7 @@ export const GlobalRankingsView: React.FC<GlobalRankingsViewProps> = ({
               Global World Rankings
             </h1>
             <p className="text-xs text-stone-400 mt-1">
-              Worldwide leaderboard across every country and era. Rulers are divided into Famous vs. Lesser-Known; non-rulers appear only in All (Everyone).
+              0 user votes = 100% AI score. As users vote, AI keeps primary weight (75%–95%) alongside community input (5%–25%), with the original launch AI score always shown in parentheses <span className="text-sky-400 font-mono">(AI: XX)</span>.
             </p>
           </div>
 
@@ -143,21 +168,21 @@ export const GlobalRankingsView: React.FC<GlobalRankingsViewProps> = ({
             <div className="flex items-center gap-1 p-1 bg-stone-950 rounded-lg border border-stone-800 text-xs">
               <button
                 type="button"
-                onClick={() => setUseUserRatings(true)}
-                className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
-                  useUserRatings ? 'bg-amber-500 text-stone-950 font-semibold' : 'text-stone-400 hover:text-white'
-                }`}
-              >
-                My Ratings
-              </button>
-              <button
-                type="button"
                 onClick={() => setUseUserRatings(false)}
                 className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
                   !useUserRatings ? 'bg-amber-500 text-stone-950 font-semibold' : 'text-stone-400 hover:text-white'
                 }`}
               >
-                Consensus
+                Live Blend (AI + Users)
+              </button>
+              <button
+                type="button"
+                onClick={() => setUseUserRatings(true)}
+                className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
+                  useUserRatings ? 'bg-amber-500 text-stone-950 font-semibold' : 'text-stone-400 hover:text-white'
+                }`}
+              >
+                My Personal Votes
               </button>
             </div>
 
@@ -350,7 +375,16 @@ export const GlobalRankingsView: React.FC<GlobalRankingsViewProps> = ({
               </thead>
               <tbody className="divide-y divide-stone-800/70 text-xs">
                 {displayedLeaders.map((leader, idx) => {
-                  const scores = getEffectiveScores(leader, userRatings, useUserRatings);
+                  const stats = leaderStatsMap[leader.id];
+                  const override = leaderOverridesMap[leader.id];
+                  const blended = getBlendedScoreBreakdown(leader, stats, override);
+                  const scores = getEffectiveScores(
+                    leader,
+                    userRatings,
+                    useUserRatings,
+                    stats,
+                    override
+                  );
                   const overall = calculateOverallScore(scores);
                   const tier = getTierForScore(overall);
                   const popScore = getLeaderPopularityScore(leader);
@@ -471,22 +505,34 @@ export const GlobalRankingsView: React.FC<GlobalRankingsViewProps> = ({
                       {/* Active Ranked Score (Sorted Dimension / Fame / Overall) */}
                       <td className="py-3 px-3 text-center whitespace-nowrap">
                         {sortBy === 'overall' ? (
-                          <div className="inline-flex items-center gap-1.5">
-                            <span
-                              className="text-[10px] font-extrabold px-1.5 py-0.5 rounded border"
-                              style={{
-                                color: tier.color,
-                                backgroundColor: tier.bgColor,
-                                borderColor: tier.borderColor,
-                              }}
-                            >
-                              {formatTierBadge(tier.tier, true)}
-                            </span>
-                            <span
-                              className="text-sm font-mono font-black tabular-nums"
-                              style={{ color: tier.color }}
-                            >
-                              {overall}
+                          <div className="inline-flex flex-col items-center leading-tight">
+                            <div className="inline-flex items-center gap-1.5">
+                              <span
+                                className="text-[10px] font-extrabold px-1.5 py-0.5 rounded border"
+                                style={{
+                                  color: tier.color,
+                                  backgroundColor: tier.bgColor,
+                                  borderColor: tier.borderColor,
+                                }}
+                              >
+                                {formatTierBadge(tier.tier, true)}
+                              </span>
+                              <span
+                                className="text-sm font-mono font-black tabular-nums"
+                                style={{ color: tier.color }}
+                              >
+                                {overall}
+                              </span>
+                              <span className="text-[10px] font-mono text-sky-400">
+                                (AI: {blended.initialAiOverall})
+                              </span>
+                            </div>
+                            <span className="text-[9px] font-mono text-stone-500 mt-0.5">
+                              {blended.voteCount === 0
+                                ? blended.hasFounderOverride
+                                  ? 'Founder · 0 votes'
+                                  : 'AI · 0 votes'
+                                : `${blended.aiWeightPct}% AI · ${blended.voteCount}v`}
                             </span>
                           </div>
                         ) : (
@@ -498,7 +544,7 @@ export const GlobalRankingsView: React.FC<GlobalRankingsViewProps> = ({
                               {primaryScore}
                             </span>
                             <span className="text-[10px] font-mono text-stone-500">
-                              Avg {overall}
+                              Avg {overall} (AI: {blended.initialAiOverall})
                             </span>
                           </div>
                         )}
@@ -540,6 +586,9 @@ export const GlobalRankingsView: React.FC<GlobalRankingsViewProps> = ({
               <LeaderCard
                 leader={leader}
                 userRating={userRatings[leader.id]}
+                communityStats={leaderStatsMap[leader.id]}
+                leaderOverride={leaderOverridesMap[leader.id]}
+                preferUserRating={useUserRatings}
                 isCompared={comparedIdSet.has(leader.id)}
                 activeSortKey={sortBy}
                 onToggleCompare={onToggleCompare}

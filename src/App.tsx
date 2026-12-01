@@ -1,6 +1,13 @@
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
-import { Leader, UserRating } from './types';
+import {
+  DimensionKey,
+  Leader,
+  LeaderCommunityStats,
+  LeaderOverride,
+  LeaderScores,
+  UserRating,
+} from './types';
 import { INITIAL_LEADERS } from './data/leaders';
 import {
   loadCustomLeaders,
@@ -12,6 +19,9 @@ import {
   castOrUpdateLeaderVote,
   ensureUserWallet,
   isFounderUser,
+  publishFounderLeaderOverride,
+  revertFounderLeaderOverride,
+  subscribeToPublicLeaderData,
   subscribeToWalletAndVotes,
   type UserWallet,
   type VotePurchaseRecord,
@@ -83,6 +93,8 @@ export default function App() {
   const [wallet, setWallet] = useState<UserWallet | null>(null);
   const [purchases, setPurchases] = useState<VotePurchaseRecord[]>([]);
   const [userRatings, setUserRatings] = useState<Record<string, UserRating>>({});
+  const [leaderStatsMap, setLeaderStatsMap] = useState<Record<string, LeaderCommunityStats>>({});
+  const [leaderOverridesMap, setLeaderOverridesMap] = useState<Record<string, LeaderOverride>>({});
 
   const [selectedLeader, setSelectedLeader] = useState<Leader | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -90,6 +102,14 @@ export default function App() {
   const [isSavingVote, setIsSavingVote] = useState(false);
   const [voteError, setVoteError] = useState<string | null>(null);
   const [checkoutBanner, setCheckoutBanner] = useState<string | null>(null);
+
+  useEffect(() => {
+    const unsubPublic = subscribeToPublicLeaderData(
+      (nextStats) => setLeaderStatsMap(nextStats),
+      (nextOverrides) => setLeaderOverridesMap(nextOverrides)
+    );
+    return () => unsubPublic();
+  }, []);
 
   useEffect(() => {
     let unsubFirestore: (() => void) | null = null;
@@ -315,6 +335,45 @@ export default function App() {
     }
   };
 
+  const handleSaveOfficialOverride = async (
+    leaderId: string,
+    scores: LeaderScores,
+    options?: {
+      summary?: string;
+      scoreRationales?: Partial<Record<DimensionKey, string>>;
+    }
+  ) => {
+    if (!authUser || !isFounder) return;
+    setVoteError(null);
+    setIsSavingVote(true);
+    try {
+      await publishFounderLeaderOverride(authUser, leaderId, scores, options);
+    } catch (err: unknown) {
+      setVoteError(
+        err instanceof Error ? err.message : 'Unable to publish official edit.'
+      );
+      throw err;
+    } finally {
+      setIsSavingVote(false);
+    }
+  };
+
+  const handleRevertOfficialOverride = async (leaderId: string) => {
+    if (!authUser || !isFounder) return;
+    setVoteError(null);
+    setIsSavingVote(true);
+    try {
+      await revertFounderLeaderOverride(authUser, leaderId);
+    } catch (err: unknown) {
+      setVoteError(
+        err instanceof Error ? err.message : 'Unable to revert official edit.'
+      );
+      throw err;
+    } finally {
+      setIsSavingVote(false);
+    }
+  };
+
   const handleAddLeader = (newLeader: Leader) => {
     saveCustomLeader(newLeader);
     setLeaders((prev) => [newLeader, ...prev]);
@@ -411,6 +470,8 @@ export default function App() {
         comparedCount={comparedLeaderIds.length}
         leaders={leaders}
         userRatings={userRatings}
+        leaderStatsMap={leaderStatsMap}
+        leaderOverridesMap={leaderOverridesMap}
         onSelectLeader={(l) => handleSelectLeaderWithCulture(l)}
         showCountryBackButton={activeTab === 'portals' && activeCountry !== null}
         onBackFromCountry={() => {
@@ -458,6 +519,8 @@ export default function App() {
           <GlobalRankingsView
             leaders={leaders}
             userRatings={userRatings}
+            leaderStatsMap={leaderStatsMap}
+            leaderOverridesMap={leaderOverridesMap}
             comparedLeaders={comparedLeaders}
             onToggleCompare={handleToggleCompare}
             onSelectLeader={handleSelectLeaderWithCulture}
@@ -468,6 +531,8 @@ export default function App() {
           <CountryPortalView
             allLeaders={leaders}
             userRatings={userRatings}
+            leaderStatsMap={leaderStatsMap}
+            leaderOverridesMap={leaderOverridesMap}
             comparedLeaders={comparedLeaders}
             onToggleCompare={handleToggleCompare}
             onSelectLeader={handleSelectLeaderWithCulture}
@@ -494,6 +559,8 @@ export default function App() {
             allLeaders={leaders}
             comparedLeaders={comparedLeaders}
             userRatings={userRatings}
+            leaderStatsMap={leaderStatsMap}
+            leaderOverridesMap={leaderOverridesMap}
             onRemoveLeader={(id) =>
               setComparedLeaderIds((prev) => prev.filter((i) => i !== id))
             }
@@ -510,6 +577,8 @@ export default function App() {
           <TierListView
             leaders={leaders}
             userRatings={userRatings}
+            leaderStatsMap={leaderStatsMap}
+            leaderOverridesMap={leaderOverridesMap}
             onSelectLeader={(l) => handleSelectLeaderWithCulture(l)}
           />
         )}
@@ -534,12 +603,16 @@ export default function App() {
         <LeaderDetailModal
           leader={selectedLeader}
           userRating={userRatings[selectedLeader.id]}
+          communityStats={leaderStatsMap[selectedLeader.id]}
+          leaderOverride={leaderOverridesMap[selectedLeader.id]}
           onClose={() => {
             setSelectedLeader(null);
             setVoteError(null);
           }}
           onSaveRating={handleSaveRating}
           onResetRating={handleResetRating}
+          onSaveOfficialOverride={handleSaveOfficialOverride}
+          onRevertOfficialOverride={handleRevertOfficialOverride}
           isCompared={comparedLeaderIds.includes(selectedLeader.id)}
           onToggleCompare={handleToggleCompare}
           isSpectator={isSpectator}

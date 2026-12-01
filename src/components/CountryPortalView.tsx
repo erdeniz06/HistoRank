@@ -1,9 +1,18 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { Leader, LeaderboardScope, UserRating, EraKey, GeographicRegion } from '../types';
+import {
+  Leader,
+  LeaderboardScope,
+  LeaderCommunityStats,
+  LeaderOverride,
+  UserRating,
+  EraKey,
+  GeographicRegion,
+} from '../types';
 import {
   calculateOverallScore,
   formatTierBadge,
   getEffectiveScores,
+  getInitialAiOverallScore,
   getLeaderPopularityScore,
   getTierForScore,
   matchesLeaderboardScope,
@@ -17,6 +26,8 @@ import { ArrowLeft, ChevronRight, Filter, Search } from 'lucide-react';
 interface CountryPortalViewProps {
   allLeaders: Leader[];
   userRatings: Record<string, UserRating>;
+  leaderStatsMap: Record<string, LeaderCommunityStats>;
+  leaderOverridesMap: Record<string, LeaderOverride>;
   comparedLeaders: Leader[];
   onToggleCompare: (leader: Leader) => void;
   onSelectLeader: (leader: Leader) => void;
@@ -650,6 +661,8 @@ const CONTINENT_OPTIONS: { key: GeographicRegion; label: string }[] = [
 export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
   allLeaders,
   userRatings,
+  leaderStatsMap,
+  leaderOverridesMap,
   comparedLeaders,
   onToggleCompare,
   onSelectLeader,
@@ -740,8 +753,12 @@ export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
       const scoped = inCountry
         .filter((l) => matchesLeaderboardScope(l, scope))
         .sort((a, b) => {
-          const sa = calculateOverallScore(getEffectiveScores(a, userRatings));
-          const sb = calculateOverallScore(getEffectiveScores(b, userRatings));
+          const sa = calculateOverallScore(
+            getEffectiveScores(a, userRatings, false, leaderStatsMap[a.id], leaderOverridesMap[a.id])
+          );
+          const sb = calculateOverallScore(
+            getEffectiveScores(b, userRatings, false, leaderStatsMap[b.id], leaderOverridesMap[b.id])
+          );
           if (sb !== sa) return sb - sa;
           return getLeaderPopularityScore(b) - getLeaderPopularityScore(a);
         });
@@ -756,7 +773,7 @@ export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
     }
 
     return map;
-  }, [allLeaders, scope, userRatings]);
+  }, [allLeaders, scope, userRatings, leaderStatsMap, leaderOverridesMap]);
 
   // Base filtered list in focused Country view BEFORE scope split (so tab counts remain accurate)
   const baseCountryLeaders = useMemo(() => {
@@ -814,8 +831,8 @@ export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
   const sortedLeaders = useMemo(() => {
     const scoped = baseCountryLeaders.filter((l) => matchesLeaderboardScope(l, scope));
     return [...scoped].sort((a, b) => {
-      const scoresA = getEffectiveScores(a, userRatings);
-      const scoresB = getEffectiveScores(b, userRatings);
+      const scoresA = getEffectiveScores(a, userRatings, false, leaderStatsMap[a.id], leaderOverridesMap[a.id]);
+      const scoresB = getEffectiveScores(b, userRatings, false, leaderStatsMap[b.id], leaderOverridesMap[b.id]);
 
       if (sortBy === 'popularity') {
         const diff = getLeaderPopularityScore(b) - getLeaderPopularityScore(a);
@@ -834,7 +851,7 @@ export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
       if (dimDiff !== 0) return dimDiff;
       return calculateOverallScore(scoresB) - calculateOverallScore(scoresA);
     });
-  }, [baseCountryLeaders, scope, userRatings, sortBy]);
+  }, [baseCountryLeaders, scope, userRatings, leaderStatsMap, leaderOverridesMap, sortBy]);
 
   const comparedIdSet = useMemo(
     () => new Set(comparedLeaders.map((c) => c.id)),
@@ -987,7 +1004,16 @@ export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
                         </div>
                       ) : (
                         top.map((leader, idx) => {
-                          const score = calculateOverallScore(getEffectiveScores(leader, userRatings));
+                          const score = calculateOverallScore(
+                            getEffectiveScores(
+                              leader,
+                              userRatings,
+                              false,
+                              leaderStatsMap[leader.id],
+                              leaderOverridesMap[leader.id]
+                            )
+                          );
+                          const initialAi = getInitialAiOverallScore(leader);
                           const tier = getTierForScore(score);
                           return (
                             <div
@@ -1028,8 +1054,11 @@ export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
                                 >
                                   {formatTierBadge(tier.tier, true)}
                                 </span>
-                                <span className="font-mono font-bold text-stone-200 tabular-nums w-6 text-right">
+                                <span className="font-mono font-bold text-stone-200 tabular-nums text-right">
                                   {score}
+                                </span>
+                                <span className="font-mono text-[9px] text-sky-400/90">
+                                  (AI:{initialAi})
                                 </span>
                               </div>
                             </div>
@@ -1271,6 +1300,8 @@ export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
                     <LeaderCard
                       leader={leader}
                       userRating={userRatings[leader.id]}
+                      communityStats={leaderStatsMap[leader.id]}
+                      leaderOverride={leaderOverridesMap[leader.id]}
                       isCompared={comparedIdSet.has(leader.id)}
                       activeSortKey={sortBy}
                       onToggleCompare={onToggleCompare}

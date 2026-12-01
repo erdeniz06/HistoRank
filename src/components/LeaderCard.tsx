@@ -1,9 +1,9 @@
 import React from 'react';
-import { Leader, UserRating } from '../types';
+import { Leader, LeaderCommunityStats, LeaderOverride, UserRating } from '../types';
 import {
   calculateOverallScore,
   formatTierBadge,
-  getEffectiveScores,
+  getBlendedScoreBreakdown,
   getLeaderPopularityScore,
   getLeaderTierSubtitle,
   getSimpleStatusLabel,
@@ -30,6 +30,9 @@ export type LeaderCardSortKey =
 interface LeaderCardProps {
   leader: Leader;
   userRating?: UserRating;
+  communityStats?: LeaderCommunityStats;
+  leaderOverride?: LeaderOverride;
+  preferUserRating?: boolean;
   isCompared: boolean;
   activeSortKey?: LeaderCardSortKey;
   onToggleCompare: (leader: Leader) => void;
@@ -39,12 +42,16 @@ interface LeaderCardProps {
 export const LeaderCard: React.FC<LeaderCardProps> = ({
   leader,
   userRating,
+  communityStats,
+  leaderOverride,
+  preferUserRating = false,
   isCompared,
   activeSortKey = 'overall',
   onToggleCompare,
   onSelect,
 }) => {
-  const scores = getEffectiveScores(leader, userRating ? { [leader.id]: userRating } : {});
+  const blended = getBlendedScoreBreakdown(leader, communityStats, leaderOverride);
+  const scores = preferUserRating && userRating ? userRating.scores : blended.scores;
   const overallScore = calculateOverallScore(scores);
   const tier = getTierForScore(overallScore);
   const tierSubtitle = getLeaderTierSubtitle(leader, scores, tier.tier);
@@ -124,8 +131,25 @@ export const LeaderCard: React.FC<LeaderCardProps> = ({
               <span className="text-stone-400 font-mono text-[10px]" title="Global Recognition">
                 Fame {popScore}
               </span>
+              <span className="text-stone-600" aria-hidden="true">·</span>
+              <span
+                className={`font-mono text-[10px] ${
+                  blended.voteCount === 0
+                    ? blended.hasFounderOverride
+                      ? 'text-amber-300'
+                      : 'text-sky-400/90'
+                    : 'text-emerald-400'
+                }`}
+                title="Score weighting & community vote count"
+              >
+                {blended.voteCount === 0
+                  ? blended.hasFounderOverride
+                    ? 'Founder · 0 votes'
+                    : 'AI · 0 votes'
+                  : `${blended.aiWeightPct}% AI · ${blended.voteCount}v`}
+              </span>
               {hasUserScore && (
-                <span className="text-amber-400 font-semibold">· ✓ My Rating</span>
+                <span className="text-amber-400 font-semibold">· ✓ My Vote</span>
               )}
               {leader.isCustom && (
                 <span className="text-cyan-400 font-medium">· Custom</span>
@@ -155,7 +179,7 @@ export const LeaderCard: React.FC<LeaderCardProps> = ({
                   {activeDim.shortLabel}
                 </span>
                 <span className="text-[11px] font-medium text-stone-300 truncate font-mono">
-                  Overall: {overallScore} ({formatTierBadge(tier.tier, true)})
+                  Overall: {overallScore} (AI: {blended.initialAiOverall})
                 </span>
               </>
             ) : activeSortKey === 'popularity' ? (
@@ -164,7 +188,7 @@ export const LeaderCard: React.FC<LeaderCardProps> = ({
                   Fame
                 </span>
                 <span className="text-[11px] font-medium text-stone-300 truncate font-mono">
-                  Overall: {overallScore} ({formatTierBadge(tier.tier, true)})
+                  Overall: {overallScore} (AI: {blended.initialAiOverall})
                 </span>
               </>
             ) : (
@@ -185,20 +209,22 @@ export const LeaderCard: React.FC<LeaderCardProps> = ({
             )}
           </div>
 
-          <div className="flex items-baseline gap-0.5 shrink-0">
+          <div className="flex items-baseline gap-1 shrink-0">
             <span
               className="text-2xl font-mono font-black tabular-nums leading-none"
               style={{ color: activeDim ? activeDim.color : activeSortKey === 'popularity' ? '#f59e0b' : tier.color }}
             >
               {focusedScore}
             </span>
-            <span className="text-[11px] font-mono text-stone-400">/100</span>
+            <span className="text-[10px] font-mono text-sky-400/90">
+              ({activeDim ? `AI: ${blended.initialAiScores[activeDim.key]}` : activeSortKey === 'popularity' ? `Fame` : `AI: ${blended.initialAiOverall}`})
+            </span>
           </div>
         </div>
 
         {/* Summary */}
         <p className="text-xs text-stone-400 line-clamp-2 leading-relaxed mb-3">
-          {leader.summary}
+          {leaderOverride?.summary || leader.summary}
         </p>
 
         {/* High-Visibility 6-Dimension Score Tiles */}

@@ -194,6 +194,164 @@
         "status",
         "createdAt"
       ]
+    },
+    "LeaderCommunityStats": {
+      "title": "LeaderCommunityStats",
+      "description": "Aggregate public community voting sums and counts per historical figure (no PII).",
+      "type": "object",
+      "properties": {
+        "leaderId": {
+          "type": "string",
+          "description": "Identifier of the historical figure",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "voteCount": {
+          "type": "integer",
+          "description": "Total number of distinct user votes submitted for this figure"
+        },
+        "sumMilitary": {
+          "type": "integer",
+          "description": "Sum of community military scores"
+        },
+        "sumEconomy": {
+          "type": "integer",
+          "description": "Sum of community economy scores"
+        },
+        "sumSocietal": {
+          "type": "integer",
+          "description": "Sum of community societal & legal reform scores"
+        },
+        "sumDiplomacy": {
+          "type": "integer",
+          "description": "Sum of community diplomacy scores"
+        },
+        "sumLeadership": {
+          "type": "integer",
+          "description": "Sum of community leadership scores"
+        },
+        "sumLegacy": {
+          "type": "integer",
+          "description": "Sum of community legacy scores"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp"
+        }
+      },
+      "required": [
+        "leaderId",
+        "voteCount",
+        "sumMilitary",
+        "sumEconomy",
+        "sumSocietal",
+        "sumDiplomacy",
+        "sumLeadership",
+        "sumLegacy",
+        "updatedAt"
+      ]
+    },
+    "LeaderOverride": {
+      "title": "LeaderOverride",
+      "description": "Founder-published global baseline score and dimension rationale overrides for a historical figure.",
+      "type": "object",
+      "properties": {
+        "leaderId": {
+          "type": "string",
+          "description": "Identifier of the historical figure",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "military": {
+          "type": "integer",
+          "description": "Official override Military score (0-100)"
+        },
+        "economy": {
+          "type": "integer",
+          "description": "Official override Economy score (0-100)"
+        },
+        "societal": {
+          "type": "integer",
+          "description": "Official override Societal & Legal Reform score (0-100)"
+        },
+        "diplomacy": {
+          "type": "integer",
+          "description": "Official override Diplomacy score (0-100)"
+        },
+        "leadership": {
+          "type": "integer",
+          "description": "Official override Leadership score (0-100)"
+        },
+        "legacy": {
+          "type": "integer",
+          "description": "Official override Legacy score (0-100)"
+        },
+        "summary": {
+          "type": "string",
+          "description": "Optional Founder override summary",
+          "maxLength": 2000
+        },
+        "rationaleMilitary": {
+          "type": "string",
+          "description": "Official rationale for Military score",
+          "maxLength": 600
+        },
+        "rationaleEconomy": {
+          "type": "string",
+          "description": "Official rationale for Economy score",
+          "maxLength": 600
+        },
+        "rationaleSocietal": {
+          "type": "string",
+          "description": "Official rationale for Societal & Legal Reform score",
+          "maxLength": 600
+        },
+        "rationaleDiplomacy": {
+          "type": "string",
+          "description": "Official rationale for Diplomacy score",
+          "maxLength": 600
+        },
+        "rationaleLeadership": {
+          "type": "string",
+          "description": "Official rationale for Leadership score",
+          "maxLength": 600
+        },
+        "rationaleLegacy": {
+          "type": "string",
+          "description": "Official rationale for Legacy score",
+          "maxLength": 600
+        },
+        "updatedByEmail": {
+          "type": "string",
+          "description": "Verified Founder email address",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp"
+        }
+      },
+      "required": [
+        "leaderId",
+        "military",
+        "economy",
+        "societal",
+        "diplomacy",
+        "leadership",
+        "legacy",
+        "updatedByEmail",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -208,6 +366,14 @@
     "/users/{userId}/purchases/{purchaseId}": {
       "schema": { "$ref": "#/entities/VotePurchase" },
       "description": "Immutable Euro vote-pass purchase receipts"
+    },
+    "/leader_stats/{leaderId}": {
+      "schema": { "$ref": "#/entities/LeaderCommunityStats" },
+      "description": "Public aggregate community vote totals per historical figure"
+    },
+    "/leader_overrides/{leaderId}": {
+      "schema": { "$ref": "#/entities/LeaderOverride" },
+      "description": "Founder-published global official score & rationale overrides"
     }
   }
 }

@@ -247,8 +247,25 @@ export interface Leader {
   summary: string;
   keyAchievements: string[];
   controversies: string[];
+  scoreRationales?: Partial<Record<DimensionKey, string>>;
   famousQuote?: string;
   isCustom?: boolean;
+}
+
+export interface LeaderCommunityStats {
+  leaderId: string;
+  voteCount: number;
+  sums: LeaderScores;
+  updatedAtMs: number;
+}
+
+export interface LeaderOverride {
+  leaderId: string;
+  scores: LeaderScores;
+  summary?: string;
+  scoreRationales?: Partial<Record<DimensionKey, string>>;
+  updatedByEmail: string;
+  updatedAtMs: number;
 }
 
 export interface UserRating {
