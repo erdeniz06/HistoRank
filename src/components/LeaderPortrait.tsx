@@ -19,6 +19,10 @@ const SIZE_CLASSES: Record<PortraitSize, string> = {
   xl: 'w-20 h-20 sm:w-24 sm:h-24 rounded-2xl text-xl',
 };
 
+const PORTRAIT_IMG_CLASSES: Record<string, string> = {
+  ataturk: 'object-[48%_18%]',
+};
+
 // Client-side cache for live /api/leader-portrait lookups (custom figures or uncached IDs)
 const livePortraitCache = new Map<string, string | null>();
 const inflightRequests = new Map<string, Promise<string | null>>();
@@ -124,7 +128,7 @@ export const LeaderPortrait: React.FC<LeaderPortraitProps> = ({
           fetchPriority="low"
           referrerPolicy="no-referrer"
           onError={() => setImgError(true)}
-          className="w-full h-full object-cover object-top"
+          className={`w-full h-full object-cover ${PORTRAIT_IMG_CLASSES[leader.id] || 'object-top'}`}
         />
       ) : (
         <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-stone-900 to-stone-950 text-stone-400">

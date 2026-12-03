@@ -137,24 +137,24 @@ const RAW_INITIAL_LEADERS: Leader[] = [
     region: 'asia',
     regions: ['europe', 'asia'],
     defaultScores: {
-      military: 94,
-      economy: 80,
+      military: 95,
+      economy: 81,
       societal: 96,
       diplomacy: 100,
-      leadership: 97,
+      leadership: 98,
       legacy: 97,
     },
     scoreRationales: {
       military:
-        'Earned 94/100 for unbroken strategic command at Gallipoli (Anafartalar) and the Turkish War of Independence (Sakarya & Great Offensive), turning collapse into decisive victory; continental-defensive rather than global-imperial scale keeps it at 94.',
+        'Earned 95/100 for unbroken strategic command at Gallipoli (Anafartalar) and the Turkish War of Independence (Sakarya & Great Offensive), turning collapse into decisive victory; continental-defensive rather than global-imperial scale keeps it at 95.',
       economy:
-        'Earned 80/100 for abolishing the feudal aşar tithe, building state railways, sugar/textile/steel industry under etatism, and keeping balanced budgets during the Great Depression; constrained by scarce private capital and 1930s rural hardship.',
+        'Earned 81/100 for abolishing the feudal aşar tithe, building state railways, sugar/textile/steel industry under etatism, and keeping balanced budgets during the Great Depression; constrained by scarce private capital and 1930s rural hardship.',
       societal:
         'Awarded 96/100 for abolishing the sultanate and caliphate, enacting the secular Civil Code, Alphabet Reform, and early women’s suffrage—weighed slightly against authoritarian single-party measures like the Law on Maintenance of Order and Dersim.',
       diplomacy:
         'Awarded 100/100 for transforming defeat at Sèvres into full sovereignty at Lausanne, recovering Straits control via Montreux, resolving Hatay peacefully, and building the Balkan & Saadabad Pacts under “Peace at Home, Peace in the World.”',
       leadership:
-        'Earned 97/100 for rallying a fractured parliament and demoralized army at Erzurum, Sivas, and Ankara through unmatched personal resolve, strategic timing, and institutional legitimacy.',
+        'Earned 98/100 for rallying a fractured parliament and demoralized army at Erzurum, Sivas, and Ankara through unmatched personal resolve, strategic timing, and institutional legitimacy.',
       legacy:
         'Earned 97/100 for founding the modern secular Republic of Türkiye and inspiring anti-colonial nation-building movements across the 20th-century world.',
     },
@@ -1201,11 +1201,11 @@ const RAW_INITIAL_LEADERS: Leader[] = [
     region: 'asia',
     regions: ['europe', 'asia'],
     defaultScores: {
-      military: 96,
-      economy: 92,
-      societal: 94,
-      diplomacy: 93,
-      leadership: 95,
+      military: 97,
+      economy: 93,
+      societal: 95,
+      diplomacy: 95,
+      leadership: 96,
       legacy: 98,
     },
     summary: '46 yıllık saltanatıyla Osmanlı İmparatorluğu’nun "Muhteşem Yüzyılı"nı yaşatan cihan hükümdarı. Mohaç zaferi, Viyana kuşatması, Barbaros ile Akdeniz hakimiyeti ve yazdığı adil kanunnamelerle imparatorluğu zirveye çıkardı.',

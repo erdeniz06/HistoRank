@@ -331,21 +331,27 @@ export const GlobalRankingsView: React.FC<GlobalRankingsViewProps> = ({
       ) : viewMode === 'table' ? (
         /* Clean Global Leaderboard Table */
         <div className="rounded-2xl bg-stone-900 border border-stone-800 overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+          <div className="px-4 py-1.5 bg-stone-950/90 border-b border-stone-800/80 text-[11px] text-stone-400 flex flex-wrap items-center justify-between gap-2">
+            <span>Click any criterion column header to sort</span>
+            <span className="text-amber-400/90 font-medium">
+              ← Scroll horizontally for all 6 criteria (incl. Diplomacy) &amp; Compare →
+            </span>
+          </div>
+          <div className="overflow-x-auto visible-h-scroll">
+            <table className="w-full min-w-[1180px] text-left border-collapse">
               <thead>
                 <tr className="border-b border-stone-800 bg-stone-950/70 text-[11px] uppercase tracking-wider text-stone-400">
-                  <th className="py-3 pl-4 pr-2 w-14">Rank</th>
-                  <th className="py-3 px-3">Leader & Title</th>
-                  <th className="py-3 px-3 hidden sm:table-cell">Country</th>
-                  <th className="py-3 px-2 hidden md:table-cell text-center">Era</th>
+                  <th className="py-3 pl-4 pr-2 w-14 whitespace-nowrap">Rank</th>
+                  <th className="py-3 px-3 whitespace-nowrap">Leader & Title</th>
+                  <th className="py-3 px-3 whitespace-nowrap">Country</th>
+                  <th className="py-3 px-2 text-center whitespace-nowrap">Era</th>
                   {DIMENSIONS.map((d) => {
                     const isActiveCol = sortBy === d.key;
                     return (
                       <th
                         key={d.key}
                         onClick={() => setSortBy(d.key)}
-                        className={`py-3 px-2 hidden xl:table-cell text-center cursor-pointer transition-colors select-none ${
+                        className={`py-3 px-2.5 text-center cursor-pointer transition-colors select-none whitespace-nowrap ${
                           isActiveCol
                             ? 'text-amber-300 bg-amber-500/10 font-extrabold'
                             : 'hover:text-stone-200'
@@ -467,7 +473,7 @@ export const GlobalRankingsView: React.FC<GlobalRankingsViewProps> = ({
                       </td>
 
                       {/* Country */}
-                      <td className="py-3 px-3 hidden sm:table-cell text-stone-200 whitespace-nowrap">
+                      <td className="py-3 px-3 text-stone-200 whitespace-nowrap">
                         <div className="inline-flex items-center gap-2">
                           <FlagIcon
                             flag={leader.flag}
@@ -481,17 +487,17 @@ export const GlobalRankingsView: React.FC<GlobalRankingsViewProps> = ({
                       </td>
 
                       {/* Century */}
-                      <td className="py-3 px-2 hidden md:table-cell text-center text-stone-400 font-mono text-[11px] whitespace-nowrap">
+                      <td className="py-3 px-2 text-center text-stone-400 font-mono text-[11px] whitespace-nowrap">
                         {leader.century}
                       </td>
 
-                      {/* 6 Dimension Columns on XL screens */}
+                      {/* All 6 Dimension Columns */}
                       {DIMENSIONS.map((d) => {
                         const isActiveCol = sortBy === d.key;
                         return (
                           <td
                             key={d.key}
-                            className={`py-3 px-2 hidden xl:table-cell text-center font-mono tabular-nums ${
+                            className={`py-3 px-2.5 text-center font-mono tabular-nums whitespace-nowrap ${
                               isActiveCol
                                 ? 'bg-amber-500/10 text-amber-300 font-extrabold'
                                 : 'text-stone-300'

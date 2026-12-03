@@ -29,3 +29,26 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(168, 162, 158, 0.6);
 }
+
+/* Prominent horizontal scrollbar for wide data tables and overflowing navs */
+.visible-h-scroll {
+  scrollbar-width: auto;
+  scrollbar-color: rgba(245, 158, 11, 0.72) rgba(28, 25, 23, 0.92);
+}
+.visible-h-scroll::-webkit-scrollbar {
+  height: 10px;
+  width: 8px;
+}
+.visible-h-scroll::-webkit-scrollbar-track {
+  background: rgba(28, 25, 23, 0.92);
+  border-radius: 9999px;
+}
+.visible-h-scroll::-webkit-scrollbar-thumb {
+  background: rgba(217, 119, 6, 0.72);
+  border-radius: 9999px;
+  border: 2px solid rgba(28, 25, 23, 0.92);
+}
+.visible-h-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.92);
+}
+

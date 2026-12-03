@@ -255,7 +255,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
 
         {/* Clean 5-Tab Nav — Global Rankings First */}
-        <nav className="flex items-center gap-4 sm:gap-5 text-xs sm:text-sm font-medium overflow-x-auto no-scrollbar py-1 order-2 md:order-3">
+        <nav className="flex items-center gap-4 sm:gap-5 text-xs sm:text-sm font-medium overflow-x-auto visible-h-scroll py-1 pb-1.5 order-2 md:order-3">
           <button
             onClick={() => onSelectTab('global')}
             className={`whitespace-nowrap shrink-0 transition-colors py-1 ${

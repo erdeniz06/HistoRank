@@ -216,7 +216,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'ancient',
     subCategory: 'ancient-rome',
     region: 'europe',
-    defaultScores: { military: 97, economy: 93, societal: 94, diplomacy: 90, leadership: 96, legacy: 97 },
+    defaultScores: { military: 98, economy: 94, societal: 95, diplomacy: 92, leadership: 96, legacy: 98 },
     summary: 'İtalya dışında (İspanya) doğan ilk imparator. Daçya (Romanya), Arabistan ve Mezopotamya’yı fethederek Roma İmparatorluğu’nu tarihinin en geniş sınırlarına ulaştıran, "En İyi Hükümdar" unvanlı "Beş İyi İmparator"un ikincisi.',
     keyAchievements: [
       'Roma İmparatorluğu’nu İskoçya’dan Basra Körfezi’ne kadar tarihinin mutlak en geniş sınırlarına ulaştırması',
