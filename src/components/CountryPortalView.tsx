@@ -250,7 +250,7 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     flag: '🇹🇷',
     culture: 'turkey',
     regions: ['asia', 'europe'],
-    subtitle: 'Ancient Turks, Seljuks, Ottoman Sultans & Admirals, Independence Pashas (Karabekir, Cebesoy, Rauf, Refet, Fevzi Çakmak), Presidents & PMs',
+    subtitle: 'Ancient Turks, Seljuks, Ertuğrul, Qara Qoyunlu, Zengids, Ottoman Sultans & Admirals, Independence Pashas, Presidents & PMs',
     subCategories: [
       { key: 'all', label: 'All Turkish History' },
       { key: 'turkic-seljuk', label: 'Ancient Turks & Seljuks' },
@@ -392,7 +392,7 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     flag: '🇮🇷',
     culture: 'world',
     regions: ['asia'],
-    subtitle: 'Hasan-i Sabbah, Amir Kabir, Pahlavis, Mosaddegh, Khomeini, Khamenei, Soleimani, Bagheri, Salami, Hajizadeh, Zahedi, Shirazi, Chamran',
+    subtitle: 'Shah Ismail I, Shah Abbas, Nader Shah Afshar, Qajar, Amir Kabir, Pahlavis, Mosaddegh, Khomeini, Khamenei & Commanders',
     subCategories: [
       { key: 'all', label: 'All' },
       { key: 'me-leader', label: 'Rulers, Shahs & Political Leaders' },
@@ -540,7 +540,7 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     flag: '🇹🇲',
     culture: 'turkic',
     regions: ['asia'],
-    subtitle: 'Saparmurat Niyazov (Türkmenbaşy), Gurbanguly Berdimuhamedow, and Serdar Berdimuhamedow',
+    subtitle: 'Oghuz Khagan, Seljuk Bey, Sultan Sanjar, Korkut Ata, Magtymguly, Nurberdi Khan, Dykma Serdar, Niyazov & Berdimuhamedows',
     subCategories: [{ key: 'all', label: 'All' }],
   },
   {

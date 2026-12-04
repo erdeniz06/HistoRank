@@ -371,6 +371,8 @@ export const NON_RULER_IDS = new Set<string>([
   'khaled-mashal',
   'mohammed-deif',
   'andrei-sakharov',
+  'mahtumkulu-firaki',
+  'dede-korkut',
 ]);
 
 /**
@@ -522,6 +524,7 @@ export const CABINET_OR_COMMANDER_IDS = new Set<string>([
   'togo-heihachiro',
   'sardar-patel',
   'bhimrao-ambedkar',
+  'bayram-han',
   'che-guevara',
   'vo-nguyen-giap',
   'moshe-dayan',
@@ -658,7 +661,9 @@ export function getAuthorityTierLabel(leader: Leader): string {
     leader.subCategory === 'de-thinker' ||
     leader.id === 'mahatma-gandhi' ||
     leader.id === 'jose-marti' ||
-    leader.id === 'sakamoto-ryoma'
+    leader.id === 'sakamoto-ryoma' ||
+    leader.id === 'mahtumkulu-firaki' ||
+    leader.id === 'dede-korkut'
   ) {
     return 'Thinker & Movement Leader';
   }
@@ -691,7 +696,9 @@ export function getSimpleStatusLabel(leader: Leader): string {
       leader.subCategory === 'de-thinker' ||
       leader.id === 'mahatma-gandhi' ||
       leader.id === 'jose-marti' ||
-      leader.id === 'sakamoto-ryoma'
+      leader.id === 'sakamoto-ryoma' ||
+      leader.id === 'mahtumkulu-firaki' ||
+      leader.id === 'dede-korkut'
     ) {
       return 'Thinker / Movement (Non-Ruler)';
     }

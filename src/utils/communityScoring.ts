@@ -50,6 +50,13 @@ export const GIANTS_IDS = [
   'suleiman-the-magnificent',
   'osman-gazi',
   'abdulhamid-2',
+  'ertugrul-gazi',
+  'sultan-sancar',
+  'kara-yusuf',
+  'nureddin-zengi',
+  'sah-ismail',
+  'sah-abbas-1',
+  'nadir-sah',
   // Early Modern & 19th-Century Monarchs / Nation-Builders
   'queen-elizabeth-1',
   'william-the-conqueror',

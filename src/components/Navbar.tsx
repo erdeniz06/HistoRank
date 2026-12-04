@@ -207,7 +207,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         className="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 text-left hover:bg-stone-800/80 transition-colors"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <LeaderPortrait leader={leader} size="sm" />
+                          <LeaderPortrait leader={leader} size="sm" zoomable={false} />
                           <div className="min-w-0">
                             <div className="text-xs font-semibold text-stone-100 truncate">
                               {leader.name}
