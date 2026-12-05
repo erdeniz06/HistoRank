@@ -42,6 +42,7 @@ import { GERMANY_EXPANSION } from './germanyExpansion';
 import { ITALY_EXPANSION } from './italyExpansion';
 import { MONGOLIA_EXPANSION } from './mongoliaExpansion';
 import { TURKMEN_AND_IRAN_EXPANSION } from './turkmenAndIranExpansion';
+import { EGO_LIST_EXPANSION } from './egoListExpansion';
 import {
   LEADER_EN_TRANSLATIONS,
   COUNTRY_EN_MAP,
@@ -1525,6 +1526,7 @@ const RAW_INITIAL_LEADERS: Leader[] = [
   ...ITALY_EXPANSION,
   ...MONGOLIA_EXPANSION,
   ...TURKMEN_AND_IRAN_EXPANSION,
+  ...EGO_LIST_EXPANSION,
 ];
 
 export const INITIAL_LEADERS: Leader[] = RAW_INITIAL_LEADERS.map((leader) => {

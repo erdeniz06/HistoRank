@@ -373,6 +373,15 @@ export const NON_RULER_IDS = new Set<string>([
   'andrei-sakharov',
   'mahtumkulu-firaki',
   'dede-korkut',
+  // Cultural icons, industrialists, explorers & notorious figures (non-rulers)
+  'richard-wagner',
+  'lord-byron',
+  'oscar-wilde',
+  'howard-hughes',
+  'cornelius-vanderbilt',
+  'al-capone',
+  'pablo-escobar',
+  'christopher-columbus',
 ]);
 
 /**
@@ -623,6 +632,9 @@ export const CABINET_OR_COMMANDER_IDS = new Set<string>([
   'edigu',
   'kitbuqa',
   'damdin-sukhbaatar',
+  'francisco-pizarro',
+  'gilles-de-rais',
+  'cecil-rhodes',
 ]);
 
 export function getLeaderAuthorityTier(leader: Leader): AuthorityTier {
@@ -698,11 +710,13 @@ export function getSimpleStatusLabel(leader: Leader): string {
       leader.id === 'jose-marti' ||
       leader.id === 'sakamoto-ryoma' ||
       leader.id === 'mahtumkulu-firaki' ||
-      leader.id === 'dede-korkut'
+      leader.id === 'dede-korkut' ||
+      leader.id === 'lord-byron' ||
+      leader.id === 'oscar-wilde'
     ) {
       return 'Thinker / Movement (Non-Ruler)';
     }
-    return 'Opposition / Non-Ruler';
+    return 'Non-Executive / Historical Figure';
   }
   const famous = getLeaderPopularityScore(leader) >= FAMOUS_RULER_MIN_SCORE;
   if (tier === 'sovereign') {

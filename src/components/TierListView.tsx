@@ -71,6 +71,18 @@ const COUNTRY_OPTIONS = [
   { key: 'saudi-arabia', label: '🇸🇦 Saudi Arabia' },
   { key: 'libya', label: '🇱🇾 Libya' },
   { key: 'yugoslavia', label: '🇷🇸 Yugoslavia' },
+  { key: 'singapore', label: '🇸🇬 Singapore' },
+  { key: 'pakistan', label: '🇵🇰 Pakistan' },
+  { key: 'philippines', label: '🇵🇭 Philippines' },
+  { key: 'sweden', label: '🇸🇪 Sweden' },
+  { key: 'denmark', label: '🇩🇰 Denmark' },
+  { key: 'uganda', label: '🇺🇬 Uganda' },
+  { key: 'dr-congo', label: '🇨🇩 DR Congo / Zaire' },
+  { key: 'central-african-republic', label: '🇨🇫 Central African Republic' },
+  { key: 'zimbabwe', label: '🇿🇼 Zimbabwe' },
+  { key: 'colombia', label: '🇨🇴 Colombia' },
+  { key: 'nicaragua', label: '🇳🇮 Nicaragua' },
+  { key: 'dominican-republic', label: '🇩🇴 Dominican Republic' },
 ];
 
 export const TierListView: React.FC<TierListViewProps> = ({

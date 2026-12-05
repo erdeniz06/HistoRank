@@ -130,6 +130,18 @@ export const GIANTS_IDS = [
   'josip-broz-tito',
   'saddam-hussein',
   'muammar-gaddafi',
+  'lee-kuan-yew',
+  'shah-jahan',
+  'gustavus-adolphus',
+  'xerxes-1',
+  'empress-dowager-cixi',
+  'vlad-the-impaler',
+  'commodus',
+  'idi-amin',
+  'robert-mugabe',
+  'slobodan-milosevic',
+  'mobutu-sese-seko',
+  'ferdinand-marcos',
 ];
 
 export const GIANTS_ID_SET = new Set<string>(GIANTS_IDS);

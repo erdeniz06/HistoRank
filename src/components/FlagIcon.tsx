@@ -1,18 +1,18 @@
 import React from 'react';
 import {
-  AL, AM, AR, AT, AU, AZ, BA, BE, BF, BG, BR, BW, CA, CH, CN, CU, CZ,
-  DE, DK, EG, ES, FI, FR, GB, GE, GH, GR, HR, HU, ID, IE, IL, IN, IQ,
-  IR, IT, JP, KG, KH, KP, KR, KZ, LY, MK, MN, MX, NL, NO, PK, PL, PS, PT,
-  RO, RS, RU, SA, SE, SG, SY, TH, TM, TR, TZ, UA, US, UZ, VA, VN, ZA,
+  AL, AM, AR, AT, AU, AZ, BA, BE, BF, BG, BR, BW, CA, CD, CF, CH, CN, CO, CU, CZ,
+  DE, DK, DO, EG, ES, FI, FR, GB, GE, GH, GR, HR, HU, ID, IE, IL, IN, IQ,
+  IR, IT, JP, KG, KH, KP, KR, KZ, LY, MK, MN, MX, NI, NL, NO, PH, PK, PL, PS, PT,
+  RO, RS, RU, SA, SE, SG, SY, TH, TM, TR, TZ, UA, UG, US, UZ, VA, VN, ZA, ZW,
 } from 'country-flag-icons/react/3x2';
 
 type FlagComponent = React.ComponentType<{ className?: string; title?: string }>;
 
 const ISO_FLAG_MAP: Record<string, FlagComponent> = {
-  AL, AM, AR, AT, AU, AZ, BA, BE, BF, BG, BR, BW, CA, CH, CN, CU, CZ,
-  DE, DK, EG, ES, FI, FR, GB, GE, GH, GR, HR, HU, ID, IE, IL, IN, IQ,
-  IR, IT, JP, KG, KH, KP, KR, KZ, LY, MK, MN, MX, NL, NO, PK, PL, PS, PT,
-  RO, RS, RU, SA, SE, SG, SY, TH, TM, TR, TZ, UA, US, UZ, VA, VN, ZA,
+  AL, AM, AR, AT, AU, AZ, BA, BE, BF, BG, BR, BW, CA, CD, CF, CH, CN, CO, CU, CZ,
+  DE, DK, DO, EG, ES, FI, FR, GB, GE, GH, GR, HR, HU, ID, IE, IL, IN, IQ,
+  IR, IT, JP, KG, KH, KP, KR, KZ, LY, MK, MN, MX, NI, NL, NO, PH, PK, PL, PS, PT,
+  RO, RS, RU, SA, SE, SG, SY, TH, TM, TR, TZ, UA, UG, US, UZ, VA, VN, ZA, ZW,
 };
 
 const CATEGORY_TO_ISO: Record<string, string> = {
@@ -65,6 +65,18 @@ const CATEGORY_TO_ISO: Record<string, string> = {
   romania: 'RO',
   albania: 'AL',
   'north-macedonia': 'MK',
+  uganda: 'UG',
+  'dr-congo': 'CD',
+  'central-african-republic': 'CF',
+  zimbabwe: 'ZW',
+  philippines: 'PH',
+  singapore: 'SG',
+  pakistan: 'PK',
+  sweden: 'SE',
+  denmark: 'DK',
+  colombia: 'CO',
+  nicaragua: 'NI',
+  'dominican-republic': 'DO',
 };
 
 function emojiToIso(emoji?: string): string | null {
