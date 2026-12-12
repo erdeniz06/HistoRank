@@ -37,15 +37,12 @@ interface GlobalRankingsViewProps {
 
 const normalizeText = (s: string) =>
   s
-    .toLowerCase()
-    .replace(/[ş]/g, 's')
-    .replace(/[ç]/g, 'c')
-    .replace(/[ğ]/g, 'g')
-    .replace(/[ıİ]/g, 'i')
-    .replace(/[ö]/g, 'o')
-    .replace(/[ü]/g, 'u')
-    .replace(/[äáàâ]/g, 'a')
-    .replace(/[éèê]/g, 'e');
+    .replace(/İ/g, 'i')
+    .replace(/ı/g, 'i')
+    .replace(/[łŁ]/g, 'l')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
 
 export const GlobalRankingsView: React.FC<GlobalRankingsViewProps> = ({
   leaders,

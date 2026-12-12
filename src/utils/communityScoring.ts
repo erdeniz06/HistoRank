@@ -117,6 +117,7 @@ export const GIANTS_IDS = [
   'vladimir-putin',
   // Modern Turkey & World Titans
   'ataturk',
+  'ismet-inonu',
   'recep-tayyip-erdogan',
   'nelson-mandela',
   'fidel-castro',

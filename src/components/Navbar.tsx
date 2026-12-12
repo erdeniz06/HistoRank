@@ -39,24 +39,12 @@ interface NavbarProps {
 
 function normalizeSearchText(str: string): string {
   return str
-    .toLowerCase()
-    .replace(/ä/g, 'a')
-    .replace(/ö/g, 'o')
-    .replace(/ü/g, 'u')
-    .replace(/ş/g, 's')
-    .replace(/ç/g, 'c')
-    .replace(/ğ/g, 'g')
-    .replace(/ı/g, 'i')
     .replace(/İ/g, 'i')
-    .replace(/é|è|ê/g, 'e')
-    .replace(/á|à|â/g, 'a')
-    .replace(/í|ì|î/g, 'i')
-    .replace(/ó|ò|ô/g, 'o')
-    .replace(/ú|ù|û/g, 'u')
-    .replace(/ł/g, 'l')
-    .replace(/ń/g, 'n')
-    .replace(/ś/g, 's')
-    .replace(/ź|ż/g, 'z');
+    .replace(/ı/g, 'i')
+    .replace(/[łŁ]/g, 'l')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -105,6 +93,14 @@ export const Navbar: React.FC<NavbarProps> = ({
           `${l.name} ${l.originalName || ''} ${l.country} ${l.title} ${l.century}`
         );
         return hay.includes(q);
+      })
+      .sort((a, b) => {
+        const na = normalizeSearchText(a.name);
+        const nb = normalizeSearchText(b.name);
+        const aExact = na === q ? 3 : na.startsWith(q) ? 2 : na.includes(q) ? 1 : 0;
+        const bExact = nb === q ? 3 : nb.startsWith(q) ? 2 : nb.includes(q) ? 1 : 0;
+        if (bExact !== aExact) return bExact - aExact;
+        return (b.popularityScore ?? 50) - (a.popularityScore ?? 50);
       })
       .slice(0, 8);
   }, [query, leaders]);

@@ -233,6 +233,7 @@ export const LEADER_POPULARITY_SCORES: Record<string, number> = {
   'ron-desantis': 82,
   'john-adams': 82,
   'thomas-sankara': 82,
+  'ismet-inonu': 82,
   'saigo-takamori': 83,
   'hannibal-barca': 92,
   'william-wallace': 89,
@@ -344,7 +345,6 @@ export const LEADER_POPULARITY_SCORES: Record<string, number> = {
 
   // === 3. LİG: ULUSAL & BÖLGESEL ÖLÇEK (52 – 71) ===
   // Türkiye siyasi figürleri & komutanlar (ulusal çapta çok ünlü ama Napolyon/Sezar liginden ayrı!)
-  'ismet-inonu': 70,
   'turgut-ozal': 69,
   'bulent-ecevit': 67,
   'adnan-menderes': 66,

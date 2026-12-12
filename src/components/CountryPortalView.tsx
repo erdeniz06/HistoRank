@@ -250,7 +250,7 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     flag: '🇹🇷',
     culture: 'turkey',
     regions: ['asia', 'europe'],
-    subtitle: 'Ancient Turks, Seljuks, Ertuğrul, Qara Qoyunlu, Zengids, Ottoman Sultans & Admirals, Independence Pashas, Presidents & PMs',
+    subtitle: 'Atatürk, İsmet İnönü, Ancient Turks, Seljuks, Ertuğrul, Qara Qoyunlu, Zengids, Ottoman Sultans & Admirals, Independence Pashas, Presidents & PMs',
     subCategories: [
       { key: 'all', label: 'All Turkish History' },
       { key: 'turkic-seljuk', label: 'Ancient Turks & Seljuks' },
@@ -920,15 +920,12 @@ export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
       if (searchQuery.trim()) {
         const norm = (s: string) =>
           s
-            .toLowerCase()
-            .replace(/[ş]/g, 's')
-            .replace(/[ç]/g, 'c')
-            .replace(/[ğ]/g, 'g')
-            .replace(/[ıİ]/g, 'i')
-            .replace(/[ö]/g, 'o')
-            .replace(/[ü]/g, 'u')
-            .replace(/[äáàâ]/g, 'a')
-            .replace(/[éèê]/g, 'e');
+            .replace(/İ/g, 'i')
+            .replace(/ı/g, 'i')
+            .replace(/[łŁ]/g, 'l')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase();
         const q = norm(searchQuery.trim());
         const text = norm(`${leader.name} ${leader.originalName || ''} ${leader.title} ${leader.country} ${leader.century}`);
         if (!text.includes(q)) return false;
