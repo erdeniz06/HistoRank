@@ -3,6 +3,7 @@ import { ArrowLeft, Crown, Eye, Plus, Search, Ticket, X, ZoomIn, ZoomOut } from 
 import { Leader, LeaderCommunityStats, LeaderOverride, UserRating } from '../types';
 import {
   calculateOverallScore,
+  formatOverallScore,
   formatTierBadge,
   getEffectiveScores,
   getInitialAiOverallScore,
@@ -235,10 +236,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                             className="text-sm font-mono font-black tabular-nums"
                             style={{ color: tier.color }}
                           >
-                            {score}
+                            {formatOverallScore(score)}
                           </span>
                           <span className="text-[10px] font-mono text-sky-400">
-                            (AI:{initialAi})
+                            (AI:{formatOverallScore(initialAi)})
                           </span>
                         </div>
                       </button>

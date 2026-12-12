@@ -10,6 +10,7 @@ import {
 } from '../types';
 import {
   calculateOverallScore,
+  formatOverallScore,
   formatTierBadge,
   getEffectiveScores,
   getInitialAiOverallScore,
@@ -1172,10 +1173,10 @@ export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
                                   {formatTierBadge(tier.tier, true)}
                                 </span>
                                 <span className="font-mono font-bold text-stone-200 tabular-nums text-right">
-                                  {score}
+                                  {formatOverallScore(score)}
                                 </span>
                                 <span className="font-mono text-[9px] text-sky-400/90">
-                                  (AI:{initialAi})
+                                  (AI:{formatOverallScore(initialAi)})
                                 </span>
                               </div>
                             </div>

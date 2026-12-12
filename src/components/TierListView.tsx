@@ -10,6 +10,7 @@ import {
 import { TIERS } from '../data/leaders';
 import {
   calculateOverallScore,
+  formatOverallScore,
   formatTierBadge,
   getEffectiveScores,
   getInitialAiOverallScore,
@@ -331,7 +332,7 @@ export const TierListView: React.FC<TierListViewProps> = ({
                             key={leader.id}
                             onClick={() => onSelectLeader(leader)}
                             className="group flex items-center gap-2.5 pl-2 pr-2 py-1.5 rounded-xl bg-stone-950 border border-stone-800 hover:border-amber-500/60 cursor-pointer transition-colors [content-visibility:auto] [contain-intrinsic-size:210px_52px]"
-                            title={`${leader.name} — ${overall}/100 (AI: ${initialAiOverall}) · ${tierSubtitle} · ${statusLabel}`}
+                            title={`${leader.name} — ${formatOverallScore(overall)}/100 (AI: ${formatOverallScore(initialAiOverall)}) · ${tierSubtitle} · ${statusLabel}`}
                           >
                             <LeaderPortrait leader={leader} size="sm" />
 
@@ -359,9 +360,9 @@ export const TierListView: React.FC<TierListViewProps> = ({
                                 borderColor: tierConfig.borderColor,
                               }}
                             >
-                              <span>{overall}</span>
+                              <span>{formatOverallScore(overall)}</span>
                               <span className="text-[9px] text-sky-400/90 font-normal">
-                                (AI:{initialAiOverall})
+                                (AI:{formatOverallScore(initialAiOverall)})
                               </span>
                             </div>
                           </div>

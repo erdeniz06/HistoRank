@@ -10,6 +10,8 @@ import {
 } from '../utils/communityScoring';
 import {
   calculateOverallScore,
+  formatDimensionScore,
+  formatOverallScore,
   formatTierBadge,
   getLeaderPopularityScore,
   getLeaderPopularityTier,
@@ -336,7 +338,7 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
                 </p>
                 <div className="flex items-center flex-wrap gap-2 mt-1.5">
                   <span className="text-2xl font-mono font-extrabold text-amber-400 tabular-nums">
-                    {f1Overall}
+                    {formatOverallScore(f1Overall)}
                   </span>
                   <span className="text-xs text-stone-500">/ 100</span>
                   <span
@@ -435,7 +437,7 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
                 </p>
                 <div className="flex items-center flex-wrap gap-2 mt-1.5">
                   <span className="text-2xl font-mono font-extrabold text-cyan-400 tabular-nums">
-                    {f2Overall}
+                    {formatOverallScore(f2Overall)}
                   </span>
                   <span className="text-xs text-stone-500">/ 100</span>
                   <span
@@ -712,7 +714,7 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
                             className="text-2xl font-mono font-black tabular-nums leading-none"
                             style={{ color: tier.color }}
                           >
-                            {overall}
+                            {formatOverallScore(overall)}
                           </span>
                           <span className="text-[11px] text-stone-400 font-mono">/100</span>
                         </div>
@@ -732,7 +734,7 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
                           <div className="flex items-center justify-between">
                             <span className="text-[10px] text-stone-400 truncate">{dim.shortLabel}</span>
                             <span className="text-xs font-mono font-extrabold text-stone-100 ml-1 tabular-nums">
-                              {val}
+                              {formatDimensionScore(val)}
                             </span>
                           </div>
                           <div className="w-full h-1 bg-stone-800 rounded-full overflow-hidden mt-1">
@@ -879,7 +881,7 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
               <div className="p-3 rounded-xl bg-stone-950 border border-stone-800 flex items-center justify-between">
                 <span className="text-xs text-stone-400">Your Submitted Overall Average:</span>
                 <span className="text-2xl font-mono font-extrabold text-amber-400">
-                  {calculateOverallScore(votingScores)} / 100
+                  {formatOverallScore(calculateOverallScore(votingScores))} / 100
                 </span>
               </div>
 

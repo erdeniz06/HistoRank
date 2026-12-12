@@ -222,7 +222,7 @@ export function submitCommunityEntry(
     newCount = current.entryCount + 1;
     const calc = (key: keyof LeaderScores) => {
       const sum = current.scores[key] * current.entryCount + newScores[key];
-      return Math.round(sum / newCount);
+      return Math.round((sum / newCount) * 10) / 10;
     };
 
     updatedScores = {
@@ -235,15 +235,17 @@ export function submitCommunityEntry(
     };
   }
 
-  const overall = Math.round(
-    (updatedScores.military +
-      updatedScores.economy +
-      updatedScores.societal +
-      updatedScores.diplomacy +
-      updatedScores.leadership +
-      updatedScores.legacy) /
-      6
-  );
+  const overall =
+    Math.round(
+      ((updatedScores.military +
+        updatedScores.economy +
+        updatedScores.societal +
+        updatedScores.diplomacy +
+        updatedScores.leadership +
+        updatedScores.legacy) /
+        6) *
+        10
+    ) / 10;
 
   const updatedEntry: CommunityLeaderData = {
     leaderId,

@@ -10,7 +10,10 @@ import {
 import { DIMENSIONS } from '../data/leaders';
 import {
   calculateOverallScore,
+  formatDimensionScore,
+  formatOverallScore,
   formatTierBadge,
+  roundScore1,
   getBlendedScoreBreakdown,
   getDimensionScoreRationale,
   getLeaderPopularityScore,
@@ -411,7 +414,7 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
                       <span>Founder Global Edit Permission Active</span>
                     </div>
                     <span className="text-[11px] font-mono text-stone-400">
-                      Slider Overall: {sliderOverallScore} (Initial AI: {blended.initialAiOverall})
+                      Slider Overall: {formatOverallScore(sliderOverallScore)} (Initial AI: {formatOverallScore(blended.initialAiOverall)})
                     </span>
                   </div>
                   <p className="text-[11px] text-stone-300 leading-relaxed">
@@ -487,7 +490,7 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
                   const officialVal = blended.officialBaseScores[dim.key];
                   const liveBlendedVal = blended.scores[dim.key];
                   const communityDimAvg = blended.communityAvgScores?.[dim.key];
-                  const diff = val - officialVal;
+                  const diff = roundScore1(val - officialVal);
                   const rationale = getDimensionScoreRationale(leader, dim.key, leaderOverride);
 
                   return (
@@ -513,14 +516,14 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
                             </span>
                           )}
                           <span className="text-base font-bold font-mono tabular-nums text-amber-400">
-                            {canEditScoring ? val : liveBlendedVal}
+                            {formatDimensionScore(canEditScoring ? val : liveBlendedVal)}
                           </span>
                           <span className="text-xs text-stone-500">/100</span>
                           <span
                             className="text-[11px] font-mono text-sky-400/90"
                             title="Initial AI score at app launch"
                           >
-                            (AI: {initialAiVal})
+                            (AI: {formatDimensionScore(initialAiVal)})
                           </span>
                         </div>
                       </div>
@@ -548,11 +551,11 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
                       <div className="mt-2.5 p-2.5 rounded-lg bg-stone-900/90 border border-stone-800/90 text-[11px] leading-relaxed text-stone-300">
                         <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
                           <span className="font-semibold text-amber-300/95">
-                            Why {officialVal}/100 {blended.hasFounderOverride && officialVal !== initialAiVal ? `(Initial AI: ${initialAiVal})` : ''}:
+                            Why {formatDimensionScore(officialVal)}/100 {blended.hasFounderOverride && officialVal !== initialAiVal ? `(Initial AI: ${formatDimensionScore(initialAiVal)})` : ''}:
                           </span>
                           {communityDimAvg !== undefined && (
                             <span className="text-[10px] font-mono text-emerald-400">
-                              Users avg: {communityDimAvg}/100 ({blended.voteCount})
+                              Users avg: {formatDimensionScore(communityDimAvg)}/100 ({blended.voteCount})
                             </span>
                           )}
                         </div>
@@ -659,14 +662,14 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
                         className="text-3xl font-extrabold font-mono tabular-nums"
                         style={{ color: tier.color }}
                       >
-                        {displayOverallScore}
+                        {formatOverallScore(displayOverallScore)}
                       </span>
                       <span className="text-xs text-stone-500">/ 100</span>
                       <span
                         className="text-xs font-mono font-semibold text-sky-400"
                         title="Initial AI score at app launch"
                       >
-                        (AI: {blended.initialAiOverall})
+                        (AI: {formatOverallScore(blended.initialAiOverall)})
                       </span>
                     </div>
                   </div>
@@ -703,13 +706,13 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
                       {blended.sourceBadgeText}
                     </span>
                     <span className="font-mono text-stone-400">
-                      Initial AI: ({blended.initialAiOverall})
+                      Initial AI: ({formatOverallScore(blended.initialAiOverall)})
                     </span>
                   </div>
                   <p className="text-stone-400 leading-snug">
                     {blended.voteCount === 0
                       ? '0 user votes submitted so far — score is currently 100% AI-generated (initial launch baseline shown in parentheses).'
-                      : `AI keeps primary weight (${blended.aiWeightPct}%), while ${blended.voteCount} user ${blended.voteCount === 1 ? 'vote carries' : 'votes carry'} ${blended.communityWeightPct}% weight (Community avg: ${calculateOverallScore(blended.communityAvgScores!)}/100).`}
+                      : `AI keeps primary weight (${blended.aiWeightPct}%), while ${blended.voteCount} user ${blended.voteCount === 1 ? 'vote carries' : 'votes carry'} ${blended.communityWeightPct}% weight (Community avg: ${formatOverallScore(calculateOverallScore(blended.communityAvgScores!))}/100).`}
                   </p>
                 </div>
               </div>

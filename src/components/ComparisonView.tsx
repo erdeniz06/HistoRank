@@ -3,6 +3,8 @@ import { Leader, LeaderCommunityStats, LeaderOverride, UserRating } from '../typ
 import { DIMENSIONS } from '../data/leaders';
 import {
   calculateOverallScore,
+  formatDimensionScore,
+  formatOverallScore,
   formatTierBadge,
   getEffectiveScores,
   getInitialAiOverallScore,
@@ -136,7 +138,7 @@ export const ComparisonView: React.FC<ComparisonViewProps> = ({
                 <span className="font-semibold text-stone-200">{leader.name}</span>
                 <span className="text-stone-400">({leader.country})</span>
                 <span className={`font-mono font-bold ${color.text}`}>
-                  {overall}
+                  {formatOverallScore(overall)}
                 </span>
                 <button
                   onClick={() => onRemoveLeader(leader.id)}
@@ -268,7 +270,7 @@ export const ComparisonView: React.FC<ComparisonViewProps> = ({
                                   isLeaderInThisDim ? 'text-amber-400' : 'text-stone-400'
                                 }`}
                               >
-                                {val} / 100
+                                {formatDimensionScore(val)} / 100
                               </span>
                             </div>
 
@@ -364,11 +366,11 @@ export const ComparisonView: React.FC<ComparisonViewProps> = ({
                             className="text-2xl font-bold font-mono"
                             style={{ color: tier.color }}
                           >
-                            {overall}
+                            {formatOverallScore(overall)}
                           </span>
                           <span className="text-xs text-stone-500">/ 100</span>
                           <span className="text-[11px] font-mono text-sky-400">
-                            (AI: {initialAi})
+                            (AI: {formatOverallScore(initialAi)})
                           </span>
                         </div>
                       </div>

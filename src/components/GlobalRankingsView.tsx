@@ -11,6 +11,8 @@ import {
 import { ERAS, DIMENSIONS } from '../data/leaders';
 import {
   calculateOverallScore,
+  formatDimensionScore,
+  formatOverallScore,
   formatTierBadge,
   getBlendedScoreBreakdown,
   getEffectiveScores,
@@ -485,37 +487,37 @@ export const GlobalRankingsView: React.FC<GlobalRankingsViewProps> = ({
                               >
                                 {formatTierBadge(tier.tier, true)}
                               </span>
-                              <span
-                                className="text-sm font-mono font-black tabular-nums"
-                                style={{ color: tier.color }}
-                              >
-                                {overall}
-                              </span>
-                              <span className="text-[10px] font-mono text-sky-400">
-                                (AI: {blended.initialAiOverall})
+                                <span
+                                  className="text-sm font-mono font-black tabular-nums"
+                                  style={{ color: tier.color }}
+                                >
+                                  {formatOverallScore(overall)}
+                                </span>
+                                <span className="text-[10px] font-mono text-sky-400">
+                                  (AI: {formatOverallScore(blended.initialAiOverall)})
+                                </span>
+                              </div>
+                              <span className="text-[9px] font-mono text-stone-500 mt-0.5">
+                                {blended.voteCount === 0
+                                  ? blended.hasFounderOverride
+                                    ? 'Founder · 0 votes'
+                                    : 'AI · 0 votes'
+                                  : `${blended.aiWeightPct}% AI · ${blended.voteCount}v`}
                               </span>
                             </div>
-                            <span className="text-[9px] font-mono text-stone-500 mt-0.5">
-                              {blended.voteCount === 0
-                                ? blended.hasFounderOverride
-                                  ? 'Founder · 0 votes'
-                                  : 'AI · 0 votes'
-                                : `${blended.aiWeightPct}% AI · ${blended.voteCount}v`}
-                            </span>
-                          </div>
-                        ) : (
-                          <div className="inline-flex flex-col items-center leading-tight">
-                            <span
-                              className="text-sm font-mono font-black tabular-nums"
-                              style={{ color: activeDim ? activeDim.color : primaryTier.color }}
-                            >
-                              {primaryScore}
-                            </span>
-                            <span className="text-[10px] font-mono text-stone-500">
-                              Avg {overall} (AI: {blended.initialAiOverall})
-                            </span>
-                          </div>
-                        )}
+                          ) : (
+                            <div className="inline-flex flex-col items-center leading-tight">
+                              <span
+                                className="text-sm font-mono font-black tabular-nums"
+                                style={{ color: activeDim ? activeDim.color : primaryTier.color }}
+                              >
+                                {sortBy === 'popularity' ? popScore : formatDimensionScore(primaryScore)}
+                              </span>
+                              <span className="text-[10px] font-mono text-stone-500">
+                                Avg {formatOverallScore(overall)} (AI: {formatOverallScore(blended.initialAiOverall)})
+                              </span>
+                            </div>
+                          )}
                       </td>
 
                       {/* Compare Action */}

@@ -2,6 +2,8 @@ import React from 'react';
 import { Leader, LeaderCommunityStats, LeaderOverride, UserRating } from '../types';
 import {
   calculateOverallScore,
+  formatDimensionScore,
+  formatOverallScore,
   formatTierBadge,
   getBlendedScoreBreakdown,
   getLeaderPopularityScore,
@@ -179,7 +181,7 @@ export const LeaderCard: React.FC<LeaderCardProps> = ({
                   {activeDim.shortLabel}
                 </span>
                 <span className="text-[11px] font-medium text-stone-300 truncate font-mono">
-                  Overall: {overallScore} (AI: {blended.initialAiOverall})
+                  Overall: {formatOverallScore(overallScore)} (AI: {formatOverallScore(blended.initialAiOverall)})
                 </span>
               </>
             ) : activeSortKey === 'popularity' ? (
@@ -188,7 +190,7 @@ export const LeaderCard: React.FC<LeaderCardProps> = ({
                   Fame
                 </span>
                 <span className="text-[11px] font-medium text-stone-300 truncate font-mono">
-                  Overall: {overallScore} (AI: {blended.initialAiOverall})
+                  Overall: {formatOverallScore(overallScore)} (AI: {formatOverallScore(blended.initialAiOverall)})
                 </span>
               </>
             ) : (
@@ -214,10 +216,18 @@ export const LeaderCard: React.FC<LeaderCardProps> = ({
               className="text-2xl font-mono font-black tabular-nums leading-none"
               style={{ color: activeDim ? activeDim.color : activeSortKey === 'popularity' ? '#f59e0b' : tier.color }}
             >
-              {focusedScore}
+              {activeDim
+                ? formatDimensionScore(focusedScore)
+                : activeSortKey === 'popularity'
+                ? popScore
+                : formatOverallScore(focusedScore)}
             </span>
             <span className="text-[10px] font-mono text-sky-400/90">
-              ({activeDim ? `AI: ${blended.initialAiScores[activeDim.key]}` : activeSortKey === 'popularity' ? `Fame` : `AI: ${blended.initialAiOverall}`})
+              ({activeDim
+                ? `AI: ${formatDimensionScore(blended.initialAiScores[activeDim.key])}`
+                : activeSortKey === 'popularity'
+                ? `Fame`
+                : `AI: ${formatOverallScore(blended.initialAiOverall)}`})
             </span>
           </div>
         </div>
@@ -246,7 +256,7 @@ export const LeaderCard: React.FC<LeaderCardProps> = ({
                     {dim.shortLabel}
                   </span>
                   <span className={`text-xs font-mono tabular-nums font-extrabold ${isActiveDim ? 'text-amber-200' : 'text-stone-100'}`}>
-                    {val}
+                    {formatDimensionScore(val)}
                   </span>
                 </div>
                 <div className="w-full h-1 bg-stone-800 rounded-full overflow-hidden mt-1">

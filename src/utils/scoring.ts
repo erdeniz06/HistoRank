@@ -24,6 +24,19 @@ export { getDimensionScoreRationale } from './scoreRationales';
 const RATINGS_STORAGE_KEY = 'pantheon_user_ratings_v1';
 const CUSTOM_LEADERS_KEY = 'pantheon_custom_leaders_v1';
 
+export function roundScore1(value: number): number {
+  return Math.round(value * 10) / 10;
+}
+
+export function formatOverallScore(score: number): string {
+  return roundScore1(score).toFixed(1);
+}
+
+export function formatDimensionScore(score: number): string {
+  const rounded = roundScore1(score);
+  return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+}
+
 export function calculateOverallScore(scores: LeaderScores): number {
   const sum =
     scores.military +
@@ -32,7 +45,7 @@ export function calculateOverallScore(scores: LeaderScores): number {
     scores.diplomacy +
     scores.leadership +
     scores.legacy;
-  return Math.round(sum / 6);
+  return roundScore1(sum / 6);
 }
 
 export function getTierForScore(score: number): TierConfig {
@@ -100,20 +113,20 @@ export function getBlendedScoreBreakdown(
 
   if (voteCount > 0 && stats) {
     communityAvgScores = {
-      military: Math.round(stats.sums.military / voteCount),
-      economy: Math.round(stats.sums.economy / voteCount),
-      societal: Math.round(stats.sums.societal / voteCount),
-      diplomacy: Math.round(stats.sums.diplomacy / voteCount),
-      leadership: Math.round(stats.sums.leadership / voteCount),
-      legacy: Math.round(stats.sums.legacy / voteCount),
+      military: roundScore1(stats.sums.military / voteCount),
+      economy: roundScore1(stats.sums.economy / voteCount),
+      societal: roundScore1(stats.sums.societal / voteCount),
+      diplomacy: roundScore1(stats.sums.diplomacy / voteCount),
+      leadership: roundScore1(stats.sums.leadership / voteCount),
+      legacy: roundScore1(stats.sums.legacy / voteCount),
     };
     scores = {
-      military: Math.round(officialBaseScores.military * aiWeight + (stats.sums.military / voteCount) * userWeight),
-      economy: Math.round(officialBaseScores.economy * aiWeight + (stats.sums.economy / voteCount) * userWeight),
-      societal: Math.round(officialBaseScores.societal * aiWeight + (stats.sums.societal / voteCount) * userWeight),
-      diplomacy: Math.round(officialBaseScores.diplomacy * aiWeight + (stats.sums.diplomacy / voteCount) * userWeight),
-      leadership: Math.round(officialBaseScores.leadership * aiWeight + (stats.sums.leadership / voteCount) * userWeight),
-      legacy: Math.round(officialBaseScores.legacy * aiWeight + (stats.sums.legacy / voteCount) * userWeight),
+      military: roundScore1(officialBaseScores.military * aiWeight + (stats.sums.military / voteCount) * userWeight),
+      economy: roundScore1(officialBaseScores.economy * aiWeight + (stats.sums.economy / voteCount) * userWeight),
+      societal: roundScore1(officialBaseScores.societal * aiWeight + (stats.sums.societal / voteCount) * userWeight),
+      diplomacy: roundScore1(officialBaseScores.diplomacy * aiWeight + (stats.sums.diplomacy / voteCount) * userWeight),
+      leadership: roundScore1(officialBaseScores.leadership * aiWeight + (stats.sums.leadership / voteCount) * userWeight),
+      legacy: roundScore1(officialBaseScores.legacy * aiWeight + (stats.sums.legacy / voteCount) * userWeight),
     };
   }
 
