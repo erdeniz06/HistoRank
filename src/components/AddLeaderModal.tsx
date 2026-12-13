@@ -2,7 +2,12 @@ import React, { useState } from 'react';
 import { EraKey, Leader, LeaderScores } from '../types';
 import { DIMENSIONS, ERAS } from '../data/leaders';
 import { getRecommendedBooks } from '../data/leaderBooks';
-import { X, Plus, Shield, Coins, Scale, Globe, Crown, Hourglass } from 'lucide-react';
+import {
+  containsProfanity,
+  LEADER_INPUT_LIMITS,
+  sanitizeField,
+} from '../utils/inputValidation';
+import { X, Plus, AlertCircle } from 'lucide-react';
 
 interface AddLeaderModalProps {
   onClose: () => void;
@@ -13,6 +18,7 @@ export const AddLeaderModal: React.FC<AddLeaderModalProps> = ({
   onClose,
   onAddLeader,
 }) => {
+  const [formError, setFormError] = useState<string | null>(null);
   const [name, setName] = useState('');
   const [title, setTitle] = useState('');
   const [country, setCountry] = useState('United States');
@@ -37,24 +43,58 @@ export const AddLeaderModal: React.FC<AddLeaderModalProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim()) return;
+    setFormError(null);
+
+    const cleanName = sanitizeField(name, LEADER_INPUT_LIMITS.name);
+    const cleanTitle = sanitizeField(title, LEADER_INPUT_LIMITS.title);
+    const cleanCountry = sanitizeField(country, LEADER_INPUT_LIMITS.country);
+    const cleanFlag = sanitizeField(flag, LEADER_INPUT_LIMITS.flag);
+    const cleanCentury = sanitizeField(century, LEADER_INPUT_LIMITS.century);
+    const cleanYears = sanitizeField(yearsActive, LEADER_INPUT_LIMITS.yearsActive);
+    const cleanSummary = sanitizeField(summary, LEADER_INPUT_LIMITS.summary);
+    const cleanQuote = sanitizeField(famousQuote, LEADER_INPUT_LIMITS.famousQuote);
+
+    if (cleanName.length < 2) {
+      setFormError('Please enter a valid figure name (at least 2 characters, without HTML tags).');
+      return;
+    }
+
+    const fieldsToCheck = [
+      cleanName,
+      cleanTitle,
+      cleanCountry,
+      cleanCentury,
+      cleanYears,
+      cleanSummary,
+      cleanQuote,
+    ];
+    if (fieldsToCheck.some((f) => containsProfanity(f))) {
+      setFormError('Submission rejected: please remove inappropriate or offensive language.');
+      return;
+    }
+
+    const slug = cleanName
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 40) || 'figure';
 
     const newLeader: Leader = {
-      id: `custom-${Date.now()}-${name.toLowerCase().replace(/\s+/g, '-')}`,
-      name: name.trim(),
-      title: title.trim() || 'Historical Statesperson',
-      country: country.trim() || 'World',
+      id: `custom-${Date.now()}-${slug}`,
+      name: cleanName,
+      title: cleanTitle || 'Historical Statesperson',
+      country: cleanCountry || 'World',
       countryCode: 'CUSTOM',
-      flag: flag || '👑',
-      century: century || '20th c.',
+      flag: cleanFlag || '👑',
+      century: cleanCentury || '20th c.',
       era: era || '20th',
-      yearsActive: yearsActive.trim() || 'Not specified',
+      yearsActive: cleanYears || 'Not specified',
       category: 'custom',
       defaultScores: scores,
-      summary: summary.trim() || 'Historical figure added by user.',
-      keyAchievements: ['Added by user for historical evaluation.'],
+      summary: cleanSummary || 'Historical figure added locally by user.',
+      keyAchievements: ['Added locally for personal historical evaluation.'],
       controversies: ['Historical controversies to be evaluated by the user.'],
-      famousQuote: famousQuote.trim() || undefined,
+      famousQuote: cleanQuote || undefined,
       isCustom: true,
     };
     newLeader.recommendedBooks = getRecommendedBooks(newLeader);
@@ -96,8 +136,12 @@ export const AddLeaderModal: React.FC<AddLeaderModalProps> = ({
               <input
                 type="text"
                 required
+                maxLength={LEADER_INPUT_LIMITS.name}
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  if (formError) setFormError(null);
+                }}
                 placeholder="e.g., Charles de Gaulle, Abraham Lincoln..."
                 className="w-full px-3 py-2 text-xs bg-stone-950 border border-stone-800 rounded-lg text-stone-200 focus:outline-none focus:border-amber-500"
               />
@@ -109,6 +153,7 @@ export const AddLeaderModal: React.FC<AddLeaderModalProps> = ({
               </label>
               <input
                 type="text"
+                maxLength={LEADER_INPUT_LIMITS.title}
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g., President, Prime Minister, Roman Emperor..."
@@ -125,6 +170,7 @@ export const AddLeaderModal: React.FC<AddLeaderModalProps> = ({
               </label>
               <input
                 type="text"
+                maxLength={LEADER_INPUT_LIMITS.country}
                 value={country}
                 onChange={(e) => setCountry(e.target.value)}
                 placeholder="United States, France, Rome..."
@@ -138,6 +184,7 @@ export const AddLeaderModal: React.FC<AddLeaderModalProps> = ({
               </label>
               <input
                 type="text"
+                maxLength={LEADER_INPUT_LIMITS.flag}
                 value={flag}
                 onChange={(e) => setFlag(e.target.value)}
                 placeholder="🇺🇸, 🇫🇷, 🇩🇪, 🏛️, 👑..."
@@ -171,6 +218,7 @@ export const AddLeaderModal: React.FC<AddLeaderModalProps> = ({
               </label>
               <input
                 type="text"
+                maxLength={LEADER_INPUT_LIMITS.century}
                 value={century}
                 onChange={(e) => setCentury(e.target.value)}
                 placeholder="e.g., 20th c., 19th c., 1st c. BCE..."
@@ -184,6 +232,7 @@ export const AddLeaderModal: React.FC<AddLeaderModalProps> = ({
               </label>
               <input
                 type="text"
+                maxLength={LEADER_INPUT_LIMITS.yearsActive}
                 value={yearsActive}
                 onChange={(e) => setYearsActive(e.target.value)}
                 placeholder="e.g., 1989 – 1993"
@@ -194,11 +243,17 @@ export const AddLeaderModal: React.FC<AddLeaderModalProps> = ({
 
           {/* Summary */}
           <div>
-            <label className="block text-xs font-medium text-stone-300 mb-1">
-              Historical Summary & Impact
-            </label>
+            <div className="flex items-center justify-between mb-1">
+              <label className="block text-xs font-medium text-stone-300">
+                Historical Summary & Impact
+              </label>
+              <span className="text-[11px] font-mono text-stone-500 tabular-nums">
+                {summary.length}/{LEADER_INPUT_LIMITS.summary}
+              </span>
+            </div>
             <textarea
               rows={2}
+              maxLength={LEADER_INPUT_LIMITS.summary}
               value={summary}
               onChange={(e) => setSummary(e.target.value)}
               placeholder="Core policies, historical context, and role..."
@@ -213,6 +268,7 @@ export const AddLeaderModal: React.FC<AddLeaderModalProps> = ({
             </label>
             <input
               type="text"
+              maxLength={LEADER_INPUT_LIMITS.famousQuote}
               value={famousQuote}
               onChange={(e) => setFamousQuote(e.target.value)}
               placeholder="e.g., The only thing we have to fear is fear itself."
@@ -252,22 +308,34 @@ export const AddLeaderModal: React.FC<AddLeaderModalProps> = ({
             </div>
           </div>
 
+          {formError && (
+            <div className="flex items-center gap-2 p-2.5 rounded-lg bg-rose-950/50 border border-rose-700/60 text-xs text-rose-200">
+              <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+              <span>{formError}</span>
+            </div>
+          )}
+
           {/* Submit Action */}
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-stone-800">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2 text-xs font-medium text-stone-400 hover:text-white rounded-lg transition-colors"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              className="flex items-center gap-1.5 px-4 py-2 bg-amber-500 hover:bg-amber-600 text-stone-950 font-semibold text-xs rounded-lg transition-colors"
-            >
-              <Plus className="w-4 h-4" />
-              <span>Save Figure</span>
-            </button>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-stone-800">
+            <span className="text-[11px] text-stone-500">
+              Saved privately to your browser — never published to public rankings.
+            </span>
+            <div className="flex items-center justify-end gap-3">
+              <button
+                type="button"
+                onClick={onClose}
+                className="px-4 py-2 text-xs font-medium text-stone-400 hover:text-white rounded-lg transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="flex items-center gap-1.5 px-4 py-2 bg-amber-500 hover:bg-amber-600 text-stone-950 font-semibold text-xs rounded-lg transition-colors"
+              >
+                <Plus className="w-4 h-4" />
+                <span>Save Figure</span>
+              </button>
+            </div>
           </div>
         </form>
       </div>

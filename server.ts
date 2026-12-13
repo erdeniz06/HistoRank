@@ -15,8 +15,18 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
+app.disable('x-powered-by');
+
 const rawPort = process.env.DEFAULT_APP_PORT || process.env.PORT || '3000';
 const PORT = rawPort === '8080' ? 3000 : Number(rawPort) || 3000;
+
+app.use((_req: Request, res: Response, next: NextFunction) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  res.setHeader('X-DNS-Prefetch-Control', 'off');
+  next();
+});
 
 app.use(express.json({ limit: '64kb' }));
 

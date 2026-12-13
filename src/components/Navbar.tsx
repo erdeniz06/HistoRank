@@ -6,13 +6,12 @@ import {
   formatOverallScore,
   formatTierBadge,
   getEffectiveScores,
-  getInitialAiOverallScore,
   getTierForScore,
 } from '../utils/scoring';
 import { FlagIcon } from './FlagIcon';
 import { LeaderPortrait } from './LeaderPortrait';
 
-export type NavTab = 'global' | 'portals' | 'tierlist' | 'giants' | 'compare';
+export type NavTab = 'global' | 'portals' | 'tierlist' | 'giants' | 'compare' | 'methodology';
 
 interface NavbarProps {
   activeTab: NavTab;
@@ -194,7 +193,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                       leaderOverridesMap[leader.id]
                     );
                     const score = calculateOverallScore(scores);
-                    const initialAi = getInitialAiOverallScore(leader);
                     const tier = getTierForScore(score);
                     return (
                       <button
@@ -237,9 +235,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                             style={{ color: tier.color }}
                           >
                             {formatOverallScore(score)}
-                          </span>
-                          <span className="text-[10px] font-mono text-sky-400">
-                            (AI:{formatOverallScore(initialAi)})
                           </span>
                         </div>
                       </button>
@@ -311,6 +306,17 @@ export const Navbar: React.FC<NavbarProps> = ({
                 ({comparedCount})
               </span>
             )}
+          </button>
+
+          <button
+            onClick={() => onSelectTab('methodology')}
+            className={`whitespace-nowrap shrink-0 transition-colors py-1 ${
+              activeTab === 'methodology'
+                ? 'text-amber-400 font-semibold border-b-2 border-amber-500'
+                : 'text-stone-400 hover:text-stone-200'
+            }`}
+          >
+            Methodology
           </button>
         </nav>
 

@@ -204,7 +204,7 @@ export const TierListView: React.FC<TierListViewProps> = ({
                     : 'text-stone-400 hover:text-white'
                 }`}
               >
-                Live Blend (AI + Users)
+                Global Consensus
               </button>
               <button
                 type="button"
@@ -323,7 +323,6 @@ export const TierListView: React.FC<TierListViewProps> = ({
                           leaderOverridesMap[leader.id]
                         );
                         const overall = calculateOverallScore(scores);
-                        const initialAiOverall = getInitialAiOverallScore(leader);
                         const tierSubtitle = getLeaderTierSubtitle(leader, scores, tierConfig.tier);
                         const statusLabel = getSimpleStatusLabel(leader);
 
@@ -332,7 +331,7 @@ export const TierListView: React.FC<TierListViewProps> = ({
                             key={leader.id}
                             onClick={() => onSelectLeader(leader)}
                             className="group flex items-center gap-2.5 pl-2 pr-2 py-1.5 rounded-xl bg-stone-950 border border-stone-800 hover:border-amber-500/60 cursor-pointer transition-colors [content-visibility:auto] [contain-intrinsic-size:210px_52px]"
-                            title={`${leader.name} — ${formatOverallScore(overall)}/100 (AI: ${formatOverallScore(initialAiOverall)}) · ${tierSubtitle} · ${statusLabel}`}
+                            title={`${leader.name} — ${formatOverallScore(overall)}/100 · ${tierSubtitle} · ${statusLabel}`}
                           >
                             <LeaderPortrait leader={leader} size="sm" />
 
@@ -353,17 +352,14 @@ export const TierListView: React.FC<TierListViewProps> = ({
                             </div>
 
                             <div
-                              className="ml-1 px-2 py-1 rounded-lg font-mono font-extrabold text-xs tabular-nums shrink-0 border flex items-baseline gap-1"
+                              className="ml-1 px-2 py-1 rounded-lg font-mono font-extrabold text-xs tabular-nums shrink-0 border"
                               style={{
                                 color: tierConfig.color,
                                 backgroundColor: tierConfig.bgColor,
                                 borderColor: tierConfig.borderColor,
                               }}
                             >
-                              <span>{formatOverallScore(overall)}</span>
-                              <span className="text-[9px] text-sky-400/90 font-normal">
-                                (AI:{formatOverallScore(initialAiOverall)})
-                              </span>
+                              {formatOverallScore(overall)}
                             </div>
                           </div>
                         );

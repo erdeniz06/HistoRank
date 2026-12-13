@@ -28,6 +28,7 @@ import { Check, ChevronDown, ChevronUp, LayoutGrid, ListOrdered, Plus, Search } 
 import { LeaderCard } from './LeaderCard';
 import { FlagIcon } from './FlagIcon';
 import { DimensionBreakdownPanel, HoverBreakdownPortal } from './DimensionBreakdown';
+import { CommunityScoreBadge } from './CommunityScoreBadge';
 
 interface GlobalRankingsViewProps {
   leaders: Leader[];
@@ -37,6 +38,7 @@ interface GlobalRankingsViewProps {
   comparedLeaders: Leader[];
   onToggleCompare: (leader: Leader) => void;
   onSelectLeader: (leader: Leader) => void;
+  onOpenMethodology?: () => void;
 }
 
 const normalizeText = (s: string) =>
@@ -56,6 +58,7 @@ export const GlobalRankingsView: React.FC<GlobalRankingsViewProps> = ({
   comparedLeaders,
   onToggleCompare,
   onSelectLeader,
+  onOpenMethodology,
 }) => {
   const [scope, setScope] = useState<LeaderboardScope>('famous-rulers');
   const [useUserRatings, setUseUserRatings] = useState<boolean>(false);
@@ -190,7 +193,16 @@ export const GlobalRankingsView: React.FC<GlobalRankingsViewProps> = ({
               Global World Rankings
             </h1>
             <p className="text-xs text-stone-400 mt-1">
-              0 user votes = 100% AI score. As users vote, AI keeps primary weight (75%–95%) alongside community input (5%–25%), with the original launch AI score always shown in parentheses <span className="text-sky-400 font-mono">(AI: XX)</span>.
+              Composite historical score across 6 equally weighted statecraft dimensions (0–100). Once a figure reaches 20 verified votes, community consensus appears alongside the ranking.{' '}
+              {onOpenMethodology && (
+                <button
+                  type="button"
+                  onClick={onOpenMethodology}
+                  className="text-amber-400 hover:text-amber-300 underline underline-offset-2 font-medium transition-colors"
+                >
+                  How we score →
+                </button>
+              )}
             </p>
           </div>
 
@@ -204,7 +216,7 @@ export const GlobalRankingsView: React.FC<GlobalRankingsViewProps> = ({
                   !useUserRatings ? 'bg-amber-500 text-stone-950 font-semibold' : 'text-stone-400 hover:text-white'
                 }`}
               >
-                Live Blend (AI + Users)
+                Global Consensus
               </button>
               <button
                 type="button"
@@ -363,10 +375,16 @@ export const GlobalRankingsView: React.FC<GlobalRankingsViewProps> = ({
         /* Clean Global Leaderboard Table */
         <div className="rounded-2xl bg-stone-900 border border-stone-800 overflow-hidden">
           <div className="px-4 py-1.5 bg-stone-950/90 border-b border-stone-800/80 text-[11px] text-stone-400 flex flex-wrap items-center justify-between gap-2">
-            <span>Showing Overall Average Score · Click any leader for all 6 category breakdowns</span>
-            <span className="text-sky-400/90 font-mono text-[10px]">
-              (AI: XX) = Initial Launch AI Baseline
-            </span>
+            <span>Showing Overall Average Score · Hover row or click any leader for all 6 categories</span>
+            {onOpenMethodology && (
+              <button
+                type="button"
+                onClick={onOpenMethodology}
+                className="text-amber-400/90 hover:text-amber-300 font-medium text-[11px] transition-colors"
+              >
+                Methodology →
+              </button>
+            )}
           </div>
           <div className="overflow-x-auto visible-h-scroll">
             <table className="w-full text-left border-collapse">
@@ -537,37 +555,32 @@ export const GlobalRankingsView: React.FC<GlobalRankingsViewProps> = ({
                               >
                                 {formatTierBadge(tier.tier, true)}
                               </span>
-                                <span
-                                  className="text-sm font-mono font-black tabular-nums"
-                                  style={{ color: tier.color }}
-                                >
-                                  {formatOverallScore(overall)}
-                                </span>
-                                <span className="text-[10px] font-mono text-sky-400">
-                                  (AI: {formatOverallScore(blended.initialAiOverall)})
-                                </span>
-                              </div>
-                              <span className="text-[9px] font-mono text-stone-500 mt-0.5">
-                                {blended.voteCount === 0
-                                  ? blended.hasFounderOverride
-                                    ? 'Founder · 0 votes'
-                                    : 'AI · 0 votes'
-                                  : `${blended.aiWeightPct}% AI · ${blended.voteCount}v`}
-                              </span>
-                            </div>
-                          ) : (
-                            <div className="inline-flex flex-col items-center leading-tight">
                               <span
                                 className="text-sm font-mono font-black tabular-nums"
-                                style={{ color: activeDim ? activeDim.color : primaryTier.color }}
+                                style={{ color: tier.color }}
                               >
-                                {sortBy === 'popularity' ? popScore : formatDimensionScore(primaryScore)}
-                              </span>
-                              <span className="text-[10px] font-mono text-stone-500">
-                                Avg {formatOverallScore(overall)} (AI: {formatOverallScore(blended.initialAiOverall)})
+                                {formatOverallScore(overall)}
                               </span>
                             </div>
-                          )}
+                            {blended.showCommunityBadge && (
+                              <div className="mt-0.5">
+                                <CommunityScoreBadge blended={blended} compact />
+                              </div>
+                            )}
+                          </div>
+                        ) : (
+                          <div className="inline-flex flex-col items-center leading-tight">
+                            <span
+                              className="text-sm font-mono font-black tabular-nums"
+                              style={{ color: activeDim ? activeDim.color : primaryTier.color }}
+                            >
+                              {sortBy === 'popularity' ? popScore : formatDimensionScore(primaryScore)}
+                            </span>
+                            <span className="text-[10px] font-mono text-stone-500 tabular-nums">
+                              Overall {formatOverallScore(overall)}
+                            </span>
+                          </div>
+                        )}
                       </td>
 
                       {/* Compare Action + Mobile/Quick Breakdown Chevron */}

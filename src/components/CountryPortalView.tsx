@@ -29,6 +29,7 @@ import { CultureKey } from '../audio/culturalAudioEngine';
 import { LeaderCard } from './LeaderCard';
 import { FlagIcon } from './FlagIcon';
 import { DimensionBreakdownPanel, HoverBreakdownPortal } from './DimensionBreakdown';
+import { CommunityScoreBadge } from './CommunityScoreBadge';
 import {
   ArrowLeft,
   Check,
@@ -1255,9 +1256,6 @@ export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
                                   <span className="font-mono font-bold text-stone-200 tabular-nums text-right">
                                     {formatOverallScore(score)}
                                   </span>
-                                  <span className="font-mono text-[9px] text-sky-400/90 hidden sm:inline">
-                                    (AI:{formatOverallScore(initialAi)})
-                                  </span>
                                   <button
                                     type="button"
                                     aria-expanded={isExpanded}
@@ -1554,8 +1552,8 @@ export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
               <div className="rounded-2xl bg-stone-900 border border-stone-800 overflow-hidden">
                 <div className="px-4 py-1.5 bg-stone-950/90 border-b border-stone-800/80 text-[11px] text-stone-400 flex flex-wrap items-center justify-between gap-2">
                   <span>Hover any row (desktop) or tap chevron (mobile) for 6-dimension breakdown</span>
-                  <span className="text-sky-400/90 font-mono text-[10px]">
-                    (AI: XX) = Initial Launch AI Baseline
+                  <span className="text-stone-500 text-[10px]">
+                    Click any row for full biography & voting
                   </span>
                 </div>
                 <div className="overflow-x-auto visible-h-scroll">
@@ -1701,17 +1699,12 @@ export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
                                       >
                                         {formatOverallScore(overall)}
                                       </span>
-                                      <span className="text-[10px] font-mono text-sky-400">
-                                        (AI: {formatOverallScore(blended.initialAiOverall)})
-                                      </span>
                                     </div>
-                                    <span className="text-[9px] font-mono text-stone-500 mt-0.5">
-                                      {blended.voteCount === 0
-                                        ? blended.hasFounderOverride
-                                          ? 'Founder · 0 votes'
-                                          : 'AI · 0 votes'
-                                        : `${blended.aiWeightPct}% AI · ${blended.voteCount}v`}
-                                    </span>
+                                    {blended.showCommunityBadge && (
+                                      <div className="mt-0.5">
+                                        <CommunityScoreBadge blended={blended} compact />
+                                      </div>
+                                    )}
                                   </div>
                                 ) : (
                                   <div className="inline-flex flex-col items-center leading-tight">
@@ -1721,8 +1714,8 @@ export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
                                     >
                                       {sortBy === 'popularity' ? popScore : formatDimensionScore(primaryScore)}
                                     </span>
-                                    <span className="text-[10px] font-mono text-stone-500">
-                                      Avg {formatOverallScore(overall)} (AI: {formatOverallScore(blended.initialAiOverall)})
+                                    <span className="text-[10px] font-mono text-stone-500 tabular-nums">
+                                      Overall {formatOverallScore(overall)}
                                     </span>
                                   </div>
                                 )}

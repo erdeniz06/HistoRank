@@ -35,6 +35,7 @@ import { VotePassModal } from './components/VotePassModal';
 import { GiantsView } from './components/GiantsView';
 import { CountryPortalView } from './components/CountryPortalView';
 import { GlobalRankingsView } from './components/GlobalRankingsView';
+import { MethodologyView } from './components/MethodologyView';
 import { AudioPlayerBar } from './components/AudioPlayerBar';
 import { culturalAudio, CultureKey } from './audio/culturalAudioEngine';
 import { CheckCircle2, Swords, X } from 'lucide-react';
@@ -44,9 +45,11 @@ const MIN_ZOOM = 70;
 const MAX_ZOOM = 140;
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<NavTab>(() =>
-    window.location.hash.startsWith('#country=') ? 'portals' : 'global'
-  );
+  const [activeTab, setActiveTab] = useState<NavTab>(() => {
+    if (window.location.hash.startsWith('#country=')) return 'portals';
+    if (window.location.hash === '#methodology') return 'methodology';
+    return 'global';
+  });
   const [activeCountry, setActiveCountry] = useState<string | null>(() => {
     const match = window.location.hash.match(/^#country=([a-z0-9-]+)$/);
     return match ? match[1] : null;
@@ -59,6 +62,9 @@ export default function App() {
       if (match) {
         setActiveCountry(match[1]);
         setActiveTab('portals');
+      } else if (window.location.hash === '#methodology') {
+        setActiveCountry(null);
+        setActiveTab('methodology');
       } else {
         setActiveCountry(null);
       }
@@ -524,6 +530,10 @@ export default function App() {
             comparedLeaders={comparedLeaders}
             onToggleCompare={handleToggleCompare}
             onSelectLeader={handleSelectLeaderWithCulture}
+            onOpenMethodology={() => {
+              setActiveTab('methodology');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
           />
         )}
 
@@ -582,6 +592,16 @@ export default function App() {
             leaderStatsMap={leaderStatsMap}
             leaderOverridesMap={leaderOverridesMap}
             onSelectLeader={(l) => handleSelectLeaderWithCulture(l)}
+          />
+        )}
+
+        {activeTab === 'methodology' && (
+          <MethodologyView
+            totalLeaders={leaders.length}
+            onBackToRankings={() => {
+              setActiveTab('global');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
           />
         )}
       </main>
@@ -657,6 +677,17 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-3 text-stone-400">
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab('methodology');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="text-amber-400 hover:text-amber-300 underline underline-offset-2 transition-colors"
+            >
+              Methodology
+            </button>
+            <span aria-hidden="true">·</span>
             <span>6 Evaluation Dimensions</span>
             <span aria-hidden="true">·</span>
             <span>{leaders.length} Figures</span>

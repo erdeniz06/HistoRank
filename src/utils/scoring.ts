@@ -71,6 +71,8 @@ export function getInitialAiOverallScore(leader: Leader): number {
   return calculateOverallScore(leader.defaultScores);
 }
 
+export const COMMUNITY_SCORE_THRESHOLD = 20;
+
 export function getCommunityUserWeight(voteCount: number): number {
   if (!Number.isFinite(voteCount) || voteCount <= 0) return 0;
   // AI remains dominant (75%-100%); community scales smoothly from 5% (1 vote) toward a 25% cap.
@@ -85,6 +87,9 @@ export interface BlendedScoreBreakdown {
   officialBaseScores: LeaderScores;
   officialBaseOverall: number;
   communityAvgScores: LeaderScores | null;
+  communityOverall: number | null;
+  communityDirection: 'up' | 'down' | 'flat';
+  showCommunityBadge: boolean;
   voteCount: number;
   aiWeightPct: number;
   communityWeightPct: number;
@@ -131,15 +136,21 @@ export function getBlendedScoreBreakdown(
   }
 
   const overall = calculateOverallScore(scores);
+  const communityOverall = communityAvgScores ? calculateOverallScore(communityAvgScores) : null;
+  const showCommunityBadge = voteCount >= COMMUNITY_SCORE_THRESHOLD && communityOverall !== null;
+  const delta = communityOverall !== null ? roundScore1(communityOverall - officialBaseOverall) : 0;
+  const communityDirection: 'up' | 'down' | 'flat' =
+    delta > 0 ? 'up' : delta < 0 ? 'down' : 'flat';
+
   const hasFounderOverride = Boolean(override);
   const isPureAi = voteCount === 0 && !hasFounderOverride;
 
   const sourceBadgeText =
     voteCount === 0
       ? hasFounderOverride
-        ? 'Founder Edited · 0 user votes'
-        : 'AI-Generated · 0 user votes'
-      : `${aiWeightPct}% ${hasFounderOverride ? 'Founder/AI' : 'AI'} · ${communityWeightPct}% Community (${voteCount} ${voteCount === 1 ? 'vote' : 'votes'})`;
+        ? 'Curated Official Baseline'
+        : 'Historical Baseline Score'
+      : `${aiWeightPct}% Baseline · ${communityWeightPct}% Community (${voteCount} ${voteCount === 1 ? 'vote' : 'votes'})`;
 
   return {
     scores,
@@ -149,6 +160,9 @@ export function getBlendedScoreBreakdown(
     officialBaseScores,
     officialBaseOverall,
     communityAvgScores,
+    communityOverall,
+    communityDirection,
+    showCommunityBadge,
     voteCount,
     aiWeightPct,
     communityWeightPct,

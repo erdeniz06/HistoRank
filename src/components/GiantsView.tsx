@@ -387,9 +387,11 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
                   >
                     {formatTierBadge(f1Tier.tier)}
                   </span>
-                  <span className="text-[10px] text-stone-500">
-                    ({f1Data.entryCount > 0 ? `${f1Data.entryCount} ${f1Data.entryCount === 1 ? 'Entry' : 'Entries'}` : 'Symbolic'})
-                  </span>
+                  {f1Data.entryCount > 0 && (
+                    <span className="text-[10px] text-stone-500">
+                      ({f1Data.entryCount} {f1Data.entryCount === 1 ? 'Entry' : 'Entries'})
+                    </span>
+                  )}
                 </div>
                 <div className={`text-[10px] font-medium mt-1 ${f1PopLeague.textClass}`}>
                   {f1PopLeague.icon} {f1PopLeague.shortLabel} ({f1PopScore}/100)
@@ -486,9 +488,11 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
                   >
                     {formatTierBadge(f2Tier.tier)}
                   </span>
-                  <span className="text-[10px] text-stone-500">
-                    ({f2Data.entryCount > 0 ? `${f2Data.entryCount} ${f2Data.entryCount === 1 ? 'Entry' : 'Entries'}` : 'Symbolic'})
-                  </span>
+                  {f2Data.entryCount > 0 && (
+                    <span className="text-[10px] text-stone-500">
+                      ({f2Data.entryCount} {f2Data.entryCount === 1 ? 'Entry' : 'Entries'})
+                    </span>
+                  )}
                 </div>
                 <div className={`text-[10px] font-medium mt-1 ${f2PopLeague.textClass}`}>
                   {f2PopLeague.icon} {f2PopLeague.shortLabel} ({f2PopScore}/100)
@@ -773,13 +777,11 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
                                   {formatOverallScore(overall)}
                                 </span>
                               </div>
-                              <span className="text-[9px] font-mono text-stone-500 mt-0.5">
-                                {entryCount === 0
-                                  ? 'Symbolic · 0 entries'
-                                  : isFirstEntry
-                                  ? '1st Entry Live Avg'
-                                  : `${entryCount}-Voter Avg`}
-                              </span>
+                              {entryCount > 0 && (
+                                <span className="text-[9px] font-mono text-emerald-400 mt-0.5">
+                                  {isFirstEntry ? '1st Entry Live Avg' : `${entryCount}-Voter Avg`}
+                                </span>
+                              )}
                             </div>
                           </td>
 
@@ -923,21 +925,19 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
                       </span>
                     </div>
 
-                    {/* Entry status badge */}
-                    {entryCount === 0 ? (
-                      <span className="text-[11px] text-stone-500 italic">
-                        Symbolic (0 Entries)
-                      </span>
-                    ) : isFirstEntry ? (
-                      <span className="text-[11px] text-amber-400 font-semibold flex items-center gap-1">
-                        <Flame className="w-3 h-3 fill-amber-400" />
-                        1st Entry Live Average!
-                      </span>
-                    ) : (
-                      <span className="text-[11px] text-emerald-400 font-medium flex items-center gap-1">
-                        <Users className="w-3 h-3" />
-                        {entryCount}-Voter Average
-                      </span>
+                    {/* Entry status badge (only shown once votes exist) */}
+                    {entryCount > 0 && (
+                      isFirstEntry ? (
+                        <span className="text-[11px] text-amber-400 font-semibold flex items-center gap-1">
+                          <Flame className="w-3 h-3 fill-amber-400" />
+                          1st Entry Live Average!
+                        </span>
+                      ) : (
+                        <span className="text-[11px] text-emerald-400 font-medium flex items-center gap-1">
+                          <Users className="w-3 h-3" />
+                          {entryCount}-Voter Average
+                        </span>
+                      )
                     )}
                   </div>
 

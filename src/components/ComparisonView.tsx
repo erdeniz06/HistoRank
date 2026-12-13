@@ -363,15 +363,12 @@ export const ComparisonView: React.FC<ComparisonViewProps> = ({
 
                         <div className="flex items-baseline gap-1.5 mt-3">
                           <span
-                            className="text-2xl font-bold font-mono"
+                            className="text-2xl font-bold font-mono tabular-nums"
                             style={{ color: tier.color }}
                           >
                             {formatOverallScore(overall)}
                           </span>
                           <span className="text-xs text-stone-500">/ 100</span>
-                          <span className="text-[11px] font-mono text-sky-400">
-                            (AI: {formatOverallScore(initialAi)})
-                          </span>
                         </div>
                       </div>
                     );

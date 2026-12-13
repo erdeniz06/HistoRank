@@ -523,12 +523,6 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
                             {formatDimensionScore(canEditScoring ? val : liveBlendedVal)}
                           </span>
                           <span className="text-xs text-stone-500">/100</span>
-                          <span
-                            className="text-[11px] font-mono text-sky-400/90"
-                            title="Initial AI score at app launch"
-                          >
-                            (AI: {formatDimensionScore(initialAiVal)})
-                          </span>
                         </div>
                       </div>
 
@@ -658,7 +652,7 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
                   <div>
                     <span className="text-xs text-stone-400 block">
                       {blended.voteCount === 0
-                        ? 'Official Overall Score'
+                        ? 'Overall Score'
                         : 'Weighted Live Score'}
                     </span>
                     <div className="flex items-baseline gap-1.5 mt-0.5 flex-wrap">
@@ -669,12 +663,6 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
                         {formatOverallScore(displayOverallScore)}
                       </span>
                       <span className="text-xs text-stone-500">/ 100</span>
-                      <span
-                        className="text-xs font-mono font-semibold text-sky-400"
-                        title="Initial AI score at app launch"
-                      >
-                        (AI: {formatOverallScore(blended.initialAiOverall)})
-                      </span>
                     </div>
                   </div>
 
@@ -695,30 +683,22 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
                   </div>
                 </div>
 
-                {/* Weighting Provenance Card */}
-                <div className="w-full px-3.5 py-2.5 rounded-xl bg-stone-900/80 border border-stone-800/80 text-[11px] space-y-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={`font-semibold ${
-                        blended.voteCount === 0
-                          ? blended.hasFounderOverride
-                            ? 'text-amber-300'
-                            : 'text-sky-300'
-                          : 'text-emerald-300'
-                      }`}
-                    >
-                      {blended.sourceBadgeText}
-                    </span>
-                    <span className="font-mono text-stone-400">
-                      Initial AI: ({formatOverallScore(blended.initialAiOverall)})
-                    </span>
+                {/* Weighting Provenance Card (shows full community blend details once votes exist) */}
+                {blended.voteCount > 0 && (
+                  <div className="w-full px-3.5 py-2.5 rounded-xl bg-stone-900/80 border border-stone-800/80 text-[11px] space-y-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-emerald-300">
+                        {blended.sourceBadgeText}
+                      </span>
+                      <span className="font-mono text-stone-400 tabular-nums">
+                        Baseline: {formatOverallScore(blended.officialBaseOverall)}
+                      </span>
+                    </div>
+                    <p className="text-stone-400 leading-snug">
+                      {`Baseline keeps ${blended.aiWeightPct}% weight, while ${blended.voteCount} user ${blended.voteCount === 1 ? 'vote carries' : 'votes carry'} ${blended.communityWeightPct}% weight (Community avg: ${formatOverallScore(calculateOverallScore(blended.communityAvgScores!))}/100).`}
+                    </p>
                   </div>
-                  <p className="text-stone-400 leading-snug">
-                    {blended.voteCount === 0
-                      ? '0 user votes submitted so far — score is currently 100% AI-generated (initial launch baseline shown in parentheses).'
-                      : `AI keeps primary weight (${blended.aiWeightPct}%), while ${blended.voteCount} user ${blended.voteCount === 1 ? 'vote carries' : 'votes carry'} ${blended.communityWeightPct}% weight (Community avg: ${formatOverallScore(calculateOverallScore(blended.communityAvgScores!))}/100).`}
-                  </p>
-                </div>
+                )}
               </div>
 
               {/* Popularity / Global Recognition Strip (Separate from Merit Score) */}

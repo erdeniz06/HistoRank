@@ -17,6 +17,7 @@ import { DIMENSIONS } from '../data/leaders';
 import { Check, Plus } from 'lucide-react';
 import { FlagIcon } from './FlagIcon';
 import { LeaderPortrait } from './LeaderPortrait';
+import { CommunityScoreBadge } from './CommunityScoreBadge';
 
 export type LeaderCardSortKey =
   | 'overall'
@@ -133,23 +134,12 @@ export const LeaderCard: React.FC<LeaderCardProps> = ({
               <span className="text-stone-400 font-mono text-[10px]" title="Global Recognition">
                 Fame {popScore}
               </span>
-              <span className="text-stone-600" aria-hidden="true">·</span>
-              <span
-                className={`font-mono text-[10px] ${
-                  blended.voteCount === 0
-                    ? blended.hasFounderOverride
-                      ? 'text-amber-300'
-                      : 'text-sky-400/90'
-                    : 'text-emerald-400'
-                }`}
-                title="Score weighting & community vote count"
-              >
-                {blended.voteCount === 0
-                  ? blended.hasFounderOverride
-                    ? 'Founder · 0 votes'
-                    : 'AI · 0 votes'
-                  : `${blended.aiWeightPct}% AI · ${blended.voteCount}v`}
-              </span>
+              {blended.showCommunityBadge && (
+                <>
+                  <span className="text-stone-600" aria-hidden="true">·</span>
+                  <CommunityScoreBadge blended={blended} compact />
+                </>
+              )}
               {hasUserScore && (
                 <span className="text-amber-400 font-semibold">· ✓ My Vote</span>
               )}
@@ -180,8 +170,8 @@ export const LeaderCard: React.FC<LeaderCardProps> = ({
                 >
                   {activeDim.shortLabel}
                 </span>
-                <span className="text-[11px] font-medium text-stone-300 truncate font-mono">
-                  Overall: {formatOverallScore(overallScore)} (AI: {formatOverallScore(blended.initialAiOverall)})
+                <span className="text-[11px] font-medium text-stone-300 truncate font-mono tabular-nums">
+                  Overall: {formatOverallScore(overallScore)}
                 </span>
               </>
             ) : activeSortKey === 'popularity' ? (
@@ -189,8 +179,8 @@ export const LeaderCard: React.FC<LeaderCardProps> = ({
                 <span className="px-2 py-0.5 rounded-md text-[11px] font-extrabold tracking-wider uppercase shrink-0 bg-stone-950/80 border border-amber-500/50 text-amber-300">
                   Fame
                 </span>
-                <span className="text-[11px] font-medium text-stone-300 truncate font-mono">
-                  Overall: {formatOverallScore(overallScore)} (AI: {formatOverallScore(blended.initialAiOverall)})
+                <span className="text-[11px] font-medium text-stone-300 truncate font-mono tabular-nums">
+                  Overall: {formatOverallScore(overallScore)}
                 </span>
               </>
             ) : (
@@ -221,13 +211,6 @@ export const LeaderCard: React.FC<LeaderCardProps> = ({
                 : activeSortKey === 'popularity'
                 ? popScore
                 : formatOverallScore(focusedScore)}
-            </span>
-            <span className="text-[10px] font-mono text-sky-400/90">
-              ({activeDim
-                ? `AI: ${formatDimensionScore(blended.initialAiScores[activeDim.key])}`
-                : activeSortKey === 'popularity'
-                ? `Fame`
-                : `AI: ${formatOverallScore(blended.initialAiOverall)}`})
             </span>
           </div>
         </div>
