@@ -4,25 +4,43 @@ import {
   LeaderboardScope,
   LeaderCommunityStats,
   LeaderOverride,
+  LeaderScores,
   UserRating,
   EraKey,
   GeographicRegion,
 } from '../types';
 import {
   calculateOverallScore,
+  formatDimensionScore,
   formatOverallScore,
   formatTierBadge,
+  getBlendedScoreBreakdown,
   getEffectiveScores,
   getInitialAiOverallScore,
   getLeaderPopularityScore,
+  getSimpleStatusLabel,
   getTierForScore,
+  hasLeaderGoverned,
+  isFamousRuler,
   matchesLeaderboardScope,
 } from '../utils/scoring';
-import { ERAS } from '../data/leaders';
+import { DIMENSIONS, ERAS } from '../data/leaders';
 import { CultureKey } from '../audio/culturalAudioEngine';
 import { LeaderCard } from './LeaderCard';
 import { FlagIcon } from './FlagIcon';
-import { ArrowLeft, ChevronRight, Filter, Search } from 'lucide-react';
+import { DimensionBreakdownPanel, HoverBreakdownPortal } from './DimensionBreakdown';
+import {
+  ArrowLeft,
+  Check,
+  ChevronDown,
+  ChevronRight,
+  ChevronUp,
+  Filter,
+  LayoutGrid,
+  ListOrdered,
+  Plus,
+  Search,
+} from 'lucide-react';
 
 interface CountryPortalViewProps {
   allLeaders: Leader[];
@@ -810,12 +828,44 @@ export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
   const [sortBy, setSortBy] = useState<
     'overall' | 'popularity' | 'chronological' | 'military' | 'economy' | 'societal' | 'diplomacy' | 'leadership' | 'legacy'
   >('overall');
+  const [viewMode, setViewMode] = useState<'table' | 'cards'>('table');
+  const [hoveredRow, setHoveredRow] = useState<{
+    leader: Leader;
+    scores: LeaderScores;
+    overall: number;
+    rect: DOMRect;
+  } | null>(null);
+  const [expandedRowIds, setExpandedRowIds] = useState<Set<string>>(() => new Set());
 
   useEffect(() => {
     setActiveSubCategory('all');
     setSelectedEra('all');
     setSearchQuery('');
+    setHoveredRow(null);
   }, [activeCountry]);
+
+  useEffect(() => {
+    setHoveredRow(null);
+  }, [scope, sortBy, searchQuery, selectedEra, selectedRegion, activeSubCategory, viewMode]);
+
+  useEffect(() => {
+    const clearHover = () => setHoveredRow(null);
+    window.addEventListener('scroll', clearHover, true);
+    return () => window.removeEventListener('scroll', clearHover, true);
+  }, []);
+
+  const toggleExpandedRow = (rowKey: string) => {
+    setExpandedRowIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(rowKey)) {
+        next.delete(rowKey);
+      } else {
+        next.add(rowKey);
+        setHoveredRow(null);
+      }
+      return next;
+    });
+  };
 
   const currentHub = COUNTRY_HUBS.find((h) => h.key === activeCountry) || null;
 
@@ -1086,11 +1136,18 @@ export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
               const top = data?.topLeaders || [];
 
               return (
-                <button
+                <div
                   key={hub.key}
-                  type="button"
+                  role="button"
+                  tabIndex={0}
                   onClick={() => handleSelectCountry(hub)}
-                  className="group text-left p-4 rounded-2xl bg-stone-900/70 border border-stone-800 hover:border-amber-500/60 hover:bg-stone-900 transition-all flex flex-col justify-between gap-3"
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      handleSelectCountry(hub);
+                    }
+                  }}
+                  className="group text-left p-4 rounded-2xl bg-stone-900/70 border border-stone-800 hover:border-amber-500/60 hover:bg-stone-900 transition-all flex flex-col justify-between gap-3 cursor-pointer"
                 >
                   <div>
                     {/* Flag & Country Title Row */}
@@ -1122,63 +1179,125 @@ export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
                         </div>
                       ) : (
                         top.map((leader, idx) => {
-                          const score = calculateOverallScore(
-                            getEffectiveScores(
-                              leader,
-                              userRatings,
-                              false,
-                              leaderStatsMap[leader.id],
-                              leaderOverridesMap[leader.id]
-                            )
+                          const scores = getEffectiveScores(
+                            leader,
+                            userRatings,
+                            false,
+                            leaderStatsMap[leader.id],
+                            leaderOverridesMap[leader.id]
                           );
+                          const score = calculateOverallScore(scores);
                           const initialAi = getInitialAiOverallScore(leader);
                           const tier = getTierForScore(score);
+                          const rowKey = `dir-${hub.key}-${leader.id}`;
+                          const isExpanded = expandedRowIds.has(rowKey);
+
                           return (
-                            <div
-                              key={leader.id}
-                              className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-stone-950/70 border border-stone-800/60 text-xs"
-                            >
-                              <div className="flex items-center gap-2 min-w-0">
-                                <span
-                                  className={`font-mono font-bold text-[11px] w-4 shrink-0 ${
-                                    idx === 0
-                                      ? 'text-amber-400'
-                                      : idx === 1
-                                      ? 'text-stone-300'
-                                      : 'text-amber-700'
-                                  }`}
-                                >
-                                  #{idx + 1}
-                                </span>
-                                <FlagIcon
-                                  flag={leader.flag}
-                                  countryCode={leader.countryCode}
-                                  category={leader.category}
-                                  size="xs"
-                                  title={leader.country}
-                                />
-                                <span className="text-stone-200 font-medium truncate">
-                                  {leader.name}
-                                </span>
+                            <div key={leader.id} className="space-y-1">
+                              <div
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  onSelectLeader(leader);
+                                }}
+                                onMouseEnter={(e) => {
+                                  if (
+                                    typeof window !== 'undefined' &&
+                                    window.matchMedia('(hover: hover)').matches &&
+                                    !expandedRowIds.has(rowKey)
+                                  ) {
+                                    setHoveredRow({
+                                      leader,
+                                      scores,
+                                      overall: score,
+                                      rect: e.currentTarget.getBoundingClientRect(),
+                                    });
+                                  }
+                                }}
+                                onMouseLeave={() => {
+                                  setHoveredRow((prev) => (prev?.leader.id === leader.id ? null : prev));
+                                }}
+                                className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-stone-950/70 border border-stone-800/60 hover:border-amber-500/45 hover:bg-stone-950 text-xs transition-colors"
+                              >
+                                <div className="flex items-center gap-2 min-w-0">
+                                  <span
+                                    className={`font-mono font-bold text-[11px] w-4 shrink-0 ${
+                                      idx === 0
+                                        ? 'text-amber-400'
+                                        : idx === 1
+                                        ? 'text-stone-300'
+                                        : 'text-amber-700'
+                                    }`}
+                                  >
+                                    #{idx + 1}
+                                  </span>
+                                  <FlagIcon
+                                    flag={leader.flag}
+                                    countryCode={leader.countryCode}
+                                    category={leader.category}
+                                    size="xs"
+                                    title={leader.country}
+                                  />
+                                  <span className="text-stone-200 hover:text-amber-300 font-medium truncate">
+                                    {leader.name}
+                                  </span>
+                                </div>
+                                <div className="flex items-center gap-1.5 shrink-0">
+                                  <span
+                                    className="text-[10px] font-extrabold px-1.5 py-0.5 rounded border"
+                                    style={{
+                                      color: tier.color,
+                                      backgroundColor: tier.bgColor,
+                                      borderColor: tier.borderColor,
+                                    }}
+                                  >
+                                    {formatTierBadge(tier.tier, true)}
+                                  </span>
+                                  <span className="font-mono font-bold text-stone-200 tabular-nums text-right">
+                                    {formatOverallScore(score)}
+                                  </span>
+                                  <span className="font-mono text-[9px] text-sky-400/90 hidden sm:inline">
+                                    (AI:{formatOverallScore(initialAi)})
+                                  </span>
+                                  <button
+                                    type="button"
+                                    aria-expanded={isExpanded}
+                                    aria-label={
+                                      isExpanded
+                                        ? `Hide 6-dimension breakdown for ${leader.name}`
+                                        : `Show 6-dimension breakdown for ${leader.name}`
+                                    }
+                                    title="6-dimension breakdown"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      toggleExpandedRow(rowKey);
+                                    }}
+                                    className={`p-0.5 rounded border transition-colors ${
+                                      isExpanded
+                                        ? 'bg-amber-500/20 border-amber-500/50 text-amber-300'
+                                        : 'bg-stone-900 border-stone-700/70 text-stone-400 hover:text-white'
+                                    }`}
+                                  >
+                                    {isExpanded ? (
+                                      <ChevronUp className="w-3 h-3" />
+                                    ) : (
+                                      <ChevronDown className="w-3 h-3" />
+                                    )}
+                                  </button>
+                                </div>
                               </div>
-                              <div className="flex items-center gap-1.5 shrink-0">
-                                <span
-                                  className="text-[10px] font-extrabold px-1.5 py-0.5 rounded border"
-                                  style={{
-                                    color: tier.color,
-                                    backgroundColor: tier.bgColor,
-                                    borderColor: tier.borderColor,
-                                  }}
+
+                              {isExpanded && (
+                                <div
+                                  onClick={(e) => e.stopPropagation()}
+                                  className="cursor-default"
                                 >
-                                  {formatTierBadge(tier.tier, true)}
-                                </span>
-                                <span className="font-mono font-bold text-stone-200 tabular-nums text-right">
-                                  {formatOverallScore(score)}
-                                </span>
-                                <span className="font-mono text-[9px] text-sky-400/90">
-                                  (AI:{formatOverallScore(initialAi)})
-                                </span>
-                              </div>
+                                  <DimensionBreakdownPanel
+                                    leader={leader}
+                                    scores={scores}
+                                    overall={score}
+                                  />
+                                </div>
+                              )}
                             </div>
                           );
                         })
@@ -1190,7 +1309,7 @@ export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
                     <span>Open Full Ranking</span>
                     <span className="font-mono text-stone-500">{data?.scopedCount || 0} shown</span>
                   </div>
-                </button>
+                </div>
               );
             })}
           </div>
@@ -1374,10 +1493,33 @@ export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
                 <option value="leadership">Leadership</option>
                 <option value="legacy">Historical Legacy</option>
               </select>
+
+              <div className="flex items-center gap-1 p-1 bg-stone-900 rounded-lg border border-stone-800 text-xs">
+                <button
+                  type="button"
+                  onClick={() => setViewMode('table')}
+                  className={`flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition-colors ${
+                    viewMode === 'table' ? 'bg-stone-700 text-white font-semibold' : 'text-stone-400 hover:text-white'
+                  }`}
+                >
+                  <ListOrdered className="w-3.5 h-3.5" />
+                  <span>Rows</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('cards')}
+                  className={`flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition-colors ${
+                    viewMode === 'cards' ? 'bg-stone-700 text-white font-semibold' : 'text-stone-400 hover:text-white'
+                  }`}
+                >
+                  <LayoutGrid className="w-3.5 h-3.5" />
+                  <span>Cards</span>
+                </button>
+              </div>
             </div>
           </div>
 
-          {/* Country Ranked Leader Cards */}
+          {/* Country Ranked Leader Rows or Cards */}
           <div className="space-y-4">
             <div className="flex items-center justify-between text-xs text-stone-400">
               <span className="inline-flex items-center gap-1.5 flex-wrap">
@@ -1407,6 +1549,248 @@ export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
                 >
                   Show Everyone in {currentHub.shortName}
                 </button>
+              </div>
+            ) : viewMode === 'table' ? (
+              <div className="rounded-2xl bg-stone-900 border border-stone-800 overflow-hidden">
+                <div className="px-4 py-1.5 bg-stone-950/90 border-b border-stone-800/80 text-[11px] text-stone-400 flex flex-wrap items-center justify-between gap-2">
+                  <span>Hover any row (desktop) or tap chevron (mobile) for 6-dimension breakdown</span>
+                  <span className="text-sky-400/90 font-mono text-[10px]">
+                    (AI: XX) = Initial Launch AI Baseline
+                  </span>
+                </div>
+                <div className="overflow-x-auto visible-h-scroll">
+                  <table className="w-full text-left border-collapse">
+                    <thead>
+                      <tr className="border-b border-stone-800 bg-stone-950/70 text-[11px] uppercase tracking-wider text-stone-400">
+                        <th className="py-3 pl-4 pr-2 w-14 whitespace-nowrap">Rank</th>
+                        <th className="py-3 px-3 whitespace-nowrap">Leader & Title</th>
+                        <th className="py-3 px-2 hidden md:table-cell text-center whitespace-nowrap">Era</th>
+                        <th
+                          onClick={() => setSortBy('overall')}
+                          className={`py-3 px-3 text-center cursor-pointer transition-colors select-none whitespace-nowrap ${
+                            sortBy !== 'overall' && sortBy !== 'chronological' ? 'text-amber-300' : ''
+                          }`}
+                          title="Overall average score across 6 categories"
+                        >
+                          {sortBy === 'overall' || sortBy === 'chronological'
+                            ? 'Overall Avg'
+                            : sortBy === 'popularity'
+                            ? 'Fame ↓'
+                            : `${DIMENSIONS.find((d) => d.key === sortBy)?.shortLabel} ↓`}
+                        </th>
+                        <th className="py-3 pl-2 pr-4 text-right whitespace-nowrap">Compare</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-stone-800/70 text-xs">
+                      {sortedLeaders.map((leader, idx) => {
+                        const stats = leaderStatsMap[leader.id];
+                        const override = leaderOverridesMap[leader.id];
+                        const blended = getBlendedScoreBreakdown(leader, stats, override);
+                        const scores = getEffectiveScores(leader, userRatings, false, stats, override);
+                        const overall = calculateOverallScore(scores);
+                        const tier = getTierForScore(overall);
+                        const popScore = getLeaderPopularityScore(leader);
+                        const activeDim =
+                          sortBy !== 'overall' && sortBy !== 'popularity' && sortBy !== 'chronological'
+                            ? DIMENSIONS.find((d) => d.key === sortBy)
+                            : undefined;
+                        const primaryScore = activeDim
+                          ? scores[activeDim.key]
+                          : sortBy === 'popularity'
+                          ? popScore
+                          : overall;
+                        const primaryTier = getTierForScore(primaryScore);
+                        const governed = hasLeaderGoverned(leader);
+                        const famous = isFamousRuler(leader);
+                        const isCompared = comparedIdSet.has(leader.id);
+                        const rowKey = `country-${leader.id}`;
+                        const isExpanded = expandedRowIds.has(rowKey);
+
+                        return (
+                          <React.Fragment key={leader.id}>
+                            <tr
+                              onClick={() => onSelectLeader(leader)}
+                              onMouseEnter={(e) => {
+                                if (
+                                  typeof window !== 'undefined' &&
+                                  window.matchMedia('(hover: hover)').matches &&
+                                  !expandedRowIds.has(rowKey)
+                                ) {
+                                  setHoveredRow({
+                                    leader,
+                                    scores,
+                                    overall,
+                                    rect: e.currentTarget.getBoundingClientRect(),
+                                  });
+                                }
+                              }}
+                              onMouseLeave={() => {
+                                setHoveredRow((prev) => (prev?.leader.id === leader.id ? null : prev));
+                              }}
+                              className="group hover:bg-stone-800/50 transition-colors cursor-pointer"
+                            >
+                              <td className="py-3 pl-4 pr-2 font-mono font-extrabold">
+                                <span
+                                  className={`inline-flex items-center justify-center w-8 h-7 rounded-lg text-xs ${
+                                    idx === 0
+                                      ? 'bg-amber-500 text-stone-950'
+                                      : idx === 1
+                                      ? 'bg-stone-300 text-stone-950'
+                                      : idx === 2
+                                      ? 'bg-amber-700 text-stone-100'
+                                      : 'text-stone-400 bg-stone-950 border border-stone-800'
+                                  }`}
+                                >
+                                  #{idx + 1}
+                                </span>
+                              </td>
+
+                              <td className="py-3 px-3">
+                                <div className="flex items-center gap-3 min-w-0">
+                                  <FlagIcon
+                                    flag={leader.flag}
+                                    countryCode={leader.countryCode}
+                                    category={leader.category}
+                                    size="lg"
+                                    title={leader.country}
+                                  />
+                                  <div className="min-w-0">
+                                    <div className="font-bold text-stone-100 group-hover:text-amber-400 transition-colors truncate max-w-[240px] sm:max-w-[320px]">
+                                      {leader.name}
+                                    </div>
+                                    <div className="text-[11px] text-stone-400 truncate max-w-[240px] sm:max-w-[340px]">
+                                      {leader.title}
+                                    </div>
+                                    <div className="flex items-center flex-wrap gap-2 mt-0.5 text-[10px]">
+                                      <span
+                                        className={
+                                          !governed ? 'text-sky-400' : famous ? 'text-amber-400' : 'text-emerald-400'
+                                        }
+                                      >
+                                        ● {getSimpleStatusLabel(leader)}
+                                      </span>
+                                      <span className="md:hidden text-stone-500 font-mono">
+                                        · {leader.century}
+                                      </span>
+                                    </div>
+                                  </div>
+                                </div>
+                              </td>
+
+                              <td className="py-3 px-2 hidden md:table-cell text-center text-stone-400 font-mono text-[11px] whitespace-nowrap">
+                                {leader.century}
+                              </td>
+
+                              <td className="py-3 px-3 text-center whitespace-nowrap">
+                                {sortBy === 'overall' || sortBy === 'chronological' ? (
+                                  <div className="inline-flex flex-col items-center leading-tight">
+                                    <div className="inline-flex items-center gap-1.5">
+                                      <span
+                                        className="text-[10px] font-extrabold px-1.5 py-0.5 rounded border"
+                                        style={{
+                                          color: tier.color,
+                                          backgroundColor: tier.bgColor,
+                                          borderColor: tier.borderColor,
+                                        }}
+                                      >
+                                        {formatTierBadge(tier.tier, true)}
+                                      </span>
+                                      <span
+                                        className="text-sm font-mono font-black tabular-nums"
+                                        style={{ color: tier.color }}
+                                      >
+                                        {formatOverallScore(overall)}
+                                      </span>
+                                      <span className="text-[10px] font-mono text-sky-400">
+                                        (AI: {formatOverallScore(blended.initialAiOverall)})
+                                      </span>
+                                    </div>
+                                    <span className="text-[9px] font-mono text-stone-500 mt-0.5">
+                                      {blended.voteCount === 0
+                                        ? blended.hasFounderOverride
+                                          ? 'Founder · 0 votes'
+                                          : 'AI · 0 votes'
+                                        : `${blended.aiWeightPct}% AI · ${blended.voteCount}v`}
+                                    </span>
+                                  </div>
+                                ) : (
+                                  <div className="inline-flex flex-col items-center leading-tight">
+                                    <span
+                                      className="text-sm font-mono font-black tabular-nums"
+                                      style={{ color: activeDim ? activeDim.color : primaryTier.color }}
+                                    >
+                                      {sortBy === 'popularity' ? popScore : formatDimensionScore(primaryScore)}
+                                    </span>
+                                    <span className="text-[10px] font-mono text-stone-500">
+                                      Avg {formatOverallScore(overall)} (AI: {formatOverallScore(blended.initialAiOverall)})
+                                    </span>
+                                  </div>
+                                )}
+                              </td>
+
+                              <td className="py-3 pl-2 pr-4 text-right whitespace-nowrap">
+                                <div className="inline-flex items-center justify-end gap-1.5">
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      onToggleCompare(leader);
+                                    }}
+                                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors ${
+                                      isCompared
+                                        ? 'bg-amber-500 text-stone-950 font-semibold'
+                                        : 'bg-stone-800 text-stone-300 hover:bg-stone-700 hover:text-white'
+                                    }`}
+                                  >
+                                    {isCompared ? <Check className="w-3 h-3" /> : <Plus className="w-3 h-3" />}
+                                    <span>{isCompared ? 'Added' : 'Compare'}</span>
+                                  </button>
+
+                                  <button
+                                    type="button"
+                                    aria-expanded={isExpanded}
+                                    aria-label={
+                                      isExpanded
+                                        ? `Hide 6-dimension breakdown for ${leader.name}`
+                                        : `Show 6-dimension breakdown for ${leader.name}`
+                                    }
+                                    title="6-dimension breakdown"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      toggleExpandedRow(rowKey);
+                                    }}
+                                    className={`p-1 rounded-md border transition-colors ${
+                                      isExpanded
+                                        ? 'bg-amber-500/20 border-amber-500/50 text-amber-300'
+                                        : 'bg-stone-800/80 border-stone-700/70 text-stone-400 hover:text-white hover:bg-stone-700'
+                                    }`}
+                                  >
+                                    {isExpanded ? (
+                                      <ChevronUp className="w-3.5 h-3.5" />
+                                    ) : (
+                                      <ChevronDown className="w-3.5 h-3.5" />
+                                    )}
+                                  </button>
+                                </div>
+                              </td>
+                            </tr>
+                            {isExpanded && (
+                              <tr className="bg-stone-950/90">
+                                <td colSpan={5} className="px-4 py-3">
+                                  <DimensionBreakdownPanel
+                                    leader={leader}
+                                    scores={scores}
+                                    overall={overall}
+                                  />
+                                </td>
+                              </tr>
+                            )}
+                          </React.Fragment>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -1443,6 +1827,13 @@ export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
           </div>
         </div>
       )}
+
+      <HoverBreakdownPortal
+        anchorRect={hoveredRow?.rect || null}
+        leader={hoveredRow?.leader || null}
+        scores={hoveredRow?.scores || null}
+        overall={hoveredRow?.overall || 0}
+      />
     </div>
   );
 };

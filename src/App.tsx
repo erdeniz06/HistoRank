@@ -549,6 +549,8 @@ export default function App() {
         {activeTab === 'giants' && (
           <GiantsView
             allLeaders={leaders}
+            comparedLeaders={comparedLeaders}
+            onToggleCompare={handleToggleCompare}
             onSelectLeader={handleSelectLeaderWithCulture}
             onSelectCulture={handleSelectCulture}
           />

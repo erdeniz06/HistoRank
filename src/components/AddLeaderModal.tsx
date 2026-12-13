@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { EraKey, Leader, LeaderScores } from '../types';
 import { DIMENSIONS, ERAS } from '../data/leaders';
+import { getRecommendedBooks } from '../data/leaderBooks';
 import { X, Plus, Shield, Coins, Scale, Globe, Crown, Hourglass } from 'lucide-react';
 
 interface AddLeaderModalProps {
@@ -56,6 +57,7 @@ export const AddLeaderModal: React.FC<AddLeaderModalProps> = ({
       famousQuote: famousQuote.trim() || undefined,
       isCustom: true,
     };
+    newLeader.recommendedBooks = getRecommendedBooks(newLeader);
 
     onAddLeader(newLeader);
     onClose();

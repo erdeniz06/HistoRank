@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Leader, LeaderScores } from '../types';
 import { DIMENSIONS } from '../data/leaders';
 import {
@@ -21,36 +21,36 @@ import {
 import { RadarChart, RadarDataset } from './RadarChart';
 import { FlagIcon } from './FlagIcon';
 import { LeaderPortrait } from './LeaderPortrait';
+import { DimensionBreakdownPanel, HoverBreakdownPortal } from './DimensionBreakdown';
 import {
   Flame,
   Swords,
-  Trophy,
   Users,
   Vote,
   Sparkles,
   RotateCcw,
   Check,
-  ChevronRight,
-  TrendingUp,
-  Sliders,
-  Shield,
-  Coins,
-  Scale,
-  Globe,
-  Crown,
-  Hourglass,
+  ChevronDown,
+  ChevronUp,
+  LayoutGrid,
+  ListOrdered,
+  Plus,
   X,
   AlertTriangle,
 } from 'lucide-react';
 
 interface GiantsViewProps {
   allLeaders: Leader[];
+  comparedLeaders?: Leader[];
+  onToggleCompare?: (leader: Leader) => void;
   onSelectLeader: (leader: Leader) => void;
   onSelectCulture?: (culture: any) => void;
 }
 
 export const GiantsView: React.FC<GiantsViewProps> = ({
   allLeaders,
+  comparedLeaders = [],
+  onToggleCompare,
   onSelectLeader,
 }) => {
   // Filter only the designated heavyweight Giants
@@ -72,6 +72,42 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
   const [successNotice, setSuccessNotice] = useState<string | null>(null);
   const [eraBand, setEraBand] = useState<'all' | 'ancient' | 'medieval' | 'early-modern' | 'modern'>('all');
   const [countryFilter, setCountryFilter] = useState<string>('all');
+  const [viewMode, setViewMode] = useState<'table' | 'cards'>('table');
+  const [hoveredRow, setHoveredRow] = useState<{
+    leader: Leader;
+    scores: LeaderScores;
+    overall: number;
+    rect: DOMRect;
+  } | null>(null);
+  const [expandedRowIds, setExpandedRowIds] = useState<Set<string>>(() => new Set());
+
+  const comparedIdSet = useMemo(
+    () => new Set(comparedLeaders.map((c) => c.id)),
+    [comparedLeaders]
+  );
+
+  useEffect(() => {
+    setHoveredRow(null);
+  }, [eraBand, countryFilter, viewMode]);
+
+  useEffect(() => {
+    const clearHover = () => setHoveredRow(null);
+    window.addEventListener('scroll', clearHover, true);
+    return () => window.removeEventListener('scroll', clearHover, true);
+  }, []);
+
+  const toggleExpandedRow = (leaderId: string) => {
+    setExpandedRowIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(leaderId)) {
+        next.delete(leaderId);
+      } else {
+        next.add(leaderId);
+        setHoveredRow((curr) => (curr?.leader.id === leaderId ? null : curr));
+      }
+      return next;
+    });
+  };
 
   const giantCountries = useMemo(() => {
     const map = new Map<string, { key: string; flag: string; label: string }>();
@@ -587,12 +623,263 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
               ))}
             </div>
 
+            <div className="flex items-center gap-1 p-1 bg-stone-950 rounded-lg border border-stone-800 text-xs">
+              <button
+                type="button"
+                onClick={() => setViewMode('table')}
+                className={`flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition-colors ${
+                  viewMode === 'table' ? 'bg-stone-700 text-white font-semibold' : 'text-stone-400 hover:text-white'
+                }`}
+              >
+                <ListOrdered className="w-3.5 h-3.5" />
+                <span>Rows</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('cards')}
+                className={`flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition-colors ${
+                  viewMode === 'cards' ? 'bg-stone-700 text-white font-semibold' : 'text-stone-400 hover:text-white'
+                }`}
+              >
+                <LayoutGrid className="w-3.5 h-3.5" />
+                <span>Cards</span>
+              </button>
+            </div>
+
             <span className="text-xs text-stone-500 font-mono">
               {sortedGiants.length} Giants
             </span>
           </div>
         </div>
 
+        {viewMode === 'table' ? (
+          <div className="rounded-2xl bg-stone-900 border border-stone-800 overflow-hidden">
+            <div className="px-4 py-1.5 bg-stone-950/90 border-b border-stone-800/80 text-[11px] text-stone-400 flex flex-wrap items-center justify-between gap-2">
+              <span>Hover any row (desktop) or tap chevron (mobile) for 6-dimension breakdown</span>
+              <span className="text-amber-400/90 font-mono text-[10px]">
+                Click row to open detail page
+              </span>
+            </div>
+            <div className="overflow-x-auto visible-h-scroll">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-stone-800 bg-stone-950/70 text-[11px] uppercase tracking-wider text-stone-400">
+                    <th className="py-3 pl-4 pr-2 w-14 whitespace-nowrap">Rank</th>
+                    <th className="py-3 px-3 whitespace-nowrap">Sovereign & Title</th>
+                    <th className="py-3 px-3 text-center whitespace-nowrap">Overall Avg</th>
+                    <th className="py-3 pl-2 pr-4 text-right whitespace-nowrap">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-stone-800/70 text-xs">
+                  {sortedGiants.map((leader, index) => {
+                    const { scores, entryCount } = getLeaderLiveScores(leader);
+                    const overall = calculateOverallScore(scores);
+                    const tier = getTierForScore(overall);
+                    const isFirstEntry = entryCount === 1;
+                    const popScore = getLeaderPopularityScore(leader);
+                    const popLeague = getPopularityLeagueInfo(getLeaderPopularityTier(leader));
+                    const isCompared = comparedIdSet.has(leader.id);
+                    const isExpanded = expandedRowIds.has(leader.id);
+
+                    return (
+                      <React.Fragment key={leader.id}>
+                        <tr
+                          onClick={() => onSelectLeader(leader)}
+                          onMouseEnter={(e) => {
+                            if (
+                              typeof window !== 'undefined' &&
+                              window.matchMedia('(hover: hover)').matches &&
+                              !expandedRowIds.has(leader.id)
+                            ) {
+                              setHoveredRow({
+                                leader,
+                                scores,
+                                overall,
+                                rect: e.currentTarget.getBoundingClientRect(),
+                              });
+                            }
+                          }}
+                          onMouseLeave={() => {
+                            setHoveredRow((prev) => (prev?.leader.id === leader.id ? null : prev));
+                          }}
+                          className="group hover:bg-stone-800/50 transition-colors cursor-pointer"
+                        >
+                          <td className="py-3 pl-4 pr-2 font-mono font-extrabold">
+                            <span
+                              className={`inline-flex items-center justify-center w-8 h-7 rounded-lg text-xs ${
+                                index === 0
+                                  ? 'bg-amber-500 text-stone-950'
+                                  : index === 1
+                                  ? 'bg-stone-300 text-stone-950'
+                                  : index === 2
+                                  ? 'bg-amber-700 text-stone-100'
+                                  : 'text-stone-400 bg-stone-950 border border-stone-800'
+                              }`}
+                            >
+                              #{index + 1}
+                            </span>
+                          </td>
+
+                          <td className="py-3 px-3">
+                            <div className="flex items-center gap-3 min-w-0">
+                              <LeaderPortrait
+                                leader={leader}
+                                size="sm"
+                                className="shrink-0"
+                              />
+                              <div className="min-w-0">
+                                <div className="font-bold text-stone-100 group-hover:text-amber-400 transition-colors truncate max-w-[210px] sm:max-w-[300px]">
+                                  {leader.name}
+                                </div>
+                                <div className="text-[11px] text-stone-400 truncate max-w-[210px] sm:max-w-[320px]">
+                                  {leader.title}
+                                </div>
+                                <div className="flex items-center flex-wrap gap-2 mt-0.5 text-[10px]">
+                                  <span className="inline-flex items-center gap-1 text-stone-300">
+                                    <FlagIcon
+                                      flag={leader.flag}
+                                      countryCode={leader.countryCode}
+                                      category={leader.category}
+                                      size="xs"
+                                      title={leader.country}
+                                    />
+                                    <span>{leader.country} · {leader.century}</span>
+                                  </span>
+                                  <span className={popLeague.textClass}>
+                                    {popLeague.icon} {popScore}/100 Fame
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                          </td>
+
+                          <td className="py-3 px-3 text-center whitespace-nowrap">
+                            <div className="inline-flex flex-col items-center leading-tight">
+                              <div className="inline-flex items-center gap-1.5">
+                                <span
+                                  className="text-[10px] font-extrabold px-1.5 py-0.5 rounded border"
+                                  style={{
+                                    color: tier.color,
+                                    backgroundColor: tier.bgColor,
+                                    borderColor: tier.borderColor,
+                                  }}
+                                >
+                                  {formatTierBadge(tier.tier, true)}
+                                </span>
+                                <span
+                                  className="text-sm font-mono font-black tabular-nums"
+                                  style={{ color: tier.color }}
+                                >
+                                  {formatOverallScore(overall)}
+                                </span>
+                              </div>
+                              <span className="text-[9px] font-mono text-stone-500 mt-0.5">
+                                {entryCount === 0
+                                  ? 'Symbolic · 0 entries'
+                                  : isFirstEntry
+                                  ? '1st Entry Live Avg'
+                                  : `${entryCount}-Voter Avg`}
+                              </span>
+                            </div>
+                          </td>
+
+                          <td className="py-3 pl-2 pr-4 text-right whitespace-nowrap">
+                            <div className="inline-flex items-center justify-end gap-1.5">
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleOpenVote(leader);
+                                }}
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold bg-amber-500 hover:bg-amber-400 text-stone-950 transition-colors"
+                              >
+                                <Vote className="w-3 h-3" />
+                                <span className="hidden sm:inline">Rate</span>
+                              </button>
+
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  if (duelFighter1Id === leader.id) {
+                                    setDuelFighter2Id(leader.id === 'ataturk' ? 'caesar' : 'ataturk');
+                                  } else {
+                                    setDuelFighter1Id(leader.id);
+                                  }
+                                  window.scrollTo({ top: 300, behavior: 'smooth' });
+                                }}
+                                className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium bg-stone-800 hover:bg-stone-700 text-stone-200 transition-colors"
+                                title="Send to Duel Arena"
+                              >
+                                <Swords className="w-3 h-3 text-amber-400" />
+                                <span className="hidden md:inline">Duel</span>
+                              </button>
+
+                              {onToggleCompare && (
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    onToggleCompare(leader);
+                                  }}
+                                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors ${
+                                    isCompared
+                                      ? 'bg-amber-500 text-stone-950 font-semibold'
+                                      : 'bg-stone-800 text-stone-300 hover:bg-stone-700 hover:text-white'
+                                  }`}
+                                >
+                                  {isCompared ? <Check className="w-3 h-3" /> : <Plus className="w-3 h-3" />}
+                                  <span>{isCompared ? 'Added' : 'Compare'}</span>
+                                </button>
+                              )}
+
+                              <button
+                                type="button"
+                                aria-expanded={isExpanded}
+                                aria-label={
+                                  isExpanded
+                                    ? `Hide 6-dimension breakdown for ${leader.name}`
+                                    : `Show 6-dimension breakdown for ${leader.name}`
+                                }
+                                title="6-dimension breakdown"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  toggleExpandedRow(leader.id);
+                                }}
+                                className={`p-1 rounded-md border transition-colors ${
+                                  isExpanded
+                                    ? 'bg-amber-500/20 border-amber-500/50 text-amber-300'
+                                    : 'bg-stone-800/80 border-stone-700/70 text-stone-400 hover:text-white hover:bg-stone-700'
+                                }`}
+                              >
+                                {isExpanded ? (
+                                  <ChevronUp className="w-3.5 h-3.5" />
+                                ) : (
+                                  <ChevronDown className="w-3.5 h-3.5" />
+                                )}
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                        {isExpanded && (
+                          <tr className="bg-stone-950/90">
+                            <td colSpan={4} className="px-4 py-3">
+                              <DimensionBreakdownPanel
+                                leader={leader}
+                                scores={scores}
+                                overall={overall}
+                              />
+                            </td>
+                          </tr>
+                        )}
+                      </React.Fragment>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {sortedGiants.map((leader, index) => {
             const { scores, entryCount } = getLeaderLiveScores(leader);
@@ -797,6 +1084,7 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
             );
           })}
         </div>
+        )}
       </div>
 
       {/* QUICK ENTRY VOTING MODAL */}
@@ -906,6 +1194,13 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
           </div>
         </div>
       )}
+
+      <HoverBreakdownPortal
+        anchorRect={hoveredRow?.rect || null}
+        leader={hoveredRow?.leader || null}
+        scores={hoveredRow?.scores || null}
+        overall={hoveredRow?.overall || 0}
+      />
     </div>
   );
 };

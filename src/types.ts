@@ -184,6 +184,13 @@ export type AuthorityTier = 'sovereign' | 'cabinet' | 'opposition';
 
 export type LeaderboardScope = 'famous-rulers' | 'lesser-known-rulers' | 'all';
 
+export interface BookRecommendation {
+  title: string;
+  author: string;
+  year?: string;
+  note: string;
+}
+
 export interface Leader {
   id: string;
   name: string;
@@ -208,6 +215,7 @@ export interface Leader {
   controversies: string[];
   scoreRationales?: Partial<Record<DimensionKey, string>>;
   famousQuote?: string;
+  recommendedBooks?: BookRecommendation[];
   isCustom?: boolean;
 }
 

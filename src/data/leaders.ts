@@ -49,6 +49,7 @@ import {
   translateCenturyEn,
   translateYearsActiveEn,
 } from './en';
+import { getRecommendedBooks } from './leaderBooks';
 
 export const DIMENSIONS: DimensionInfo[] = [
   {
@@ -140,9 +141,9 @@ const RAW_INITIAL_LEADERS: Leader[] = [
     regions: ['europe', 'asia'],
     defaultScores: {
       military: 95,
-      economy: 84,
-      societal: 96,
-      diplomacy: 100,
+      economy: 82,
+      societal: 95,
+      diplomacy: 98,
       leadership: 98,
       legacy: 97,
     },
@@ -150,11 +151,11 @@ const RAW_INITIAL_LEADERS: Leader[] = [
       military:
         'Earned 95/100 for unbroken strategic command at Gallipoli (Anafartalar) and the Turkish War of Independence (Sakarya & Great Offensive), turning collapse into decisive victory; continental-defensive rather than global-imperial scale keeps it at 95.',
       economy:
-        'Earned 84/100 for abolishing the feudal aşar tithe, building state railways, sugar/textile/steel industry under etatism, and keeping balanced budgets during the Great Depression; constrained by scarce private capital and 1930s rural hardship.',
+        'Earned 82/100 for abolishing the feudal aşar tithe, building state railways, sugar/textile/steel industry under etatism, and keeping balanced budgets during the Great Depression; constrained by scarce private capital and 1930s rural hardship.',
       societal:
-        'Awarded 96/100 for abolishing the sultanate and caliphate, enacting the secular Civil Code, Alphabet Reform, and early women’s suffrage—weighed slightly against authoritarian single-party measures like the Law on Maintenance of Order and Dersim.',
+        'Earned 95/100 for abolishing the sultanate and caliphate, enacting the secular Civil Code, Alphabet Reform, and early women’s suffrage—weighed against single-party authoritarian measures like the Law on Maintenance of Order and Dersim.',
       diplomacy:
-        'Awarded 100/100 for transforming defeat at Sèvres into full sovereignty at Lausanne, recovering Straits control via Montreux, resolving Hatay peacefully, and building the Balkan & Saadabad Pacts under “Peace at Home, Peace in the World.”',
+        'Earned 98/100 for transforming defeat at Sèvres into full sovereignty at Lausanne, recovering Straits control via Montreux, resolving Hatay peacefully, and building the Balkan & Saadabad Pacts under “Peace at Home, Peace in the World.”',
       leadership:
         'Earned 98/100 for rallying a fractured parliament and demoralized army at Erzurum, Sivas, and Ankara through unmatched personal resolve, strategic timing, and institutional legitimacy.',
       legacy:
@@ -1531,24 +1532,28 @@ const RAW_INITIAL_LEADERS: Leader[] = [
 
 export const INITIAL_LEADERS: Leader[] = RAW_INITIAL_LEADERS.map((leader) => {
   const tr = LEADER_EN_TRANSLATIONS[leader.id];
-  if (!tr) {
-    return {
-      ...leader,
-      country: COUNTRY_EN_MAP[leader.country] ?? leader.country,
-      century: translateCenturyEn(leader.century),
-      yearsActive: translateYearsActiveEn(leader.yearsActive),
-    };
-  }
+  const localized: Leader = !tr
+    ? {
+        ...leader,
+        country: COUNTRY_EN_MAP[leader.country] ?? leader.country,
+        century: translateCenturyEn(leader.century),
+        yearsActive: translateYearsActiveEn(leader.yearsActive),
+      }
+    : {
+        ...leader,
+        name: tr.name ?? leader.name,
+        title: tr.title,
+        country: tr.country ?? COUNTRY_EN_MAP[leader.country] ?? leader.country,
+        century: tr.century ?? translateCenturyEn(leader.century),
+        yearsActive: tr.yearsActive ?? translateYearsActiveEn(leader.yearsActive),
+        summary: tr.summary,
+        keyAchievements: tr.keyAchievements,
+        controversies: tr.controversies ?? leader.controversies,
+        famousQuote: tr.famousQuote !== undefined ? tr.famousQuote : leader.famousQuote,
+      };
+
   return {
-    ...leader,
-    name: tr.name ?? leader.name,
-    title: tr.title,
-    country: tr.country ?? COUNTRY_EN_MAP[leader.country] ?? leader.country,
-    century: tr.century ?? translateCenturyEn(leader.century),
-    yearsActive: tr.yearsActive ?? translateYearsActiveEn(leader.yearsActive),
-    summary: tr.summary,
-    keyAchievements: tr.keyAchievements,
-    controversies: tr.controversies ?? leader.controversies,
-    famousQuote: tr.famousQuote !== undefined ? tr.famousQuote : leader.famousQuote,
+    ...localized,
+    recommendedBooks: getRecommendedBooks(localized),
   };
 });

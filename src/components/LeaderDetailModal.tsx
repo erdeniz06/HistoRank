@@ -28,6 +28,7 @@ import {
 import { RadarChart } from './RadarChart';
 import { FlagIcon } from './FlagIcon';
 import { LeaderPortrait } from './LeaderPortrait';
+import { getRecommendedBooks } from '../data/leaderBooks';
 import {
   X,
   RotateCcw,
@@ -45,7 +46,9 @@ import {
   Layers,
   Lock,
   Ticket,
-  Eye
+  Eye,
+  BookOpen,
+  ExternalLink,
 } from 'lucide-react';
 
 interface LeaderDetailModalProps {
@@ -99,6 +102,7 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
   const hasAlreadyVoted = Boolean(userRating);
   const canEditScoring = isFounder || !isSpectator || hasAlreadyVoted;
   const blended = getBlendedScoreBreakdown(leader, communityStats, leaderOverride);
+  const recommendedBooks = getRecommendedBooks(leader);
 
   const [currentScores, setCurrentScores] = useState<LeaderScores>({
     ...(userRating ? userRating.scores : blended.officialBaseScores),
@@ -821,6 +825,68 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
                   </li>
                 ))}
               </ol>
+            </div>
+          </div>
+
+          {/* Essential Reading: 3 Must-Read Books */}
+          <div className="pt-6 border-t border-stone-800 space-y-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-amber-400 font-semibold text-xs">
+                <BookOpen className="w-4 h-4 shrink-0" />
+                <span>Essential Reading — 3 Must-Read Books</span>
+              </div>
+              <span className="text-[11px] text-stone-400">
+                Biographies, Primary Sources &amp; Historical Scholarship
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+              {recommendedBooks.map((book, idx) => (
+                <div
+                  key={`${book.title}-${idx}`}
+                  className="p-4 rounded-xl bg-stone-950/75 border border-stone-800/90 hover:border-amber-500/45 transition-colors flex flex-col justify-between gap-3"
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-amber-500/15 border border-amber-500/35 text-amber-300 font-mono text-[11px] font-bold">
+                        {idx + 1}
+                      </span>
+                      {book.year && (
+                        <span className="text-[10px] font-mono text-stone-400 bg-stone-900 px-2 py-0.5 rounded border border-stone-800">
+                          {book.year}
+                        </span>
+                      )}
+                    </div>
+
+                    <div>
+                      <h4 className="text-sm font-serif font-bold text-stone-100 leading-snug">
+                        {book.title}
+                      </h4>
+                      <p className="text-xs font-medium text-amber-300/90 mt-1">
+                        by {book.author}
+                      </p>
+                    </div>
+
+                    <p className="text-[11px] text-stone-400 leading-relaxed">
+                      {book.note}
+                    </p>
+                  </div>
+
+                  <div className="pt-2 border-t border-stone-800/70">
+                    <a
+                      href={`https://openlibrary.org/search?q=${encodeURIComponent(
+                        `${book.title} ${book.author}`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[11px] font-medium text-sky-400 hover:text-sky-300 transition-colors"
+                    >
+                      <span>Look Up Edition</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>

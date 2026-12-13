@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   EraKey,
   GeographicRegion,
@@ -6,6 +6,7 @@ import {
   LeaderboardScope,
   LeaderCommunityStats,
   LeaderOverride,
+  LeaderScores,
   UserRating,
 } from '../types';
 import { ERAS, DIMENSIONS } from '../data/leaders';
@@ -23,9 +24,10 @@ import {
   isFamousRuler,
   matchesLeaderboardScope,
 } from '../utils/scoring';
-import { Check, LayoutGrid, ListOrdered, Plus, Search } from 'lucide-react';
+import { Check, ChevronDown, ChevronUp, LayoutGrid, ListOrdered, Plus, Search } from 'lucide-react';
 import { LeaderCard } from './LeaderCard';
 import { FlagIcon } from './FlagIcon';
+import { DimensionBreakdownPanel, HoverBreakdownPortal } from './DimensionBreakdown';
 
 interface GlobalRankingsViewProps {
   leaders: Leader[];
@@ -65,6 +67,36 @@ export const GlobalRankingsView: React.FC<GlobalRankingsViewProps> = ({
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [viewMode, setViewMode] = useState<'table' | 'cards'>('table');
   const [visibleLimit, setVisibleLimit] = useState<number>(60);
+  const [hoveredRow, setHoveredRow] = useState<{
+    leader: Leader;
+    scores: LeaderScores;
+    overall: number;
+    rect: DOMRect;
+  } | null>(null);
+  const [expandedRowIds, setExpandedRowIds] = useState<Set<string>>(() => new Set());
+
+  useEffect(() => {
+    setHoveredRow(null);
+  }, [scope, sortBy, searchQuery, selectedRegion, selectedEra, viewMode, useUserRatings]);
+
+  useEffect(() => {
+    const clearHover = () => setHoveredRow(null);
+    window.addEventListener('scroll', clearHover, true);
+    return () => window.removeEventListener('scroll', clearHover, true);
+  }, []);
+
+  const toggleExpandedRow = (leaderId: string) => {
+    setExpandedRowIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(leaderId)) {
+        next.delete(leaderId);
+      } else {
+        next.add(leaderId);
+        setHoveredRow((curr) => (curr?.leader.id === leaderId ? null : curr));
+      }
+      return next;
+    });
+  };
 
   const comparedIdSet = useMemo(
     () => new Set(comparedLeaders.map((c) => c.id)),
@@ -388,13 +420,31 @@ export const GlobalRankingsView: React.FC<GlobalRankingsViewProps> = ({
                   const governed = hasLeaderGoverned(leader);
                   const famous = isFamousRuler(leader);
                   const isCompared = comparedIdSet.has(leader.id);
+                  const isExpanded = expandedRowIds.has(leader.id);
 
                   return (
-                    <tr
-                      key={leader.id}
-                      onClick={() => onSelectLeader(leader)}
-                      className="group hover:bg-stone-800/50 transition-colors cursor-pointer"
-                    >
+                    <React.Fragment key={leader.id}>
+                      <tr
+                        onClick={() => onSelectLeader(leader)}
+                        onMouseEnter={(e) => {
+                          if (
+                            typeof window !== 'undefined' &&
+                            window.matchMedia('(hover: hover)').matches &&
+                            !expandedRowIds.has(leader.id)
+                          ) {
+                            setHoveredRow({
+                              leader,
+                              scores,
+                              overall,
+                              rect: e.currentTarget.getBoundingClientRect(),
+                            });
+                          }
+                        }}
+                        onMouseLeave={() => {
+                          setHoveredRow((prev) => (prev?.leader.id === leader.id ? null : prev));
+                        }}
+                        className="group hover:bg-stone-800/50 transition-colors cursor-pointer"
+                      >
                       {/* Global Rank */}
                       <td className="py-3 pl-4 pr-2 font-mono font-extrabold">
                         <span
@@ -520,25 +570,65 @@ export const GlobalRankingsView: React.FC<GlobalRankingsViewProps> = ({
                           )}
                       </td>
 
-                      {/* Compare Action */}
+                      {/* Compare Action + Mobile/Quick Breakdown Chevron */}
                       <td className="py-3 pl-2 pr-4 text-right whitespace-nowrap">
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onToggleCompare(leader);
-                          }}
-                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors ${
-                            isCompared
-                              ? 'bg-amber-500 text-stone-950 font-semibold'
-                              : 'bg-stone-800 text-stone-300 hover:bg-stone-700 hover:text-white'
-                          }`}
-                        >
-                          {isCompared ? <Check className="w-3 h-3" /> : <Plus className="w-3 h-3" />}
-                          <span>{isCompared ? 'Added' : 'Compare'}</span>
-                        </button>
+                        <div className="inline-flex items-center justify-end gap-1.5">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onToggleCompare(leader);
+                            }}
+                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors ${
+                              isCompared
+                                ? 'bg-amber-500 text-stone-950 font-semibold'
+                                : 'bg-stone-800 text-stone-300 hover:bg-stone-700 hover:text-white'
+                            }`}
+                          >
+                            {isCompared ? <Check className="w-3 h-3" /> : <Plus className="w-3 h-3" />}
+                            <span>{isCompared ? 'Added' : 'Compare'}</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            aria-expanded={isExpanded}
+                            aria-label={
+                              isExpanded
+                                ? `Hide 6-dimension breakdown for ${leader.name}`
+                                : `Show 6-dimension breakdown for ${leader.name}`
+                            }
+                            title="6-dimension breakdown"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              toggleExpandedRow(leader.id);
+                            }}
+                            className={`p-1 rounded-md border transition-colors ${
+                              isExpanded
+                                ? 'bg-amber-500/20 border-amber-500/50 text-amber-300'
+                                : 'bg-stone-800/80 border-stone-700/70 text-stone-400 hover:text-white hover:bg-stone-700'
+                            }`}
+                          >
+                            {isExpanded ? (
+                              <ChevronUp className="w-3.5 h-3.5" />
+                            ) : (
+                              <ChevronDown className="w-3.5 h-3.5" />
+                            )}
+                          </button>
+                        </div>
                       </td>
                     </tr>
+                    {isExpanded && (
+                      <tr className="bg-stone-950/90">
+                        <td colSpan={6} className="px-4 py-3">
+                          <DimensionBreakdownPanel
+                            leader={leader}
+                            scores={scores}
+                            overall={overall}
+                          />
+                        </td>
+                      </tr>
+                    )}
+                  </React.Fragment>
                   );
                 })}
               </tbody>
@@ -588,6 +678,13 @@ export const GlobalRankingsView: React.FC<GlobalRankingsViewProps> = ({
           </button>
         </div>
       )}
+
+      <HoverBreakdownPortal
+        anchorRect={hoveredRow?.rect || null}
+        leader={hoveredRow?.leader || null}
+        scores={hoveredRow?.scores || null}
+        overall={hoveredRow?.overall || 0}
+      />
     </div>
   );
 };
