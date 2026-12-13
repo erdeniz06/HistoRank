@@ -60,7 +60,6 @@ service cloud.firestore {
         && (!('lastVotedLeaderId' in data) || isValidId(data.lastVotedLeaderId))
         && data.creditsPurchased is int && data.creditsPurchased >= 0 && data.creditsPurchased <= 100000
         && data.votesUsed is int && data.votesUsed >= 0 && data.votesUsed <= 100000
-        && (isFounder() || data.votesUsed <= data.creditsPurchased)
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
@@ -79,19 +78,6 @@ service cloud.firestore {
         && (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000))
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
-    }
-
-    function isValidPurchase(data, userId, purchaseId) {
-      return data.keys().hasAll(['uid', 'purchaseId', 'euros', 'creditsAdded', 'provider', 'paymentRef', 'status', 'createdAt'])
-        && data.keys().hasOnly(['uid', 'purchaseId', 'euros', 'creditsAdded', 'provider', 'paymentRef', 'status', 'createdAt'])
-        && data.uid is string && data.uid == userId && isValidId(data.uid)
-        && data.purchaseId is string && data.purchaseId == purchaseId && isValidId(data.purchaseId)
-        && data.euros is int && data.euros >= 1 && data.euros <= 500
-        && data.creditsAdded is int && data.creditsAdded == data.euros * 10
-        && data.provider in ['stripe', 'preview_sandbox']
-        && data.paymentRef is string && data.paymentRef.size() >= 1 && data.paymentRef.size() <= 200
-        && data.status == 'completed'
-        && data.createdAt is timestamp;
     }
 
     function isValidLeaderStats(data, leaderId) {
@@ -205,24 +191,12 @@ service cloud.firestore {
             && incoming().creditsPurchased == existing().creditsPurchased
             && incoming().votesUsed == existing().votesUsed)
           ||
-          // Action 2: Top up vote credits atomically with a new purchase receipt (1 EUR = 10 votes)
-          (incoming().diff(existing()).affectedKeys().hasOnly(['creditsPurchased', 'lastPurchaseId', 'updatedAt'])
-            && 'lastPurchaseId' in incoming()
-            && incoming().votesUsed == existing().votesUsed
-            && incoming().creditsPurchased > existing().creditsPurchased
-            && (incoming().creditsPurchased - existing().creditsPurchased) % 10 == 0
-            && (incoming().creditsPurchased - existing().creditsPurchased) <= 5000
-            && !exists(/databases/$(database)/documents/users/$(userId)/purchases/$(incoming().lastPurchaseId))
-            && existsAfter(/databases/$(database)/documents/users/$(userId)/purchases/$(incoming().lastPurchaseId))
-            && getAfter(/databases/$(database)/documents/users/$(userId)/purchases/$(incoming().lastPurchaseId)).data.creditsAdded
-               == (incoming().creditsPurchased - existing().creditsPurchased))
-          ||
-          // Action 3: Consume 1 vote credit (or record founder vote) atomically with casting a new figure vote
+          // Action 2: Record a unique figure vote atomically with a 2s rate-limit cooldown
           (incoming().diff(existing()).affectedKeys().hasOnly(['votesUsed', 'lastVotedLeaderId', 'updatedAt'])
             && 'lastVotedLeaderId' in incoming()
             && incoming().creditsPurchased == existing().creditsPurchased
             && incoming().votesUsed == existing().votesUsed + 1
-            && (isFounder() || incoming().votesUsed <= existing().creditsPurchased)
+            && (existing().votesUsed == 0 || request.time >= existing().updatedAt + duration.value(2, 's'))
             && !exists(/databases/$(database)/documents/users/$(userId)/votes/$(incoming().lastVotedLeaderId))
             && existsAfter(/databases/$(database)/documents/users/$(userId)/votes/$(incoming().lastVotedLeaderId)))
         );
@@ -241,10 +215,7 @@ service cloud.firestore {
           && incoming().updatedAt == request.time
           && exists(/databases/$(database)/documents/users/$(userId))
           && getAfter(/databases/$(database)/documents/users/$(userId)).data.votesUsed
-             == get(/databases/$(database)/documents/users/$(userId)).data.votesUsed + 1
-          && (isFounder()
-             || getAfter(/databases/$(database)/documents/users/$(userId)).data.votesUsed
-                <= get(/databases/$(database)/documents/users/$(userId)).data.creditsPurchased);
+             == get(/databases/$(database)/documents/users/$(userId)).data.votesUsed + 1;
 
         allow update: if isValidId(userId)
           && isValidId(leaderId)
@@ -262,16 +233,7 @@ service cloud.firestore {
       match /purchases/{purchaseId} {
         allow get: if isValidId(userId) && isValidId(purchaseId) && isOwner(userId);
         allow list: if isValidId(userId) && isOwner(userId) && resource.data.uid == request.auth.uid;
-
-        allow create: if isValidId(userId)
-          && isValidId(purchaseId)
-          && isOwner(userId)
-          && isValidPurchase(incoming(), userId, purchaseId)
-          && incoming().createdAt == request.time
-          && exists(/databases/$(database)/documents/users/$(userId))
-          && getAfter(/databases/$(database)/documents/users/$(userId)).data.creditsPurchased
-             == get(/databases/$(database)/documents/users/$(userId)).data.creditsPurchased + incoming().creditsAdded;
-
+        allow create: if false;
         allow update: if false;
         allow delete: if false;
       }

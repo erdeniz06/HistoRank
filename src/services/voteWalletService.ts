@@ -5,14 +5,12 @@ import {
   doc,
   getDoc,
   onSnapshot,
-  orderBy,
   query,
   runTransaction,
   serverTimestamp,
   setDoc,
   updateDoc,
   where,
-  writeBatch,
   type Timestamp,
 } from 'firebase/firestore';
 import { db, handleFirestoreError, OperationType } from '../firebase';
@@ -39,16 +37,6 @@ export interface UserWallet {
   votesUsed: number;
   lastPurchaseId?: string;
   lastVotedLeaderId?: string;
-}
-
-export interface VotePurchaseRecord {
-  purchaseId: string;
-  euros: number;
-  creditsAdded: number;
-  provider: 'stripe' | 'preview_sandbox';
-  paymentRef: string;
-  status: 'completed';
-  createdAtMs: number;
 }
 
 function toMillis(ts: unknown): number {
@@ -204,12 +192,10 @@ export function subscribeToPublicLeaderData(
 export function subscribeToWalletAndVotes(
   uid: string,
   onWallet: (wallet: UserWallet | null) => void,
-  onVotes: (ratings: Record<string, UserRating>) => void,
-  onPurchases: (purchases: VotePurchaseRecord[]) => void
+  onVotes: (ratings: Record<string, UserRating>) => void
 ): () => void {
   const walletPath = `users/${uid}`;
   const votesPath = `users/${uid}/votes`;
-  const purchasesPath = `users/${uid}/purchases`;
 
   const unsubWallet = onSnapshot(
     doc(db, 'users', uid),
@@ -266,38 +252,9 @@ export function subscribeToWalletAndVotes(
     }
   );
 
-  const purchasesQuery = query(
-    collection(db, 'users', uid, 'purchases'),
-    where('uid', '==', uid),
-    orderBy('createdAt', 'desc')
-  );
-  const unsubPurchases = onSnapshot(
-    purchasesQuery,
-    (snapshot) => {
-      const list: VotePurchaseRecord[] = [];
-      snapshot.forEach((docSnap) => {
-        const d = docSnap.data();
-        list.push({
-          purchaseId: String(d.purchaseId || docSnap.id),
-          euros: Number(d.euros || 0),
-          creditsAdded: Number(d.creditsAdded || 0),
-          provider: d.provider === 'stripe' ? 'stripe' : 'preview_sandbox',
-          paymentRef: String(d.paymentRef || ''),
-          status: 'completed',
-          createdAtMs: toMillis(d.createdAt),
-        });
-      });
-      onPurchases(list);
-    },
-    (error) => {
-      handleFirestoreError(error, OperationType.LIST, purchasesPath);
-    }
-  );
-
   return () => {
     unsubWallet();
     unsubVotes();
-    unsubPurchases();
   };
 }
 
@@ -306,9 +263,7 @@ export async function castOrUpdateLeaderVote(
   wallet: UserWallet,
   leaderId: string,
   scores: LeaderScores,
-  notes: string | undefined,
-  _alreadyVoted: boolean,
-  isFounder = false
+  notes: string | undefined
 ): Promise<void> {
   const sanitizedNotes = notes ? notes.trim().slice(0, 1000) : '';
   const safeScores = {
@@ -333,18 +288,11 @@ export async function castOrUpdateLeaderVote(
         transaction.get(statsRef),
       ]);
 
-      const freshCredits = freshWalletSnap.exists()
-        ? Number(freshWalletSnap.data().creditsPurchased || 0)
-        : wallet.creditsPurchased;
       const freshVotesUsed = freshWalletSnap.exists()
         ? Number(freshWalletSnap.data().votesUsed || 0)
         : wallet.votesUsed;
 
       if (!existingVoteSnap.exists()) {
-        if (!isFounder && freshCredits - freshVotesUsed <= 0) {
-          throw new Error('NO_VOTE_CREDITS');
-        }
-
         transaction.set(voteRef, {
           uid,
           leaderId,
@@ -430,9 +378,6 @@ export async function castOrUpdateLeaderVote(
       }
     });
   } catch (error) {
-    if (error instanceof Error && error.message === 'NO_VOTE_CREDITS') {
-      throw error;
-    }
     handleFirestoreError(error, OperationType.WRITE, votePath);
   }
 }
@@ -509,60 +454,5 @@ export async function revertFounderLeaderOverride(
     await deleteDoc(doc(db, 'leader_overrides', leaderId));
   } catch (error) {
     handleFirestoreError(error, OperationType.DELETE, overridePath);
-  }
-}
-
-export async function applyVotePassPurchase(
-  uid: string,
-  wallet: UserWallet,
-  params: {
-    purchaseId: string;
-    euros: number;
-    credits: number;
-    provider: 'stripe' | 'preview_sandbox';
-    paymentRef: string;
-  }
-): Promise<boolean> {
-  const safePurchaseId = params.purchaseId.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 128);
-  const purchasePath = `users/${uid}/purchases/${safePurchaseId}`;
-  const purchaseRef = doc(db, 'users', uid, 'purchases', safePurchaseId);
-  const walletRef = doc(db, 'users', uid);
-
-  try {
-    const [existingSnap, freshWalletSnap] = await Promise.all([
-      getDoc(purchaseRef),
-      getDoc(walletRef),
-    ]);
-    if (existingSnap.exists()) {
-      return false; // Already applied idempotently
-    }
-
-    const freshCredits = freshWalletSnap.exists()
-      ? Number(freshWalletSnap.data().creditsPurchased || 0)
-      : wallet.creditsPurchased;
-
-    const euros = Math.max(1, Math.min(500, Math.round(params.euros)));
-    const creditsAdded = euros * 10;
-
-    const batch = writeBatch(db);
-    batch.set(purchaseRef, {
-      uid,
-      purchaseId: safePurchaseId,
-      euros,
-      creditsAdded,
-      provider: params.provider,
-      paymentRef: params.paymentRef.slice(0, 200),
-      status: 'completed',
-      createdAt: serverTimestamp(),
-    });
-    batch.update(walletRef, {
-      creditsPurchased: freshCredits + creditsAdded,
-      lastPurchaseId: safePurchaseId,
-      updatedAt: serverTimestamp(),
-    });
-    await batch.commit();
-    return true;
-  } catch (error) {
-    handleFirestoreError(error, OperationType.WRITE, purchasePath);
   }
 }

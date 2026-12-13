@@ -15,7 +15,6 @@ import {
 } from './utils/scoring';
 import { auth, googleProvider } from './firebase';
 import {
-  applyVotePassPurchase,
   castOrUpdateLeaderVote,
   ensureUserWallet,
   isFounderUser,
@@ -24,21 +23,17 @@ import {
   subscribeToPublicLeaderData,
   subscribeToWalletAndVotes,
   type UserWallet,
-  type VotePurchaseRecord,
 } from './services/voteWalletService';
 import { Navbar, NavTab } from './components/Navbar';
 import { LeaderDetailModal } from './components/LeaderDetailModal';
 import { ComparisonView } from './components/ComparisonView';
 import { TierListView } from './components/TierListView';
 import { AddLeaderModal } from './components/AddLeaderModal';
-import { VotePassModal } from './components/VotePassModal';
 import { GiantsView } from './components/GiantsView';
 import { CountryPortalView } from './components/CountryPortalView';
 import { GlobalRankingsView } from './components/GlobalRankingsView';
 import { MethodologyView } from './components/MethodologyView';
-import { AudioPlayerBar } from './components/AudioPlayerBar';
-import { culturalAudio, CultureKey } from './audio/culturalAudioEngine';
-import { CheckCircle2, Swords, X } from 'lucide-react';
+import { Swords } from 'lucide-react';
 
 const ZOOM_STORAGE_KEY = 'historank_ui_zoom_v1';
 const MIN_ZOOM = 70;
@@ -54,7 +49,6 @@ export default function App() {
     const match = window.location.hash.match(/^#country=([a-z0-9-]+)$/);
     return match ? match[1] : null;
   });
-  const [currentCulture, setCurrentCulture] = useState<CultureKey>('world');
 
   useEffect(() => {
     const onPopState = () => {
@@ -97,17 +91,14 @@ export default function App() {
   });
   const [authUser, setAuthUser] = useState<User | null>(null);
   const [wallet, setWallet] = useState<UserWallet | null>(null);
-  const [purchases, setPurchases] = useState<VotePurchaseRecord[]>([]);
   const [userRatings, setUserRatings] = useState<Record<string, UserRating>>({});
   const [leaderStatsMap, setLeaderStatsMap] = useState<Record<string, LeaderCommunityStats>>({});
   const [leaderOverridesMap, setLeaderOverridesMap] = useState<Record<string, LeaderOverride>>({});
 
   const [selectedLeader, setSelectedLeader] = useState<Leader | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
-  const [isVotePassOpen, setIsVotePassOpen] = useState(false);
   const [isSavingVote, setIsSavingVote] = useState(false);
   const [voteError, setVoteError] = useState<string | null>(null);
-  const [checkoutBanner, setCheckoutBanner] = useState<string | null>(null);
 
   useEffect(() => {
     const unsubPublic = subscribeToPublicLeaderData(
@@ -128,15 +119,13 @@ export default function App() {
       if (!user) {
         setWallet(null);
         setUserRatings({});
-        setPurchases([]);
         return;
       }
       await ensureUserWallet(user);
       unsubFirestore = subscribeToWalletAndVotes(
         user.uid,
         (nextWallet) => setWallet(nextWallet),
-        (nextRatings) => setUserRatings(nextRatings),
-        (nextPurchases) => setPurchases(nextPurchases)
+        (nextRatings) => setUserRatings(nextRatings)
       );
     });
     return () => {
@@ -146,10 +135,7 @@ export default function App() {
   }, []);
 
   const isFounder = isFounderUser(authUser);
-  const remainingVotes = wallet
-    ? Math.max(0, wallet.creditsPurchased - wallet.votesUsed)
-    : 0;
-  const isSpectator = !isFounder && (!authUser || remainingVotes === 0);
+  const isAuthenticated = Boolean(authUser);
 
   const [zoomPercent, setZoomPercent] = useState<number>(() => {
     try {
@@ -181,143 +167,56 @@ export default function App() {
   ]);
 
   const handleSignIn = async () => {
-    await signInWithPopup(auth, googleProvider);
+    try {
+      await signInWithPopup(auth, googleProvider);
+    } catch (err: unknown) {
+      const code = (err as { code?: string } | null)?.code;
+      if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+        return;
+      }
+      setVoteError(err instanceof Error ? err.message : 'Unable to sign in with Google.');
+    }
   };
 
   const handleSignOut = async () => {
     await signOut(auth);
   };
 
-  const handleVerifyStripeSession = useCallback(
-    async (sessionId: string): Promise<number> => {
-      if (!authUser || !wallet) {
-        throw new Error('Please sign in first to verify your Vote Pass.');
-      }
-      const idToken = await authUser.getIdToken();
-      const res = await fetch('/api/payments/verify-session', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${idToken}`,
-        },
-        body: JSON.stringify({ sessionId }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data?.error || 'Could not verify Stripe session.');
-      }
-      const applied = await applyVotePassPurchase(authUser.uid, wallet, {
-        purchaseId: data.purchaseId,
-        euros: data.euros,
-        credits: data.credits,
-        provider: 'stripe',
-        paymentRef: data.paymentRef,
-      });
-      return applied ? Number(data.credits) : 0;
-    },
-    [authUser, wallet]
-  );
-
-  useEffect(() => {
-    if (!authUser || !wallet) return;
-    const params = new URLSearchParams(window.location.search);
-    const sessionId = params.get('checkout_session_id');
-    if (!sessionId) return;
-
-    const cleanUrl = `${window.location.pathname}${window.location.hash}`;
-    window.history.replaceState({}, '', cleanUrl);
-
-    void handleVerifyStripeSession(sessionId)
-      .then((added) => {
-        if (added > 0) {
-          setCheckoutBanner(`Vote Pass activated! +${added} vote credits added to your account.`);
-        }
-      })
-      .catch((err) => {
-        setCheckoutBanner(
-          err instanceof Error ? err.message : 'Unable to verify completed payment.'
-        );
-      });
-  }, [authUser, wallet, handleVerifyStripeSession]);
-
-  const handlePurchasePass = async (euros: number) => {
-    if (!authUser || !wallet) {
-      throw new Error('Please sign in with Google before purchasing a Vote Pass.');
-    }
-    const idToken = await authUser.getIdToken();
-    const res = await fetch('/api/payments/create-checkout-session', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${idToken}`,
-      },
-      body: JSON.stringify({ euros }),
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      throw new Error(data?.error || 'Unable to start Vote Pass checkout.');
-    }
-
-    if (data.mode === 'stripe') {
-      return {
-        mode: 'stripe' as const,
-        checkoutUrl: String(data.url),
-        sessionId: String(data.sessionId),
-      };
-    }
-
-    await applyVotePassPurchase(authUser.uid, wallet, {
-      purchaseId: String(data.purchaseId),
-      euros: Number(data.euros),
-      credits: Number(data.credits),
-      provider: 'preview_sandbox',
-      paymentRef: String(data.paymentRef),
-    });
-
-    return {
-      mode: 'preview_sandbox' as const,
-      creditsAdded: Number(data.credits),
-    };
-  };
-
   const handleSaveRating = async (rating: UserRating) => {
     setVoteError(null);
-    if (!authUser || !wallet) {
-      setIsVotePassOpen(true);
-      return;
-    }
-    const alreadyVoted = Boolean(userRatings[rating.leaderId]);
-    if (!isFounder && !alreadyVoted && remainingVotes <= 0) {
-      setIsVotePassOpen(true);
+    if (!authUser) {
+      await handleSignIn();
       return;
     }
 
     setIsSavingVote(true);
     try {
+      if (!wallet) {
+        await ensureUserWallet(authUser);
+      }
       await castOrUpdateLeaderVote(
         authUser.uid,
-        wallet,
+        wallet ?? {
+          uid: authUser.uid,
+          displayName: authUser.displayName || 'Historank Member',
+          creditsPurchased: 0,
+          votesUsed: 0,
+        },
         rating.leaderId,
         rating.scores,
-        rating.notes,
-        alreadyVoted,
-        isFounder
+        rating.notes
       );
     } catch (err: unknown) {
-      if (err instanceof Error && err.message === 'NO_VOTE_CREDITS') {
-        setIsVotePassOpen(true);
-      } else {
-        setVoteError(
-          err instanceof Error ? err.message : 'Unable to save your vote right now.'
-        );
-      }
+      setVoteError(
+        err instanceof Error ? err.message : 'Unable to save your vote right now.'
+      );
     } finally {
       setIsSavingVote(false);
     }
   };
 
   const handleResetRating = async (leaderId: string) => {
-    if (!authUser || !wallet || !userRatings[leaderId]) return;
+    if (!authUser || !userRatings[leaderId]) return;
     const leaderObj = leaders.find((l) => l.id === leaderId);
     if (!leaderObj) return;
     setIsSavingVote(true);
@@ -325,12 +224,15 @@ export default function App() {
     try {
       await castOrUpdateLeaderVote(
         authUser.uid,
-        wallet,
+        wallet ?? {
+          uid: authUser.uid,
+          displayName: authUser.displayName || 'Historank Member',
+          creditsPurchased: 0,
+          votesUsed: 0,
+        },
         leaderId,
         leaderObj.defaultScores,
-        '',
-        true,
-        isFounder
+        ''
       );
     } catch (err: unknown) {
       setVoteError(
@@ -403,64 +305,6 @@ export default function App() {
     setActiveTab('compare');
   };
 
-  const handleSelectCulture = (culture: CultureKey) => {
-    setCurrentCulture(culture);
-    culturalAudio.switchCulture(culture);
-  };
-
-  const handleSelectLeaderWithCulture = (leader: Leader | null) => {
-    setSelectedLeader(leader);
-    if (!leader) return;
-
-    if (leader.category === 'turkey' || leader.category === 'azerbaijan' || leader.countryCode === 'TR' || leader.countryCode === 'TR-HIST' || leader.countryCode === 'AZ') {
-      if (leader.subCategory === 'turkic-seljuk') {
-        handleSelectCulture('turkic');
-      } else {
-        handleSelectCulture('turkey');
-      }
-    } else if (leader.category === 'russia' || leader.countryCode === 'SU' || leader.countryCode === 'RU') {
-      handleSelectCulture('ussr');
-    } else if (leader.category === 'uk' || leader.countryCode === 'GB') {
-      handleSelectCulture('uk');
-    } else if (leader.category === 'usa' || leader.countryCode === 'US') {
-      handleSelectCulture('usa');
-    } else if (leader.category === 'germany' || leader.countryCode === 'DE') {
-      handleSelectCulture('germany');
-    } else if (leader.category === 'france' || leader.countryCode === 'FR') {
-      handleSelectCulture('france');
-    } else if (leader.category === 'spain' || leader.countryCode === 'ES') {
-      handleSelectCulture('spain');
-    } else if (
-      [
-        'belgium',
-        'netherlands',
-        'italy',
-        'poland',
-        'yugoslavia',
-        'greece',
-        'serbia',
-        'bosnia',
-        'croatia',
-        'bulgaria',
-        'romania',
-        'albania',
-        'north-macedonia',
-        'ukraine',
-        'christianity',
-      ].includes(leader.category)
-    ) {
-      handleSelectCulture('europe');
-    } else if (leader.category === 'ancient' || leader.era === 'ancient') {
-      handleSelectCulture('ancient');
-    } else if (leader.category === 'mongolia' || leader.countryCode === 'MN') {
-      handleSelectCulture('mongolia');
-    } else if (['kazakhstan', 'kyrgyzstan', 'turkmenistan'].includes(leader.category)) {
-      handleSelectCulture('turkic');
-    } else {
-      handleSelectCulture('world');
-    }
-  };
-
   const comparedLeaders = useMemo(() => {
     return comparedLeaderIds
       .map((id) => leaders.find((l) => l.id === id))
@@ -478,7 +322,7 @@ export default function App() {
         userRatings={userRatings}
         leaderStatsMap={leaderStatsMap}
         leaderOverridesMap={leaderOverridesMap}
-        onSelectLeader={(l) => handleSelectLeaderWithCulture(l)}
+        onSelectLeader={(l) => setSelectedLeader(l)}
         showCountryBackButton={activeTab === 'portals' && activeCountry !== null}
         onBackFromCountry={() => {
           handleChangeCountry(null);
@@ -490,35 +334,12 @@ export default function App() {
         onZoomIn={handleZoomIn}
         onZoomOut={handleZoomOut}
         onZoomReset={handleZoomReset}
-        isSpectator={isSpectator}
+        isAuthenticated={isAuthenticated}
+        userDisplayName={authUser?.displayName}
         isFounder={isFounder}
-        remainingVotes={remainingVotes}
-        onOpenVotePassModal={() => setIsVotePassOpen(true)}
+        onSignIn={handleSignIn}
+        onSignOut={handleSignOut}
       />
-
-      <AudioPlayerBar
-        currentCulture={currentCulture}
-        onSelectCulture={handleSelectCulture}
-      />
-
-      {checkoutBanner && (
-        <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-4">
-          <div className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-emerald-950/40 border border-emerald-700/50 text-xs text-emerald-300">
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>{checkoutBanner}</span>
-            </div>
-            <button
-              type="button"
-              onClick={() => setCheckoutBanner(null)}
-              className="p-1 text-emerald-300 hover:text-white"
-              aria-label="Dismiss notification"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        </div>
-      )}
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
         {activeTab === 'global' && (
@@ -529,7 +350,7 @@ export default function App() {
             leaderOverridesMap={leaderOverridesMap}
             comparedLeaders={comparedLeaders}
             onToggleCompare={handleToggleCompare}
-            onSelectLeader={handleSelectLeaderWithCulture}
+            onSelectLeader={setSelectedLeader}
             onOpenMethodology={() => {
               setActiveTab('methodology');
               window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -545,8 +366,7 @@ export default function App() {
             leaderOverridesMap={leaderOverridesMap}
             comparedLeaders={comparedLeaders}
             onToggleCompare={handleToggleCompare}
-            onSelectLeader={handleSelectLeaderWithCulture}
-            onSelectCulture={handleSelectCulture}
+            onSelectLeader={setSelectedLeader}
             activeCountry={activeCountry}
             onChangeCountry={handleChangeCountry}
             onOpenGlobalRankings={() => {
@@ -561,8 +381,7 @@ export default function App() {
             allLeaders={leaders}
             comparedLeaders={comparedLeaders}
             onToggleCompare={handleToggleCompare}
-            onSelectLeader={handleSelectLeaderWithCulture}
-            onSelectCulture={handleSelectCulture}
+            onSelectLeader={setSelectedLeader}
           />
         )}
 
@@ -591,7 +410,7 @@ export default function App() {
             userRatings={userRatings}
             leaderStatsMap={leaderStatsMap}
             leaderOverridesMap={leaderOverridesMap}
-            onSelectLeader={(l) => handleSelectLeaderWithCulture(l)}
+            onSelectLeader={(l) => setSelectedLeader(l)}
           />
         )}
 
@@ -637,12 +456,11 @@ export default function App() {
           onRevertOfficialOverride={handleRevertOfficialOverride}
           isCompared={comparedLeaderIds.includes(selectedLeader.id)}
           onToggleCompare={handleToggleCompare}
-          isSpectator={isSpectator}
+          isAuthenticated={isAuthenticated}
           isFounder={isFounder}
-          remainingVotes={remainingVotes}
           isSavingVote={isSavingVote}
           voteError={voteError}
-          onOpenVotePassModal={() => setIsVotePassOpen(true)}
+          onSignIn={handleSignIn}
         />
       )}
 
@@ -652,19 +470,6 @@ export default function App() {
           onAddLeader={handleAddLeader}
         />
       )}
-
-      <VotePassModal
-        isOpen={isVotePassOpen}
-        onClose={() => setIsVotePassOpen(false)}
-        user={authUser}
-        wallet={wallet}
-        isFounder={isFounder}
-        purchases={purchases}
-        onSignIn={handleSignIn}
-        onSignOut={handleSignOut}
-        onPurchasePass={handlePurchasePass}
-        onVerifyStripeSession={handleVerifyStripeSession}
-      />
 
       <footer className="border-t border-stone-800/80 bg-stone-950 mt-14 text-xs text-stone-500 py-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">

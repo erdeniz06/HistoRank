@@ -44,7 +44,6 @@ interface GiantsViewProps {
   comparedLeaders?: Leader[];
   onToggleCompare?: (leader: Leader) => void;
   onSelectLeader: (leader: Leader) => void;
-  onSelectCulture?: (culture: any) => void;
 }
 
 export const GiantsView: React.FC<GiantsViewProps> = ({

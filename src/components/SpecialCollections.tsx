@@ -1,7 +1,6 @@
 import React from 'react';
 import { Leader, UserRating } from '../types';
 import { LeaderCard } from './LeaderCard';
-import { CultureKey } from '../audio/culturalAudioEngine';
 import { Flag, Landmark, ShieldCheck, Crown, BookOpen } from 'lucide-react';
 
 interface SpecialCollectionsProps {
@@ -10,12 +9,10 @@ interface SpecialCollectionsProps {
   comparedIds: string[];
   onToggleCompare: (leader: Leader) => void;
   onSelectLeader: (leader: Leader) => void;
-  onSelectCulture?: (culture: CultureKey) => void;
 }
 
 interface CollectionDef {
   id: string;
-  culture: CultureKey;
   title: string;
   subtitle: string;
   description: string;
@@ -30,12 +27,10 @@ export const SpecialCollections: React.FC<SpecialCollectionsProps> = ({
   comparedIds,
   onToggleCompare,
   onSelectLeader,
-  onSelectCulture,
 }) => {
   const collections: CollectionDef[] = [
     {
       id: 'usa-presidents',
-      culture: 'usa',
       title: 'United States: Presidents, Cabinet & Congress',
       subtitle: 'From Founding Fathers to Superpower Diplomacy & Modern Politics',
       description:
@@ -46,7 +41,6 @@ export const SpecialCollections: React.FC<SpecialCollectionsProps> = ({
     },
     {
       id: 'uk-premiers',
-      culture: 'uk',
       title: 'United Kingdom: Crown, Downing Street & Parliament',
       subtitle: 'Monarchs, Prime Ministers, Chancellors & Reformers',
       description:
@@ -57,7 +51,6 @@ export const SpecialCollections: React.FC<SpecialCollectionsProps> = ({
     },
     {
       id: 'germany-prussia',
-      culture: 'germany',
       title: 'Germany & Prussia: Chancellors, Thinkers & Resistance',
       subtitle: 'From Frederick the Great and Bismarck to Modern Berlin',
       description:
@@ -68,7 +61,6 @@ export const SpecialCollections: React.FC<SpecialCollectionsProps> = ({
     },
     {
       id: 'france-history',
-      culture: 'france',
       title: 'France: Monarchy, Revolution, Empire & Fifth Republic',
       subtitle: 'From Charlemagne and Louis XIV to Napoleon and Macron',
       description:
@@ -79,7 +71,6 @@ export const SpecialCollections: React.FC<SpecialCollectionsProps> = ({
     },
     {
       id: 'turkey-presidents',
-      culture: 'turkey',
       title: 'Turkey: Ottoman Empire & Modern Republic',
       subtitle: 'From Seljuks and Ottoman Sultans to Modern Turkish Politics',
       description:
@@ -90,7 +81,6 @@ export const SpecialCollections: React.FC<SpecialCollectionsProps> = ({
     },
     {
       id: 'spain-monarchy',
-      culture: 'spain',
       title: 'Spain: Global Monarchy & Modern Democracy',
       subtitle: 'From the Catholic Monarchs to Contemporary Politics',
       description:
@@ -101,7 +91,6 @@ export const SpecialCollections: React.FC<SpecialCollectionsProps> = ({
     },
     {
       id: 'ancient-world',
-      culture: 'ancient',
       title: 'Rome & the Classical World',
       subtitle: 'Republics, Emperors, Strategists, and Philosopher Kings',
       description:
@@ -118,7 +107,6 @@ export const SpecialCollections: React.FC<SpecialCollectionsProps> = ({
 
   const handleSelectCollection = (col: CollectionDef) => {
     setActiveCollectionId(col.id);
-    onSelectCulture?.(col.culture);
   };
 
   return (

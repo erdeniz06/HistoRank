@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
-import { ArrowLeft, Crown, Eye, Plus, Search, Ticket, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { ArrowLeft, Crown, LogIn, LogOut, Plus, Search, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { Leader, LeaderCommunityStats, LeaderOverride, UserRating } from '../types';
 import {
   calculateOverallScore,
@@ -31,10 +31,11 @@ interface NavbarProps {
   onZoomIn: () => void;
   onZoomOut: () => void;
   onZoomReset: () => void;
-  isSpectator: boolean;
+  isAuthenticated: boolean;
+  userDisplayName?: string | null;
   isFounder: boolean;
-  remainingVotes: number;
-  onOpenVotePassModal: () => void;
+  onSignIn: () => Promise<void> | void;
+  onSignOut: () => Promise<void> | void;
 }
 
 function normalizeSearchText(str: string): string {
@@ -65,10 +66,11 @@ export const Navbar: React.FC<NavbarProps> = ({
   onZoomIn,
   onZoomOut,
   onZoomReset,
-  isSpectator,
+  isAuthenticated,
+  userDisplayName,
   isFounder,
-  remainingVotes,
-  onOpenVotePassModal,
+  onSignIn,
+  onSignOut,
 }) => {
   const [query, setQuery] = useState('');
   const [isOpen, setIsOpen] = useState(false);
@@ -361,39 +363,41 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           </div>
 
-          {isFounder ? (
+          {!isAuthenticated ? (
             <button
               type="button"
-              onClick={onOpenVotePassModal}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/50 text-amber-300 text-xs font-semibold transition-colors whitespace-nowrap"
-              title="Founder Account — Unlimited voting rights active"
+              onClick={() => void onSignIn()}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-stone-700 text-stone-200 text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+              title="Sign in with Google to rate historical figures"
             >
-              <Crown className="w-3.5 h-3.5 text-amber-400" />
-              <span>Founder</span>
-              <span className="hidden sm:inline text-[11px] text-amber-400">· Unlimited</span>
-            </button>
-          ) : isSpectator ? (
-            <button
-              type="button"
-              onClick={onOpenVotePassModal}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-stone-700 text-stone-200 text-xs font-semibold transition-colors whitespace-nowrap"
-              title="Spectator Mode — Unlock 10 votes for €1 (€2 = 20 votes)"
-            >
-              <Eye className="w-3.5 h-3.5 text-stone-400" />
-              <span>Spectator</span>
-              <span className="text-[11px] font-bold text-amber-400">· €1 = 10</span>
+              <LogIn className="w-3.5 h-3.5 text-amber-400" />
+              <span>Sign In</span>
             </button>
           ) : (
-            <button
-              type="button"
-              onClick={onOpenVotePassModal}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-950/60 hover:bg-emerald-900/60 border border-emerald-700/60 text-emerald-300 text-xs font-semibold transition-colors whitespace-nowrap"
-              title="Manage Vote Pass & Buy More Votes"
-            >
-              <Ticket className="w-3.5 h-3.5 text-emerald-400" />
-              <span className="font-mono font-bold tabular-nums">{remainingVotes}</span>
-              <span className="hidden sm:inline">Votes</span>
-            </button>
+            <div className="flex items-center gap-1.5 shrink-0">
+              {isFounder ? (
+                <span
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/50 text-amber-300 text-xs font-semibold whitespace-nowrap shrink-0"
+                  title="Founder Account active"
+                >
+                  <Crown className="w-3.5 h-3.5 text-amber-400" />
+                  <span>Founder</span>
+                </span>
+              ) : (
+                <span className="hidden sm:inline-block max-w-[120px] truncate text-xs font-medium text-stone-300 px-1.5">
+                  {userDisplayName || 'Signed In'}
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={() => void onSignOut()}
+                className="flex items-center gap-1 px-2 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-stone-800 text-stone-300 hover:text-white text-xs font-medium transition-colors whitespace-nowrap shrink-0"
+                title="Sign out"
+              >
+                <LogOut className="w-3.5 h-3.5 text-stone-400" />
+                <span className="hidden md:inline">Sign Out</span>
+              </button>
+            </div>
           )}
 
           <button

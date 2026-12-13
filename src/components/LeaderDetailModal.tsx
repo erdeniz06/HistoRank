@@ -44,9 +44,7 @@ import {
   Crown,
   Hourglass,
   Layers,
-  Lock,
-  Ticket,
-  Eye,
+  LogIn,
   BookOpen,
   ExternalLink,
 } from 'lucide-react';
@@ -70,12 +68,11 @@ interface LeaderDetailModalProps {
   onRevertOfficialOverride?: (leaderId: string) => Promise<void>;
   isCompared: boolean;
   onToggleCompare: (leader: Leader) => void;
-  isSpectator: boolean;
+  isAuthenticated: boolean;
   isFounder: boolean;
-  remainingVotes: number;
   isSavingVote?: boolean;
   voteError?: string | null;
-  onOpenVotePassModal: () => void;
+  onSignIn: () => Promise<void> | void;
 }
 
 export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
@@ -90,17 +87,16 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
   onRevertOfficialOverride,
   isCompared,
   onToggleCompare,
-  isSpectator,
+  isAuthenticated,
   isFounder,
-  remainingVotes,
   isSavingVote = false,
   voteError = null,
-  onOpenVotePassModal,
+  onSignIn,
 }) => {
   if (!leader) return null;
 
   const hasAlreadyVoted = Boolean(userRating);
-  const canEditScoring = isFounder || !isSpectator || hasAlreadyVoted;
+  const canEditScoring = isAuthenticated || isFounder;
   const blended = getBlendedScoreBreakdown(leader, communityStats, leaderOverride);
   const recommendedBooks = getRecommendedBooks(leader);
 
@@ -153,7 +149,7 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
 
   const handleSave = async () => {
     if (!canEditScoring) {
-      onOpenVotePassModal();
+      await onSignIn();
       return;
     }
     const rating: UserRating = {
@@ -367,21 +363,15 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
                 <div>
                   <h3 className="text-base font-semibold text-stone-200 flex items-center gap-2">
                     <span>Score Across 6 Dimensions</span>
-                    {!canEditScoring && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-stone-800 text-stone-300 text-[11px] font-medium">
-                        <Lock className="w-3 h-3 text-amber-400" />
-                        Spectator Lock
-                      </span>
-                    )}
                   </h3>
                   <p className="text-xs text-stone-400 mt-0.5">
                     {!canEditScoring
-                      ? 'Spectators view live scores & rationales. Unlock a Vote Pass to rate.'
+                      ? 'Sign in with Google to adjust sliders and submit your rating.'
                       : hasAlreadyVoted
-                      ? 'You already voted on this figure — editing your vote is free.'
+                      ? 'You already rated this figure — updating your vote is always available.'
                       : isFounder
                       ? 'Founder Access active — you can cast a vote or publish global official edits.'
-                      : `Adjust sliders to cast your vote (uses 1 of ${remainingVotes} remaining votes).`}
+                      : 'Adjust sliders across all 6 dimensions to submit your community vote.'}
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -465,23 +455,23 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
               {!canEditScoring && (
                 <div className="p-3.5 rounded-xl bg-amber-950/25 border border-amber-600/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-start gap-2.5">
-                    <Eye className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                    <LogIn className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                     <div className="text-xs">
                       <div className="font-semibold text-amber-300">
-                        Spectator Mode Active
+                        Sign In to Vote
                       </div>
                       <p className="text-stone-300 mt-0.5">
-                        Unlock 10 figure votes for €1 (€2 = 20 votes, etc.) to submit your own ratings.
+                        Sign in with your Google account to rate historical figures and contribute to the community consensus.
                       </p>
                     </div>
                   </div>
                   <button
                     type="button"
-                    onClick={onOpenVotePassModal}
+                    onClick={() => void onSignIn()}
                     className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs transition-colors shrink-0"
                   >
-                    <Ticket className="w-3.5 h-3.5" />
-                    <span>Unlock (€1 = 10)</span>
+                    <LogIn className="w-3.5 h-3.5" />
+                    <span>Sign In with Google</span>
                   </button>
                 </div>
               )}
@@ -591,7 +581,7 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
                   placeholder={
                     canEditScoring
                       ? 'Your personal assessment on their policies, successes, or failures...'
-                      : 'Unlock a Vote Pass (€1 = 10 votes) to add personal commentary...'
+                      : 'Sign in with Google to add personal commentary...'
                   }
                   rows={2}
                   className="w-full px-3 py-2 text-xs text-stone-200 bg-stone-950/70 border border-stone-800 rounded-lg focus:outline-none focus:border-amber-500 resize-none placeholder:text-stone-600 disabled:opacity-55 disabled:cursor-not-allowed"
@@ -628,17 +618,17 @@ export const LeaderDetailModal: React.FC<LeaderDetailModalProps> = ({
                         ? 'Update My Vote'
                         : isFounder
                         ? 'Cast Community Vote (Founder)'
-                        : 'Cast Vote (1 Credit)'}
+                        : 'Save My Vote'}
                     </span>
                   </button>
                 ) : (
                   <button
                     type="button"
-                    onClick={onOpenVotePassModal}
+                    onClick={() => void onSignIn()}
                     className="flex items-center gap-2 px-4 py-2 bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs rounded-lg transition-colors shadow-md shadow-amber-950/30"
                   >
-                    <Ticket className="w-3.5 h-3.5" />
-                    <span>Unlock 10 Votes for €1</span>
+                    <LogIn className="w-3.5 h-3.5" />
+                    <span>Sign In with Google to Vote</span>
                   </button>
                 )}
               </div>

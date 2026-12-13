@@ -25,7 +25,6 @@ import {
   matchesLeaderboardScope,
 } from '../utils/scoring';
 import { DIMENSIONS, ERAS } from '../data/leaders';
-import { CultureKey } from '../audio/culturalAudioEngine';
 import { LeaderCard } from './LeaderCard';
 import { FlagIcon } from './FlagIcon';
 import { DimensionBreakdownPanel, HoverBreakdownPortal } from './DimensionBreakdown';
@@ -51,7 +50,6 @@ interface CountryPortalViewProps {
   comparedLeaders: Leader[];
   onToggleCompare: (leader: Leader) => void;
   onSelectLeader: (leader: Leader) => void;
-  onSelectCulture: (culture: CultureKey) => void;
   activeCountry?: string | null;
   onChangeCountry?: (key: string | null) => void;
   onOpenGlobalRankings?: () => void;
@@ -62,7 +60,6 @@ interface CountryHubDef {
   name: string;
   shortName: string;
   flag: string;
-  culture: CultureKey;
   regions: ('europe' | 'asia' | 'americas' | 'africa')[];
   subtitle: string;
   subCategories: { key: string; label: string }[];
@@ -74,7 +71,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'United States',
     shortName: 'USA',
     flag: '🇺🇸',
-    culture: 'usa',
     regions: ['americas'],
     subtitle: 'Washington, Lincoln, FDR, Kennedy, Grant, Lee, Sherman, Patton, Eisenhower, Marshall, Kissinger, McCain, Sanders',
     subCategories: [
@@ -88,7 +84,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'United Kingdom',
     shortName: 'UK',
     flag: '🇬🇧',
-    culture: 'uk',
     regions: ['europe'],
     subtitle: 'Alfred the Great, Henry VII, Elizabeth I, Cromwell, Peel, Gladstone, Churchill, Attlee, Thatcher, Blair, Starmer',
     subCategories: [
@@ -103,7 +98,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Germany',
     shortName: 'Germany',
     flag: '🇩🇪',
-    culture: 'germany',
     regions: ['europe'],
     subtitle: 'Otto I, Frederick the Great, Clausewitz, Bismarck, Wilhelm I & II, Adenauer, Brandt, Schmidt, Kohl, Merkel, Scholz',
     subCategories: [
@@ -118,7 +112,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'France',
     shortName: 'France',
     flag: '🇫🇷',
-    culture: 'france',
     regions: ['europe'],
     subtitle: 'Charlemagne, Louis XI & XIV, Colbert, Napoleon, Robespierre, Clemenceau, Jean Moulin, De Gaulle, Pompidou, Mitterrand, Macron',
     subCategories: [
@@ -132,7 +125,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Russia & USSR',
     shortName: 'Russia & USSR',
     flag: '🇷🇺',
-    culture: 'ussr',
     regions: ['europe', 'asia'],
     subtitle: 'Nevsky, Ivan the Terrible, Peter the Great, Catherine the Great, Kutuzov, Alexander II, Lenin, Trotsky, Stalin, Zhukov, Gorbachev, Putin, Navalny',
     subCategories: [
@@ -146,7 +138,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'China',
     shortName: 'China',
     flag: '🇨🇳',
-    culture: 'world',
     regions: ['asia'],
     subtitle: 'Qin Shi Huang, Han Wudi, Taizong, Wu Zetian, Zheng He, Hongwu, Kangxi, Qianlong, Empress Dowager Cixi, Sun Yat-sen, Mao, Deng, Xi Jinping',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -156,7 +147,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Japan',
     shortName: 'Japan',
     flag: '🇯🇵',
-    culture: 'world',
     regions: ['asia'],
     subtitle: 'Minamoto, Nobunaga, Tokugawa, Emperor Meiji, Itō, Saigō, Ryōma, Admiral Tōgō, Hirohito, Yoshida, Koizumi, Shinzo Abe',
     subCategories: [
@@ -170,7 +160,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'India',
     shortName: 'India',
     flag: '🇮🇳',
-    culture: 'world',
     regions: ['asia'],
     subtitle: 'Chandragupta, Ashoka the Great, Akbar, Shah Jahan, Aurangzeb, Shivaji, Gandhi, Ambedkar, Patel, Nehru, Indira Gandhi, Manmohan Singh, Modi',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -180,7 +169,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Italy',
     shortName: 'Italy',
     flag: '🇮🇹',
-    culture: 'europe',
     regions: ['europe'],
     subtitle: 'Cosimo de’ Medici, Machiavelli, Cavour, Garibaldi, Giolitti, Pertini, De Gasperi, Andreotti, Falcone, Berlusconi, Draghi, Meloni',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -190,7 +178,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Spain',
     shortName: 'Spain',
     flag: '🇪🇸',
-    culture: 'spain',
     regions: ['europe'],
     subtitle: 'El Cid, Isabella & Ferdinand, Charles V, Philip II & V, Azaña, Franco, Adolfo Suárez, Felipe González, Pedro Sánchez',
     subCategories: [
@@ -204,7 +191,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Ukraine',
     shortName: 'Ukraine',
     flag: '🇺🇦',
-    culture: 'europe',
     regions: ['europe'],
     subtitle: 'Volodymyr the Great, Khmelnytsky, Kravchuk, Kuchma, Yushchenko, Yanukovych, Tymoshenko, Poroshenko, Zelenskyy',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -214,7 +200,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Brazil',
     shortName: 'Brazil',
     flag: '🇧🇷',
-    culture: 'world',
     regions: ['americas'],
     subtitle: 'Pedro I & II, Getúlio Vargas, Kubitschek, Cardoso, Dilma Rousseff, Bolsonaro, and Lula da Silva',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -224,7 +209,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Ancient Rome & Greece',
     shortName: 'Ancient World',
     flag: '🏛️',
-    culture: 'ancient',
     regions: ['europe', 'asia', 'africa'],
     subtitle: 'Caesar, Augustus, Domitian, Trajan, Commodus, Elagabalus, Constantine, Herod the Great, Hannibal Barca, Scipio Africanus, Belisarius, Alexander',
     subCategories: [
@@ -238,7 +222,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Christian History & Church Leaders',
     shortName: 'Christian History',
     flag: '✝️',
-    culture: 'europe',
     regions: ['europe', 'asia', 'africa'],
     subtitle: 'St. Paul, St. Augustine, St. Benedict, Thomas Aquinas, St. Francis, Popes, Martin Luther, John Calvin',
     subCategories: [
@@ -252,7 +235,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Islamic History & Caliphs',
     shortName: 'Islamic History',
     flag: '☪️',
-    culture: 'world',
     regions: ['asia', 'africa', 'europe'],
     subtitle: 'Rashidun Caliphate (4+1 Caliphs), Umayyads, Al-Andalus, Abbasids & Commanders',
     subCategories: [
@@ -268,7 +250,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Turkey & Turkic History',
     shortName: 'Turkey',
     flag: '🇹🇷',
-    culture: 'turkey',
     regions: ['asia', 'europe'],
     subtitle: 'Atatürk, İsmet İnönü, Ancient Turks, Seljuks, Ertuğrul, Qara Qoyunlu, Zengids, Ottoman Sultans & Admirals, Independence Pashas, Presidents & PMs',
     subCategories: [
@@ -289,7 +270,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Poland',
     shortName: 'Poland',
     flag: '🇵🇱',
-    culture: 'europe',
     regions: ['europe'],
     subtitle: 'Casimir the Great, King Sobieski, Marshal Piłsudski, Lech Wałęsa, Tusk, Kaczyński, Duda, Trzaskowski',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -299,7 +279,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Belgium',
     shortName: 'Belgium',
     flag: '🇧🇪',
-    culture: 'europe',
     regions: ['europe'],
     subtitle: 'Ambiorix, Artevelde, Leopold I & II, Albert I, Spaak, Baudouin, Harmel, Van Rompuy, Martens, Verhofstadt, Di Rupo, De Wever',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -309,7 +288,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Netherlands',
     shortName: 'Netherlands',
     flag: '🇳🇱',
-    culture: 'europe',
     regions: ['europe'],
     subtitle: 'William the Silent, Maurice, De Ruyter, Johan de Witt, Wilhelmina, Drees, Lubbers, Wim Kok, Pim Fortuyn, Rutte, Wilders, Schoof',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -319,7 +297,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Cuba',
     shortName: 'Cuba',
     flag: '🇨🇺',
-    culture: 'world',
     regions: ['americas'],
     subtitle: 'José Martí, Fulgencio Batista, Fidel Castro, Ernesto "Che" Guevara, Raúl Castro',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -329,7 +306,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Vietnam',
     shortName: 'Vietnam',
     flag: '🇻🇳',
-    culture: 'world',
     regions: ['asia'],
     subtitle: 'Ho Chi Minh and General Võ Nguyên Giáp',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -339,7 +315,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'North Korea',
     shortName: 'North Korea',
     flag: '🇰🇵',
-    culture: 'world',
     regions: ['asia'],
     subtitle: 'Kim Il-sung, Kim Jong-il & Kim Jong-un (Three Generations of the Kim Dynasty)',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -349,7 +324,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Cambodia',
     shortName: 'Cambodia',
     flag: '🇰🇭',
-    culture: 'world',
     regions: ['asia'],
     subtitle: 'Pol Pot (Khmer Rouge & the Killing Fields)',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -359,7 +333,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Yugoslavia / Balkans',
     shortName: 'Yugoslavia',
     flag: '🇷🇸',
-    culture: 'europe',
     regions: ['europe'],
     subtitle: 'Josip Broz Tito',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -369,7 +342,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Mongolia & Mongol Khanates',
     shortName: 'Mongolia & Khanates',
     flag: '🇲🇳',
-    culture: 'mongolia',
     regions: ['asia', 'europe'],
     subtitle: 'Genghis Khan, Ögedei, Kublai, Subutai, Batu, Berke, Özbeg, Chagatai, Hulagu, Ghazan',
     subCategories: [
@@ -386,7 +358,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Egypt (Pharaohs, Ayyubids & Modern)',
     shortName: 'Egypt & Pharaohs',
     flag: '🇪🇬',
-    culture: 'world',
     regions: ['africa', 'asia'],
     subtitle: 'Narmer, Khufu, Hatshepsut, Thutmose III, Ramesses II, Cleopatra, Saladin, Muhammad Ali, Nasser',
     subCategories: [
@@ -400,7 +371,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Iraq',
     shortName: 'Iraq',
     flag: '🇮🇶',
-    culture: 'world',
     regions: ['asia'],
     subtitle: 'Saddam Hussein',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -410,7 +380,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Iran',
     shortName: 'Iran',
     flag: '🇮🇷',
-    culture: 'world',
     regions: ['asia'],
     subtitle: 'Xerxes I, Artaxerxes I, Shah Ismail I, Shah Abbas, Nader Shah Afshar, Qajar, Amir Kabir, Pahlavis, Mosaddegh, Khomeini, Khamenei & Commanders',
     subCategories: [
@@ -424,7 +393,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Syria',
     shortName: 'Syria',
     flag: '🇸🇾',
-    culture: 'world',
     regions: ['asia'],
     subtitle: 'Shukri al-Quwatli, Hafez al-Assad, and Bashar al-Assad',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -434,7 +402,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Saudi Arabia',
     shortName: 'Saudi Arabia',
     flag: '🇸🇦',
-    culture: 'world',
     regions: ['asia'],
     subtitle: 'King Faisal bin Abdulaziz',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -444,7 +411,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Palestine',
     shortName: 'Palestine',
     flag: '🇵🇸',
-    culture: 'world',
     regions: ['asia'],
     subtitle: 'Yasser Arafat, Sheikh Ahmed Yassin, Rantisi, Khaled Mashal, Ismail Haniyeh, Yahya Sinwar, Mohammed Deif',
     subCategories: [
@@ -458,7 +424,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Israel',
     shortName: 'Israel',
     flag: '🇮🇱',
-    culture: 'world',
     regions: ['asia'],
     subtitle: 'Ben-Gurion, Golda Meir, Begin, Rabin, Peres, Sharon, Netanyahu, Lapid, Gantz',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -468,7 +433,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Libya',
     shortName: 'Libya',
     flag: '🇱🇾',
-    culture: 'world',
     regions: ['africa'],
     subtitle: 'Muammar Gaddafi',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -478,7 +442,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Burkina Faso',
     shortName: 'Burkina Faso',
     flag: '🇧🇫',
-    culture: 'world',
     regions: ['africa'],
     subtitle: 'Thomas Sankara and Ibrahim Traoré',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -488,7 +451,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Ghana',
     shortName: 'Ghana',
     flag: '🇬🇭',
-    culture: 'world',
     regions: ['africa'],
     subtitle: 'Kwame Nkrumah',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -498,7 +460,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Tanzania',
     shortName: 'Tanzania',
     flag: '🇹🇿',
-    culture: 'world',
     regions: ['africa'],
     subtitle: 'Julius Nyerere',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -508,7 +469,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'South Africa',
     shortName: 'South Africa',
     flag: '🇿🇦',
-    culture: 'world',
     regions: ['africa'],
     subtitle: 'Nelson Mandela',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -518,7 +478,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Botswana',
     shortName: 'Botswana',
     flag: '🇧🇼',
-    culture: 'world',
     regions: ['africa'],
     subtitle: 'Seretse Khama',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -528,7 +487,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Azerbaijan',
     shortName: 'Azerbaijan',
     flag: '🇦🇿',
-    culture: 'turkey',
     regions: ['asia', 'europe'],
     subtitle: 'Rasulzade, Abulfaz Elchibey, Heydar Aliyev, and Ilham Aliyev',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -538,7 +496,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Kazakhstan',
     shortName: 'Kazakhstan',
     flag: '🇰🇿',
-    culture: 'turkic',
     regions: ['asia', 'europe'],
     subtitle: 'Nursultan Nazarbayev and Kassym-Jomart Tokayev',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -548,7 +505,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Kyrgyzstan',
     shortName: 'Kyrgyzstan',
     flag: '🇰🇬',
-    culture: 'turkic',
     regions: ['asia'],
     subtitle: 'Askar Akayev, Kurmanbek Bakiyev, Roza Otunbayeva, Almazbek Atambayev, Sooronbay Jeenbekov, Sadyr Japarov',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -558,7 +514,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Turkmenistan',
     shortName: 'Turkmenistan',
     flag: '🇹🇲',
-    culture: 'turkic',
     regions: ['asia'],
     subtitle: 'Oghuz Khagan, Seljuk Bey, Sultan Sanjar, Korkut Ata, Magtymguly, Nurberdi Khan, Dykma Serdar, Niyazov & Berdimuhamedows',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -568,7 +523,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Armenia',
     shortName: 'Armenia',
     flag: '🇦🇲',
-    culture: 'world',
     regions: ['asia', 'europe'],
     subtitle: 'Aram Manukian, Levon Ter-Petrosyan, and Nikol Pashinyan',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -578,7 +532,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Georgia',
     shortName: 'Georgia',
     flag: '🇬🇪',
-    culture: 'world',
     regions: ['asia', 'europe'],
     subtitle: 'Gamsakhurdia, Shevardnadze, Saakashvili, Ivanishvili, Zourabichvili',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -588,7 +541,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Greece',
     shortName: 'Greece',
     flag: '🇬🇷',
-    culture: 'europe',
     regions: ['europe'],
     subtitle: 'Rigas Feraios, Kolokotronis, Bouboulina, Kapodistrias, Trikoupis, Venizelos, Karamanlis, Papandreou, Simitis, Tsipras, Mitsotakis',
     subCategories: [
@@ -602,7 +554,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Serbia',
     shortName: 'Serbia',
     flag: '🇷🇸',
-    culture: 'europe',
     regions: ['europe'],
     subtitle: 'Karađorđe, Slobodan Milošević, Zoran Đinđić, Aleksandar Vučić',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -612,7 +563,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Bosnia & Herzegovina',
     shortName: 'Bosnia',
     flag: '🇧🇦',
-    culture: 'europe',
     regions: ['europe'],
     subtitle: 'Alija Izetbegović and Denis Bećirović',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -622,7 +572,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Croatia',
     shortName: 'Croatia',
     flag: '🇭🇷',
-    culture: 'europe',
     regions: ['europe'],
     subtitle: 'Franjo Tuđman, Andrej Plenković, Zoran Milanović',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -632,7 +581,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Bulgaria',
     shortName: 'Bulgaria',
     flag: '🇧🇬',
-    culture: 'europe',
     regions: ['europe'],
     subtitle: 'Vasil Levski, Boyko Borisov, Rumen Radev',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -642,7 +590,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Romania',
     shortName: 'Romania',
     flag: '🇷🇴',
-    culture: 'europe',
     regions: ['europe'],
     subtitle: 'Vlad the Impaler, Alexandru Ioan Cuza, Ceaușescu, Marcel Ciolacu',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -652,7 +599,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Albania',
     shortName: 'Albania',
     flag: '🇦🇱',
-    culture: 'europe',
     regions: ['europe'],
     subtitle: 'Skanderbeg, Ismail Qemali, Enver Hoxha, Edi Rama',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -662,7 +608,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'North Macedonia',
     shortName: 'N. Macedonia',
     flag: '🇲🇰',
-    culture: 'europe',
     regions: ['europe'],
     subtitle: 'Kiro Gligorov and Hristijan Mickoski',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -672,7 +617,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Singapore',
     shortName: 'Singapore',
     flag: '🇸🇬',
-    culture: 'world',
     regions: ['asia'],
     subtitle: 'Lee Kuan Yew (Founding Prime Minister)',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -682,7 +626,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Pakistan',
     shortName: 'Pakistan',
     flag: '🇵🇰',
-    culture: 'world',
     regions: ['asia'],
     subtitle: 'Yahya Khan, Muhammad Zia-ul-Haq, Pervez Musharraf',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -692,7 +635,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Philippines',
     shortName: 'Philippines',
     flag: '🇵🇭',
-    culture: 'world',
     regions: ['asia'],
     subtitle: 'Ferdinand Marcos',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -702,7 +644,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Sweden',
     shortName: 'Sweden',
     flag: '🇸🇪',
-    culture: 'europe',
     regions: ['europe'],
     subtitle: 'Gustavus Adolphus (Lion of the North)',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -712,7 +653,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Denmark',
     shortName: 'Denmark',
     flag: '🇩🇰',
-    culture: 'europe',
     regions: ['europe'],
     subtitle: 'King Christian II',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -722,7 +662,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Uganda',
     shortName: 'Uganda',
     flag: '🇺🇬',
-    culture: 'world',
     regions: ['africa'],
     subtitle: 'Idi Amin Dada',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -732,7 +671,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'DR Congo / Zaire',
     shortName: 'DR Congo',
     flag: '🇨🇩',
-    culture: 'world',
     regions: ['africa'],
     subtitle: 'Mobutu Sese Seko and Laurent-Désiré Kabila',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -742,7 +680,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Central African Republic',
     shortName: 'C.A.R.',
     flag: '🇨🇫',
-    culture: 'world',
     regions: ['africa'],
     subtitle: 'Jean-Bédel Bokassa (Emperor Bokassa I)',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -752,7 +689,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Zimbabwe',
     shortName: 'Zimbabwe',
     flag: '🇿🇼',
-    culture: 'world',
     regions: ['africa'],
     subtitle: 'Robert Mugabe',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -762,7 +698,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Colombia',
     shortName: 'Colombia',
     flag: '🇨🇴',
-    culture: 'world',
     regions: ['americas'],
     subtitle: 'Pablo Escobar (Notorious Historical Figure)',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -772,7 +707,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Nicaragua',
     shortName: 'Nicaragua',
     flag: '🇳🇮',
-    culture: 'world',
     regions: ['americas'],
     subtitle: 'Anastasio Somoza García',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -782,7 +716,6 @@ const COUNTRY_HUBS: CountryHubDef[] = [
     name: 'Dominican Republic',
     shortName: 'Dominican Rep.',
     flag: '🇩🇴',
-    culture: 'world',
     regions: ['americas'],
     subtitle: 'Rafael Trujillo (El Jefe)',
     subCategories: [{ key: 'all', label: 'All' }],
@@ -806,7 +739,6 @@ export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
   comparedLeaders,
   onToggleCompare,
   onSelectLeader,
-  onSelectCulture,
   activeCountry: controlledCountry,
   onChangeCountry,
   onOpenGlobalRankings,
@@ -885,7 +817,6 @@ export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
     setCountry(hub.key);
     setActiveSubCategory('all');
     setSelectedEra('all');
-    onSelectCulture(hub.culture);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 

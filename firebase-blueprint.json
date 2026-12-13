@@ -2,7 +2,7 @@
   "entities": {
     "UserWallet": {
       "title": "UserWallet",
-      "description": "Tracks a user's purchased Euro vote credits and consumed unique figure votes.",
+      "description": "Tracks a verified user's profile and unique historical figure votes.",
       "type": "object",
       "properties": {
         "uid": {
@@ -25,7 +25,7 @@
         },
         "creditsPurchased": {
           "type": "integer",
-          "description": "Total vote credits unlocked via Euro passes (1 EUR = 10 votes)"
+          "description": "Legacy vote-pass credit counter retained for backward compatibility (voting is free for verified accounts)"
         },
         "votesUsed": {
           "type": "integer",
@@ -357,15 +357,15 @@
   "firestore": {
     "/users/{userId}": {
       "schema": { "$ref": "#/entities/UserWallet" },
-      "description": "User vote credit wallet storing purchased credits and used votes"
+      "description": "User profile and unique vote count tracker"
     },
     "/users/{userId}/votes/{leaderId}": {
       "schema": { "$ref": "#/entities/UserVote" },
-      "description": "Individual figure ratings cast by the user (1 credit per unique figure)"
+      "description": "Individual figure ratings cast by a verified signed-in user"
     },
     "/users/{userId}/purchases/{purchaseId}": {
       "schema": { "$ref": "#/entities/VotePurchase" },
-      "description": "Immutable Euro vote-pass purchase receipts"
+      "description": "Historical archived purchase receipts (read-only)"
     },
     "/leader_stats/{leaderId}": {
       "schema": { "$ref": "#/entities/LeaderCommunityStats" },
