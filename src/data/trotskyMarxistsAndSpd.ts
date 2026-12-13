@@ -26,7 +26,7 @@ export const TROTSKY_MARXISTS_AND_SPD: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 92, economy: 68, societal: 74, diplomacy: 78, leadership: 93, legacy: 91 },
+    defaultScores: { military: 85, economy: 30, societal: 10, diplomacy: 40, leadership: 80, legacy: 40 },
     summary: '1917 Ekim Devrimi’nde Petrograd Sovyeti Başkanı olarak ayaklanmayı örgütleyen ve ardından dağılmış çarlık kalıntılarından milyonluk Kızıl Ordu’yu kurup Rus İç Savaşı’nı kazanan isim. Stalin’le yaşadığı "Tek Ülkede Sosyalizm vs. Sürekli Devrim" mücadelesini kaybedip sürgün edildi ve 1940’ta Meksika’da buz kıracağıyla öldürüldü.',
     keyAchievements: [
       '1918–1921 Rus İç Savaşı’nda zırhlı treniyle cepheden cepheye koşarak Kızıl Ordu’yu sıfırdan kurup zafere taşıması',

@@ -27,7 +27,7 @@ export const IRAN_MODERN_LEADERS: Leader[] = [
     category: 'iran',
     subCategory: 'me-leader',
     region: 'asia',
-    defaultScores: { military: 86, economy: 72, societal: 74, diplomacy: 79, leadership: 91, legacy: 88 },
+    defaultScores: { military: 70, economy: 45, societal: 30, diplomacy: 45, leadership: 80, legacy: 60 },
     summary: 'Büyük Selçuklu İmparatorluğu’na karşı Elburz Dağları’ndaki Alamut Kalesi merkezli Nizari İsmaili Devleti’ni kuran stratejist ve devlet adamı. Düzenli ordular yerine fedai suikast ağını, istihbaratı ve aşılmaz dağ kalelerini kullanarak dönemin süper güçlerini dengelemiştir.',
     keyAchievements: [
       '1090’da Alamut Kalesi’ni kansız biçimde ele geçirip Selçuklu kuşatmalarına 34 yıl direnen özerk bir kale-devlet ağı kurması',
@@ -271,7 +271,7 @@ export const IRAN_MODERN_LEADERS: Leader[] = [
     category: 'iran',
     subCategory: 'ir-commander',
     region: 'asia',
-    defaultScores: { military: 90, economy: 55, societal: 48, diplomacy: 82, leadership: 91, legacy: 84 },
+    defaultScores: { military: 85, economy: 30, societal: 8, diplomacy: 60, leadership: 80, legacy: 35 },
     summary: '22 yıl boyunca İran’ın yurtdışı askeri ve istihbarat operasyonlarını (Kudüs Gücü) yöneten komutan. Irak’ta IŞİD’e karşı kara savaşını ve Suriye’de Esad rejiminin ayakta kalmasını koordine etti; Ocak 2020’de Bağdat’ta ABD insansız hava aracı saldırısıyla öldürüldü.',
     keyAchievements: [
       'Irak’ta Haşdi Şabi’yi ve Kürt/Şii milisleri koordine ederek IŞİD’in Bağdat ve Erbil’e ilerleyişini durdurması',

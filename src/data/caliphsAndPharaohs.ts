@@ -585,7 +585,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     category: 'egypt',
     subCategory: 'eg-pharaoh',
     region: 'africa',
-    defaultScores: { military: 79, economy: 93, societal: 82, diplomacy: 78, leadership: 90, legacy: 99 },
+    defaultScores: { military: 55, economy: 70, societal: 50, diplomacy: 55, leadership: 75, legacy: 70 },
     summary: 'Antik Dünyanın Yedi Harikası’ndan günümüze ulaşan tek eser olan Büyük Gize Piramidi’ni yaptıran 4. Hanedan firavunu. 2.3 milyon taş bloğu milimetrik mühendislik ve lojistik organizasyonla bir araya getiren merkezi bürokrasinin zirvesi.',
     keyAchievements: [
       '146 metre yüksekliğiyle 3.800 yıl boyunca dünyanın en yüksek insan yapısı kalan Büyük Gize Piramidi’ni inşa ettirmesi',
@@ -613,7 +613,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     subCategory: 'eg-pharaoh',
     region: 'africa',
     regions: ['africa', 'asia'],
-    defaultScores: { military: 78, economy: 97, societal: 93, diplomacy: 94, leadership: 92, legacy: 94 },
+    defaultScores: { military: 50, economy: 75, societal: 60, diplomacy: 70, leadership: 75, legacy: 65 },
     summary: 'Tarihin gördüğü en başarılı kadın hükümdarlardan biri. Geleneksel kral unvanlarıyla tahta çıkıp 21 yıl boyunca Mısır’ı refah ve barış içinde yönetti; efsanevi Punt ülkesine (Doğu Afrika) deniz ticaret seferi düzenledi ve Deyrülbahri Tapınağı’nı inşa ettirdi.',
     keyAchievements: [
       'Doğu Afrika’daki Punt ülkesine dev deniz ticaret filosu göndererek tütsü, abanoz, altın ve egzotik ürünleri Mısır’a getirmesi',
@@ -695,7 +695,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     category: 'egypt',
     subCategory: 'eg-pharaoh',
     region: 'africa',
-    defaultScores: { military: 58, economy: 72, societal: 78, diplomacy: 73, leadership: 68, legacy: 90 },
+    defaultScores: { military: 50, economy: 55, societal: 55, diplomacy: 50, leadership: 50, legacy: 60 },
     summary: '9 yaşında tahta çıkıp 18 yaşında ölen genç firavun; babası Akhenaton’un yol açtığı Amarna dini kaosunu sona erdirip başkenti Teb’e döndürdü ve geleneksel düzeni restore etti. 1922’de Howard Carter tarafından bozulmadan bulunan mezarıyla modern dünyanın en ünlü firavunu oldu.',
     keyAchievements: [
       'Restorasyon Steli ile Amun tapınaklarını ve eski geleneksel inanç sistemini yeniden açarak iç barışı sağlaması',
@@ -751,7 +751,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     subCategory: 'eg-pharaoh',
     region: 'africa',
     regions: ['africa', 'asia'],
-    defaultScores: { military: 90, economy: 93, societal: 91, diplomacy: 96, leadership: 96, legacy: 98 },
+    defaultScores: { military: 65, economy: 65, societal: 55, diplomacy: 75, leadership: 75, legacy: 75 },
     summary: '66 yıllık saltanatıyla Antik Mısır’ın en ünlü, en uzun ömürlü ve en çok anıt inşa ettiren büyük firavunu. Hititlerle MÖ 1274 Kadeş Savaşı’nı yapıp ardından insanlık tarihinin ilk yazılı eşitlikçi barış antlaşmasını (Kadeş Antlaşması, MÖ 1259) imzaladı.',
     keyAchievements: [
       'Hitit Kralı III. Hattuşili ile tarihin ilk bilinen yazılı uluslararası barış ve ittifak antlaşmasını (Kadeş) imzalaması',
@@ -807,7 +807,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     subCategory: 'eg-pharaoh',
     region: 'africa',
     regions: ['africa', 'europe'],
-    defaultScores: { military: 68, economy: 83, societal: 85, diplomacy: 91, leadership: 90, legacy: 94 },
+    defaultScores: { military: 30, economy: 70, societal: 55, diplomacy: 70, leadership: 70, legacy: 55 },
     summary: 'Mısır’ın son aktif firavunu. 300 yıllık Ptolemaios hanedanında Mısır dilini (Demotik) öğrenen ilk hükümdar oldu; 9 dil konuşan diplomatik zekasıyla Julius Caesar ve Marcus Antonius’u müttefik kılarak Roma yayılmacılığına karşı Mısır bağımsızlığını 21 yıl daha korudu.',
     keyAchievements: [
       'Ptolemaios hanedanında Mısır halkının dilini öğrenen ilk hükümdar olup tıp, astronomi ve İskenderiye ilmini desteklemesi',
@@ -867,7 +867,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     subCategory: 'eg-leader',
     region: 'africa',
     regions: ['africa', 'asia'],
-    defaultScores: { military: 84, economy: 72, societal: 73, diplomacy: 89, leadership: 86, legacy: 85 },
+    defaultScores: { military: 75, economy: 55, societal: 45, diplomacy: 92, leadership: 82, legacy: 80 },
     summary: '1973 Ekim (Yom Kippur) Savaşı’nda Süveyş Kanalı’nı geçip Bar-Lev Hattı’nı aşarak İsrail’in yenilmezlik mitini kıran; ardından 1978 Camp David Antlaşması ile Sina Yarımadası’nı barış yoluyla geri alan ancak 1981’de suikastla öldürülen lider.',
     keyAchievements: [
       '1973 Ekim Savaşı’nda Badr Harekâtı ile Süveyş Kanalı’nı aşıp Mısır’a müzakere masasında büyük psikolojik ve diplomatik güç kazandırması',

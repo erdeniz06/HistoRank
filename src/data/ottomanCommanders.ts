@@ -21,7 +21,7 @@ export const OTTOMAN_COMMANDERS: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe', 'africa', 'asia'],
-    defaultScores: { military: 99, economy: 80, societal: 76, diplomacy: 90, leadership: 97, legacy: 97 },
+    defaultScores: { military: 88, economy: 60, societal: 30, diplomacy: 65, leadership: 80, legacy: 72 },
     summary: 'Ağabeyi Oruç Reis ile Cezayir Beylerbeyliği’ni kurduktan sonra Kanuni Sultan Süleyman tarafından Osmanlı Kaptan-ı Deryası yapılan efsanevi denizci. 1538 Preveze Deniz Muharebesi’nde Andrea Doria komutasındaki dev Haçlı donanmasını yenerek Akdeniz’i bir Türk gölüne çevirdi.',
     keyAchievements: [
       '28 Eylül 1538 Preveze Deniz Zaferi ile Haçlı donanmasını bozguna uğratıp Osmanlı Akdeniz hakimiyetini kurması',
@@ -50,7 +50,7 @@ export const OTTOMAN_COMMANDERS: Leader[] = [
     powerRole: 'ruler',
     region: 'asia',
     regions: ['asia', 'europe', 'africa'],
-    defaultScores: { military: 85, economy: 78, societal: 96, diplomacy: 82, leadership: 88, legacy: 98 },
+    defaultScores: { military: 65, economy: 55, societal: 55, diplomacy: 50, leadership: 60, legacy: 70 },
     summary: 'Kemal Reis’in yeğeni, Hint Denizleri Kaptanı ve dünya denizcilik tarihinin en büyük haritacılarından. 1513’te çizdiği Amerika kıtasını gösteren Dünya Haritası’nı Yavuz Sultan Selim’e, Akdeniz’in eşsiz kılavuzu *Kitab-ı Bahriye*yi Kanuni’ye sundu; 1553’te Mısır’da idam edildi.',
     keyAchievements: [
       '1513 Birinci ve 1528 İkinci Dünya Haritaları ile Amerika, Atlantik ve Kuzey Kutup kıyılarını olağanüstü doğrulukla çizmesi',

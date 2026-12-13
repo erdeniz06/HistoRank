@@ -27,7 +27,7 @@ export const UK_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 86,
     popularityTier: 'international',
-    defaultScores: { military: 90, economy: 84, societal: 93, diplomacy: 85, leadership: 94, legacy: 95 },
+    defaultScores: { military: 85, economy: 65, societal: 75, diplomacy: 75, leadership: 88, legacy: 88 },
     summary:
       'Only English monarch titled "the Great", who rallied Wessex from near-conquest at Edington (878) to halt the Viking Great Heathen Army, established fortified burhs and England’s first naval defense, codified Anglo-Saxon law, and fostered literacy in Old English.',
     keyAchievements: [
@@ -58,7 +58,7 @@ export const UK_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 81,
     popularityTier: 'international',
-    defaultScores: { military: 78, economy: 90, societal: 80, diplomacy: 87, leadership: 84, legacy: 88 },
+    defaultScores: { military: 70, economy: 82, societal: 60, diplomacy: 82, leadership: 82, legacy: 85 },
     summary:
       'Victor of the 1485 Battle of Bosworth Field who ended the Wars of the Roses by uniting Lancaster and York, tamed overmighty feudal nobles, avoided ruinous continental wars, and left the English Crown solvent and stable.',
     keyAchievements: [
@@ -116,7 +116,7 @@ export const UK_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 83,
     popularityTier: 'international',
-    defaultScores: { military: 62, economy: 74, societal: 76, diplomacy: 72, leadership: 78, legacy: 81 },
+    defaultScores: { military: 45, economy: 60, societal: 55, diplomacy: 50, leadership: 70, legacy: 70 },
     summary:
       'Charming, politically agile monarch restored to the throne in 1660 after Cromwell’s Protectorate who chartered the Royal Society, presided over cultural rebirth after the Great Plague and Fire of London, and outmaneuvered the Exclusion Crisis.',
     keyAchievements: [

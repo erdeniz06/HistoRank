@@ -377,7 +377,7 @@ export const CHINA_CUBA_AND_TR_MINISTERS: Leader[] = [
     category: 'china',
     subCategory: 'cn-leader',
     region: 'asia',
-    defaultScores: { military: 74, economy: 83, societal: 93, diplomacy: 89, leadership: 94, legacy: 97 },
+    defaultScores: { military: 30, economy: 45, societal: 65, diplomacy: 55, leadership: 65, legacy: 82 },
     summary: '2000 yıllık imparatorluk (Qing Hanedanı) yönetimini 1911 Xinhai Devrimi ile yıkarak Çin Cumhuriyeti’ni kuran; "Halkın Üç İlkesi" (Milliyetçilik, Demokrasi, Halk Refahı) doktriniyle hem Tayvan hem Çin Halk Cumhuriyeti tarafından saygı duyulan kurucu önder.',
     keyAchievements: [
       '1911 Devrimi’yle Qing Hanedanı’na son verip Asya’nın ilk büyük cumhuriyetlerinden birini ilan etmesi',
@@ -405,7 +405,7 @@ export const CHINA_CUBA_AND_TR_MINISTERS: Leader[] = [
     category: 'china',
     subCategory: 'cn-leader',
     region: 'asia',
-    defaultScores: { military: 96, economy: 88, societal: 76, diplomacy: 78, leadership: 94, legacy: 98 },
+    defaultScores: { military: 92, economy: 55, societal: 12, diplomacy: 40, leadership: 85, legacy: 85 },
     summary: 'Savaşan Devletler dönemini bitirip Çin’i tarihte ilk kez tek merkezde birleştiren; Çin Seddi’nin temelini atan, yazıyı, parayı ve ölçü birimlerini standartlaştıran ve Terrakotta Ordusu’nu yaptıran ilk imparator.',
     keyAchievements: [
       'Altı rakip krallığı fethederek MÖ 221’de tarihin ilk birleşik Çin İmparatorluğu’nu kurması',
@@ -459,7 +459,7 @@ export const CHINA_CUBA_AND_TR_MINISTERS: Leader[] = [
     category: 'china',
     subCategory: 'cn-leader',
     region: 'asia',
-    defaultScores: { military: 76, economy: 78, societal: 72, diplomacy: 85, leadership: 81, legacy: 84 },
+    defaultScores: { military: 50, economy: 55, societal: 20, diplomacy: 70, leadership: 70, legacy: 60 },
     summary: 'Sun Yat-sen’in ardından Kuomintang’ın başına geçip savaş ağalarını birleştiren, II. Dünya Savaşı’nda Japon işgaline karşı direnen; iç savaşı Mao’ya kaybedince Tayvan’da modern ekonominin temelini atan lider.',
     keyAchievements: [
       'Kuzey Seferi ile parçalanmış Çin’deki savaş ağalarını yenip Nanjing merkezli ulusal hükümeti kurması',
@@ -513,7 +513,7 @@ export const CHINA_CUBA_AND_TR_MINISTERS: Leader[] = [
     category: 'china',
     subCategory: 'cn-leader',
     region: 'asia',
-    defaultScores: { military: 88, economy: 84, societal: 60, diplomacy: 87, leadership: 91, legacy: 88 },
+    defaultScores: { military: 60, economy: 65, societal: 15, diplomacy: 60, leadership: 80, legacy: 55 },
     summary: '"Kuşak ve Yol" (Yeni İpek Yolu) projesiyle Çin’i küresel altyapı ve teknoloji süper gücüne dönüştüren; parti içi dev yolsuzluk operasyonlarıyla iktidarını ömür boyu pekiştiren çağdaş lider.',
     keyAchievements: [
       'Kırsal aşırı yoksulluğu resmen sıfırlayan program ve Çin’in yapay zeka, elektrikli araç ve uzayda liderliğe yükselmesi',
@@ -627,7 +627,7 @@ export const CHINA_CUBA_AND_TR_MINISTERS: Leader[] = [
     subCategory: 'ru-leader',
     region: 'europe',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 81, economy: 71, societal: 48, diplomacy: 75, leadership: 86, legacy: 82 },
+    defaultScores: { military: 35, economy: 45, societal: 5, diplomacy: 25, leadership: 60, legacy: 20 },
     summary: '1990’ların ekonomik kaosundan çıkan Rusya’da merkezi devlet otoritesini ve enerji ihracatıyla refahı yeniden kuran; ancak otoriterleşme, muhalif tasfiyeleri ve 2022 Ukrayna savaşıyla küresel izolasyon yaratan lider.',
     keyAchievements: [
       '2000’li yıllarda oligarkların devlet üzerindeki tahakkümünü kırıp petrol-gaz gelirleriyle Rusya’nın dış borçlarını sıfırlaması',
@@ -654,7 +654,7 @@ export const CHINA_CUBA_AND_TR_MINISTERS: Leader[] = [
     category: 'mongolia',
     subCategory: 'mn-leader',
     region: 'asia',
-    defaultScores: { military: 90, economy: 93, societal: 90, diplomacy: 91, leadership: 93, legacy: 94 },
+    defaultScores: { military: 70, economy: 60, societal: 40, diplomacy: 45, leadership: 72, legacy: 70 },
     summary: 'Cengiz Han’ın torunu; tüm Çin’i fethederek Yuan Hanedanı’nı kuran, tarihte ilk kez tüm ülkede geçerli kağıt parayı (Chao) zorunlu kılan ve Marco Polo’yu sarayında ağırlayan kozmopolit büyük kağan.',
     keyAchievements: [
       'Güney Song Hanedanı’nı fethederek Çin’i yüzyıllar sonra tek çatı altında birleştirmesi ve Pekin’i (Hanbalık) başkent yapması',
@@ -682,7 +682,7 @@ export const CHINA_CUBA_AND_TR_MINISTERS: Leader[] = [
     subCategory: 'eg-leader',
     region: 'asia',
     regions: ['africa', 'asia'],
-    defaultScores: { military: 74, economy: 78, societal: 84, diplomacy: 88, leadership: 94, legacy: 91 },
+    defaultScores: { military: 30, economy: 50, societal: 25, diplomacy: 70, leadership: 80, legacy: 60 },
     summary: '1952 Hür Subaylar Darbesi ile Mısır monarşisini yıkan, Süveyş Kanalı’nı millileştirerek İngiliz-Fransız sömürgeciliğine meydan okuyan ve Bağlantısızlar Hareketi’nin kurucularından Arap dünyasının en karizmatik lideri.',
     keyAchievements: [
       '1956’da Süveyş Kanalı’nı millileştirip Üçlü Saldırı’ya karşı siyasi zafer kazanarak sömürge dönemi prestijini kırması',

@@ -27,7 +27,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     subCategory: 'rashidun',
     region: 'asia',
     regions: ['asia', 'africa'],
-    defaultScores: { military: 89, economy: 83, societal: 91, diplomacy: 88, leadership: 96, legacy: 98 },
+    defaultScores: { military: 85, economy: 50, societal: 52, diplomacy: 55, leadership: 85, legacy: 85 },
     summary: 'Hz. Muhammed’in vefatının ardından ilk halife seçilerek İslam toplumunun dağılmasını önleyen, Ridde (irtidat) isyanlarını bastırıp Arap Yarımadası’nı birleştiren ve Kur’an-ı Kerim’in ilk kez yazılı mushaf haline getirilmesini sağlayan halife.',
     keyAchievements: [
       'Ridde Savaşları ile Arap Yarımadası’nda siyasi birliği ve devlet otoritesini yeniden tesis etmesi',
@@ -55,7 +55,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     subCategory: 'rashidun',
     region: 'asia',
     regions: ['asia', 'africa'],
-    defaultScores: { military: 96, economy: 94, societal: 97, diplomacy: 91, leadership: 98, legacy: 99 },
+    defaultScores: { military: 90, economy: 75, societal: 60, diplomacy: 70, leadership: 90, legacy: 90 },
     summary: 'İslam Devleti’ni şehir devletinden üç kıtaya uzanan kurumsal bir imparatorluğa dönüştüren; Beytülmal (hazine), Divan (ordu ve maaş kayıtları), kadılık, Hicri takvim ve ikta sistemini kuran adalet timsali halife.',
     keyAchievements: [
       'Kadisiye, Nihavend ve Yermük zaferleriyle Sasani İmparatorluğu’nu yıkıp Suriye, Kudüs, İran ve Mısır’ı fethetmesi',
@@ -83,7 +83,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     subCategory: 'rashidun',
     region: 'asia',
     regions: ['asia', 'africa'],
-    defaultScores: { military: 85, economy: 86, societal: 84, diplomacy: 82, leadership: 80, legacy: 94 },
+    defaultScores: { military: 75, economy: 65, societal: 50, diplomacy: 60, leadership: 45, legacy: 82 },
     summary: 'Kur’an-ı Kerim’i çoğaltarak İslam coğrafyasının dört bir yanına gönderen, ilk İslam donanmasını kurup Kıbrıs’ı fetheden ve devlet sınırlarını Horasan’dan Kuzey Afrika’ya yayan; ancak son yıllarındaki iç karışıklıklarda şehit edilen halife.',
     keyAchievements: [
       'Kur’an-ı Kerim’in resmi mushafını çoğaltarak kıraat ihtilaflarını önlemesi',
@@ -111,7 +111,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     subCategory: 'rashidun',
     region: 'asia',
     regions: ['asia', 'africa'],
-    defaultScores: { military: 92, economy: 82, societal: 93, diplomacy: 78, leadership: 91, legacy: 98 },
+    defaultScores: { military: 65, economy: 50, societal: 60, diplomacy: 45, leadership: 65, legacy: 75 },
     summary: 'Ehl-i Beyt’in önderi, İslam hukukunda derin ilmi, cesareti ve tavizsiz adalet anlayışıyla hem Sünni hem Şii dünyada müstesna yere sahip son Raşid Halife; başkenti Medine’den Kufe’ye taşıyarak eşitlikçi yönetim mücadelesi verdi.',
     keyAchievements: [
       'Arapça dilbilgisi (nahiv) çalışmalarının başlatılmasına ve Kufe ilim havzasının doğuşuna öncülük etmesi',
@@ -281,7 +281,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     category: 'islamic',
     subCategory: 'abbasid',
     region: 'asia',
-    defaultScores: { military: 87, economy: 94, societal: 95, diplomacy: 96, leadership: 91, legacy: 96 },
+    defaultScores: { military: 65, economy: 80, societal: 55, diplomacy: 70, leadership: 60, legacy: 70 },
     summary: 'Abbasi Halifeliğini bilim, sanat, ticaret ve diplomasinin dünya zirvesine çıkaran; Bağdat’ta ilk kağıt fabrikaları, hastaneler ve Beytü’l-Hikme kütüphanesini kuran, Şarlman’a su saati ve fil hediye eden efsanevi halife.',
     keyAchievements: [
       'Beytü’l-Hikme’nin temellerini atıp Bağdat’ı küresel ilim, tıp, matematik ve edebiyat başkentine dönüştürmesi',
@@ -335,7 +335,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     category: 'islamic',
     subCategory: 'islamic-commander',
     region: 'asia',
-    defaultScores: { military: 100, economy: 65, societal: 72, diplomacy: 75, leadership: 96, legacy: 95 },
+    defaultScores: { military: 97, economy: 50, societal: 40, diplomacy: 50, leadership: 85, legacy: 85 },
     summary: 'Askeri tarihin girdiği yüzden fazla muharebenin hiçbirinde yenilmeyen efsanevi komutanı. Sasani İmparatorluğu’nu Irak’ta çökerten ve Suriye Çölü’nü 5 günde aşarak Yermük’te Bizans ordusunu kuşatıp imha eden deha.',
     keyAchievements: [
       'Yermük Meydan Muharebesi’nde kendisinden kat kat büyük Bizans ordusunu taktik kuşatmayla kesin yenilgiye uğratması',
@@ -363,7 +363,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     subCategory: 'islamic-commander',
     region: 'europe',
     regions: ['europe', 'africa'],
-    defaultScores: { military: 95, economy: 68, societal: 75, diplomacy: 74, leadership: 93, legacy: 94 },
+    defaultScores: { military: 92, economy: 50, societal: 55, diplomacy: 50, leadership: 75, legacy: 85 },
     summary: '711’de Cebelitarık (Cebel-i Târık) Boğazı’nı aşarak Vizigot Krallığı’nı Guadalete Savaşı’nda yıkan ve İber Yarımadası’nda 800 yıllık parlak Endülüs medeniyetinin kapılarını açan Berberi komutan.',
     keyAchievements: [
       'Cebelitarık Boğazı’nı geçip Guadalete zaferiyle Vizigot Krallığı’na son vermesi',
@@ -391,7 +391,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     subCategory: 'islamic-commander',
     region: 'africa',
     regions: ['africa', 'asia'],
-    defaultScores: { military: 97, economy: 87, societal: 85, diplomacy: 91, leadership: 94, legacy: 93 },
+    defaultScores: { military: 90, economy: 65, societal: 40, diplomacy: 70, leadership: 85, legacy: 80 },
     summary: 'Kıpçak Türkü kökenli büyük devlet adamı; 1260 Ayn Calut Savaşı’nda yenilmez sanılan Moğol ordusunu tarihte ilk kez durduran, Haçlı kalelerini fetheden, Halifeliği Kahire’de yeniden ihya eden ve Altın Orda ile ittifak kuran sultan.',
     keyAchievements: [
       '1260 Ayn Calut Meydan Muharebesi’nde Moğol İlhanlı ordusunu yenerek Mısır ve Hicaz’ı istiladan kurtarması',
@@ -597,7 +597,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     subCategory: 'ottoman-late',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 73, economy: 66, societal: 72, diplomacy: 64, leadership: 86, legacy: 82 },
+    defaultScores: { military: 15, economy: 25, societal: 3, diplomacy: 20, leadership: 30, legacy: 5 },
     summary: 'II. Meşrutiyet’in "Hürriyet Kahramanı", Trablusgarp savunucusu, Edirne Fatihi ve I. Dünya Savaşı Başkumandan Vekili. Alman ittifakı ve Sarıkamış faciasının sorumlusu olduğu kadar, 1922’de Türkistan’da Sovyet Kızıl Ordusu’na karşı savaşırken şehit düşen Turan idealisti.',
     keyAchievements: [
       '1913’te Edirne’yi Bulgar işgalinden geri alması ve orduyu gençleştirip Çanakkale/Kut’ül Amare savunma altyapısını kurması',
@@ -878,7 +878,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     subCategory: 'ru-leader',
     region: 'europe',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 92, economy: 86, societal: 81, diplomacy: 94, leadership: 95, legacy: 96 },
+    defaultScores: { military: 85, economy: 60, societal: 40, diplomacy: 75, leadership: 82, legacy: 75 },
     summary: 'Alman asıllı olmasına rağmen Rusya tarihinin Büyük Petro’dan sonraki en büyük imparatoriçesi. Kırım’ı ilhak edip Karadeniz’e inen, Küçük Kaynarca Antlaşması’nı imzalayan, Polonya’yı paylaşan ve Hermitage Müzesi ile kız okullarını kuran "Aydınlanmış Mutlakiyet" çariçesi.',
     keyAchievements: [
       '1768–1774 Osmanlı-Rus Savaşı ve Küçük Kaynarca Antlaşmasıyla Rusya’yı Karadeniz gücü yapıp 1783’te Kırım’ı ilhak etmesi',

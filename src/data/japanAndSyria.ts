@@ -23,7 +23,7 @@ export const JAPAN_AND_SYRIA: Leader[] = [
     subCategory: 'jp-meiji',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 96, economy: 90, societal: 85, diplomacy: 80, leadership: 93, legacy: 94 },
+    defaultScores: { military: 90, economy: 80, societal: 15, diplomacy: 60, leadership: 88, legacy: 85 },
     summary: 'Savaşan Beylikler (Sengoku) kaosundaki Japonya’nın yarısını birleştiren dahi komutan. 1575 Nagashino Savaşı’nda dönüşümlü ateşli tüfek (arkebüz) taktiğiyle samuray süvarisini tarihe gömdü, lonca tekellerini ("Rakuichi-Rakuza") kaldırıp serbest ticareti başlattı.',
     keyAchievements: [
       '1575 Nagashino Muharebesi’nde ateşli silahları (arkebüz) üç sıra halinde dönüşümlü kullanarak modern askeri devrim yapması',
@@ -79,7 +79,7 @@ export const JAPAN_AND_SYRIA: Leader[] = [
     subCategory: 'jp-meiji',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 92, economy: 91, societal: 86, diplomacy: 87, leadership: 96, legacy: 96 },
+    defaultScores: { military: 90, economy: 78, societal: 45, diplomacy: 70, leadership: 90, legacy: 92 },
     summary: '1600 Sekigahara Muharebesi zaferiyle Japonya’da 264 yıl sürecek Edo (Tokugawa) Şogunluğu’nu kuran sabır ve strateji ustası. İç savaşları kesin olarak bitirip küçük bir balıkçı kasabası olan Edo’yu (bugünkü Tokyo) dünyanın en büyük şehirlerinden birine dönüştürdü.',
     keyAchievements: [
       '1600 Sekigahara Zaferi ardından 260 yılı aşkın kesintisiz iç barış ("Pax Tokugawa") düzenini kurması',
@@ -107,7 +107,7 @@ export const JAPAN_AND_SYRIA: Leader[] = [
     subCategory: 'jp-meiji',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 90, economy: 94, societal: 93, diplomacy: 91, leadership: 93, legacy: 98 },
+    defaultScores: { military: 60, economy: 60, societal: 58, diplomacy: 60, leadership: 60, legacy: 70 },
     summary: '45 yıllık saltanatında Japonya’yı izole edilmiş feodal bir samuray ülkesinden dünyanın en büyük sanayi, anayasal ve askeri güçlerinden birine dönüştüren Meiji Restorasyonu’nun başındaki imparator. Başkenti Kyoto’dan Tokyo’ya taşıdı, "Beş Maddelik Yemin"i ilan etti.',
     keyAchievements: [
       '1868 "Beş Maddelik Yemin" ile feodalizmi kaldırıp parlamento, zorunlu eğitim, modern yargı ve sanayileşme seferberliğini başlatması',
@@ -191,7 +191,7 @@ export const JAPAN_AND_SYRIA: Leader[] = [
     subCategory: 'jp-meiji',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 91, economy: 68, societal: 76, diplomacy: 75, leadership: 95, legacy: 90 },
+    defaultScores: { military: 82, economy: 50, societal: 60, diplomacy: 50, leadership: 82, legacy: 75 },
     summary: 'Meiji Restorasyonu’nu askeri olarak kazanan Satsuma-Chōshū imparatorluk ordusunun başkomutanı; 1868’de Edo (Tokyo) kalesini tek damla kan dökmeden teslim aldı. Ancak samurayların onuru ve hızla Batılılaşma krizi nedeniyle hükümetten ayrılıp 1877 Satsuma İsyanı’nda son samuray savaşını vererek öldü.',
     keyAchievements: [
       '1868 Boshin Savaşı’nda İmparatorluk kuvvetlerine komuta edip Edo’yu kan dökmeden teslim alarak başkenti yakılmaktan kurtarması',
@@ -335,7 +335,7 @@ export const JAPAN_AND_SYRIA: Leader[] = [
     subCategory: 'jp-modern',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 79, economy: 83, societal: 76, diplomacy: 88, leadership: 86, legacy: 85 },
+    defaultScores: { military: 55, economy: 65, societal: 70, diplomacy: 82, leadership: 75, legacy: 72 },
     summary: 'Japonya’nın anayasal tarihindeki en uzun süre görev yapan başbakanı. "Abenomics" (parasal genişleme, mali teşvik, yapısal reform) ile 20 yıllık deflasyon durgunluğunu kırdı; "Özgür ve Açık Hint-Pasifik" (Quad) stratejisini kurdu ve 2022’de Nara’da suikastla öldürüldü.',
     keyAchievements: [
       'Abenomics ekonomik programıyla işsizliği %2.4 seviyesine indirip kadınların işgücüne katılımını ve turizmi rekor düzeye çıkarması',

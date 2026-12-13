@@ -762,7 +762,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 81,
     popularityTier: 'international',
-    defaultScores: { military: 66, economy: 88, societal: 79, diplomacy: 85, leadership: 84, legacy: 84 },
+    defaultScores: { military: 50, economy: 82, societal: 72, diplomacy: 75, leadership: 75, legacy: 70 },
     summary:
       'Longtime Prime Minister under De Gaulle (1962–1968) who negotiated the Grenelle Accords calming the May 1968 crisis, then served as President (1969–1974) driving France’s industrial aerospace/TGV/nuclear boom, lifting France’s veto on UK EEC entry, and commissioning the Centre Pompidou.',
     keyAchievements: [
@@ -790,7 +790,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 80,
     popularityTier: 'international',
-    defaultScores: { military: 60, economy: 76, societal: 87, diplomacy: 89, leadership: 77, legacy: 82 },
+    defaultScores: { military: 50, economy: 65, societal: 80, diplomacy: 80, leadership: 70, legacy: 72 },
     summary:
       'Youngest Fifth Republic president of his era (48 in 1974) who modernized French society—lowering the voting age to 18, backing Simone Veil’s abortion legalization, launching the TGV—and co-created the G7, European Monetary System, and direct EU Parliament elections alongside Helmut Schmidt.',
     keyAchievements: [
@@ -992,7 +992,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 84,
     popularityTier: 'international',
-    defaultScores: { military: 32, economy: 83, societal: 78, diplomacy: 89, leadership: 85, legacy: 84 },
+    defaultScores: { military: 50, economy: 72, societal: 75, diplomacy: 78, leadership: 75, legacy: 68 },
     summary:
       'First woman to serve as French Finance Minister, first woman to lead the International Monetary Fund (2011–2019), and President of the European Central Bank (2019–Present), steering global and European monetary policy through sovereign debt, pandemic, and inflation shocks.',
     keyAchievements: [

@@ -19,7 +19,7 @@ export const ISRAEL_LEADERS: Leader[] = [
     subCategory: 'il-leader',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 87, economy: 82, societal: 80, diplomacy: 85, leadership: 94, legacy: 94 },
+    defaultScores: { military: 82, economy: 60, societal: 35, diplomacy: 75, leadership: 90, legacy: 85 },
     summary: '14 Mayıs 1948’de İsrail Bağımsızlık Bildirgesi’ni okuyan kurucu başbakan. Farklı yeraltı örgütlerini İsrail Savunma Kuvvetleri (IDF) çatısında birleştirdi, ilk ulusal eğitim ve göç altyapısını kurdu ve 1956 Süveyş Krizi’ni yönetti.',
     keyAchievements: [
       '1948 Bağımsızlık Savaşı’nda İsrail devletini kurup ordu (IDF) ve devlet kurumlarını inşa etmesi',
@@ -47,7 +47,7 @@ export const ISRAEL_LEADERS: Leader[] = [
     subCategory: 'il-leader',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 76, economy: 77, societal: 78, diplomacy: 84, leadership: 85, legacy: 84 },
+    defaultScores: { military: 55, economy: 60, societal: 60, diplomacy: 55, leadership: 70, legacy: 60 },
     summary: 'Dünya tarihinde seçimle iktidara gelen ilk kadın başbakanlardan biri; İsrail İşçi Partisi’nin güçlü lideri. Münih Olimpiyat katliamı sonrası "Tanrı’nın Gazabı" operasyonlarını onayladı; 1973 Yom Kippur Savaşı’ndaki ilk şoku atlatıp cepheyi çevirse de istihbarat zaafı nedeniyle istifa etti.',
     keyAchievements: [
       '1973 Yom Kippur Savaşı’nın kritik ilk günlerinde ABD’den dev askeri hava köprüsü desteği sağlayıp karşı taarruzu yönetmesi',
@@ -103,7 +103,7 @@ export const ISRAEL_LEADERS: Leader[] = [
     subCategory: 'il-leader',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 91, economy: 83, societal: 84, diplomacy: 92, leadership: 90, legacy: 92 },
+    defaultScores: { military: 70, economy: 65, societal: 70, diplomacy: 85, leadership: 82, legacy: 72 },
     summary: '1967 Altı Gün Savaşı’nın Genelkurmay Başkanı; ardından iki dönem Başbakanlık yaparak 1993 Oslo Barış Anlaşmaları ve 1994 Ürdün Barış Antlaşması’nı imzaladı. Barış sürecine karşı çıkan aşırı sağcı bir suikastçı tarafından 1995’te Tel Aviv’de öldürüldü.',
     keyAchievements: [
       '1993’te FKÖ ile Oslo İlkeler Bildirgesi’ni ve 1994’te Ürdün ile kalıcı barış antlaşmasını imzalayarak Nobel Barış Ödülü alması',

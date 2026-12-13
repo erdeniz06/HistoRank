@@ -750,7 +750,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 81,
     popularityTier: 'international',
-    defaultScores: { military: 66, economy: 83, societal: 84, diplomacy: 91, leadership: 90, legacy: 92 },
+    defaultScores: { military: 50, economy: 80, societal: 70, diplomacy: 85, leadership: 85, legacy: 85 },
     summary:
       'Dominant conservative statesman of modern Greece who oversaw rapid postwar industrialization (1955–1963), returned from Paris exile in July 1974 to peacefully restore democracy ("Metapolitefsi"), founded New Democracy, abolished the monarchy via referendum, and secured Greece’s 1981 accession to the European Communities.',
     keyAchievements: [
@@ -781,7 +781,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 80,
     popularityTier: 'international',
-    defaultScores: { military: 65, economy: 61, societal: 86, diplomacy: 79, leadership: 92, legacy: 88 },
+    defaultScores: { military: 50, economy: 45, societal: 65, diplomacy: 60, leadership: 75, legacy: 55 },
     summary:
       'Berkeley economics professor who founded the Panhellenic Socialist Movement (PASOK) in 1974 and swept to a historic 1981 landslide ("Allagi"), creating Greece’s National Health System, modernizing family law, recognizing the WWII left-wing resistance, and reshaping Greek democracy until 1996.',
     keyAchievements: [

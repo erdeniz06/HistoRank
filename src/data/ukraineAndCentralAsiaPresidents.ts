@@ -376,7 +376,7 @@ export const UKRAINE_AND_CENTRAL_ASIA_PRESIDENTS: Leader[] = [
     popularityScore: 81,
     region: 'asia',
     regions: ['asia', 'europe'],
-    defaultScores: { military: 74, economy: 83, societal: 62, diplomacy: 91, leadership: 84, legacy: 82 },
+    defaultScores: { military: 50, economy: 78, societal: 35, diplomacy: 85, leadership: 82, legacy: 65 },
     summary: 'Founding president of independent Kazakhstan who voluntarily dismantled the world’s fourth-largest Soviet nuclear arsenal, closed the Semipalatinsk test site, built the futuristic capital Astana, and attracted over $300 billion in energy and Belt-and-Road investment—while ruling an entrenched family-centered autocracy for 29 years.',
     keyAchievements: [
       'Voluntarily renounced 1,400+ inherited Soviet nuclear warheads (1991–1995) and closed the Semipalatinsk nuclear test range in return for global security assurances',

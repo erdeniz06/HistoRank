@@ -22,7 +22,7 @@ export const WESTERN_GENERALS_AND_STATESMEN: Leader[] = [
     category: 'uk',
     subCategory: 'uk-monarch',
     region: 'europe',
-    defaultScores: { military: 90, economy: 68, societal: 76, diplomacy: 75, leadership: 96, legacy: 94 },
+    defaultScores: { military: 78, economy: 45, societal: 50, diplomacy: 55, leadership: 78, legacy: 80 },
     summary: 'Scottish knight and national hero immortalized as "Braveheart" who rallied outnumbered townsmen and lesser nobles to shatter an English royal army at Stirling Bridge (1297), briefly governing Scotland as Guardian before being captured and executed by King Edward I.',
     keyAchievements: [
       'Crushed an English invasion force at the 1297 Battle of Stirling Bridge using terrain and disciplined schiltron pike formations',
@@ -50,7 +50,7 @@ export const WESTERN_GENERALS_AND_STATESMEN: Leader[] = [
     category: 'uk',
     subCategory: 'uk-monarch',
     region: 'europe',
-    defaultScores: { military: 92, economy: 80, societal: 82, diplomacy: 86, leadership: 94, legacy: 92 },
+    defaultScores: { military: 85, economy: 50, societal: 55, diplomacy: 65, leadership: 85, legacy: 82 },
     summary: 'King of Scots who waged years of guerrilla warfare from caves and Highlands before smashing King Edward II’s army at Bannockburn (1314) and securing international recognition of Scottish independence in the 1320 Declaration of Arbroath and 1328 Treaty of Edinburgh.',
     keyAchievements: [
       'Won decisive independence for Scotland at the 1314 Battle of Bannockburn against a vastly larger English force',
@@ -79,7 +79,7 @@ export const WESTERN_GENERALS_AND_STATESMEN: Leader[] = [
     subCategory: 'ancient-rome',
     region: 'africa',
     regions: ['africa', 'europe'],
-    defaultScores: { military: 99, economy: 81, societal: 76, diplomacy: 83, leadership: 96, legacy: 96 },
+    defaultScores: { military: 94, economy: 60, societal: 60, diplomacy: 45, leadership: 80, legacy: 55 },
     summary: 'Carthaginian military genius who crossed the Alps with war elephants and annihilated successive Roman armies at Trebia, Lake Trasimene, and Cannae—a double-envelopment masterpiece still taught at war colleges—before later reforming Carthaginian taxes and civic administration.',
     keyAchievements: [
       'Executed the daring Alpine crossing into Italy (218 BCE) and sustained a campaign on Roman soil for fifteen years without mutiny',
@@ -108,7 +108,7 @@ export const WESTERN_GENERALS_AND_STATESMEN: Leader[] = [
     subCategory: 'ancient-rome',
     region: 'europe',
     regions: ['europe', 'africa'],
-    defaultScores: { military: 96, economy: 80, societal: 79, diplomacy: 86, leadership: 93, legacy: 91 },
+    defaultScores: { military: 93, economy: 55, societal: 60, diplomacy: 70, leadership: 82, legacy: 75 },
     summary: 'Undefeated Roman consul and strategist who expelled Carthaginian forces from Iberia, took the war directly to North Africa, and defeated Hannibal Barca at Zama (202 BCE), elevating Rome to unchallenged hegemony over the Western Mediterranean.',
     keyAchievements: [
       'Conquered Carthaginian Hispania in his twenties through bold maneuver warfare at Cartagena and Ilipa',
@@ -138,7 +138,7 @@ export const WESTERN_GENERALS_AND_STATESMEN: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 84,
     region: 'europe',
-    defaultScores: { military: 87, economy: 76, societal: 88, diplomacy: 82, leadership: 96, legacy: 97 },
+    defaultScores: { military: 65, economy: 50, societal: 65, diplomacy: 50, leadership: 75, legacy: 70 },
     summary: 'Fabled Roman statesman called directly from plowing his modest farm in 458 BCE to serve as Dictator during a military crisis. After rescuing a trapped Roman army at Mount Algidus in sixteen days, he voluntarily relinquished absolute power and returned to his plow—becoming history’s timeless symbol of selfless civic duty.',
     keyAchievements: [
       'Rescued Consul Minucius’s encircled Roman army from the Aequi at Mount Algidus and celebrated a triumph within sixteen days',
@@ -169,7 +169,7 @@ export const WESTERN_GENERALS_AND_STATESMEN: Leader[] = [
     popularityScore: 83,
     region: 'europe',
     regions: ['europe', 'africa'],
-    defaultScores: { military: 94, economy: 74, societal: 80, diplomacy: 70, leadership: 89, legacy: 94 },
+    defaultScores: { military: 90, economy: 50, societal: 30, diplomacy: 45, leadership: 70, legacy: 65 },
     summary: 'Revolutionized Roman warfare by opening the legions to landless volunteers ("Marius’s Mules"), standardizing the silver eagle (aquila), and crushing the invading Cimbri and Teutones to save Italy; held an unprecedented seven consulships, though his military reforms inadvertently enabled warlord loyalty and civil war.',
     keyAchievements: [
       'Enacted the Marian Military Reforms (107 BCE), creating Rome’s permanent professional standing army funded and equipped by the state',
@@ -197,7 +197,7 @@ export const WESTERN_GENERALS_AND_STATESMEN: Leader[] = [
     subCategory: 'ancient-rome',
     region: 'europe',
     regions: ['europe', 'africa', 'asia'],
-    defaultScores: { military: 95, economy: 72, societal: 74, diplomacy: 82, leadership: 91, legacy: 88 },
+    defaultScores: { military: 94, economy: 50, societal: 50, diplomacy: 55, leadership: 80, legacy: 70 },
     summary: 'Greatest commander of Emperor Justinian I; with tiny field armies and masterly deception, he crushed the Nika riots, reconquered Vandal North Africa in months, reclaimed Rome and Italy from the Ostrogoths, and halted Sassanid invasions.',
     keyAchievements: [
       'Victory at Dara (530) against a superior Sassanid Persian army using innovative trench tactics and heavy cavalry',
@@ -225,7 +225,7 @@ export const WESTERN_GENERALS_AND_STATESMEN: Leader[] = [
     category: 'france',
     subCategory: 'fr-leader',
     region: 'europe',
-    defaultScores: { military: 92, economy: 76, societal: 74, diplomacy: 80, leadership: 90, legacy: 92 },
+    defaultScores: { military: 92, economy: 55, societal: 50, diplomacy: 60, leadership: 85, legacy: 88 },
     summary: 'De facto ruler of the Frankish realms whose heavy infantry phalanx halted the Umayyad northward advance into Western Europe at the 732 Battle of Tours-Poitiers; laid the military and feudal groundwork for his grandson Charlemagne’s empire.',
     keyAchievements: [
       'Halted Umayyad expansion across the Pyrenees at the 732 Battle of Tours (Poitiers)',
@@ -252,7 +252,7 @@ export const WESTERN_GENERALS_AND_STATESMEN: Leader[] = [
     category: 'uk',
     subCategory: 'uk-monarch',
     region: 'europe',
-    defaultScores: { military: 95, economy: 77, societal: 72, diplomacy: 89, leadership: 91, legacy: 88 },
+    defaultScores: { military: 95, economy: 50, societal: 60, diplomacy: 85, leadership: 80, legacy: 75 },
     summary: 'Undefeated British commander during the War of the Spanish Succession whose strategic march to the Danube and victories at Blenheim, Ramillies, Oudenarde, and Malplaquet broke Louis XIV’s hegemony over Europe and propelled Britain into great-power status.',
     keyAchievements: [
       'Executed the legendary 1704 forced march from the Netherlands to Bavaria, shattering Franco-Bavarian forces at Blenheim',
@@ -279,7 +279,7 @@ export const WESTERN_GENERALS_AND_STATESMEN: Leader[] = [
     category: 'france',
     subCategory: 'fr-leader',
     region: 'europe',
-    defaultScores: { military: 55, economy: 79, societal: 76, diplomacy: 99, leadership: 86, legacy: 91 },
+    defaultScores: { military: 50, economy: 50, societal: 55, diplomacy: 93, leadership: 75, legacy: 80 },
     summary: 'History’s quintessential diplomat who served the Old Regime, the Revolution, Napoleon, the Bourbon Restoration, and the July Monarchy; at the 1814–1815 Congress of Vienna, he turned a defeated, occupied France back into an equal Great Power.',
     keyAchievements: [
       'Turned France’s catastrophic 1814 defeat into a diplomatic triumph at the Congress of Vienna, preserving pre-1792 borders',
@@ -307,7 +307,7 @@ export const WESTERN_GENERALS_AND_STATESMEN: Leader[] = [
     category: 'germany',
     subCategory: 'de-chancellor',
     region: 'europe',
-    defaultScores: { military: 62, economy: 73, societal: 58, diplomacy: 97, leadership: 87, legacy: 90 },
+    defaultScores: { military: 55, economy: 45, societal: 35, diplomacy: 93, leadership: 72, legacy: 65 },
     summary: 'Austrian State Chancellor and chief architect of the 1815 Congress of Vienna. Constructed the Conservative Concert of Europe that prevented continent-wide wars among Great Powers for nearly a century while fiercely suppressing liberal and nationalist movements.',
     keyAchievements: [
       'Hosted and steered the 1814–1815 Congress of Vienna, ushering in a century without a pan-European world war until 1914',
@@ -335,7 +335,7 @@ export const WESTERN_GENERALS_AND_STATESMEN: Leader[] = [
     category: 'germany',
     subCategory: 'de-party',
     region: 'europe',
-    defaultScores: { military: 96, economy: 80, societal: 73, diplomacy: 78, leadership: 91, legacy: 92 },
+    defaultScores: { military: 95, economy: 50, societal: 60, diplomacy: 55, leadership: 85, legacy: 75 },
     summary: 'Father of modern General Staff doctrine ("Auftragstaktik" — mission-type tactics) and railway-age mobilization; his precise operational planning crushed Austria at Königgrätz (1866) and France at Sedan (1870), forged under Bismarck into the German Empire.',
     keyAchievements: [
       'Pioneered modern General Staff mobilization using railways, telegraphs, and decentralized tactical command (Auftragstaktik)',
@@ -390,7 +390,7 @@ export const WESTERN_GENERALS_AND_STATESMEN: Leader[] = [
     category: 'usa',
     subCategory: 'us-party',
     region: 'americas',
-    defaultScores: { military: 91, economy: 76, societal: 65, diplomacy: 74, leadership: 87, legacy: 85 },
+    defaultScores: { military: 92, economy: 50, societal: 35, diplomacy: 45, leadership: 80, legacy: 70 },
     summary: 'Union general and Ulysses S. Grant’s chief strategic partner; captured Atlanta (1864) to secure Abraham Lincoln’s reelection and broke Confederate logistics and morale through his "March to the Sea" to Savannah, defining modern total-war infrastructure strategy.',
     keyAchievements: [
       'Captured Atlanta in September 1864, reversing Northern war fatigue and ensuring Abraham Lincoln’s presidential reelection',
@@ -418,7 +418,7 @@ export const WESTERN_GENERALS_AND_STATESMEN: Leader[] = [
     category: 'usa',
     subCategory: 'us-party',
     region: 'americas',
-    defaultScores: { military: 94, economy: 68, societal: 58, diplomacy: 60, leadership: 89, legacy: 88 },
+    defaultScores: { military: 90, economy: 50, societal: 45, diplomacy: 30, leadership: 80, legacy: 70 },
     summary: 'Hard-charging American armor commander of World War II whose Third Army raced across France after D-Day and pivoted 90 degrees in winter weather to relieve Bastogne during the Battle of the Bulge, earning deep respect and fear from the German High Command.',
     keyAchievements: [
       'Led the swift Third Army breakout across France in 1944, liberating thousands of square miles ahead of schedule',
@@ -446,7 +446,7 @@ export const WESTERN_GENERALS_AND_STATESMEN: Leader[] = [
     category: 'uk',
     subCategory: 'uk-monarch',
     region: 'europe',
-    defaultScores: { military: 89, economy: 72, societal: 70, diplomacy: 68, leadership: 87, legacy: 86 },
+    defaultScores: { military: 82, economy: 50, societal: 60, diplomacy: 45, leadership: 78, legacy: 70 },
     summary: 'Britain’s foremost World War II battlefield commander who halted Erwin Rommel at El Alamein (1942)—Britain’s decisive turning point in North Africa—and commanded all Allied ground forces during the initial Normandy D-Day invasion.',
     keyAchievements: [
       'Delivered Britain’s pivotal land victory over the Afrika Korps at the Second Battle of El Alamein in November 1942',
@@ -622,7 +622,7 @@ export const WESTERN_GENERALS_AND_STATESMEN: Leader[] = [
     popularityTier: 'international',
     region: 'europe',
     regions: ['europe'],
-    defaultScores: { military: 94, economy: 86, societal: 79, diplomacy: 92, leadership: 92, legacy: 92 },
+    defaultScores: { military: 92, economy: 75, societal: 45, diplomacy: 88, leadership: 90, legacy: 88 },
     summary: 'Transformative King of Macedon and father of Alexander the Great who turned a fractured, invaded Balkan kingdom into antiquity’s dominant military superpower. Invented the sarissa-armed Macedonian phalanx and combined-arms Companion cavalry doctrine, crushed Athens and Thebes at Chaeronea (338 BCE), united Greece in the League of Corinth, and prepared the Persian invasion before his assassination.',
     keyAchievements: [
       'Forged the revolutionary sarissa pike phalanx and professional standing army that became history’s premier combined-arms fighting force',

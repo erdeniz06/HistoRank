@@ -36,8 +36,8 @@ import { MethodologyView } from './components/MethodologyView';
 import { Swords } from 'lucide-react';
 
 const ZOOM_STORAGE_KEY = 'historank_ui_zoom_v1';
-const MIN_ZOOM = 70;
-const MAX_ZOOM = 140;
+const MIN_ZOOM = 40;
+const MAX_ZOOM = 160;
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<NavTab>(() => {

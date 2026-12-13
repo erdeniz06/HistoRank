@@ -22,7 +22,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 91, economy: 76, societal: 82, diplomacy: 84, leadership: 94, legacy: 99 },
+    defaultScores: { military: 70, economy: 55, societal: 55, diplomacy: 60, leadership: 75, legacy: 80 },
     summary: 'Söğüt ve Domaniç havzasında 600 yılı aşkın sürecek cihan imparatorluğunun temellerini atan, aşiretten beyliğe geçişi sağlayan kurucu lider.',
     keyAchievements: [
       'Koyunhisar (Bapheus) Savaşı’nda Bizans ordusunu mağlup ederek beyliğin rüştünü ispatlaması',
@@ -235,7 +235,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 98, economy: 95, societal: 76, diplomacy: 82, leadership: 96, legacy: 97 },
+    defaultScores: { military: 88, economy: 60, societal: 25, diplomacy: 45, leadership: 75, legacy: 72 },
     summary: '8 yıllık saltanatına 80 yıllık fetih sığdıran, Çaldıran ve Mercidabık zaferleriyle Memlük Devleti’ni yıkarak Hilafeti Osmanlı’ya getiren, devlet hazinesini mühürleyen kudret timsali.',
     keyAchievements: [
       'Mercidabık ve Ridaniye zaferleriyle Suriye, Filistin ve Mısır’ı fethedip Memlükleri tarihten silmesi',
@@ -946,7 +946,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 82, economy: 86, societal: 87, diplomacy: 97, leadership: 93, legacy: 96 },
+    defaultScores: { military: 45, economy: 45, societal: 14, diplomacy: 70, leadership: 60, legacy: 50 },
     summary: '33 yıllık iktidarında demiryolları (Hicaz Demiryolu), telgraf ağları, binlerce modern okul açan, emperyalist devletleri denge diplomasisiyle birbirine düşüren, ancak istibdat rejimi ve 93 Harbi faturasıyla tartışılan lider.',
     keyAchievements: [
       'Hicaz Demiryolu, Bağdat Demiryolu ve tüm imparatorluğu saran modern telgraf altyapısını kurması',

@@ -118,7 +118,7 @@ export const PARTY_LEADERS_AND_SPAIN: Leader[] = [
     category: 'germany',
     subCategory: 'de-party',
     region: 'europe',
-    defaultScores: { military: 78, economy: 88, societal: 76, diplomacy: 84, leadership: 86, legacy: 80 },
+    defaultScores: { military: 60, economy: 55, societal: 72, diplomacy: 70, leadership: 55, legacy: 50 },
     summary: 'Merkel döneminin merkez sol politikalarına karşı CDU’yu yeniden klasik muhafazakar ve serbest piyasacı köklerine döndüren, 2025 seçimlerinin en güçlü şansölye adayı.',
     keyAchievements: [
       'Merkel sonrası parçalanan Hristiyan Demokrat Birliği’ni (CDU/CSU) anketlerde açık ara %32-35 ile 1. partiliğe taşıması',
@@ -294,7 +294,7 @@ export const PARTY_LEADERS_AND_SPAIN: Leader[] = [
     category: 'spain',
     subCategory: 'es-monarch',
     region: 'europe',
-    defaultScores: { military: 93, economy: 94, societal: 76, diplomacy: 91, leadership: 96, legacy: 99 },
+    defaultScores: { military: 75, economy: 55, societal: 25, diplomacy: 75, leadership: 80, legacy: 78 },
     summary: 'Aragon Kralı II. Fernando ile evlenerek modern İspanya’yı kuran; 1492’de Granada’yı fethedip Reconquista’yı tamamlayan ve Kristof Kolomb’u finanse ederek Amerika’nın keşfini başlatan tarihi kraliçe.',
     keyAchievements: [
       '1492 Granada fethiyle İber Yarımadası’ndaki 800 yıllık Endülüs İslam hakimiyetini sona erdirmesi (Reconquista)',
@@ -323,7 +323,7 @@ export const PARTY_LEADERS_AND_SPAIN: Leader[] = [
     category: 'spain',
     subCategory: 'es-monarch',
     region: 'europe',
-    defaultScores: { military: 90, economy: 82, societal: 83, diplomacy: 88, leadership: 92, legacy: 96 },
+    defaultScores: { military: 70, economy: 40, societal: 25, diplomacy: 50, leadership: 65, legacy: 55 },
     summary: 'İspanya, Portekiz, Napoli, Hollanda ve Filipinler’i yöneterek "üzerinde güneş batmayan" ilk küresel imparatorluğu kuran; İnebahtı’da Osmanlı’yı durduran ancak Yenilmez Armada’sı fırtınada batan koyu Katolik hükümdar.',
     keyAchievements: [
       'Portekiz tacını da devralarak İber Birliği’ni kurması ve Brezilya’dan Asya’ya uzanan tarihin en büyük imparatorluğunu yönetmesi',

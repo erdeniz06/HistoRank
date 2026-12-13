@@ -151,7 +151,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 88,
     popularityTier: 'international',
     region: 'asia',
-    defaultScores: { military: 70, economy: 76, societal: 72, diplomacy: 68, leadership: 73, legacy: 84 },
+    defaultScores: { military: 40, economy: 65, societal: 50, diplomacy: 40, leadership: 60, legacy: 60 },
     summary:
       'Son of Darius the Great and ruler of the vast Achaemenid Persian Empire. He crushed revolts in Egypt and Babylon, completed the monumental Gate of All Nations at Persepolis, and led the colossal 480 BCE invasion of Greece—winning Thermopylae and burning Athens before naval defeat at Salamis and Plataea.',
     keyAchievements: [
@@ -212,7 +212,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 90,
     popularityTier: 'global-icon',
     region: 'asia',
-    defaultScores: { military: 83, economy: 88, societal: 86, diplomacy: 82, leadership: 84, legacy: 94 },
+    defaultScores: { military: 65, economy: 70, societal: 60, diplomacy: 60, leadership: 72, legacy: 85 },
     summary:
       'Architect-emperor of the Mughal Golden Age. Shah Jahan expanded Mughal power in the Deccan, presided over unmatched imperial wealth and marble architecture—including the Taj Mahal, Red Fort, and Jama Masjid of Delhi—before being deposed and imprisoned by his son Aurangzeb in Agra Fort.',
     keyAchievements: [
@@ -365,7 +365,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 86,
     popularityTier: 'international',
     region: 'europe',
-    defaultScores: { military: 96, economy: 84, societal: 86, diplomacy: 88, leadership: 94, legacy: 92 },
+    defaultScores: { military: 93, economy: 70, societal: 60, diplomacy: 65, leadership: 88, legacy: 78 },
     summary:
       'Military revolutionary and founder of the Swedish Empire often hailed as the father of modern combined-arms warfare. Leading Sweden’s intervention in the Thirty Years’ War, he crushed Imperial armies at Breitenfeld (1631) using mobile field artillery and disciplined infantry before falling in victory at Lützen (1632).',
     keyAchievements: [
@@ -776,7 +776,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 90,
     popularityTier: 'global-icon',
     region: 'asia',
-    defaultScores: { military: 82, economy: 99, societal: 89, diplomacy: 96, leadership: 96, legacy: 98 },
+    defaultScores: { military: 55, economy: 94, societal: 65, diplomacy: 85, leadership: 92, legacy: 90 },
     summary:
       'Founding father of modern Singapore who transformed a resource-poor colonial port expelled from Malaysia in 1965 into a corruption-free, ultra-prosperous First World financial and technological powerhouse within a single generation—paired with strict meritocracy, bilingual education, and tough limits on political dissent.',
     keyAchievements: [

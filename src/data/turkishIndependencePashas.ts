@@ -94,7 +94,7 @@ export const TURKISH_INDEPENDENCE_PASHAS: Leader[] = [
     popularityTier: 'national',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 82, economy: 73, societal: 78, diplomacy: 85, leadership: 83, legacy: 82 },
+    defaultScores: { military: 70, economy: 50, societal: 65, diplomacy: 72, leadership: 68, legacy: 60 },
     summary: 'Mustafa Kemal Atatürk’ün Harp Okulu’ndan en yakın sınıf arkadaşı, Amasya Genelgesi’nin imzacısı ve Kuvâ-yi Milliye’nin ilk Batı Cephesi Komutanı. Kasım 1920’de TBMM’nin ilk Moskova Büyükelçisi olarak 1921 Moskova Antlaşması’yla Sovyet askeri-mali desteğini sağladı; sonrasında TCF Genel Sekreteri, Bayındırlık/Ulaştırma Bakanı ve TBMM Başkanı olarak görev yaptı.',
     keyAchievements: [
       '1919 Amasya Genelgesi’ni hazırlayan dört kurucu komutan arasında yer alması ve Kuvâ-yi Milliye Batı Cephesi’ni örgütlemesi',

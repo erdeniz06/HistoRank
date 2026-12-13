@@ -24,7 +24,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 81,
     popularityTier: 'international',
-    defaultScores: { military: 92, economy: 78, societal: 82, diplomacy: 86, leadership: 91, legacy: 94 },
+    defaultScores: { military: 88, economy: 60, societal: 55, diplomacy: 70, leadership: 85, legacy: 85 },
     summary:
       'King of East Francia who crushed rebellious German dukes, annihilated the Magyar invaders at the 955 Battle of Lechfeld to safeguard Christian Europe, and was crowned Emperor in Rome in 962—founding the Holy Roman Empire of the German Nation.',
     keyAchievements: [
@@ -194,7 +194,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 84,
     popularityTier: 'international',
-    defaultScores: { military: 92, economy: 58, societal: 74, diplomacy: 78, leadership: 82, legacy: 97 },
+    defaultScores: { military: 75, economy: 50, societal: 60, diplomacy: 50, leadership: 65, legacy: 92 },
     summary:
       'Prussian military theorist, Scharnhorst protégé, and director of the Kriegsakademie whose posthumous treatise "Vom Kriege" ("On War") defined modern strategic philosophy worldwide ("War is the continuation of politics by other means").',
     keyAchievements: [
@@ -223,7 +223,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 81,
     popularityTier: 'international',
-    defaultScores: { military: 76, economy: 83, societal: 72, diplomacy: 81, leadership: 82, legacy: 87 },
+    defaultScores: { military: 85, economy: 75, societal: 55, diplomacy: 70, leadership: 72, legacy: 78 },
     summary:
       'Prussian king who had the wisdom to appoint and faithfully back Otto von Bismarck even through sharp private clashes, presiding over the Wars of Unification and his proclamation as first German Emperor in the Hall of Mirrors at Versailles in January 1871.',
     keyAchievements: [

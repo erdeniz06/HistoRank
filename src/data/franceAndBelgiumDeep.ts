@@ -87,7 +87,7 @@ export const FRANCE_AND_BELGIUM_DEEP: Leader[] = [
     popularityScore: 84,
     popularityTier: 'international',
     region: 'europe',
-    defaultScores: { military: 58, economy: 92, societal: 86, diplomacy: 96, leadership: 88, legacy: 95 },
+    defaultScores: { military: 50, economy: 80, societal: 75, diplomacy: 90, leadership: 82, legacy: 92 },
     summary: 'Master technocrat and visionary ("Father of Europe") who directed France’s post-WWII Monnet Plan for industrial reconstruction before devising the 1950 blueprint that pooled Franco-German coal and steel under supranational authority, serving as first President of the ECSC High Authority and laying the institutional bedrock of the European Union.',
     keyAchievements: [
       'Conceived the European Coal and Steel Community (ECSC) framework delivered via the 1950 Schuman Declaration, making war between France and Germany materially impossible',
@@ -118,7 +118,7 @@ export const FRANCE_AND_BELGIUM_DEEP: Leader[] = [
     popularityScore: 83,
     popularityTier: 'international',
     region: 'europe',
-    defaultScores: { military: 56, economy: 84, societal: 86, diplomacy: 96, leadership: 85, legacy: 94 },
+    defaultScores: { military: 50, economy: 78, societal: 78, diplomacy: 90, leadership: 80, legacy: 92 },
     summary: 'Bilingual Lorraine statesman who served twice as French Prime Minister and as Foreign Minister (1948–1952), when he delivered the historic May 9, 1950 Schuman Declaration—celebrated today as Europe Day—launching Franco-German reconciliation, NATO/Council of Europe foundations, and the first European Parliament presidency.',
     keyAchievements: [
       'Delivered the landmark May 9, 1950 Schuman Declaration proposing the Franco-German Coal and Steel Community, founding modern European integration',
@@ -149,7 +149,7 @@ export const FRANCE_AND_BELGIUM_DEEP: Leader[] = [
     popularityScore: 85,
     popularityTier: 'international',
     region: 'europe',
-    defaultScores: { military: 40, economy: 75, societal: 96, diplomacy: 88, leadership: 92, legacy: 93 },
+    defaultScores: { military: 50, economy: 55, societal: 92, diplomacy: 75, leadership: 82, legacy: 88 },
     summary: 'Auschwitz-Birkenau survivor who became France’s foremost moral and feminist stateswoman. As Health Minister (1974–1979), she endured vicious antisemitic and misogynistic parliamentary abuse to pass the 1975 Veil Law legalizing abortion, later becoming the first directly elected President of the European Parliament (1979–1982) and being interred in the Panthéon.',
     keyAchievements: [
       'Steered the landmark 1975 Veil Law through the French Parliament, legalizing voluntary abortion and safeguarding women’s reproductive health',
@@ -388,7 +388,7 @@ export const FRANCE_AND_BELGIUM_DEEP: Leader[] = [
     popularityScore: 82,
     popularityTier: 'international',
     region: 'europe',
-    defaultScores: { military: 85, economy: 76, societal: 86, diplomacy: 87, leadership: 93, legacy: 90 },
+    defaultScores: { military: 78, economy: 50, societal: 70, diplomacy: 72, leadership: 88, legacy: 75 },
     summary: 'Beloved "Soldier King" / "Knight King" who rejected Germany’s August 1914 ultimatum for free military passage, declaring Belgium "a nation, not a road." Unlike allied monarchs, he stayed on Belgian soil throughout WWI commanding troops behind the Yser floodwaters, then catalyzed universal suffrage and Ghent University’s Dutchification in 1918–1930.',
     keyAchievements: [
       'Defied Imperial Germany’s 1914 invasion ultimatum and held the unconquered Yser front inside Belgium for four brutal years',
@@ -533,7 +533,7 @@ export const FRANCE_AND_BELGIUM_DEEP: Leader[] = [
     popularityScore: 84,
     popularityTier: 'international',
     region: 'europe',
-    defaultScores: { military: 60, economy: 84, societal: 86, diplomacy: 96, leadership: 89, legacy: 94 },
+    defaultScores: { military: 50, economy: 72, societal: 75, diplomacy: 90, leadership: 75, legacy: 82 },
     summary: 'Belgium’s greatest international statesman and an official Founding Father of the European Union. Served three times as Belgian Prime Minister, became the first President of the UN General Assembly (1946), drafted the 1956 Spaak Report creating the European Common Market (Treaty of Rome), and served as Secretary General of NATO (1957–1961).',
     keyAchievements: [
       'Chaired the 1955–1956 Spaak Committee drafting the Treaty of Rome, creating the European Economic Community and Euratom',
@@ -621,7 +621,7 @@ export const FRANCE_AND_BELGIUM_DEEP: Leader[] = [
     popularityScore: 80,
     popularityTier: 'international',
     region: 'europe',
-    defaultScores: { military: 56, economy: 76, societal: 83, diplomacy: 82, leadership: 85, legacy: 84 },
+    defaultScores: { military: 50, economy: 50, societal: 55, diplomacy: 60, leadership: 65, legacy: 60 },
     summary: 'Ascended the throne at age 20 after his father’s 1951 abdication and reigned for 42 years until his death in 1993, serving as the indispensable moral anchor holding Dutch-speaking Flanders and French-speaking Wallonia together through Belgium’s federalization and Congo’s 1960 independence.',
     keyAchievements: [
       'Restored legitimacy to the Belgian monarchy after the 1950 Royal Question crisis and served as a unifying bridge across linguistic communities',

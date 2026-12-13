@@ -93,12 +93,12 @@ export const UK_DEEP_POLITICS: Leader[] = [
     popularityTier: 'international',
     region: 'europe',
     defaultScores: {
-      military: 42,
-      economy: 78,
-      societal: 96,
-      diplomacy: 64,
-      leadership: 88,
-      legacy: 93,
+      military: 50,
+      economy: 65,
+      societal: 85,
+      diplomacy: 55,
+      leadership: 80,
+      legacy: 90,
     },
     summary:
       'Gallerli maden işçisi kökeninden gelip 1945–1951 İşçi Partisi hükümetinde herkese ücretsiz Ulusal Sağlık Hizmeti’ni (NHS) ve sosyal konut seferberliğini kuran efsanevi Sağlık Bakanı ve sol kanat hatibi.',

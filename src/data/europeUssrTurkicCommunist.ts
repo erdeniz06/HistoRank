@@ -26,7 +26,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     subCategory: 'ussr-leader',
     region: 'europe',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 80, economy: 72, societal: 74, diplomacy: 82, leadership: 96, legacy: 95 },
+    defaultScores: { military: 75, economy: 20, societal: 5, diplomacy: 45, leadership: 85, legacy: 20 },
     summary: '1917 Ekim Devrimi ile Rus Çarlığı’nı devirip tarihin ilk sosyalist devleti olan SSCB’yi kuran Bolşevik teorisyen ve devrim lideri.',
     keyAchievements: [
       '1917 Ekim Devrimi’ni yöneterek dünyadaki ilk işçi-köylü Sovyet cumhuriyetini kurması',
@@ -55,7 +55,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     subCategory: 'ussr-leader',
     region: 'europe',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 89, economy: 78, societal: 38, diplomacy: 86, leadership: 90, legacy: 88 },
+    defaultScores: { military: 80, economy: 45, societal: 2, diplomacy: 55, leadership: 75, legacy: 25 },
     summary: 'SSCB’yi beş yıllık kalkınma planlarıyla sanayi ve nükleer süper güce dönüştüren, Stalingrad ve II. Dünya Savaşı zaferleriyle Nazi Almanyası’nı yıkan; ancak Büyük Temizlik ve Gulag terörüyle milyonlarca ölüme yol açan totaliter diktatör.',
     keyAchievements: [
       'II. Dünya Savaşı’nda (Büyük Vatanseverlik Savaşı) Nazi Almanyası’nı mağlup ederek Berlin’e girmesi',
@@ -111,7 +111,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     subCategory: 'ussr-leader',
     region: 'europe',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 80, economy: 77, societal: 76, diplomacy: 75, leadership: 82, legacy: 84 },
+    defaultScores: { military: 50, economy: 50, societal: 40, diplomacy: 50, leadership: 65, legacy: 65 },
     summary: '1956’da "Gizli Konuşma" ile Stalin’in suçlarını ifşa edip "Kruşçev Yumuşaması"nı başlatan; Sputnik ve Yuri Gagarin ile uzay çağını açan, ancak Küba Füze Krizi ve Berlin Duvarı’na imza atan lider.',
     keyAchievements: [
       '20. Kongre’de Stalin’i resmen kınayarak milyonlarca siyasi mahkumu Gulag kamplarından serbest bırakması',
@@ -221,7 +221,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     subCategory: 'ussr-leader',
     region: 'europe',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 66, economy: 55, societal: 90, diplomacy: 96, leadership: 82, legacy: 94 },
+    defaultScores: { military: 50, economy: 20, societal: 65, diplomacy: 90, leadership: 55, legacy: 75 },
     summary: 'Glasnost (Açıklık) ve Perestroyka (Yeniden Yapılanma) reformlarıyla Soğuk Savaş’ı barışçıl biçimde bitirip Berlin Duvarı’nın yıkılmasına izin veren Nobel Barış Ödüllü son Sovyet lideri.',
     keyAchievements: [
       'Soğuk Savaş’ı nükleer silah azaltma antlaşmalarıyla (INF, START) kansız şekilde sonlandırması',
@@ -252,7 +252,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'turkey',
     subCategory: 'turkic-seljuk',
     region: 'asia',
-    defaultScores: { military: 99, economy: 84, societal: 90, diplomacy: 91, leadership: 98, legacy: 99 },
+    defaultScores: { military: 85, economy: 50, societal: 35, diplomacy: 70, leadership: 80, legacy: 75 },
     summary: 'Türk kara ordularının temelini oluşturan "Onluk Sistem"i (onbaşı, yüzbaşı, binbaşı, tümen) icat eden, dağınık Türk boylarını ilk kez tek devlet çatısı altında toplayan ve Çin Han Hanedanı’nı vergiye bağlayan efsanevi kağan.',
     keyAchievements: [
       'Bugün hâlâ ordularda kullanılan "Onluk Askeri Teşkilat"ı ve ıslıklı oku icat etmesi',
@@ -281,7 +281,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     subCategory: 'turkic-seljuk',
     region: 'europe',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 98, economy: 82, societal: 80, diplomacy: 90, leadership: 97, legacy: 98 },
+    defaultScores: { military: 82, economy: 30, societal: 10, diplomacy: 35, leadership: 60, legacy: 20 },
     summary: 'Ren Nehri’nden Ural Dağları’na kadar Avrupa’yı dize getiren, Doğu ve Batı Roma İmparatorluklarını yıllık ağır altın vergiye bağlayan, Kavimler Göçü ve Avrupa haritasının mimarı.',
     keyAchievements: [
       'Doğu Roma’yı Margos ve Anatolios Antlaşmalarıyla dize getirip devasa altın haraç bağlaması',
@@ -390,7 +390,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'turkey',
     subCategory: 'turkic-seljuk',
     region: 'asia',
-    defaultScores: { military: 98, economy: 86, societal: 89, diplomacy: 91, leadership: 97, legacy: 99 },
+    defaultScores: { military: 90, economy: 55, societal: 55, diplomacy: 75, leadership: 80, legacy: 82 },
     summary: '26 Ağustos 1071 Malazgirt Meydan Muharebesi’nde Bizans İmparatoru Romen Diyojen’i yenerek Anadolu’nun kapılarını Türklere ebediyen açan; Kars’ı, Ani’yi fetheden, Nizamülmülk’ü vezir yapan büyük sultan.',
     keyAchievements: [
       '1071 Malazgirt Zaferi ile Anadolu’nun Türk yurdu olmasının tarihsel dönüm noktasını yaratması',
@@ -473,7 +473,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'turkey',
     subCategory: 'turkic-seljuk',
     region: 'asia',
-    defaultScores: { military: 100, economy: 84, societal: 86, diplomacy: 88, leadership: 96, legacy: 95 },
+    defaultScores: { military: 95, economy: 40, societal: 3, diplomacy: 25, leadership: 75, legacy: 30 },
     summary: 'Hiç savaş kaybetmeden Delhi’den İzmir’e uzanan bir imparatorluk kuran; Semerkant’ı bilim ve sanat (Timur Rönesansı) başkentine dönüştüren, Ankara Savaşı’nda Yıldırım Bayezid’i mağlup eden dahi komutan.',
     keyAchievements: [
       'Girdiği bütün büyük meydan muharebelerini (Altın Orda, Delhi, Memlük, Osmanlı) yenilgisiz kazanması',
@@ -504,7 +504,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'yugoslavia',
     subCategory: 'yu-leader',
     region: 'europe',
-    defaultScores: { military: 90, economy: 80, societal: 82, diplomacy: 96, leadership: 95, legacy: 88 },
+    defaultScores: { military: 85, economy: 60, societal: 30, diplomacy: 88, leadership: 88, legacy: 55 },
     summary: 'Nazi işgaline karşı Partizan ordusuyla ülkesini dış yardım olmadan kurtaran, 1948’de Stalin’e kafa tutan tek komünist lider; "Bağlantısızlar Hareketi"nin kurucusu ve Yugoslavya’nın birleştirici figürü.',
     keyAchievements: [
       'II. Dünya Savaşı’nda Avrupa’nın en güçlü yeraltı direnişini (Partizanlar) örgütleyip Yugoslavya’yı Nazi işgalinden kurtarması',
@@ -531,7 +531,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'china',
     subCategory: 'cn-leader',
     region: 'asia',
-    defaultScores: { military: 92, economy: 52, societal: 55, diplomacy: 82, leadership: 93, legacy: 94 },
+    defaultScores: { military: 85, economy: 10, societal: 2, diplomacy: 60, leadership: 75, legacy: 40 },
     summary: 'Uzun Yürüyüş ve Çin İç Savaşı sonunda 1949’da Çin Halk Cumhuriyeti’ni kuran, "Aşağılanma Yüzyılı"nı bitiren; ancak "Büyük İleri Atılım" kıtlığı ve "Kültür Devrimi" yıkımlarıyla tarihin en tartışmalı liderlerinden biri olan devrimci.',
     keyAchievements: [
       'Yarı-sömürge ve iç savaş içindeki Çin’i birleştirerek 1949’da tam bağımsız Çin Halk Cumhuriyeti’ni kurması',
@@ -558,7 +558,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'cuba',
     subCategory: 'cu-leader',
     region: 'americas',
-    defaultScores: { military: 85, economy: 58, societal: 76, diplomacy: 88, leadership: 94, legacy: 90 },
+    defaultScores: { military: 65, economy: 20, societal: 20, diplomacy: 55, leadership: 80, legacy: 45 },
     summary: 'Sierra Maestra dağlarından inerek ABD destekli Batista diktatörlüğünü deviren, 10 ABD başkanına ve sayısız CIA suikastına rağmen Küba’da 49 yıl iktidarda kalan efsanevi gerilla ve devlet adamı.',
     keyAchievements: [
       'Küba’da ücretsiz, evrensel ve gelişmiş dünya standartlarında sağlık ve tıp eğitimi sistemi kurması',
@@ -586,7 +586,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'vietnam',
     subCategory: 'vn-leader',
     region: 'asia',
-    defaultScores: { military: 91, economy: 70, societal: 82, diplomacy: 90, leadership: 96, legacy: 94 },
+    defaultScores: { military: 80, economy: 30, societal: 25, diplomacy: 65, leadership: 85, legacy: 75 },
     summary: 'Önce Japon işgaline, sonra Dien Bien Phu’da Fransız sömürgeciliğine, ardından ABD süper gücüne karşı bağımsızlık savaşını yöneten sade yaşamlı Vietnam kurucu lideri.',
     keyAchievements: [
       '1945’te Vietnam Bağımsızlık Bildirgesi’ni ilan etmesi ve 1954 Dien Bien Phu zaferiyle Fransız sömürgeciliğini yenmesi',
@@ -614,7 +614,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'cuba',
     subCategory: 'cu-leader',
     region: 'americas',
-    defaultScores: { military: 80, economy: 55, societal: 74, diplomacy: 78, leadership: 92, legacy: 93 },
+    defaultScores: { military: 55, economy: 20, societal: 10, diplomacy: 45, leadership: 70, legacy: 40 },
     summary: 'Tıp doktorluğunu bırakıp motosikletiyle kıtayı gezen, Küba Devrimi’nin Castro’dan sonraki en kritik komutanı olan ve Bolivya ormanlarında öldürülünce 20. yüzyılın evrensel isyan ikonuna dönüşen devrimci.',
     keyAchievements: [
       'Santa Clara Muharebesi zaferiyle Küba Devrimi’nin askeri zaferini mühürlemesi',
@@ -641,7 +641,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'china',
     subCategory: 'cn-leader',
     region: 'asia',
-    defaultScores: { military: 80, economy: 99, societal: 72, diplomacy: 91, leadership: 94, legacy: 98 },
+    defaultScores: { military: 60, economy: 92, societal: 35, diplomacy: 80, leadership: 90, legacy: 90 },
     summary: '"Kedinin siyah ya da beyaz olması önemli değil, fare yakalaması önemlidir" diyerek Çin’i Mao’nun yoksulluğundan çıkarıp "Sosyalist Piyasa Ekonomisi"yle 800 milyon insanı yoksulluktan kurtaran ve süper güç yapan reformcu.',
     keyAchievements: [
       'Shenzhen başta olmak üzere Özel Ekonomik Bölgeler açarak tarihin en hızlı ve en büyük ekonomik kalkınma mucizesini başlatması',
@@ -996,7 +996,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'netherlands',
     subCategory: 'nl-party',
     region: 'europe',
-    defaultScores: { military: 84, economy: 89, societal: 82, diplomacy: 96, leadership: 93, legacy: 92 },
+    defaultScores: { military: 50, economy: 75, societal: 62, diplomacy: 78, leadership: 72, legacy: 62 },
     summary: 'Bisikletiyle işe giden, 14 yıl kesintisiz görev yaparak Hollanda tarihinin en uzun süre kalan başbakanı olan "Teflon Mark"; 2024’te NATO Genel Sekreterliği’ne seçilen pragmatik uzlaşma ustası.',
     keyAchievements: [
       '14 yıl boyunca 4 farklı koalisyon hükümeti yöneterek Hollanda’yı Avrupa’nın en güçlü ekonomilerinden biri tutması',
@@ -1103,7 +1103,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'italy',
     subCategory: 'it-party',
     region: 'europe',
-    defaultScores: { military: 79, economy: 82, societal: 73, diplomacy: 89, leadership: 92, legacy: 85 },
+    defaultScores: { military: 50, economy: 60, societal: 62, diplomacy: 75, leadership: 72, legacy: 55 },
     summary: 'İtalya tarihinin ilk kadın Başbakanı. Seçilmeden önce radikal sağ çıkışlarıyla endişe yaratmasına rağmen iktidarda NATO, Ukrayna ve AB ile pragmatik uyumu koruyarak Avrupa’nın en güçlü liderlerinden birine dönüşen siyasetçi.',
     keyAchievements: [
       'İtalya’nın ilk kadın Başbakanı olarak kronik hükümet krizleri ülkesinde nadir görülen bir siyasi istikrar yakalaması',
@@ -1207,7 +1207,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'italy',
     subCategory: 'it-party',
     region: 'europe',
-    defaultScores: { military: 78, economy: 96, societal: 84, diplomacy: 95, leadership: 93, legacy: 94 },
+    defaultScores: { military: 50, economy: 85, societal: 75, diplomacy: 82, leadership: 85, legacy: 78 },
     summary: '2012’de "Ne gerekiyorsa yapacağız (Whatever it takes)" sözüyle Euro Bölgesi’ni batmaktan kurtaran "Super Mario"; 2021’de İtalya Ulusal Birlik Hükümeti’ni yöneten ve 2024 AB Rekabet Raporu’nu yazan dev ekonomist.',
     keyAchievements: [
       '2012 Euro Krizi’nde "Whatever it takes" çıkışıyla piyasaları sakinleştirip Avrupa ortak para birimini çöküşten kurtarması',
@@ -1237,7 +1237,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'poland',
     subCategory: 'pl-party',
     region: 'europe',
-    defaultScores: { military: 83, economy: 87, societal: 85, diplomacy: 93, leadership: 91, legacy: 89 },
+    defaultScores: { military: 50, economy: 75, societal: 75, diplomacy: 80, leadership: 72, legacy: 68 },
     summary: '2008 krizinde Polonya’yı AB’de resesyona girmeyen tek ülke yapan, AB Konseyi Başkanlığı sonrası 2023’te yeniden Başbakan seçilerek 8 yıllık PiS iktidarını bitiren tecrübeli Avrupa lideri.',
     keyAchievements: [
       '2023 seçimlerinde rekor %74 katılımla geniş koalisyon kurarak Polonya’yı yeniden AB hukuk devleti rayına oturtması',

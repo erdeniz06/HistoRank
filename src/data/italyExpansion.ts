@@ -55,7 +55,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 81,
     popularityTier: 'international',
-    defaultScores: { military: 58, economy: 95, societal: 93, diplomacy: 91, leadership: 89, legacy: 94 },
+    defaultScores: { military: 50, economy: 85, societal: 60, diplomacy: 85, leadership: 85, legacy: 88 },
     summary:
       'Patriarch of the Medici banking dynasty who returned from exile in 1434 to rule Republican Florence informally without royal titles, bankrolling Europe’s papacy and monarchs while funding Brunelleschi, Donatello, and the Platonic Academy that ignited the Italian Renaissance.',
     keyAchievements: [
@@ -620,7 +620,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 84,
     popularityTier: 'international',
-    defaultScores: { military: 68, economy: 76, societal: 96, diplomacy: 82, leadership: 96, legacy: 96 },
+    defaultScores: { military: 50, economy: 55, societal: 92, diplomacy: 55, leadership: 85, legacy: 88 },
     summary:
       'Palermo investigating magistrate who invented the modern "follow the money" prosecution strategy against Cosa Nostra alongside Paolo Borsellino, convicted 342 mafiosi in the historic 1986–1987 Maxi Trial, and was assassinated by Toto Riina’s half-ton motorway bomb at Capaci in 1992.',
     keyAchievements: [
@@ -1829,7 +1829,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 84,
     popularityTier: 'international',
-    defaultScores: { military: 81, economy: 84, societal: 90, diplomacy: 91, leadership: 90, legacy: 92 },
+    defaultScores: { military: 75, economy: 72, societal: 60, diplomacy: 80, leadership: 80, legacy: 60 },
     summary:
       'Palermo-raised polyglot Emperor ("Stupor Mundi" — Wonder of the World) who turned Southern Italy and Sicily into Europe’s most sophisticated administrative state via the 1231 Constitutions of Melfi, founded the University of Naples (1224), and recovered Jerusalem peacefully through Arabic diplomacy in 1229.',
     keyAchievements: [
@@ -1887,7 +1887,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 81,
     popularityTier: 'international',
-    defaultScores: { military: 66, economy: 72, societal: 96, diplomacy: 78, leadership: 96, legacy: 95 },
+    defaultScores: { military: 50, economy: 55, societal: 90, diplomacy: 55, leadership: 82, legacy: 85 },
     summary:
       'Lifelong friend and Palermo Anti-Mafia Pool partner of Giovanni Falcone who co-built the historic Maxi Trial and refused to flee or resign during the 57 days after Falcone’s murder—continuing investigations knowing he was next until a Mafia car bomb killed him and his five-officer escort at Via D’Amelio in July 1992.',
     keyAchievements: [

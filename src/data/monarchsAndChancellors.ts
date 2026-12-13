@@ -25,7 +25,7 @@ export const MONARCHS_AND_CHANCELLORS: Leader[] = [
     category: 'uk',
     subCategory: 'uk-monarch',
     region: 'europe',
-    defaultScores: { military: 94, economy: 88, societal: 82, diplomacy: 85, leadership: 93, legacy: 97 },
+    defaultScores: { military: 88, economy: 70, societal: 25, diplomacy: 55, leadership: 85, legacy: 90 },
     summary: '1066 Hastings Savaşı ile İngiltere’yi fetheden, Norman Hanedanı’nı kuran, Domesday Book ile tarihin ilk kapsamlı nüfus ve mülk sayımını yaptıran kudretli hükümdar.',
     keyAchievements: [
       '1066 Hastings Savaşı zaferiyle Sakson İngiltere’sini fethedip Norman feodal sistemini kurması',
@@ -83,7 +83,7 @@ export const MONARCHS_AND_CHANCELLORS: Leader[] = [
     category: 'uk',
     subCategory: 'uk-monarch',
     region: 'europe',
-    defaultScores: { military: 96, economy: 68, societal: 72, diplomacy: 80, leadership: 91, legacy: 89 },
+    defaultScores: { military: 90, economy: 25, societal: 35, diplomacy: 60, leadership: 75, legacy: 50 },
     summary: '10 yıllık krallığında İngiltere’de sadece 6 ay kalan; III. Haçlı Seferi’nde Selahaddin Eyyubi ile efsanevi bir askeri rekabete giren, savaş meydanlarının yenilmez şövalyesi.',
     keyAchievements: [
       'III. Haçlı Seferi’nde Akka’yı fethetmesi ve Arsuf Meydan Muharebesi’nde parlak taktik zaferi',
@@ -141,7 +141,7 @@ export const MONARCHS_AND_CHANCELLORS: Leader[] = [
     category: 'uk',
     subCategory: 'uk-monarch',
     region: 'europe',
-    defaultScores: { military: 91, economy: 80, societal: 84, diplomacy: 82, leadership: 90, legacy: 91 },
+    defaultScores: { military: 85, economy: 60, societal: 45, diplomacy: 60, leadership: 82, legacy: 78 },
     summary: 'Galler’i fetheden, 1295 Model Parlamento ile halk temsilcilerini meclise dahil eden, İskoçya Bağımsızlık Savaşı’nda William Wallace’ı idam ettiren sert mizaçlı kral.',
     keyAchievements: [
       '1295 Model Parlamento’yu toplayarak İngiliz parlamento geleneğinin kurumsal omurgasını kurması',
@@ -170,7 +170,7 @@ export const MONARCHS_AND_CHANCELLORS: Leader[] = [
     category: 'uk',
     subCategory: 'uk-monarch',
     region: 'europe',
-    defaultScores: { military: 97, economy: 78, societal: 82, diplomacy: 88, leadership: 95, legacy: 93 },
+    defaultScores: { military: 90, economy: 50, societal: 40, diplomacy: 70, leadership: 85, legacy: 60 },
     summary: 'Yüz Yıl Savaşı’nda 1415 Agincourt Meydan Muharebesi’ni okçularıyla kazanarak Fransız şövalye ordusunu yok eden, Troyes Antlaşması ile Fransız veliahtı ilan edilen dahi komutan kral.',
     keyAchievements: [
       'Agincourt Meydan Muharebesi’nde (1415) az sayıdaki İngiliz uzun yaylılarıyla ezici zafer kazanması',
@@ -285,7 +285,7 @@ export const MONARCHS_AND_CHANCELLORS: Leader[] = [
     category: 'uk',
     subCategory: 'uk-monarch',
     region: 'europe',
-    defaultScores: { military: 91, economy: 97, societal: 88, diplomacy: 94, leadership: 96, legacy: 99 },
+    defaultScores: { military: 50, economy: 50, societal: 55, diplomacy: 62, leadership: 60, legacy: 65 },
     summary: '63 yıllık saltanatıyla "Victoria Çağı"na adını veren, üzerinde güneş batmayan imparatorluğun ve Sanayi Devrimi’nin sembolü; dünya ticaretinin ve donanmasının mutlak hakimi olan efsanevi kraliçe.',
     keyAchievements: [
       'Sanayi Devrimi, demiryolları ve buharlı gemilerle Britanya’yı "Dünyanın Atölyesi" haline getirmesi',
@@ -315,7 +315,7 @@ export const MONARCHS_AND_CHANCELLORS: Leader[] = [
     category: 'uk',
     subCategory: 'uk-monarch',
     region: 'europe',
-    defaultScores: { military: 78, economy: 84, societal: 93, diplomacy: 98, leadership: 96, legacy: 99 },
+    defaultScores: { military: 50, economy: 50, societal: 65, diplomacy: 72, leadership: 70, legacy: 68 },
     summary: '70 yıllık saltanatıyla İngiltere tarihinin en uzun süre tahtta kalan hükümdarı. Soğuk Savaş’tan dijital çağa, imparatorluktan İngiliz Milletler Topluluğu’na (Commonwealth) geçişin sarsılmaz kurumsal çıpası.',
     keyAchievements: [
       '70 yıl boyunca 15 İngiliz başbakanı (Churchill’den Liz Truss’a) ile çalışarak kesintisiz devlet istikrarı sağlaması',
@@ -377,7 +377,7 @@ export const MONARCHS_AND_CHANCELLORS: Leader[] = [
     category: 'germany',
     subCategory: 'de-chancellor',
     region: 'europe',
-    defaultScores: { military: 75, economy: 94, societal: 91, diplomacy: 96, leadership: 96, legacy: 98 },
+    defaultScores: { military: 50, economy: 90, societal: 78, diplomacy: 88, leadership: 85, legacy: 90 },
     summary: 'II. Dünya Savaşı’nın küllerinden Batı Almanya demokrasisini kuran, Sosyal Piyasa Ekonomisi ile Alman İktisadi Mucizesi’ni (Wirtschaftswunder) başlatan ve Fransa ile tarihi uzlaşmayı sağlayan dev devlet adamı.',
     keyAchievements: [
       'Almanya’yı NATO’ya ve Avrupa Kömür ve Çelik Topluluğu’na (AB’nin temeli) sokarak Batı ittifakına entegre etmesi',
@@ -435,7 +435,7 @@ export const MONARCHS_AND_CHANCELLORS: Leader[] = [
     category: 'germany',
     subCategory: 'de-chancellor',
     region: 'europe',
-    defaultScores: { military: 84, economy: 89, societal: 88, diplomacy: 93, leadership: 96, legacy: 94 },
+    defaultScores: { military: 50, economy: 65, societal: 75, diplomacy: 75, leadership: 82, legacy: 68 },
     summary: '1970’ler petrol krizleri ve Kızıl Ordu Fraksiyonu (RAF) sol terörü karşısında tavizsiz duruş sergileyen; GSG-9 komandolarına Mogadişu rehine operasyonu emrini veren ilkeli kriz yöneticisi.',
     keyAchievements: [
       '1977 "Alman Sonbaharı" terör dalgasında kaçırılan Lufthansa uçağını Mogadişu’da rehine kaybı vermeden kurtarması',
@@ -493,7 +493,7 @@ export const MONARCHS_AND_CHANCELLORS: Leader[] = [
     category: 'germany',
     subCategory: 'de-chancellor',
     region: 'europe',
-    defaultScores: { military: 75, economy: 74, societal: 78, diplomacy: 80, leadership: 72, legacy: 74 },
+    defaultScores: { military: 55, economy: 45, societal: 75, diplomacy: 65, leadership: 50, legacy: 50 },
     summary: '16 yıllık Merkel döneminin ardından SPD-Yeşiller-FDP "Trafik Lambası" koalisyonunu kuran, Rusya-Ukrayna savaşı sonrası 100 milyar Euro’luk "Zeitenwende" (Dönüm Noktası) ordu hamlesini başlatan şansölye.',
     keyAchievements: [
       '2022 Zeitenwende konuşmasıyla Alman savunma doktrinini 180 derece değiştirip 100 milyar Euro’luk fon tahsis etmesi',
@@ -526,7 +526,7 @@ export const MONARCHS_AND_CHANCELLORS: Leader[] = [
     category: 'usa',
     subCategory: 'us-president',
     region: 'americas',
-    defaultScores: { military: 76, economy: 88, societal: 96, diplomacy: 92, leadership: 93, legacy: 99 },
+    defaultScores: { military: 50, economy: 55, societal: 58, diplomacy: 70, leadership: 72, legacy: 82 },
     summary: '1776 Amerikan Bağımsızlık Bildirgesi’nin kalemi; Fransa’dan Louisiana Satın Alımı ile ABD topraklarını tek hamlede iki katına çıkaran aydınlanmacı filozof başkan.',
     keyAchievements: [
       '1776 Bağımsızlık Bildirgesi’ni kaleme alarak insan hakları ve evrensel özgürlük manifestosunu yazması',
@@ -585,7 +585,7 @@ export const MONARCHS_AND_CHANCELLORS: Leader[] = [
     category: 'usa',
     subCategory: 'us-president',
     region: 'americas',
-    defaultScores: { military: 92, economy: 89, societal: 94, diplomacy: 95, leadership: 97, legacy: 97 },
+    defaultScores: { military: 65, economy: 70, societal: 62, diplomacy: 82, leadership: 82, legacy: 80 },
     summary: 'Rushmore Dağı’ndaki dört dev yüzden biri. Tröstleri ve tekelleri parçalayan (Trust-Buster), Panama Kanalı’nı inşa ettiren, milli parklar sistemini kuran ve Rus-Japon Savaşı’nı bitirerek Nobel Barış Ödülü alan enerjik lider.',
     keyAchievements: [
       '230 milyon dönüm arazide milli parklar ve ormanlar kurarak doğa korumanın öncüsü olması',
@@ -644,7 +644,7 @@ export const MONARCHS_AND_CHANCELLORS: Leader[] = [
     category: 'usa',
     subCategory: 'us-president',
     region: 'americas',
-    defaultScores: { military: 89, economy: 86, societal: 87, diplomacy: 94, leadership: 90, legacy: 94 },
+    defaultScores: { military: 80, economy: 75, societal: 58, diplomacy: 85, leadership: 85, legacy: 85 },
     summary: 'Hiroşima ve Nagazaki’ye atom bombası atma emrini vererek II. Dünya Savaşı’nı bitiren; Marshall Planı ve Truman Doktrini ile NATO’yu kurup Soğuk Savaş’ta Sovyetleri kuşatan kararlı lider.',
     keyAchievements: [
       'Marshall Planı ile harap olmuş Batı Avrupa ekonomilerini ayağa kaldırıp komünizme karşı set çekmesi',
@@ -674,7 +674,7 @@ export const MONARCHS_AND_CHANCELLORS: Leader[] = [
     category: 'usa',
     subCategory: 'us-president',
     region: 'americas',
-    defaultScores: { military: 96, economy: 90, societal: 88, diplomacy: 91, leadership: 94, legacy: 95 },
+    defaultScores: { military: 85, economy: 75, societal: 52, diplomacy: 78, leadership: 80, legacy: 78 },
     summary: 'Normandiya Çıkarması’nın muzaffer 5 yıldızlı generali. Başkanlığında Kore Savaşı’nı bitiren, Eyaletler Arası Otoyol Sistemini ve NASA’yı kuran; veda konuşmasında "Askeri-Sanayi Kompleksi" tehlikesini haber veren bilge lider.',
     keyAchievements: [
       'ABD Eyaletler Arası Otoyol Ağı’nı (Interstate Highway System) inşa ederek modern lojistik devrimi yaratması',

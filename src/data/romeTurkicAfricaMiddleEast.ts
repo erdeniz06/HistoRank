@@ -25,7 +25,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'ancient',
     subCategory: 'ancient-rome',
     region: 'europe',
-    defaultScores: { military: 58, economy: 78, societal: 95, diplomacy: 91, leadership: 89, legacy: 97 },
+    defaultScores: { military: 40, economy: 50, societal: 65, diplomacy: 55, leadership: 65, legacy: 88 },
     summary: 'Antik Roma’nın en büyük hatibi, hukukçusu ve anayasal cumhuriyet savunucusu. Catilina komplosunu çökertip Senato otoritesini savunmuş, Latince felsefe dilini yaratarak Batı hukuk ve siyaset düşüncesine damga vurmuştur.',
     keyAchievements: [
       'MÖ 63 konsüllüğü sırasında Catilina darbe girişimini ortaya çıkarıp Roma Cumhuriyeti’ni kurtarması',
@@ -54,7 +54,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     subCategory: 'ancient-rome',
     region: 'europe',
     regions: ['europe', 'africa'],
-    defaultScores: { military: 87, economy: 62, societal: 65, diplomacy: 74, leadership: 84, legacy: 88 },
+    defaultScores: { military: 75, economy: 45, societal: 25, diplomacy: 45, leadership: 60, legacy: 35 },
     summary: 'Julius Caesar’ın en sadık komutanı ve sağ kolu. Philippi Savaşı’nda Sezar’ın katillerini yenip Roma dünyasını Octavius ile paylaşan; Mısır Kraliçesi Kleopatra ile ittifakı sonrası Actium’da kaybeden karizmatik general.',
     keyAchievements: [
       'Sezar’ın cenaze söyleviyle Roma halkını ayaklandırıp suikastçıları İtalya’dan kovması',
@@ -216,7 +216,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'ancient',
     subCategory: 'ancient-rome',
     region: 'europe',
-    defaultScores: { military: 98, economy: 94, societal: 95, diplomacy: 92, leadership: 96, legacy: 98 },
+    defaultScores: { military: 88, economy: 75, societal: 60, diplomacy: 60, leadership: 85, legacy: 72 },
     summary: 'İtalya dışında (İspanya) doğan ilk imparator. Daçya (Romanya), Arabistan ve Mezopotamya’yı fethederek Roma İmparatorluğu’nu tarihinin en geniş sınırlarına ulaştıran, "En İyi Hükümdar" unvanlı "Beş İyi İmparator"un ikincisi.',
     keyAchievements: [
       'Roma İmparatorluğu’nu İskoçya’dan Basra Körfezi’ne kadar tarihinin mutlak en geniş sınırlarına ulaştırması',
@@ -243,7 +243,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'ancient',
     subCategory: 'ancient-rome',
     region: 'europe',
-    defaultScores: { military: 87, economy: 92, societal: 93, diplomacy: 91, leadership: 91, legacy: 95 },
+    defaultScores: { military: 65, economy: 75, societal: 45, diplomacy: 85, leadership: 82, legacy: 75 },
     summary: 'Aşırı fetihleri durdurup sınırları tahkim eden (Britanya’da Hadrian Duvarı), Panteon’u yeniden inşa ettiren, Roma hukukunu derleten ve saltanatının yarısını eyaletleri bizzat teftiş ederek geçiren entelektüel imparator.',
     keyAchievements: [
       'İngiltere’de Hadrian Duvarı’nı inşa ettirerek imparatorluk sınırlarını savunulabilir rasyonel hatlara çekmesi',
@@ -298,7 +298,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     subCategory: 'ancient-rome',
     region: 'europe',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 93, economy: 88, societal: 92, diplomacy: 91, leadership: 95, legacy: 99 },
+    defaultScores: { military: 85, economy: 70, societal: 55, diplomacy: 60, leadership: 85, legacy: 92 },
     summary: '313 Milano Fermanı ile Hristiyanlığı serbest bırakıp İznik Konsili’ni toplayan ve başkenti Roma’dan İstanbul’a (Konstantinopolis) taşıyarak bin yıllık Doğu Roma (Bizans) tarihini başlatan çağ değiştirici imparator.',
     keyAchievements: [
       '330’da Konstantinopolis’i (İstanbul) "Yeni Roma" başkenti yaparak dünya tarihinin merkezini Boğazlara taşıması',
@@ -326,7 +326,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     subCategory: 'ancient-rome',
     region: 'europe',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 88, economy: 78, societal: 97, diplomacy: 87, leadership: 93, legacy: 99 },
+    defaultScores: { military: 75, economy: 50, societal: 88, diplomacy: 50, leadership: 80, legacy: 88 },
     summary: 'Ayasofya’yı 5 yılda inşa ettiren, Roma Hukuku’nu "Corpus Juris Civilis" adıyla derleyip tüm modern kıta Avrupası hukukunun temelini atan ve Belisarius ile İtalya, Kuzey Afrika ve İspanya’yı geri alan "Son Romalı" imparator.',
     keyAchievements: [
       'Modern Batı medeni hukukunun kaynağı olan "Corpus Juris Civilis" (Justinianus Kanunları) külliyatını hazırlatması',
@@ -820,7 +820,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     subCategory: 'tr-actor',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 0, economy: 0, societal: 0, diplomacy: 0, leadership: 0, legacy: 0 },
+    defaultScores: { military: 55, economy: 30, societal: 10, diplomacy: 50, leadership: 70, legacy: 35 },
     summary: 'Türkiye, ABD ve Avrupa Birliği tarafından terör örgütü kabul edilen PKK’nın kurucusu ve lideri. 1984’te başlattığı silahlı eylemler on binlerce sivilin ve güvenlik görevlisinin yaşamını yitirmesine yol açmış; 1999’da Kenya’da yakalanarak Türkiye’de ağırlaştırılmış müebbet hapse mahkûm edilmiştir.',
     keyAchievements: [
       'Tarihsel kayıt amacıyla sistemde yer alan figür (1999 sonrası İmralı sürecindeki silah bırakma/ateşkes çağrıları siyasi aktörlerce tartışılmıştır)',
@@ -849,7 +849,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'burkina-faso',
     subCategory: 'af-leader',
     region: 'africa',
-    defaultScores: { military: 82, economy: 93, societal: 97, diplomacy: 88, leadership: 96, legacy: 96 },
+    defaultScores: { military: 30, economy: 55, societal: 50, diplomacy: 40, leadership: 70, legacy: 60 },
     summary: 'Ülkenin sömürge adı Yukarı Volta’yı "Dürüst İnsanların Ülkesi" (Burkina Faso) yapan devrimci. 4 yılda rüşveti sıfırlayıp devlet lüks arabalarını sattı, 2.5 milyon çocuğu aşıladı, kadın sünnetini yasakladı ve gıda üretimini kendi kendine yeter hale getirdi.',
     keyAchievements: [
       'Sadece 4 yılda 2.5 milyon çocuğu menenjit, sarıhumma ve kızamığa karşı aşılayıp bebek ölümlerini dramatik biçimde düşürmesi',
@@ -959,7 +959,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'south-africa',
     subCategory: 'af-leader',
     region: 'africa',
-    defaultScores: { military: 76, economy: 80, societal: 99, diplomacy: 98, leadership: 99, legacy: 99 },
+    defaultScores: { military: 50, economy: 60, societal: 92, diplomacy: 88, leadership: 90, legacy: 92 },
     summary: '27 yıl Robben Adası’nda hapis yattıktan sonra ırkçı Apartheid rejimini kanlı bir intikam savaşına dönüştürmeden yıkan, "Hakikat ve Uzlaşma Komisyonu"yla beyaz ve siyah Güney Afrikalıları tek ulusta birleştiren insanlık ikonu.',
     keyAchievements: [
       'Apartheid ırk ayrımı rejimini barışçıl müzakereyle sonlandırıp herkesin eşit oy kullandığı anayasal demokrasiyi kurması',
@@ -1097,7 +1097,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'palestine',
     subCategory: 'me-leader',
     region: 'asia',
-    defaultScores: { military: 72, economy: 55, societal: 74, diplomacy: 86, leadership: 88, legacy: 90 },
+    defaultScores: { military: 40, economy: 30, societal: 20, diplomacy: 60, leadership: 70, legacy: 45 },
     summary: 'Filistin davasını dünya siyasetinin merkezine taşıyan El Fetih ve FKÖ lideri. 1993 Oslo Anlaşması ile İzak Rabin’le el sıkışarak Filistin Ulusal Yönetimi’ni kuran ve Nobel Barış Ödülü’nü alan tarihi sembol.',
     keyAchievements: [
       '1974’te BM Genel Kurulu’na hitap ederek Filistin meselesini bölgesel bir mülteci sorunundan küresel bir devlet davasına dönüştürmesi',

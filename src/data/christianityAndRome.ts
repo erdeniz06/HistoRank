@@ -111,7 +111,7 @@ export const CHRISTIANITY_AND_ROME: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe'],
-    defaultScores: { military: 58, economy: 86, societal: 91, diplomacy: 94, leadership: 93, legacy: 95 },
+    defaultScores: { military: 50, economy: 75, societal: 70, diplomacy: 82, leadership: 88, legacy: 85 },
     summary: 'Roma valiliğinden manastır yaşamına geçip ardından Papa seçilen devlet adamı. Bizans’ın İtalya’yı koruyamadığı ve vebanın kırdığı dönemde Roma şehrini bizzat yönetip besledi, Lombardlarla barış yaptı ve Britanya’ya (Anglo-Saksonlara) misyoner gönderdi.',
     keyAchievements: [
       'Çöken Roma’da tahıl dağıtımını, su kemerlerini ve Lombard krallarıyla diplomasiyi yöneterek modern Papalık devletinin temelini atması',
@@ -169,7 +169,7 @@ export const CHRISTIANITY_AND_ROME: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 80, economy: 72, societal: 60, diplomacy: 88, leadership: 92, legacy: 91 },
+    defaultScores: { military: 60, economy: 50, societal: 40, diplomacy: 75, leadership: 82, legacy: 60 },
     summary: '27 Kasım 1095 Clermont Konsili’nde yaptığı tarihi vaazla "Deus vult!" (Tanrı böyle istiyor) sloganı altında Birinci Haçlı Seferi’ni başlatan ve böylece Avrupa’nın Ortadoğu ile yüzyıllar sürecek çatışma ve etkileşim çağını açan Papa.',
     keyAchievements: [
       '1095 Clermont Konsili’nde parçalanmış feodal şövalyeleri Bizans’a yardım ve Kudüs seferi etrafında birleştirmesi',
@@ -318,7 +318,7 @@ export const CHRISTIANITY_AND_ROME: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe', 'asia', 'africa'],
-    defaultScores: { military: 83, economy: 76, societal: 84, diplomacy: 84, leadership: 87, legacy: 95 },
+    defaultScores: { military: 72, economy: 50, societal: 35, diplomacy: 70, leadership: 80, legacy: 82 },
     summary: '380 Selanik Fermanı ile İznik (Katolik/Ortodoks) Hristiyanlığını Roma İmparatorluğu’nun tek resmî devlet dini ilan eden ve pagan tapınakları ile Olimpiyat oyunlarını yasaklayan imparator. 395’te ölümüyle Roma İmparatorluğu iki oğlu arasında kalıcı olarak Doğu ve Batı şeklinde bölünmüştür.',
     keyAchievements: [
       '380 Selanik Fermanı (Edict of Thessalonica) ile Hristiyanlığı Roma’nın resmî devlet dini haline getirmesi',

@@ -54,7 +54,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'ruler',
     region: 'americas',
     regions: ['americas'],
-    defaultScores: { military: 66, economy: 74, societal: 79, diplomacy: 75, leadership: 73, legacy: 79 },
+    defaultScores: { military: 50, economy: 60, societal: 70, diplomacy: 65, leadership: 55, legacy: 45 },
     summary: 'Kaliforniya Başsavcılığı ve Senatörlüğünün ardından 2021’de ABD tarihinin ilk kadın, ilk Afrika ve Güney Asya kökenli Başkan Yardımcısı olan siyasetçi. Biden’ın çekilmesi üzerine 2024 Demokrat Başkan Adayı oldu ancak Trump karşısında seçimi kaybetti.',
     keyAchievements: [
       'ABD tarihinde Başkan Yardımcılığı makamına seçilen ilk kadın olarak tarihi cam tavanı kırması',
@@ -83,7 +83,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'ruler',
     region: 'americas',
     regions: ['americas'],
-    defaultScores: { military: 68, economy: 78, societal: 68, diplomacy: 72, leadership: 79, legacy: 80 },
+    defaultScores: { military: 50, economy: 62, societal: 65, diplomacy: 60, leadership: 60, legacy: 55 },
     summary: 'Indiana Valiliği’nin ardından Trump döneminde ABD’nin 48. Başkan Yardımcılığını yürüten geleneksel Evanjelik muhafazakâr. 6 Ocak 2021 Kongre baskını sırasında seçim sonuçlarını iptal etme baskısına anayasal sadakatle direnerek 2020 seçimlerini onaylamasıyla tarihe geçti.',
     keyAchievements: [
       '6 Ocak 2021 Kongre baskını altında "Anayasaya sadakat" gereği Biden’ın seçim zaferini onaylayarak barışçıl iktidar devrini koruması',
@@ -112,7 +112,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'ruler',
     region: 'americas',
     regions: ['americas'],
-    defaultScores: { military: 74, economy: 76, societal: 70, diplomacy: 82, leadership: 79, legacy: 76 },
+    defaultScores: { military: 55, economy: 50, societal: 55, diplomacy: 62, leadership: 68, legacy: 50 },
     summary: 'Küba göçmeni bir aileden gelip 14 yıl Florida Senatörlüğü yapan ve Ocak 2025’te Senato’dan 99–0 oybirliğiyle onaylanarak ABD’nin ilk Latin kökenli Dışişleri Bakanı olan siyasetçi. Çin rekabeti ve Latin Amerika politikalarında şahin; Trump yönetiminde dış politika diplomasisinin ana yüzüdür.',
     keyAchievements: [
       'Ocak 2025’te Senato’dan 99–0 tam mutabakatla ABD’nin 72. Dışişleri Bakanı olarak onaylanması',
@@ -170,7 +170,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'ruler',
     region: 'americas',
     regions: ['americas'],
-    defaultScores: { military: 66, economy: 84, societal: 87, diplomacy: 86, leadership: 82, legacy: 88 },
+    defaultScores: { military: 50, economy: 70, societal: 75, diplomacy: 70, leadership: 65, legacy: 72 },
     summary: 'Bill Clinton döneminde ABD’nin 45. Başkan Yardımcısı olarak 1990’lar internet altyapısı (Bilgi Otoyolu), bütçe fazlası ve devlet reformunu yönetti. Halk oylamasını kazanmasına rağmen 2000 Florida yeniden sayımıyla seçimi kaybetti; sonrasında *Uygunsuz Gerçek* ile küresel iklim mücadelesinin lideri olup Nobel Barış Ödülü aldı.',
     keyAchievements: [
       '1990’larda internetin ticarileşmesi (High Performance Computing Act) ve bütçe fazlası ekonomisine öncülük etmesi',
@@ -431,7 +431,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'ruler',
     region: 'americas',
     regions: ['americas'],
-    defaultScores: { military: 76, economy: 83, societal: 86, diplomacy: 91, leadership: 85, legacy: 92 },
+    defaultScores: { military: 60, economy: 60, societal: 50, diplomacy: 82, leadership: 65, legacy: 78 },
     summary: 'Amerikan Bağımsızlık Bildirgesi’nin baş savunucusu, ABD’nin ilk Başkan Yardımcısı ve 2. Başkanı. Kendi Federalist partisinin savaş baskısına rağmen Fransa ile topyekûn savaşı engelleyip ABD Donanması’nı kurdu ve 1801’de seçimi kaybedince iktidarı barışçıl devrederek demokrasi geleneğini başlattı.',
     keyAchievements: [
       'Kendi partisinin savaş çığlıklarına rağmen 1800 Mortefontaine Antlaşması ile Fransa ile yıkıcı bir savaşı önlemesi',
@@ -464,7 +464,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe'],
-    defaultScores: { military: 76, economy: 84, societal: 97, diplomacy: 88, leadership: 89, legacy: 95 },
+    defaultScores: { military: 50, economy: 70, societal: 75, diplomacy: 72, leadership: 80, legacy: 88 },
     summary: '1945’te savaş kahramanı Churchill’i sandıkta yenip İngiltere tarihinin en dönüştürücü hükümetini kuran İşçi Partili Başbakan. Ücretsiz Ulusal Sağlık Sistemi’ni (NHS) ve modern refah devletini kurdu, Hindistan’a bağımsızlık verdi ve NATO’nun kuruluşuna öncülük etti.',
     keyAchievements: [
       '1948’de herkese ücretsiz sağlık hizmeti sunan NHS (National Health Service) ve sosyal güvenlik devletini kurması',
@@ -580,7 +580,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe'],
-    defaultScores: { military: 85, economy: 86, societal: 88, diplomacy: 82, leadership: 90, legacy: 86 },
+    defaultScores: { military: 82, economy: 65, societal: 60, diplomacy: 65, leadership: 85, legacy: 75 },
     summary: 'İngiltere’nin tek Galli başbakanı; Maliye Bakanı olarak "Halk Bütçesi" ve yaşlılık emekliliğini kurdu, 1916’da I. Dünya Savaşı koalisyonunun başına geçip savaşı kazandırdı. Ancak Osmanlı/Anadolu politikasındaki Yunan yanlısı ısrarı 1922 Chanak Krizi’yle kendi iktidarını bitirdi.',
     keyAchievements: [
       '1909 "Halk Bütçesi" ile İngiltere’de modern emeklilik, işsizlik sigortası ve artan oranlı gelir vergisinin temelini atması',
@@ -613,7 +613,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe'],
-    defaultScores: { military: 85, economy: 82, societal: 76, diplomacy: 86, leadership: 94, legacy: 95 },
+    defaultScores: { military: 70, economy: 45, societal: 25, diplomacy: 40, leadership: 82, legacy: 75 },
     summary: '72 yıllık saltanatıyla Avrupa tarihinin en uzun süre tahtta kalan egemen monarkı. "Devlet benim" anlayışıyla soyluları Versay Sarayı’na bağlayıp merkezi ulus-devleti inşa etti, Colbert ile merkantilist sanayiyi ve Fransız kültürünü Avrupa’nın zirvesine taşıdı.',
     keyAchievements: [
       'Fransa’yı Avrupa’nın tartışmasız diplomatik, askeri, mimari (Versay) ve kültürel süper gücüne dönüştürmesi',
@@ -791,7 +791,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'ruler',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 68, economy: 80, societal: 93, diplomacy: 91, leadership: 90, legacy: 93 },
+    defaultScores: { military: 35, economy: 50, societal: 68, diplomacy: 72, leadership: 85, legacy: 85 },
     summary: 'Bağımsız Hindistan’ı 17 yıl yöneterek devasa, çok dilli ve yoksul bir ülkeyi parlamenter laik demokrasiye dönüştüren kurucu başbakan. IIT (Hindistan Teknoloji Enstitüleri) ve uzay programını kurdu; Bağlantısızlar Hareketi’nin eş kurucusu oldu.',
     keyAchievements: [
       'Devasa nüfuslu ve yüzlerce dilli Hindistan’ı kalıcı parlamenter demokrasi, laik anayasa ve sivil ordu dengesi üzerine kurması',
@@ -820,7 +820,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'ruler',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 80, economy: 85, societal: 58, diplomacy: 86, leadership: 89, legacy: 84 },
+    defaultScores: { military: 65, economy: 78, societal: 35, diplomacy: 78, leadership: 82, legacy: 60 },
     summary: '2014’ten bu yana Hindistan’ı yöneten BJP lideri Başbakan. Dijital ödeme devrimi (UPI), dev otoyol/liman altyapısı ve Hindistan’ı dünyanın en hızlı büyüyen 5. ekonomisi yapmasıyla öne çıkarken; Hindu milliyetçiliği ve azınlık hakları baskısı yoğun eleştiri alıyor.',
     keyAchievements: [
       'Aadhaar biyometrik kimlik ve UPI dijital ödeme altyapısıyla yüz milyonlarca kişiyi bankacılığa ve sosyal yardımlara bağlaması',
@@ -849,7 +849,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'ruler',
     region: 'americas',
     regions: ['americas'],
-    defaultScores: { military: 60, economy: 81, societal: 85, diplomacy: 87, leadership: 89, legacy: 86 },
+    defaultScores: { military: 50, economy: 72, societal: 62, diplomacy: 75, leadership: 78, legacy: 72 },
     summary: 'Torna işçisi ve sendika liderliğinden üç kez Brezilya Devlet Başkanlığı’na seçilen sol lider. İlk iki döneminde "Bolsa Família" programıyla 30 milyondan fazla Brezilyalıyı aşırı yoksulluktan çıkardı; Lava Jato yolsuzluk davasıyla hapse girip davası bozulduktan sonra 2023’te yeniden seçildi.',
     keyAchievements: [
       '"Sıfır Açlık" ve "Bolsa Família" şartlı nakit transferiyle on milyonlarca insanı aşırı yoksulluktan kurtarması',
@@ -907,7 +907,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe'],
-    defaultScores: { military: 85, economy: 60, societal: 74, diplomacy: 90, leadership: 93, legacy: 88 },
+    defaultScores: { military: 65, economy: 35, societal: 55, diplomacy: 85, leadership: 90, legacy: 65 },
     summary: '2019’da %73 oyla seçilen eski komedyen ve hukukçu. Şubat 2022’de Rusya’nın topyekûn işgali başladığında ABD’nin tahliye teklifini "Kaçmaya değil, mühimmata ihtiyacım var" sözüyle reddedip Kiev’de kalarak ulusal direnişin ve Batı desteğinin küresel sembolüne dönüştü.',
     keyAchievements: [
       'Şubat 2022 işgalinin ilk günlerinde Kiev’i terk etmeyerek Ukrayna ordusunun ve halkının başkenti savunmasını sağlaması',
