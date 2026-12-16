@@ -135,7 +135,7 @@ export const JAPAN_AND_SYRIA: Leader[] = [
     subCategory: 'jp-meiji',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 78, economy: 90, societal: 93, diplomacy: 91, leadership: 92, legacy: 94 },
+    defaultScores: { military: 55, economy: 80, societal: 55, diplomacy: 72, leadership: 85, legacy: 85 },
     summary: 'Samuray kökeninden gelip Londra’da eğitim görerek modern Japonya’nın ilk Başbakanı olan ve dört kez bu makama gelen kurucu devlet adamı. Prusya ve Britanya modellerini inceleyerek 1889 Meiji Anayasası’nı ve modern kabine sistemini yazdı; 1909’da Harbin’de Koreli bir suikastçı tarafından öldürüldü.',
     keyAchievements: [
       '1885’te Japonya’nın ilk modern kabine sistemini kurup İlk Başbakanı olması ve 1889 Meiji Anayasası’nı kaleme alması',
@@ -163,7 +163,7 @@ export const JAPAN_AND_SYRIA: Leader[] = [
     subCategory: 'jp-meiji',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 80, economy: 95, societal: 91, diplomacy: 88, leadership: 93, legacy: 94 },
+    defaultScores: { military: 65, economy: 80, societal: 55, diplomacy: 65, leadership: 85, legacy: 80 },
     summary: 'Meiji Restorasyonu’nun "Üç Büyük Asil"inden en güçlü devlet kurucusu ("Japonya’nın Bismarck’ı"). 1871–73 Iwakura Heyeti ile Avrupa ve ABD’yi gezip döndükten sonra feodal beylikleri (Han) lağvetti, modern sanayi bakanlığı, telgraf, demiryolu ve zorunlu askerliği tavizsiz biçimde uyguladı; 1878’de suikasta uğradı.',
     keyAchievements: [
       'Feodal Han beyliklerini kaldırıp merkezi valilik (Prefecture) sistemini ve ulusal arazi vergisi reformunu kurması',
@@ -219,7 +219,7 @@ export const JAPAN_AND_SYRIA: Leader[] = [
     subCategory: 'jp-meiji',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 74, economy: 88, societal: 92, diplomacy: 95, leadership: 91, legacy: 93 },
+    defaultScores: { military: 55, economy: 60, societal: 65, diplomacy: 85, leadership: 75, legacy: 78 },
     summary: 'Resmi bir devlet makamı almadan modern Japonya’nın yol haritasını ("Gemi İçi Sekiz İlke") çizen vizyoner samuray. Düşman iki beylik Satsuma ve Chōshū’yu barıştırarak şogunluğun barışçıl devrini sağladı ve Japonya’nın ilk anonim deniz ticaret şirketi Kaientai’yi kurdu; 1867’de suikastla öldürüldü.',
     keyAchievements: [
       'Kanlı düşmanlar Satsuma ve Chōshū beylikleri arasında 1866 gizli ittifakını kurarak Meiji Restorasyonu’nu mümkün kılması',
@@ -307,7 +307,7 @@ export const JAPAN_AND_SYRIA: Leader[] = [
     subCategory: 'jp-modern',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 68, economy: 96, societal: 89, diplomacy: 94, leadership: 91, legacy: 95 },
+    defaultScores: { military: 50, economy: 85, societal: 75, diplomacy: 82, leadership: 82, legacy: 85 },
     summary: 'II. Dünya Savaşı sonrası harabeye dönmüş Japonya’yı ayağa kaldıran efsanevi başbakan. Askeri harcamaları asgaride tutup güvenliği ABD ittifakına bağlayan ve tüm ulusal enerjiyi ihracat, eğitim ve teknolojiye yönelten "Yoshida Doktrini" ile Japon Ekonomik Mucizesi’ni yarattı.',
     keyAchievements: [
       '1951 San Francisco Barış Antlaşması ile ABD işgalini sona erdirip Japonya’nın tam egemenliğini geri alması',

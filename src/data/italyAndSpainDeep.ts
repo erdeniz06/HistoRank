@@ -802,12 +802,12 @@ export const ITALY_AND_SPAIN_DEEP: Leader[] = [
     popularityTier: 'global-icon',
     region: 'europe',
     defaultScores: {
-      military: 79,
-      economy: 66,
-      societal: 22,
-      diplomacy: 68,
-      leadership: 74,
-      legacy: 36,
+      military: 75,
+      economy: 60,
+      societal: 5,
+      diplomacy: 55,
+      leadership: 70,
+      legacy: 35,
     },
     summary:
       '1936–1939 İspanya İç Savaşı’nı Hitler ve Mussolini’nin askeri desteğiyle kazanıp 36 yıl boyunca ülkeyi demir yumrukla yöneten askeri diktatör. II. Dünya Savaşı’na girmeyip 1960’larda teknokratlarla ekonomik büyüme sağlasa da siyasi özgürlükleri ve bölgesel dilleri tamamen yasakladı.',

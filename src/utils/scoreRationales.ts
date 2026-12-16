@@ -16,12 +16,12 @@ export const BESPOKE_SCORE_RATIONALES: Record<string, Partial<Record<DimensionKe
     legacy: 'Earned 88/100 for reshaping the modern American presidency and the post-1945 international order.',
   },
   'alaeddin-keykubad': {
-    military: 'Earned 94/100 for capturing Alanya, defeating Khwarazmshah at Yassıçemen, and fortifying Seljuk borders against early Mongol pressure.',
-    economy: 'Earned 98/100 for turning Anatolia into a Silk Road trade hub via caravanserais, Black Sea/Mediterranean ports (Sinop, Alanya), and stable silver coinage.',
-    societal: 'Earned 95/100 for legal tolerance across diverse Anatolian communities, urban hospitals, madrasas, and monumental civic architecture.',
-    diplomacy: 'Earned 96/100 for balancing Ayyubids, Crusaders, and Mongol envoys through shrewd alliances and deterrence.',
-    leadership: 'Earned 96/100 for disciplined royal governance that brought the Anatolian Seljuk Sultanate to its undisputed zenith.',
-    legacy: 'Earned 94/100 for shaping Anatolia’s architectural and cultural identity even though his sudden poisoning preceded Seljuk decline.',
+    military: 'Earned 75/100 for capturing Alanya and defeating Khwarazmshah at Yassıçemen, fortifying Anatolian Seljuk borders.',
+    economy: 'Earned 82/100 for turning Anatolia into a Silk Road trade hub via caravanserais, Black Sea/Mediterranean ports (Sinop, Alanya), and stable silver coinage.',
+    societal: 'Earned 62/100 for legal stability across Anatolian communities, urban hospitals, madrasas, and monumental civic architecture.',
+    diplomacy: 'Earned 72/100 for balancing Ayyubids, Crusaders, and early Mongol envoys through pragmatic diplomacy.',
+    leadership: 'Earned 80/100 for disciplined governance that brought the Anatolian Seljuk Sultanate to its peak.',
+    legacy: 'Earned 72/100 for shaping Seljuk Anatolian architecture and trade networks, though his sudden death preceded rapid decline.',
   },
   'hz-omer': {
     military: 'Earned 90/100 for overseeing simultaneous rapid conquests against both Sasanian Persia and the Byzantine Empire (Yarmouk, Qadisiyyah).',

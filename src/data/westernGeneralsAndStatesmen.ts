@@ -363,7 +363,7 @@ export const WESTERN_GENERALS_AND_STATESMEN: Leader[] = [
     category: 'usa',
     subCategory: 'us-party',
     region: 'americas',
-    defaultScores: { military: 89, economy: 60, societal: 44, diplomacy: 68, leadership: 86, legacy: 76 },
+    defaultScores: { military: 85, economy: 50, societal: 20, diplomacy: 40, leadership: 80, legacy: 30 },
     summary: 'Senior Confederate field general whose tactical boldness at the Seven Days, Second Bull Run, Fredericksburg, and Chancellorsville prolonged the American Civil War against superior Union industry; later served as college president urging postwar sectional reconciliation.',
     keyAchievements: [
       'Outmaneuvered numerically superior Union armies repeatedly between 1862 and 1863, culminating at Chancellorsville',
@@ -473,7 +473,7 @@ export const WESTERN_GENERALS_AND_STATESMEN: Leader[] = [
     category: 'germany',
     subCategory: 'de-party',
     region: 'europe',
-    defaultScores: { military: 92, economy: 58, societal: 48, diplomacy: 64, leadership: 86, legacy: 79 },
+    defaultScores: { military: 88, economy: 50, societal: 45, diplomacy: 40, leadership: 80, legacy: 50 },
     summary: 'German armored tactician famous as the "Desert Fox" for leading the 7th Panzer Division in France and outmaneuvering British forces across Libya and Egypt; later oversaw Atlantic Wall defenses before being implicated in the 1944 anti-Hitler conspiracy and forced into suicide.',
     keyAchievements: [
       'Achieved dramatic mobile warfare breakthroughs in the 1940 Battle of France ("Ghost Division") and across North Africa (1941–1942)',

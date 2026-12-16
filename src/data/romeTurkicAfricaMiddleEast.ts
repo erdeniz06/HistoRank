@@ -161,7 +161,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'ancient',
     subCategory: 'ancient-rome',
     region: 'europe',
-    defaultScores: { military: 56, economy: 48, societal: 44, diplomacy: 60, leadership: 49, legacy: 78 },
+    defaultScores: { military: 50, economy: 50, societal: 15, diplomacy: 60, leadership: 30, legacy: 20 },
     summary: 'İlk 5 yılı hocası filozof Seneca’nın rehberliğinde başarılı geçen; ardından annesini, eşini ve Seneca’yı ölüme gönderen, 64 Büyük Roma Yangını sonrası "Domus Aurea" sarayını yaptırıp intiharla ölen son Julio-Claudian imparatoru.',
     keyAchievements: [
       'İlk 5 yıllık "Quinquennium Neronis" döneminde vergi indirimleri, adalet reformu ve Yunanistan’a vergi muafiyeti sağlaması',
@@ -188,7 +188,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'ancient',
     subCategory: 'ancient-rome',
     region: 'europe',
-    defaultScores: { military: 89, economy: 95, societal: 86, diplomacy: 86, leadership: 91, legacy: 93 },
+    defaultScores: { military: 80, economy: 88, societal: 50, diplomacy: 70, leadership: 88, legacy: 80 },
     summary: '"Dört İmparator Yılı" iç savaş kaosundan Roma’yı kurtarıp istikrar ve mali disiplin getiren, halkın kullanımına açtığı dev Kolezyum’un (Flavianus Amfitiyatrosu) inşasını başlatan pragmatik imparator.',
     keyAchievements: [
       'Neron’un ardından patlak veren kanlı iç savaşı bitirip Roma’ya 10 yıllık huzur ve Flavianus istikrarını getirmesi',
@@ -385,7 +385,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     subCategory: 'turkic-seljuk',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 95, economy: 91, societal: 86, diplomacy: 98, leadership: 94, legacy: 95 },
+    defaultScores: { military: 80, economy: 65, societal: 50, diplomacy: 80, leadership: 72, legacy: 60 },
     summary: 'Bumin Kağan’ın kardeşi; Orta Asya’dan Karadeniz kuzeyine ve Kafkaslara kadar Batı Göktürk sınırlarını genişleten, İpek Yolu ticareti için Sasanilerle anlaşıp Akhunları yıkan, ardından Bizans ile tarihin ilk Türk-Bizans ittifakını kuran deha.',
     keyAchievements: [
       'İpek Yolu’nun kontrolü için önce Sasanilerle ittifak kurup Akhun (Eftalit) Devleti’ni tarihten silmesi',
@@ -412,7 +412,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'turkey',
     subCategory: 'turkic-seljuk',
     region: 'asia',
-    defaultScores: { military: 94, economy: 81, societal: 89, diplomacy: 88, leadership: 96, legacy: 97 },
+    defaultScores: { military: 82, economy: 50, societal: 50, diplomacy: 60, leadership: 80, legacy: 72 },
     summary: '50 yıllık Çin (Tang) esaretine ve Kürşad ihtilalinin ardından gelen çaresizliğe son verip sadece 17 erle dağa çıkarak II. Göktürk Kağanlığı’nı kuran; "devleti derleyen" anlamındaki "İlteriş" unvanlı kurtarıcı kağan.',
     keyAchievements: [
       '50 yıllık Çin esareti sonrası Tonyukuk ile birleşip dağılan Türk boylarını yeniden bağımsız devlete kavuşturması',
@@ -439,7 +439,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'turkey',
     subCategory: 'turkic-seljuk',
     region: 'asia',
-    defaultScores: { military: 99, economy: 78, societal: 86, diplomacy: 84, leadership: 96, legacy: 98 },
+    defaultScores: { military: 85, economy: 45, societal: 50, diplomacy: 50, leadership: 70, legacy: 62 },
     summary: 'Kutluk Kağan’ın oğlu ve Bilge Kağan’ın kardeşi. Ağabeyini tahta çıkarıp devletin bütün iç isyanlarını ve Çin, Kırgız, Türgiş tehlikelerini savaş meydanında çözen, Orhun Yazıtları’nın efsanevi kahramanı.',
     keyAchievements: [
       'Kendi hakkı olmasına rağmen tahtı ağabeyi Bilge Kağan’a bırakıp orduların başkomutanlığını üstlenmesi',
@@ -466,7 +466,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'turkey',
     subCategory: 'turkic-seljuk',
     region: 'asia',
-    defaultScores: { military: 92, economy: 83, societal: 87, diplomacy: 88, leadership: 91, legacy: 93 },
+    defaultScores: { military: 72, economy: 55, societal: 50, diplomacy: 65, leadership: 72, legacy: 68 },
     summary: 'Basmil ve Karluklarla ittifak kurarak Ötüken’de Uygur Kağanlığı’nı kuran ve başkent Karabalgasun’un (Ordu-Balık) temellerini atan büyük Uygur kurucusu.',
     keyAchievements: [
       '744 yılında Ötüken merkezli Uygur Kağanlığı’nı kurarak Türk bozkır geleneğini yeni bir uygarlık evresine taşıması',
@@ -493,7 +493,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'turkey',
     subCategory: 'turkic-seljuk',
     region: 'asia',
-    defaultScores: { military: 88, economy: 90, societal: 93, diplomacy: 91, leadership: 87, legacy: 94 },
+    defaultScores: { military: 72, economy: 70, societal: 50, diplomacy: 68, leadership: 70, legacy: 65 },
     summary: 'Tang İmparatorluğu’nu An Lushan isyanından kurtarıp Çin’i yıllık ağır ipek vergisine bağlayan; Maniheizm dinini benimseyerek Türklerin göçebelikten şehirleşmeye, tarıma, matbaa ve kitap sanatına geçişini sağlayan Uygur kağanı.',
     keyAchievements: [
       'Çin başkenti Luoyang’ı isyancılardan kurtarıp Uygur Kağanlığı’nı Doğu Asya’nın süper gücü yapması',
@@ -520,7 +520,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'turkey',
     subCategory: 'turkic-seljuk',
     region: 'asia',
-    defaultScores: { military: 97, economy: 89, societal: 87, diplomacy: 86, leadership: 94, legacy: 96 },
+    defaultScores: { military: 90, economy: 65, societal: 30, diplomacy: 50, leadership: 78, legacy: 60 },
     summary: 'İslam dünyasında ilk kez "Sultan" unvanını kullanan büyük Türk hükümdar. Hindistan’a düzenlediği 17 seferle Kuzey Hindistan’da İslamlaşmanın temelini atmış, sarayında Birûnî ve Firdevsî gibi dev bilgin ve şairleri himaye etmiştir.',
     keyAchievements: [
       'Hindistan’a yaptığı 17 seferle Pencap ve Kuzey Hindistan’ı fethedip bugünkü Pakistan-Bangladeş coğrafyasının tarihini değiştirmesi',
@@ -547,7 +547,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'turkey',
     subCategory: 'turkic-seljuk',
     region: 'asia',
-    defaultScores: { military: 94, economy: 87, societal: 89, diplomacy: 95, leadership: 96, legacy: 98 },
+    defaultScores: { military: 85, economy: 60, societal: 50, diplomacy: 72, leadership: 82, legacy: 80 },
     summary: 'Kardeşi Çağrı Bey ile 1040 Dandanakan Savaşı’nda Gaznelileri yenip Büyük Selçuklu Devleti’ni kuran, 1055’te Bağdat’a girerek Abbasi Halifesi’ni kurtarıp "Doğu’nun ve Batı’nın Sultanı" unvanıyla İslam dünyasının siyasi liderliğini Türklere geçiren hükümdar.',
     keyAchievements: [
       '1040 Dandanakan Zaferi ile Büyük Selçuklu İmparatorluğu’nun bağımsızlığını ve gücünü ilan etmesi',
@@ -574,7 +574,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'turkey',
     subCategory: 'turkic-seljuk',
     region: 'asia',
-    defaultScores: { military: 96, economy: 84, societal: 85, diplomacy: 88, leadership: 94, legacy: 96 },
+    defaultScores: { military: 85, economy: 55, societal: 50, diplomacy: 65, leadership: 75, legacy: 70 },
     summary: '1016–1021 yıllarında Anadolu’ya tarihin ilk büyük Türk keşif seferini düzenleyerek "Anadolu yeni yurdumuz olabilir" stratejisini belirleyen, Dandanakan zaferinin askeri dehası ve Sultan Alparslan’ın babası.',
     keyAchievements: [
       '1016’da Van Gölü havzasına kadar Anadolu keşif akınını gerçekleştirerek Türklerin batıya göç rotasını çizmesi',
@@ -629,7 +629,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'turkey',
     subCategory: 'turkic-seljuk',
     region: 'asia',
-    defaultScores: { military: 94, economy: 97, societal: 96, diplomacy: 95, leadership: 95, legacy: 97 },
+    defaultScores: { military: 75, economy: 82, societal: 62, diplomacy: 72, leadership: 80, legacy: 72 },
     summary: 'Anadolu Selçuklu’ya en parlak Altın Çağı’nı yaşatan "Ulu Sultan". Alanya’yı (Alaiye) ve Kırım Suğdak’ı fetheden, Anadolu’yu kervansaraylar, tersaneler ve darüşşifalarla donatan, Yassıçemen Zaferi’ni kazanan ve Mevlânâ’yı Konya’ya davet eden büyük hükümdar.',
     keyAchievements: [
       'Alanya’yı fethedip tersane kurması, Sinop ve Suğdak (Kırım) ile Karadeniz ve Akdeniz deniz ticaretini tekeline alması',
@@ -738,7 +738,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     subCategory: 'turkic-seljuk',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 94, economy: 83, societal: 84, diplomacy: 89, leadership: 95, legacy: 92 },
+    defaultScores: { military: 80, economy: 55, societal: 45, diplomacy: 62, leadership: 72, legacy: 45 },
     summary: 'Beylikler Dönemi’nde İzmir ve Ayasuluk (Selçuk) merkezli dev bir donanma kurarak Ege Denizi’ni, Mora’yı ve Balkan kıyılarını fetheden; Bizans taht kavgalarında belirleyici olan ve Haçlıların İzmir Kalesi’ni kuşatırken şehit düşen efsanevi Türk amirali.',
     keyAchievements: [
       '350’yi aşkın kadırgayla Ege Adaları’na, Mora’ya ve Karadeniz’e seferler düzenleyip Osmanlı öncesi Türk denizcilik geleneğini başlatması',
@@ -792,7 +792,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'turkey',
     subCategory: 'turkic-seljuk',
     region: 'asia',
-    defaultScores: { military: 90, economy: 87, societal: 90, diplomacy: 91, leadership: 92, legacy: 91 },
+    defaultScores: { military: 72, economy: 68, societal: 60, diplomacy: 75, leadership: 75, legacy: 55 },
     summary: 'Karakoyunlu Cihan Şah’ı ve Timurlu Ebu Said’i yenerek Diyarbakır’dan İran’a dev bir imparatorluk kuran; Fatih Sultan Mehmed’le Otlukbeli’nde karşı karşıya gelen, adaletli "Hasan Padişah Kanunları"nı çıkaran ve Kur’an-ı Kerim’i ilk kez Türkçeye çevirten Türkmen sultanı.',
     keyAchievements: [
       'Diyarbakır ve Tebriz merkezli Akkoyunluları bir aşiretten İran, Irak ve Doğu Anadolu’ya hükmeden büyük imparatorluğa dönüştürmesi',
@@ -987,7 +987,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'botswana',
     subCategory: 'af-leader',
     region: 'africa',
-    defaultScores: { military: 72, economy: 99, societal: 95, diplomacy: 93, leadership: 95, legacy: 97 },
+    defaultScores: { military: 50, economy: 90, societal: 85, diplomacy: 80, leadership: 88, legacy: 88 },
     summary: '1966’da dünyanın en fakir 3. ülkesi, sadece 12 km asfalt yolu ve 22 üniversite mezunu olan Botsvana’yı; yolsuzluğa sıfır tolerans, hukukun üstünlüğü ve elmas gelirlerini tamamen eğitime-sağlığa yatırmasıyla dünyanın en hızlı büyüyen demokrasisine dönüştüren mucize lider.',
     keyAchievements: [
       'De Beers şirketiyle akıllı ortaklık kurarak elmas gelirlerini yolsuzluğa kaptırmadan ülke kalkınmasına (okul, hastane, yol) aktarması',
@@ -1018,7 +1018,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'iraq',
     subCategory: 'me-leader',
     region: 'asia',
-    defaultScores: { military: 58, economy: 52, societal: 42, diplomacy: 38, leadership: 68, legacy: 50 },
+    defaultScores: { military: 25, economy: 35, societal: 1, diplomacy: 15, leadership: 50, legacy: 10 },
     summary: '1970’lerde Irak petrolünü millileştirip ücretsiz eğitim, sağlık, kadın hakları ve laik kalkınmada bölge rekorları kıran; ancak 8 yıllık İran-Irak Savaşı, Halepçe kimyasal katliamı, Kuveyt işgali ve 2003 ABD işgaliyle ülkesini felakete sürükleyen diktatör.',
     keyAchievements: [
       '1972’de Irak petrolünü millileştirip elde edilen gelirle okuryazarlığı, üniversiteleri, hastaneleri ve kadınların iş gücüne katılımını hızla artırması (UNESCO ödülü)',
@@ -1044,7 +1044,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'libya',
     subCategory: 'me-leader',
     region: 'africa',
-    defaultScores: { military: 60, economy: 74, societal: 68, diplomacy: 55, leadership: 78, legacy: 70 },
+    defaultScores: { military: 30, economy: 50, societal: 5, diplomacy: 20, leadership: 60, legacy: 20 },
     summary: '1969 darbesiyle krallığı devirip petrol gelirleriyle Afrika’nın en yüksek yaşam standardını, ücretsiz konutu, eğitimi ve Sahra çölünün altından "Büyük Yapay Nehir" projesini kuran; ancak terör destekleri, otoriter baskı ve 2011 iç savaşında linçle ölen tartışmalı lider.',
     keyAchievements: [
       'Dünyanın en büyük sulama projesi olan "Büyük Yapay Nehir" (Great Man-Made River) ile Sahra’dan Libya şehirlerine tatlı su getirmesi',
@@ -1125,7 +1125,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'saudi-arabia',
     subCategory: 'me-leader',
     region: 'asia',
-    defaultScores: { military: 76, economy: 93, societal: 86, diplomacy: 94, leadership: 93, legacy: 94 },
+    defaultScores: { military: 50, economy: 82, societal: 50, diplomacy: 82, leadership: 82, legacy: 72 },
     summary: 'Suudi Arabistan’da köleliği resmen kaldıran, kız çocukları için ilk okulları ve televizyonu açan, 1973 Petrol Ambargosu ile Batı dünyasını sarsan ve 1975’te yeğeni tarafından suikastla öldürülen vizyoner kral.',
     keyAchievements: [
       '1962’de Suudi Arabistan’da köleliği resmen yasaklayıp modern bakanlıklar, üniversiteler ve sosyal güvenlik sistemini kurması',
@@ -1179,7 +1179,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'iran',
     subCategory: 'me-leader',
     region: 'asia',
-    defaultScores: { military: 80, economy: 54, societal: 46, diplomacy: 72, leadership: 93, legacy: 94 },
+    defaultScores: { military: 35, economy: 30, societal: 5, diplomacy: 20, leadership: 80, legacy: 40 },
     summary: '1979 İslam Devrimi ile Pehlevi Şahlığı’nı devirip tarihin ilk modern Şii teokratik cumhuriyetini ("Velayet-i Fakih") kuran, 8 yıllık İran-Irak Savaşı’nı yöneten ve Ortadoğu jeopolitiğini kökten değiştiren devrim lideri.',
     keyAchievements: [
       'Silahsız kitlesel halk devrimiyle ABD destekli güçlü Şah rejimini 1979’da devirerek tam bağımsız dış politika kurması',

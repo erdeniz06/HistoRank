@@ -406,12 +406,12 @@ export const CHINA_AND_INDIA_DEEP: Leader[] = [
     popularityTier: 'international',
     region: 'asia',
     defaultScores: {
-      military: 93,
-      economy: 86,
-      societal: 82,
-      diplomacy: 87,
-      leadership: 91,
-      legacy: 94,
+      military: 88,
+      economy: 78,
+      societal: 55,
+      diplomacy: 82,
+      leadership: 88,
+      legacy: 88,
     },
     summary:
       'Stratejist Chanakya (Kautilya) ile birlikte Büyük İskender’in ardılı I. Seleukos’u yenerek Hindistan alt kıtasının ilk büyük merkezi imparatorluğunu kuran hükümdar.',

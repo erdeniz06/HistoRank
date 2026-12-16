@@ -140,11 +140,13 @@ export const GlobalRankingsView: React.FC<GlobalRankingsViewProps> = ({
   const scopeCounts = useMemo(() => {
     let famous = 0;
     let lesser = 0;
+    let nonRulers = 0;
     for (const l of baseFiltered) {
       if (matchesLeaderboardScope(l, 'famous-rulers')) famous++;
       else if (matchesLeaderboardScope(l, 'lesser-known-rulers')) lesser++;
+      else if (matchesLeaderboardScope(l, 'non-rulers')) nonRulers++;
     }
-    return { famous, lesser, all: baseFiltered.length };
+    return { famous, lesser, nonRulers, all: baseFiltered.length };
   }, [baseFiltered]);
 
   const rankedLeaders = useMemo(() => {
@@ -279,6 +281,17 @@ export const GlobalRankingsView: React.FC<GlobalRankingsViewProps> = ({
               }`}
             >
               🏛️ Lesser-Known Rulers ({scopeCounts.lesser})
+            </button>
+            <button
+              type="button"
+              onClick={() => { setScope('non-rulers'); setVisibleLimit(60); }}
+              className={`px-3 py-1.5 rounded-lg font-medium transition-colors ${
+                scope === 'non-rulers'
+                  ? 'bg-violet-500 text-stone-950 font-semibold'
+                  : 'text-stone-300 hover:text-violet-300'
+              }`}
+            >
+              🎖️ Non-Rulers ({scopeCounts.nonRulers})
             </button>
             <button
               type="button"

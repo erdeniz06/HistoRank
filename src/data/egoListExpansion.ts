@@ -116,7 +116,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 85,
     popularityTier: 'international',
     region: 'asia',
-    defaultScores: { military: 73, economy: 84, societal: 58, diplomacy: 86, leadership: 58, legacy: 74 },
+    defaultScores: { military: 60, economy: 80, societal: 25, diplomacy: 85, leadership: 75, legacy: 70 },
     summary:
       'Shrewd Roman-backed king of Judea who navigated the fall of Mark Antony to win Augustus’s favor, transformed Jerusalem’s Second Temple and built Caesarea Maritima harbor and Masada, yet became infamous for extreme paranoia and executing his own wife and sons.',
     keyAchievements: [
@@ -243,7 +243,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 86,
     popularityTier: 'international',
     region: 'asia',
-    defaultScores: { military: 44, economy: 48, societal: 42, diplomacy: 48, leadership: 78, legacy: 60 },
+    defaultScores: { military: 25, economy: 40, societal: 25, diplomacy: 15, leadership: 50, legacy: 20 },
     summary:
       'Formidable Manchu regent who controlled Qing China from behind the silk screen for 47 years. Though she initially backed the Self-Strengthening Movement and survived court coups, her crushing of the 1898 Hundred Days’ Reform and disastrous support for the 1900 Boxer Uprising hastened the dynasty’s collapse.',
     keyAchievements: [
@@ -307,7 +307,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 86,
     popularityTier: 'international',
     region: 'europe',
-    defaultScores: { military: 76, economy: 64, societal: 68, diplomacy: 54, leadership: 62, legacy: 66 },
+    defaultScores: { military: 50, economy: 55, societal: 45, diplomacy: 50, leadership: 50, legacy: 40 },
     summary:
       'Final Plantagenet king of England, immortalized by Shakespeare as a Machiavellian villain after seizing the throne from his young nephew Edward V (the "Princes in the Tower"). Despite progressive legal bail and English-language statute reforms, he fell fighting bravely at the Battle of Bosworth Field (1485).',
     keyAchievements: [
@@ -423,7 +423,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 91,
     popularityTier: 'global-icon',
     region: 'europe',
-    defaultScores: { military: 85, economy: 60, societal: 56, diplomacy: 60, leadership: 78, legacy: 82 },
+    defaultScores: { military: 70, economy: 40, societal: 3, diplomacy: 35, leadership: 60, legacy: 50 },
     summary:
       'Wallachian prince famed in Romania as a fierce defender of independence against Ottoman expansion and remembered globally as the inspiration for Dracula. His 1462 Night Attack at Târgoviște stunned Mehmed II, though his obsession with impalement terror alienated boyars, Transylvanian merchants, and subjects alike.',
     keyAchievements: [
@@ -512,7 +512,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityTier: 'international',
     region: 'europe',
     regions: ['europe', 'americas'],
-    defaultScores: { military: 80, economy: 66, societal: 26, diplomacy: 44, leadership: 64, legacy: 68 },
+    defaultScores: { military: 85, economy: 40, societal: 5, diplomacy: 30, leadership: 70, legacy: 50 },
     summary:
       'Spanish conquistador who exploited an Inca civil war with fewer than 200 soldiers to capture Emperor Atahualpa at Cajamarca (1532), topple the Inca Empire, and found Lima (1535)—before deadly factional feuds among Spanish conquistadors ended in his assassination.',
     keyAchievements: [
@@ -571,7 +571,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityTier: 'international',
     region: 'europe',
     regions: ['europe', 'africa'],
-    defaultScores: { military: 64, economy: 78, societal: 34, diplomacy: 52, leadership: 62, legacy: 52 },
+    defaultScores: { military: 60, economy: 70, societal: 10, diplomacy: 50, leadership: 75, legacy: 35 },
     summary:
       'Diamond magnate who founded De Beers, colonized vast southern African territories named "Rhodesia," and served as Prime Minister of the Cape Colony. A supremacist imperial visionary ("Cape to Cairo") whose Glen Grey Act laid early groundwork for apartheid and whose botched 1895 Jameson Raid forced his resignation.',
     keyAchievements: [
@@ -806,7 +806,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 80,
     popularityTier: 'international',
     region: 'asia',
-    defaultScores: { military: 68, economy: 56, societal: 38, diplomacy: 68, leadership: 58, legacy: 42 },
+    defaultScores: { military: 55, economy: 60, societal: 15, diplomacy: 70, leadership: 60, legacy: 20 },
     summary:
       'Pakistani army chief who overthrew and executed Prime Minister Zulfikar Ali Bhutto in 1979, entrenched military dictatorship under sweeping Islamization laws (Hudood Ordinances), and partnered with the US and Saudi Arabia to funnel arms to Afghan mujahideen against the Soviet Union until his 1988 plane crash.',
     keyAchievements: [
@@ -863,7 +863,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 81,
     popularityTier: 'international',
     region: 'asia',
-    defaultScores: { military: 66, economy: 68, societal: 56, diplomacy: 64, leadership: 58, legacy: 52 },
+    defaultScores: { military: 40, economy: 65, societal: 30, diplomacy: 60, leadership: 65, legacy: 40 },
     summary:
       'Pakistani general who seized power in a 1999 bloodless coup after the Kargil conflict, opened private television media and telecom growth, and became a pivotal US War on Terror ally after 9/11—before firing the Chief Justice, imposing a 2007 emergency, and resigning under impeachment pressure.',
     keyAchievements: [

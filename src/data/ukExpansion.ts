@@ -87,7 +87,7 @@ export const UK_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 82,
     popularityTier: 'international',
-    defaultScores: { military: 58, economy: 66, societal: 80, diplomacy: 78, leadership: 68, legacy: 86 },
+    defaultScores: { military: 50, economy: 50, societal: 40, diplomacy: 80, leadership: 72, legacy: 82 },
     summary:
       'Scholarly Scottish king who peacefully united the English and Scottish crowns in 1603, commissioned the landmark 1611 King James Bible, survived the 1605 Gunpowder Plot, and kept Britain out of the Thirty Years’ War—though his Divine Right doctrine sowed civil war under his son.',
     keyAchievements: [
@@ -145,7 +145,7 @@ export const UK_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 87,
     popularityTier: 'international',
-    defaultScores: { military: 66, economy: 74, societal: 72, diplomacy: 64, leadership: 68, legacy: 83 },
+    defaultScores: { military: 40, economy: 70, societal: 60, diplomacy: 45, leadership: 50, legacy: 55 },
     summary:
       'Britain’s longest-reigning king whose 59-year rule encompassed the Seven Years’ War triumph, the catastrophic loss of the American colonies, the Industrial Revolution, the 1807 Slave Trade abolition, and final victory over Napoleon amid his tragic episodes of mental illness.',
     keyAchievements: [
@@ -203,7 +203,7 @@ export const UK_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 81,
     popularityTier: 'international',
-    defaultScores: { military: 24, economy: 66, societal: 85, diplomacy: 75, leadership: 82, legacy: 90 },
+    defaultScores: { military: 50, economy: 50, societal: 40, diplomacy: 60, leadership: 70, legacy: 80 },
     summary:
       'Renaissance humanist author of "Utopia" and Lord Chancellor under Henry VIII who resigned rather than endorse the King’s break from Rome and was executed for refusing the Oath of Supremacy, becoming a universal symbol of conscience.',
     keyAchievements: [

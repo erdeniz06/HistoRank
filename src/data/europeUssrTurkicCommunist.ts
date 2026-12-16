@@ -139,7 +139,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     subCategory: 'ussr-leader',
     region: 'europe',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 86, economy: 62, societal: 60, diplomacy: 81, leadership: 73, legacy: 72 },
+    defaultScores: { military: 50, economy: 35, societal: 25, diplomacy: 60, leadership: 50, legacy: 35 },
     summary: '18 yıllık iktidarında Sovyetler’i askeri ve nükleer olarak ABD ile mutlak dengeye ulaştıran, Helsinki Nihai Senedi ve SALT antlaşmalarını imzalayan; ancak ekonomiyi "Durgunluk Çağı"na sokan lider.',
     keyAchievements: [
       'ABD ile nükleer stratejik eşitliği (parite) yakalayarak SALT I ve SALT II silahsızlanma anlaşmalarını imzalaması',
@@ -308,7 +308,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'turkey',
     subCategory: 'turkic-seljuk',
     region: 'asia',
-    defaultScores: { military: 94, economy: 82, societal: 91, diplomacy: 89, leadership: 95, legacy: 97 },
+    defaultScores: { military: 80, economy: 55, societal: 50, diplomacy: 65, leadership: 78, legacy: 75 },
     summary: 'Avar (Juan-Juan) egemenliğine son vererek tarihte "Türk" adını resmi devlet ismi olarak ilk kez kullanan Göktürk Kağanlığı’nı kuran kurucu lider.',
     keyAchievements: [
       '552’de Avar (Juan-Juan) Kağanlığı’nı yıkarak Ötüken merkezli bağımsız Göktürk Devleti’ni kurması',
@@ -335,7 +335,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'turkey',
     subCategory: 'turkic-seljuk',
     region: 'asia',
-    defaultScores: { military: 91, economy: 86, societal: 95, diplomacy: 90, leadership: 95, legacy: 99 },
+    defaultScores: { military: 75, economy: 60, societal: 55, diplomacy: 75, leadership: 78, legacy: 70 },
     summary: 'Kardeşi Kül Tigin ve Bilge Vezir Tonyukuk ile dağılan Türk boylarını yeniden derleyen; "Aç milleti doyurdum, çıplak milleti giydirdim" sözleriyle sosyal devlet anlayışını Orhun Kitabeleri’ne kazıtan bilge hükümdar.',
     keyAchievements: [
       'Türk tarihinin ve edebiyatının ilk yazılı anıtları olan Orhun Abideleri’ni (Göktürk Kitabeleri) diktirmesi',
@@ -363,7 +363,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'turkey',
     subCategory: 'turkic-seljuk',
     region: 'asia',
-    defaultScores: { military: 92, economy: 85, societal: 94, diplomacy: 96, leadership: 94, legacy: 97 },
+    defaultScores: { military: 82, economy: 50, societal: 55, diplomacy: 70, leadership: 82, legacy: 68 },
     summary: '"Türklerin Bismarck’ı" olarak anılan büyük stratejist. Çin esaretindeki Kutluk Kağan’la II. Göktürk Devleti’ni kuran, üç kağana vezirlik yapan ve kendi adına diktiği Tonyukuk Yazıtı’yla devlet aklını aktaran bilge.',
     keyAchievements: [
       'II. Göktürk Kağanlığı’nın kuruluş stratejisini ve Çin, Kırgız, Türgiş ittifaklarına karşı savaş planlarını yönetmesi',
@@ -418,7 +418,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'turkey',
     subCategory: 'turkic-seljuk',
     region: 'asia',
-    defaultScores: { military: 94, economy: 93, societal: 94, diplomacy: 91, leadership: 92, legacy: 95 },
+    defaultScores: { military: 75, economy: 78, societal: 65, diplomacy: 70, leadership: 72, legacy: 70 },
     summary: 'Büyük Selçuklu İmparatorluğu’nu Marmara’dan Kaşgar’a en geniş sınırlarına ulaştıran; Ömer Hayyam’a Celali Takvimi’ni hazırlatan, bilim ve imar hamisi muhteşem sultan.',
     keyAchievements: [
       'Ömer Hayyam başkanlığındaki heyetle döneminin en hassas güneş takvimi olan Celâlî Takvimi’ni hazırlatması',
@@ -445,7 +445,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'turkey',
     subCategory: 'turkic-seljuk',
     region: 'asia',
-    defaultScores: { military: 79, economy: 95, societal: 98, diplomacy: 96, leadership: 95, legacy: 98 },
+    defaultScores: { military: 50, economy: 78, societal: 72, diplomacy: 70, leadership: 85, legacy: 82 },
     summary: 'Alparslan ve Melikşah dönemlerinde 29 yıl başvezirlik yapan devlet aklı. İkta toprak sistemi, İmam Gazali’nin ders verdiği dünyanın ilk üniversite modeli Nizamiye Medreseleri ve "Siyasetname" eseriyle İslam-Türk devlet geleneğini kurdu.',
     keyAchievements: [
       'Bağdat başta olmak üzere tüm şehirlerde Nizamiye Medreseleri’ni (dünyanın ilk burslu üniversite sistemi) kurması',

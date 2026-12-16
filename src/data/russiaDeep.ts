@@ -417,12 +417,12 @@ export const RUSSIA_DEEP_LEADERS: Leader[] = [
     region: 'europe',
     regions: ['europe', 'asia'],
     defaultScores: {
-      military: 48,
-      economy: 34,
-      societal: 58,
-      diplomacy: 66,
-      leadership: 62,
-      legacy: 58,
+      military: 25,
+      economy: 20,
+      societal: 35,
+      diplomacy: 60,
+      leadership: 50,
+      legacy: 40,
     },
     summary:
       'Ağustos 1991’de darbeci tankın üstüne çıkıp SSCB’nin sonunu getiren ve Rusya Federasyonu’nu kuran ilk Devlet Başkanı. Şok Terapi ile oligarklar doğdu, 1993’te parlamentoyu bombalattı.',

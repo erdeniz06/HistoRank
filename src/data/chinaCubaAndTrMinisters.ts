@@ -432,7 +432,7 @@ export const CHINA_CUBA_AND_TR_MINISTERS: Leader[] = [
     category: 'china',
     subCategory: 'cn-leader',
     region: 'asia',
-    defaultScores: { military: 95, economy: 93, societal: 94, diplomacy: 91, leadership: 96, legacy: 96 },
+    defaultScores: { military: 90, economy: 82, societal: 62, diplomacy: 82, leadership: 92, legacy: 92 },
     summary: 'Çin tarihinin en görkemli altın çağı kabul edilen Tang Hanedanı’nı zirveye çıkaran; liyakate dayalı devlet sınav sistemini geliştiren, İpek Yolu’nu açan ve Çin tarihinin en adil hükümdarı sayılan imparator.',
     keyAchievements: [
       '"Zhenguan Dönemi" refahıyla vergileri düşürüp tarımı, İpek Yolu ticaretini ve şehir kültürünü (Chang’an) zirveye çıkarması',

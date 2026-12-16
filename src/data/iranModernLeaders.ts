@@ -136,7 +136,7 @@ export const IRAN_MODERN_LEADERS: Leader[] = [
     category: 'iran',
     subCategory: 'me-leader',
     region: 'asia',
-    defaultScores: { military: 78, economy: 48, societal: 34, diplomacy: 72, leadership: 85, legacy: 80 },
+    defaultScores: { military: 50, economy: 25, societal: 5, diplomacy: 30, leadership: 70, legacy: 25 },
     summary: '1981–1989 arası iki dönem Cumhurbaşkanlığı yaptıktan sonra Humeyni’nin ardından İran’ın ikinci Dini Lideri (Rehber) oldu. Devrim Muhafızları üzerinden ekonomik ve bölgesel "Direniş Ekseni" ağını kurarken ülke içinde sert protestolar ve yaptırımlarla karşı karşıya kaldı.',
     keyAchievements: [
       '35 yılı aşkın süredir İran’ın karmaşık güç odakları (Devrim Muhafızları, din adamları, bürokrasi) üzerinde mutlak liderlik sürdürmesi',

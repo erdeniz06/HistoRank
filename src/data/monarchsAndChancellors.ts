@@ -54,7 +54,7 @@ export const MONARCHS_AND_CHANCELLORS: Leader[] = [
     category: 'uk',
     subCategory: 'uk-monarch',
     region: 'europe',
-    defaultScores: { military: 89, economy: 86, societal: 92, diplomacy: 87, leadership: 88, legacy: 94 },
+    defaultScores: { military: 80, economy: 75, societal: 78, diplomacy: 65, leadership: 82, legacy: 88 },
     summary: 'İngiliz Ortak Hukuku’nun (Common Law) ve jüri sisteminin kurucusu. İskoçya’dan Pireneler’e uzanan devasa Angevin İmparatorluğu’nu yöneten ancak Thomas Becket cinayetiyle sarsılan kral.',
     keyAchievements: [
       'Gezici yargıçlar ve jüri sistemiyle modern İngiliz Ortak Hukuku’nun (Common Law) temellerini atması',
@@ -256,7 +256,7 @@ export const MONARCHS_AND_CHANCELLORS: Leader[] = [
     category: 'uk',
     subCategory: 'uk-monarch',
     region: 'europe',
-    defaultScores: { military: 88, economy: 90, societal: 93, diplomacy: 92, leadership: 87, legacy: 96 },
+    defaultScores: { military: 75, economy: 82, societal: 65, diplomacy: 88, leadership: 82, legacy: 88 },
     summary: '1688 Muhteşem Devrimi (Glorious Revolution) ile tahta çıkan; 1689 Haklar Bildirgesi’ni (Bill of Rights) onaylayarak mutlak monarşiyi ebediyen bitiren ve modern parlamenter demokrasiyi başlatan kral.',
     keyAchievements: [
       '1689 Bill of Rights (Haklar Bildirgesi) ile parlamentonun krallardan üstün olduğunu anayasallaştırması',

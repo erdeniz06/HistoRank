@@ -137,7 +137,7 @@ export const OTTOMAN_COMMANDERS: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 87, economy: 90, societal: 88, diplomacy: 95, leadership: 94, legacy: 94 },
+    defaultScores: { military: 70, economy: 72, societal: 62, diplomacy: 85, leadership: 85, legacy: 72 },
     summary: 'Kanuni Sultan Süleyman, II. Selim ve III. Murad dönemlerinde 14 yıl kesintisiz sadrazamlık yaparak imparatorluğu zirvede tutan büyük devlet adamı. Zigetvar’da Kanuni’nin ölümünü 48 gün gizleyip taht geçişini sağladı; İnebahtı sonrası donanmayı diriltti ve Don–Volga kanal projesini başlattı.',
     keyAchievements: [
       '1566 Zigetvar Kuşatması sırasında Kanuni’nin vefatını orduya gizleyerek fethi tamamlaması ve II. Selim’in sorunsuz cülusunu sağlaması',

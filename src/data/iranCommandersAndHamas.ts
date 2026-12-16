@@ -307,7 +307,7 @@ export const IRAN_COMMANDERS_AND_HAMAS: Leader[] = [
     subCategory: 'ps-hamas',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 64, economy: 56, societal: 52, diplomacy: 79, leadership: 81, legacy: 77 },
+    defaultScores: { military: 30, economy: 20, societal: 5, diplomacy: 45, leadership: 55, legacy: 15 },
     summary: '2006 Filistin parlamento seçimlerini kazanarak Filistin Başbakanı olan ve 2017–2024 arasında Hamas Siyasi Büro Başkanlığını yürüten isim. Gazze savaşında üç oğlu ve torunlarını kaybettikten sonra 31 Temmuz 2024’te İran’ın yeni cumhurbaşkanının yemin töreni için bulunduğu Tahran’da suikastla öldürüldü.',
     keyAchievements: [
       '2006 demokratik Filistin parlamento seçimlerinde Hamas’a zafer kazandırarak Başbakanlık koltuğuna oturması',
@@ -335,7 +335,7 @@ export const IRAN_COMMANDERS_AND_HAMAS: Leader[] = [
     subCategory: 'ps-hamas',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 74, economy: 34, societal: 22, diplomacy: 40, leadership: 78, legacy: 62 },
+    defaultScores: { military: 40, economy: 15, societal: 2, diplomacy: 15, leadership: 55, legacy: 5 },
     summary: '22 yıl İsrail hapishanelerinde kaldıktan sonra 2011 Gilad Şalit takasıyla serbest kalan, 2017’de Gazze Hamas lideri ve 2024’te İsmail Haniye sonrası Siyasi Büro Başkanı olan isim. 7 Ekim 2023 Aksa Tufanı saldırısının baş mimarıydı; Ekim 2024’te Refah’ta İsrail güçleriyle çatışmada öldü.',
     keyAchievements: [
       'Gazze’de yeraltı tünel ağını ve yerel roket/askeri üretim kapasitesini son derece gizli biçimde inşa etmesi',

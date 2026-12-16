@@ -20,12 +20,12 @@ export const UK_DEEP_POLITICS: Leader[] = [
     popularityTier: 'international',
     region: 'europe',
     defaultScores: {
-      military: 36,
-      economy: 72,
-      societal: 74,
-      diplomacy: 32,
-      leadership: 52,
-      legacy: 45,
+      military: 40,
+      economy: 60,
+      societal: 75,
+      diplomacy: 25,
+      leadership: 40,
+      legacy: 35,
     },
     summary:
       'İkinci Dünya Savaşı öncesinde Nazi Almanyası’na karşı "Yatıştırma Politikası"nı (Appeasement) yürüten ve 1938 Münih Antlaşması ile Çekoslovakya’nın Südet bölgesini Hitler’e bırakıp "Zamanımız için barış" diyen Başbakan. Norveç yenilgisi sonrası istifa ederek yerini Churchill’e bıraktı.',

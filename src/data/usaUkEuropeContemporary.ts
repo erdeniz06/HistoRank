@@ -25,7 +25,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'ruler',
     region: 'americas',
     regions: ['americas'],
-    defaultScores: { military: 66, economy: 72, societal: 56, diplomacy: 58, leadership: 80, legacy: 74 },
+    defaultScores: { military: 50, economy: 55, societal: 55, diplomacy: 55, leadership: 60, legacy: 50 },
     summary: 'Rust Belt işçi sınıfı kökenini anlattığı *Hillbilly Elegy* kitabıyla tanınıp 2022’de Ohio Senatörü ve Ocak 2025’te 40 yaşında ABD’nin en genç Başkan Yardımcılarından biri olan isim. Trump’ın "Önce Amerika" ekonomik milliyetçiliğinin ve Avrupa/Ukrayna şüpheciliğinin baş ideoloğudur.',
     keyAchievements: [
       '2024 Başkanlık seçiminde Trump ile birlikte Midwest sanayi eyaletlerini kazanıp ABD’nin 50. Başkan Yardımcısı olması',
@@ -141,7 +141,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'ruler',
     region: 'americas',
     regions: ['americas'],
-    defaultScores: { military: 74, economy: 68, societal: 44, diplomacy: 52, leadership: 82, legacy: 62 },
+    defaultScores: { military: 55, economy: 55, societal: 30, diplomacy: 45, leadership: 70, legacy: 35 },
     summary: 'ABD tarihinin en güçlü ve tartışmalı Başkan Yardımcısı. Baba Bush döneminde 1991 Körfez Savaşı Savunma Bakanı, oğul Bush döneminde ise 11 Eylül sonrası "Teröre Karşı Savaş", Irak İşgali, Patriot Yasası ve yürütme yetkilerinin sınırsız genişletilmesinin baş mimarı oldu.',
     keyAchievements: [
       '1991 Körfez Savaşı’nda Savunma Bakanı olarak Kuveyt’i kurtaran Çöl Fırtınası koalisyonunu başarıyla yönetmesi',
@@ -700,7 +700,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe'],
-    defaultScores: { military: 60, economy: 66, societal: 52, diplomacy: 74, leadership: 82, legacy: 76 },
+    defaultScores: { military: 50, economy: 40, societal: 40, diplomacy: 60, leadership: 60, legacy: 35 },
     summary: 'Medya imparatorluğu (Mediaset) ve AC Milan sahipliğinin ardından Forza Italia’yı kurarak modern popülist medya siyasetini İtalya’da başlatan 4 dönem Başbakanı. II. Dünya Savaşı sonrası İtalya’nın en uzun süre görev yapan başbakanı oldu ancak yolsuzluk, seks skandalları ve 2011 borç kriziyle istifa etti.',
     keyAchievements: [
       '1994’te İtalyan siyasetinin eski sisteminin çöküşü (Temiz Eller) ardından merkez sağ koalisyonları birleştirip iktidara taşıması',
@@ -878,7 +878,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'ruler',
     region: 'americas',
     regions: ['americas'],
-    defaultScores: { military: 64, economy: 66, societal: 40, diplomacy: 46, leadership: 70, legacy: 54 },
+    defaultScores: { military: 50, economy: 50, societal: 30, diplomacy: 40, leadership: 40, legacy: 25 },
     summary: 'Eski yüzbaşı ve 28 yıllık milletvekili; yolsuzluk ve suç karşıtı aşırı sağ dalgayla 2018’de Brezilya Devlet Başkanı seçildi. COVID-19 inkârcılığı, Amazon ormanlarının rekor düzeyde tahribi ve 2022 seçim yenilgisi sonrası darbe planı suçlamalarıyla siyasi yasak aldı.',
     keyAchievements: [
       'Emeklilik sistemi reformu (Previdência) ve Merkez Bankası bağımsızlığı yasalarını Kongre’den geçirmesi',

@@ -55,7 +55,7 @@ export const TROTSKY_MARXISTS_AND_SPD: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 85, economy: 64, societal: 46, diplomacy: 70, leadership: 80, legacy: 88 },
+    defaultScores: { military: 70, economy: 25, societal: 3, diplomacy: 35, leadership: 40, legacy: 45 },
     summary: '"Çar" unvanını taç giyerek kullanan ilk Rus hükümdarı. İlk döneminde Kazan ve Astrahan Hanlıklarını fethedip Sibirya’ya açıldı, ilk Rus matbaasını ve Zemski Sobor’u kurdu; ancak sonraki "Opriçnina" terör döneminde Novgorod’u katletti ve öfke nöbetinde kendi veliaht oğlunu öldürdü.',
     keyAchievements: [
       '1552 Kazan ve 1556 Astrahan fetihleriyle Volga havzasını alıp Sibirya’nın Ruslaşmasının önünü açması',
@@ -84,7 +84,7 @@ export const TROTSKY_MARXISTS_AND_SPD: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 40, economy: 62, societal: 44, diplomacy: 55, leadership: 38, legacy: 68 },
+    defaultScores: { military: 25, economy: 55, societal: 20, diplomacy: 40, leadership: 15, legacy: 15 },
     summary: '300 yıllık Romanov Hanedanı’nın son Çarı. Saltanatında Trans-Sibirya Demiryolu tamamlanıp sanayi büyüse de 1905 Kanlı Pazar, Rus-Japon Savaşı hezimeti, Rasputin skandalları ve I. Dünya Savaşı yıkımı 1917 Devrimi’ni doğurdu; 1918’de ailesiyle Yekaterinburg’da kurşuna dizildi.',
     keyAchievements: [
       '1899 Lahey Barış Konferansları’nı başlatarak uluslararası silahsızlanma ve savaş hukukuna öncülük etmesi',

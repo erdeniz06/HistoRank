@@ -19,7 +19,7 @@ export const NORTH_KOREA_AND_CAMBODIA: Leader[] = [
     subCategory: 'kp-leader',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 66, economy: 48, societal: 16, diplomacy: 52, leadership: 78, legacy: 65 },
+    defaultScores: { military: 50, economy: 30, societal: 1, diplomacy: 40, leadership: 70, legacy: 10 },
     summary: '1948’de Kore Demokratik Halk Cumhuriyeti’ni kuran, Juche (öz-yeterlilik) ideolojisini devlet doktrinine dönüştüren, 1950 Kore Savaşı’nı başlatan ve dünyanın ilk komünist aile hanedanlığını tesis eden kurucu lider.',
     keyAchievements: [
       'Japon işgaline karşı Mançurya gerilla mücadelesinin ardından 1948’de Kuzey Kore devletini kurması',

@@ -53,7 +53,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 90, economy: 84, societal: 88, diplomacy: 85, leadership: 89, legacy: 95 },
+    defaultScores: { military: 82, economy: 72, societal: 62, diplomacy: 75, leadership: 82, legacy: 85 },
     summary: 'Bursa’yı fethedip başkent yapan, ilk düzenli orduyu (Yaya ve Müsellem), ilk medreseyi ve divan teşkilatını kurarak aşireti gerçek bir devlete dönüştüren padişah.',
     keyAchievements: [
       'Bursa, İznik ve İzmit’in fethiyle Marmara havzasında Bizans hakimiyetini bitirmesi',
@@ -83,7 +83,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 94, economy: 83, societal: 86, diplomacy: 88, leadership: 93, legacy: 94 },
+    defaultScores: { military: 85, economy: 62, societal: 40, diplomacy: 65, leadership: 82, legacy: 82 },
     summary: 'Edirne’yi fethedip başkent yapan, Yeniçeri Ocağı’nı ve Devşirme sistemini kuran, Sırpsındığı ve I. Kosova zaferleriyle Balkanlar’ı Türk yurdu haline getiren hükümdar.',
     keyAchievements: [
       'Edirne’nin fethi ve başkent yapılması, Meriç vadisinin kontrol altına alınması',
@@ -173,7 +173,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 93, economy: 83, societal: 87, diplomacy: 89, leadership: 90, legacy: 92 },
+    defaultScores: { military: 82, economy: 68, societal: 58, diplomacy: 72, leadership: 75, legacy: 72 },
     summary: 'Tahtı kendi rızasıyla 12 yaşındaki oğlu Fatih’e bırakacak kadar derviş ruhlu, ancak Haçlı tehlikesinde geri dönerek Varna ve II. Kosova zaferleriyle Balkanlar’daki Türk varlığını perçinleyen lider.',
     keyAchievements: [
       'Varna Savaşı (1444) ve II. Kosova Zaferi (1448) ile Haçlıların Balkan umudunu ebediyen kırması',
@@ -446,7 +446,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 96, economy: 83, societal: 78, diplomacy: 85, leadership: 97, legacy: 92 },
+    defaultScores: { military: 82, economy: 55, societal: 25, diplomacy: 55, leadership: 78, legacy: 58 },
     summary: 'Anarşi ve isyanları demir yumrukla ezen, tütün, içki ve gece sokağa çıkma yasaklarıyla asayişi sağlayan, Revan ve Bağdat’ı fethederek Kasr-ı Şirin Antlaşması’yla bugünkü Türkiye-İran sınırını çizen kudretli padişah.',
     keyAchievements: [
       'Bağdat ve Revan seferlerini bizzat yöneterek Bağdat’ı Safevilerden geri alması (1638)',
@@ -828,7 +828,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 88, economy: 78, societal: 95, diplomacy: 84, leadership: 96, legacy: 98 },
+    defaultScores: { military: 50, economy: 62, societal: 45, diplomacy: 45, leadership: 80, legacy: 82 },
     summary: 'Vaka-i Hayriye ile 450 yıllık Yeniçeri Ocağı’nı topa tutarak kaldıran, fes, pantolon, modern bakanlıklar, posta teşkilatı ve Takvim-i Vekayi ile modern Türkiye’nin kurumsal temelini atan devrimci padişah.',
     keyAchievements: [
       '1826 Vaka-i Hayriye ile Yeniçeri Ocağı’nı kaldırıp modern Asakir-i Mansure-i Muhammediye ordusunu kurması',

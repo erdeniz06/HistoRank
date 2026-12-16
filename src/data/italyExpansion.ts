@@ -111,7 +111,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 84,
     popularityTier: 'international',
-    defaultScores: { military: 85, economy: 66, societal: 44, diplomacy: 75, leadership: 83, legacy: 84 },
+    defaultScores: { military: 75, economy: 50, societal: 25, diplomacy: 55, leadership: 70, legacy: 40 },
     summary:
       'Son of Pope Alexander VI and Renaissance condottiero who carved out a centralized state in Romagna through breathtaking military speed, Leonardo da Vinci’s engineering, and cold-blooded treachery—inspiring Niccolò Machiavelli’s "The Prince" before his fortunes collapsed upon his father’s death.',
     keyAchievements: [
@@ -400,7 +400,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 81,
     popularityTier: 'international',
-    defaultScores: { military: 54, economy: 58, societal: 36, diplomacy: 82, leadership: 81, legacy: 52 },
+    defaultScores: { military: 50, economy: 45, societal: 35, diplomacy: 60, leadership: 65, legacy: 40 },
     summary:
       'Cunning Christian Democrat patriarch ("Il Divo" / "Beelzebub") who held ministerial portfolios continuously for nearly 45 years—including seven terms as Prime Minister—mastering First Republic backroom survival before explosive 1990s Mafia-association trials tarnished the entire postwar system.',
     keyAchievements: [

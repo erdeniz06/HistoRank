@@ -106,13 +106,16 @@ export const TierListView: React.FC<TierListViewProps> = ({
   const scopeCounts = useMemo(() => {
     let famous = 0;
     let lesser = 0;
+    let nonRulers = 0;
     for (const l of countryFilteredLeaders) {
       if (matchesLeaderboardScope(l, 'famous-rulers')) famous++;
       else if (matchesLeaderboardScope(l, 'lesser-known-rulers')) lesser++;
+      else if (matchesLeaderboardScope(l, 'non-rulers')) nonRulers++;
     }
     return {
       famous,
       lesser,
+      nonRulers,
       all: countryFilteredLeaders.length,
     };
   }, [countryFilteredLeaders]);
@@ -167,7 +170,7 @@ export const TierListView: React.FC<TierListViewProps> = ({
               Historical Tier List
             </h1>
             <p className="text-xs text-stone-400 mt-1">
-              Rulers are separated into <strong className="text-amber-300">Famous Rulers</strong> vs. <strong className="text-stone-200">Lesser-Known Rulers</strong>. Non-rulers only appear in <strong className="text-sky-300">All (Everyone)</strong>.
+              Sovereign rulers are separated into <strong className="text-amber-300">Famous Rulers</strong> vs. <strong className="text-stone-200">Lesser-Known Rulers</strong>. Non-rulers (generals, ministers, figureheads &amp; thinkers) are separated under <strong className="text-violet-300">Non-Rulers</strong> and <strong className="text-sky-300">All (Everyone)</strong>.
             </p>
           </div>
 
@@ -245,6 +248,17 @@ export const TierListView: React.FC<TierListViewProps> = ({
               }`}
             >
               🏛️ Lesser-Known Rulers ({scopeCounts.lesser})
+            </button>
+            <button
+              type="button"
+              onClick={() => setScope('non-rulers')}
+              className={`px-3.5 py-1.5 rounded-lg font-medium transition-colors ${
+                scope === 'non-rulers'
+                  ? 'bg-violet-500 text-stone-950 font-semibold'
+                  : 'text-stone-300 hover:text-violet-300'
+              }`}
+            >
+              🎖️ Non-Rulers ({scopeCounts.nonRulers})
             </button>
             <button
               type="button"

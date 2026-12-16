@@ -215,7 +215,7 @@ export const ISRAEL_LEADERS: Leader[] = [
     subCategory: 'il-leader',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 76, economy: 86, societal: 44, diplomacy: 68, leadership: 78, legacy: 72 },
+    defaultScores: { military: 60, economy: 75, societal: 8, diplomacy: 55, leadership: 70, legacy: 35 },
     summary: 'İsrail tarihinin en uzun süre görev yapan başbakanı. Maliye Bakanlığı ve ilk başbakanlık yıllarındaki piyasa reformları ile 2020 İbrahim (Abraham) Anlaşmaları öne çıksa da; yolsuzluk davaları, 2023 yargı reformu krizi, 7 Ekim istihbarat çöküşü ve Gazze savaşı nedeniyle en kutuplaştırıcı liderdir.',
     keyAchievements: [
       '2003 Maliye Bakanlığı ve başbakanlığında gerçekleştirdiği serbest piyasa reformlarıyla İsrail’in teknoloji ve ihracat büyümesini hızlandırması',

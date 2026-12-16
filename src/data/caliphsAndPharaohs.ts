@@ -111,7 +111,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     subCategory: 'umayyad',
     region: 'asia',
     regions: ['asia', 'africa', 'europe'],
-    defaultScores: { military: 95, economy: 90, societal: 89, diplomacy: 85, leadership: 90, legacy: 93 },
+    defaultScores: { military: 85, economy: 75, societal: 55, diplomacy: 60, leadership: 72, legacy: 82 },
     summary: 'Emevi İmparatorluğu’nu Atlas Okyanusu’ndan (İspanya) Çin sınırına (Maveraünnehir) ve Hindistan’a (Sind) kadar ulaştırarak tarihin en geniş sınırlarına taşıyan; dünyada ilk kez devlet hastaneleri, körler/yetimler için sosyal yardım maaşları ve Şam Emevi Camii’ni yaptıran halife.',
     keyAchievements: [
       'Tarık bin Ziyad, Kuteybe bin Müslim ve Muhammed bin Kasım’ın Endülüs, Orta Asya ve Sind fetihlerini yönetmesi',
@@ -223,7 +223,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     subCategory: 'umayyad',
     region: 'europe',
     regions: ['europe', 'africa'],
-    defaultScores: { military: 92, economy: 89, societal: 90, diplomacy: 88, leadership: 95, legacy: 95 },
+    defaultScores: { military: 80, economy: 70, societal: 60, diplomacy: 65, leadership: 88, legacy: 85 },
     summary: '750’deki Abbasi katliamından sağ kurtulup 5 yıl boyunca Kuzey Afrika’yı aşarak İspanya’ya geçen, 756’da Kurtuba merkezli Endülüs Emevi Devleti’ni kuran, Şarlman’ın ordusunu püskürten (Roncesvalles) ve Kurtuba Ulu Camii’nin temelini atan efsanevi hükümdar.',
     keyAchievements: [
       'Yıkılan Emevi hanedanını İber Yarımadası’nda yeniden dirilterek 300 yıllık parlak Endülüs devletini kurması',
@@ -251,7 +251,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     subCategory: 'umayyad',
     region: 'europe',
     regions: ['europe', 'africa'],
-    defaultScores: { military: 83, economy: 91, societal: 97, diplomacy: 88, leadership: 86, legacy: 92 },
+    defaultScores: { military: 55, economy: 80, societal: 75, diplomacy: 72, leadership: 72, legacy: 78 },
     summary: 'III. Abdurrahman’ın oğlu; Kurtuba Kütüphanesi’ni 400.000 el yazmasıyla zamanının dünyanın en büyük kütüphanesine dönüştüren, yoksullar için Kurtuba’da 27 ücretsiz ilkokul açtıran ve kadın alimleri (Lubna of Córdoba) devlet katında görevlendiren bilge halife.',
     keyAchievements: [
       '400.000’den fazla cilt barındıran Kurtuba Büyük Kütüphanesi’ni kurup her kitabı bizzat notlandırması',
@@ -531,7 +531,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     subCategory: 'eg-pharaoh',
     region: 'africa',
     regions: ['africa', 'asia'],
-    defaultScores: { military: 92, economy: 87, societal: 90, diplomacy: 82, leadership: 95, legacy: 98 },
+    defaultScores: { military: 65, economy: 55, societal: 50, diplomacy: 50, leadership: 70, legacy: 78 },
     summary: 'Yukarı ve Aşağı Mısır’ı tek taç (Pschent) altında birleştirerek 3.000 yıl sürecek Mısır Firavunluk medeniyetini ve 1. Hanedanlığı kuran, Memfis şehrini başkent yapan ve hiyeroglif devlet yazısını kurumsallaştıran ilk büyük kral.',
     keyAchievements: [
       'Aşağı ve Yukarı Mısır krallıklarını birleştirerek tarihin ilk büyük merkezi ulus-devletlerinden birini kurması',
@@ -641,7 +641,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     subCategory: 'eg-pharaoh',
     region: 'africa',
     regions: ['africa', 'asia'],
-    defaultScores: { military: 99, economy: 91, societal: 86, diplomacy: 90, leadership: 95, legacy: 95 },
+    defaultScores: { military: 94, economy: 78, societal: 58, diplomacy: 70, leadership: 85, legacy: 80 },
     summary: 'Tarihçiler tarafından "Antik Mısır’ın Napolyon’u" olarak anılan yenilmez komutan firavun. 17 askeri seferin tamamını kazandı; Megiddo Muharebesi’ndeki dahiyane dar geçit manevrasıyla Mısır İmparatorluğu’nu Fırat Nehri’nden Nübye’nin 4. Çağlayanı’na kadar genişletti.',
     keyAchievements: [
       'MÖ 1457 Megiddo Muharebesi’nde tarihin ilk ayrıntılı belgelenmiş savaşında Kenan-Suriye koalisyonunu bozguna uğratması',
@@ -668,7 +668,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     category: 'egypt',
     subCategory: 'eg-pharaoh',
     region: 'africa',
-    defaultScores: { military: 42, economy: 62, societal: 76, diplomacy: 56, leadership: 74, legacy: 88 },
+    defaultScores: { military: 30, economy: 40, societal: 35, diplomacy: 30, leadership: 50, legacy: 45 },
     summary: 'Mısır’ın geleneksel çok tanrılı dinini ve güçlü Amun rahipliğini yasaklayarak yalnızca güneş diski Aten’e tapınmayı emreden radikal reformcu firavun. Başkenti Amarna’ya taşıdı, sanatta devrim yaptı ama dış politikada Suriye eyaletlerini ihmal etti.',
     keyAchievements: [
       'İnsanlık tarihinde kaydedilmiş ilk tek tanrıcı / monolatrist devlet dini reformunu (Atenizm) başlatması',
@@ -723,7 +723,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     subCategory: 'eg-pharaoh',
     region: 'africa',
     regions: ['africa', 'asia'],
-    defaultScores: { military: 91, economy: 88, societal: 89, diplomacy: 85, leadership: 90, legacy: 88 },
+    defaultScores: { military: 78, economy: 72, societal: 58, diplomacy: 62, leadership: 75, legacy: 72 },
     summary: 'Amarna buhranının ardından Mısır’ın askeri gücünü ve sanatını yeniden altın seviyesine çıkaran büyük kral. Filistin ve Kadeş’i Hititlerden geri alıp Libya saldırılarını kırdı; Karnak’taki dev Hipostil Salonu’nu ve Abydos Tapınağı’nı inşa ettirdi.',
     keyAchievements: [
       'Amarna sonrası kaybedilen Kenan ve Suriye topraklarına başarılı seferler düzenleyip Mısır prestijini geri kazanması',
@@ -839,7 +839,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     subCategory: 'eg-leader',
     region: 'africa',
     regions: ['africa', 'asia'],
-    defaultScores: { military: 92, economy: 90, societal: 86, diplomacy: 85, leadership: 93, legacy: 92 },
+    defaultScores: { military: 85, economy: 82, societal: 32, diplomacy: 72, leadership: 88, legacy: 82 },
     summary: 'Kavala doğumlu Osmanlı paşası; Mısır’da Memlük beylerini tasfiye ederek modern ordu, donanma, sanayi fabrikaları, uzun lifli pamuk tarımı, tıp/mühendislik okulları ve devlet matbaası kurdu; Kütahya’ya kadar ilerleyip Mısır hidiv hanedanını tesis etti.',
     keyAchievements: [
       'Mısır’da Ortadoğu’nun ilk modern düzenli ordusunu (Nizam-ı Cedid), tersanesini ve tekstil/silah sanayisini kurması',

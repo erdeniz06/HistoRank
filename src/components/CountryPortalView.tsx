@@ -812,6 +812,11 @@ export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
       );
       if (hasLesser) {
         setScope('lesser-known-rulers');
+      } else {
+        const hasNonRulers = allLeaders.some(
+          (l) => l.category === hub.key && matchesLeaderboardScope(l, 'non-rulers')
+        );
+        if (hasNonRulers) setScope('non-rulers');
       }
     }
     setCountry(hub.key);
@@ -846,13 +851,14 @@ export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
   const countryDirectoryData = useMemo(() => {
     const map: Record<
       string,
-      { topLeaders: Leader[]; scopedCount: number; famousCount: number; lesserCount: number; allCount: number }
+      { topLeaders: Leader[]; scopedCount: number; famousCount: number; lesserCount: number; nonRulerCount: number; allCount: number }
     > = {};
 
     for (const hub of COUNTRY_HUBS) {
       const inCountry = allLeaders.filter((l) => l.category === hub.key);
       const famousCount = inCountry.filter((l) => matchesLeaderboardScope(l, 'famous-rulers')).length;
       const lesserCount = inCountry.filter((l) => matchesLeaderboardScope(l, 'lesser-known-rulers')).length;
+      const nonRulerCount = inCountry.filter((l) => matchesLeaderboardScope(l, 'non-rulers')).length;
       const scoped = inCountry
         .filter((l) => matchesLeaderboardScope(l, scope))
         .sort((a, b) => {
@@ -871,6 +877,7 @@ export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
         scopedCount: scoped.length,
         famousCount,
         lesserCount,
+        nonRulerCount,
         allCount: inCountry.length,
       };
     }
@@ -921,11 +928,13 @@ export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
   const scopeCounts = useMemo(() => {
     let famous = 0;
     let lesser = 0;
+    let nonRulers = 0;
     for (const l of baseCountryLeaders) {
       if (matchesLeaderboardScope(l, 'famous-rulers')) famous++;
       else if (matchesLeaderboardScope(l, 'lesser-known-rulers')) lesser++;
+      else if (matchesLeaderboardScope(l, 'non-rulers')) nonRulers++;
     }
-    return { famous, lesser, all: baseCountryLeaders.length };
+    return { famous, lesser, nonRulers, all: baseCountryLeaders.length };
   }, [baseCountryLeaders]);
 
   const sortedLeaders = useMemo(() => {
@@ -1018,6 +1027,17 @@ export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
                 </button>
                 <button
                   type="button"
+                  onClick={() => setScope('non-rulers')}
+                  className={`px-3 py-1.5 rounded-lg font-medium transition-colors ${
+                    scope === 'non-rulers'
+                      ? 'bg-violet-500 text-stone-950 font-semibold'
+                      : 'text-stone-300 hover:text-violet-300'
+                  }`}
+                >
+                  🎖️ Non-Rulers
+                </button>
+                <button
+                  type="button"
                   onClick={() => setScope('all')}
                   className={`px-3 py-1.5 rounded-lg font-medium transition-colors ${
                     scope === 'all'
@@ -1096,7 +1116,7 @@ export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
                             {hub.name}
                           </h2>
                           <span className="text-[11px] text-stone-400 block">
-                            {data?.famousCount || 0} Famous · {data?.lesserCount || 0} Lesser-Known
+                            {data?.famousCount || 0} Famous · {data?.lesserCount || 0} Lesser · {data?.nonRulerCount || 0} Non-Ruler
                           </span>
                         </div>
                       </div>
@@ -1369,6 +1389,17 @@ export const CountryPortalView: React.FC<CountryPortalViewProps> = ({
                 }`}
               >
                 🏛️ Lesser-Known Rulers ({scopeCounts.lesser})
+              </button>
+              <button
+                type="button"
+                onClick={() => setScope('non-rulers')}
+                className={`px-3 py-1.5 rounded-lg font-medium transition-colors ${
+                  scope === 'non-rulers'
+                    ? 'bg-violet-500 text-stone-950 font-semibold'
+                    : 'text-stone-300 hover:text-violet-300'
+                }`}
+              >
+                🎖️ Non-Rulers ({scopeCounts.nonRulers})
               </button>
               <button
                 type="button"

@@ -171,7 +171,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     subCategory: 'umayyad',
     region: 'asia',
     regions: ['asia', 'africa'],
-    defaultScores: { military: 86, economy: 93, societal: 85, diplomacy: 86, leadership: 91, legacy: 92 },
+    defaultScores: { military: 78, economy: 85, societal: 45, diplomacy: 70, leadership: 88, legacy: 90 },
     summary: 'İkinci Fitne döneminde parçalanan devleti yeniden birleştiren; ilk kez Bizans/Sasani paraları yerine özgün İslam altın dinar ve gümüş dirhemini bastıran, Arapçayı resmi bürokrasi dili yapan ve Kudüs’te Kubbetü’s-Sahra’yı inşa ettiren halife.',
     keyAchievements: [
       'İlk bağımsız İslam para birimini (Dinar ve Dirhem) bastırarak Bizans ekonomik bağımlılığına son vermesi',
@@ -199,7 +199,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     subCategory: 'umayyad',
     region: 'asia',
     regions: ['asia', 'africa'],
-    defaultScores: { military: 70, economy: 91, societal: 97, diplomacy: 90, leadership: 94, legacy: 96 },
+    defaultScores: { military: 50, economy: 72, societal: 82, diplomacy: 65, leadership: 80, legacy: 75 },
     summary: 'Sadece 2.5 yıllık saltanatında tüm hanedan ayrıcalıklarını iade eden, Mevâlî (Arap olmayan Müslümanlar) üzerindeki haksız vergileri kaldıran, hadislerin resmi tedvinini başlatan ve "Beşinci Raşid Halife" sayılan adalet önderi.',
     keyAchievements: [
       'Arap olmayan yeni Müslümanlardan (Mevâlî) cizye alınmasını yasaklayarak İslam’da toplumsal eşitliği yeniden tesis etmesi',
@@ -227,7 +227,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     subCategory: 'umayyad',
     region: 'europe',
     regions: ['europe', 'africa'],
-    defaultScores: { military: 89, economy: 95, societal: 96, diplomacy: 93, leadership: 95, legacy: 96 },
+    defaultScores: { military: 78, economy: 85, societal: 72, diplomacy: 82, leadership: 85, legacy: 78 },
     summary: 'İber Yarımadası’ndaki iç isyanları bastırıp 929’da Kurtuba Halifeliğini ilan eden; Kurtuba’yı sokak lambaları, 400 bin ciltlik kütüphaneleri, tıp okulları ve Medinetü’z-Zehra sarayıyla 10. yüzyıl Avrupa’sının en parlak bilim başkentine dönüştüren hükümdar.',
     keyAchievements: [
       'Endülüs’ü parçalanmaktan kurtarıp Batı Avrupa’nın en zengin ve eğitimli başkenti Kurtuba’yı yaratması',
@@ -254,7 +254,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     category: 'islamic',
     subCategory: 'abbasid',
     region: 'asia',
-    defaultScores: { military: 88, economy: 93, societal: 86, diplomacy: 89, leadership: 94, legacy: 95 },
+    defaultScores: { military: 78, economy: 80, societal: 45, diplomacy: 65, leadership: 88, legacy: 88 },
     summary: 'Abbasi Hanedanı’nın gerçek siyasi kurucusu. Dicle kıyısında dairesel "Barış Şehri" Bağdat’ı inşa ederek İslam dünyasının ağırlık merkezini Şam’dan Mezopotamya’ya taşıdı ve İslam Altın Çağı’nın mali/bilimsel temelini attı.',
     keyAchievements: [
       '762’de Bağdat (Medinetü’s-Selâm) şehrini kurarak yüzyıllar sürecek dünya ticaret ve bilim merkezini yaratması',
@@ -308,7 +308,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     category: 'islamic',
     subCategory: 'abbasid',
     region: 'asia',
-    defaultScores: { military: 83, economy: 88, societal: 98, diplomacy: 86, leadership: 89, legacy: 96 },
+    defaultScores: { military: 62, economy: 72, societal: 40, diplomacy: 65, leadership: 75, legacy: 85 },
     summary: 'Bağdat’taki Beytü’l-Hikme’yi dev bir bilim akademisine dönüştürüp Harezmi (cebir) ve Kindi gibi dahileri destekleyen; Platon, Aristoteles, Öklid ve Galen’i Arapçaya çevirtip Dünya’nın çevresini ölçtüren bilgin halife.',
     keyAchievements: [
       'Beytü’l-Hikme ve Büyük Tercüme Hareketi ile Antik Çağ ve Doğu mirasını insanlık için kurtarıp geliştirmesi',

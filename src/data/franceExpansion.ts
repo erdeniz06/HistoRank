@@ -136,7 +136,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 84,
     popularityTier: 'international',
-    defaultScores: { military: 48, economy: 66, societal: 64, diplomacy: 78, leadership: 79, legacy: 76 },
+    defaultScores: { military: 45, economy: 40, societal: 15, diplomacy: 65, leadership: 70, legacy: 45 },
     summary:
       'Florentine-born Queen Mother and Regent for three French kings (Francis II, Charles IX, Henry III) who labored for decades to balance rival Catholic Guise and Protestant Huguenot factions, yet became forever stained by the 1572 St. Bartholomew’s Day Massacre.',
     keyAchievements: [
@@ -249,7 +249,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 81,
     popularityTier: 'international',
-    defaultScores: { military: 58, economy: 52, societal: 60, diplomacy: 64, leadership: 54, legacy: 56 },
+    defaultScores: { military: 45, economy: 40, societal: 50, diplomacy: 35, leadership: 35, legacy: 30 },
     summary:
       'Great-grandson of Louis XIV whose 59-year reign marked the cultural height of the Enlightenment and French artistic elegance, yet saw France lose its North American and Indian empires in the Seven Years’ War while mounting debt eroded Bourbon prestige.',
     keyAchievements: [
@@ -420,7 +420,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 81,
     popularityTier: 'international',
-    defaultScores: { military: 87, economy: 48, societal: 60, diplomacy: 54, leadership: 93, legacy: 86 },
+    defaultScores: { military: 85, economy: 50, societal: 55, diplomacy: 40, leadership: 75, legacy: 60 },
     summary:
       'Napoleon’s legendary Marshal ("The Bravest of the Brave") who led the rear guard out of frozen Russia in 1812, famously rallied back to Napoleon during the Hundred Days after promising to bring him in an iron cage, and was executed by Bourbon firing squad after Waterloo.',
     keyAchievements: [

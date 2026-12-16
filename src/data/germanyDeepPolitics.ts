@@ -20,12 +20,12 @@ export const GERMANY_DEEP_POLITICS: Leader[] = [
     popularityTier: 'international',
     region: 'europe',
     defaultScores: {
-      military: 48,
-      economy: 72,
-      societal: 80,
-      diplomacy: 80,
-      leadership: 78,
-      legacy: 76,
+      military: 50,
+      economy: 50,
+      societal: 75,
+      diplomacy: 72,
+      leadership: 70,
+      legacy: 60,
     },
     summary:
       'Schröder döneminde Başbakanlık Müsteşarlığı (Hartz reformları koordinatörü), Merkel döneminde iki kez Dışişleri Bakanlığı yaptıktan sonra 2017’de Almanya Cumhurbaşkanı seçilen sosyal demokrat devlet adamı. 2022’de Rusya’ya yönelik eski "Wandel durch Handel" politikasında yanıldığını açıkça itiraf etti.',

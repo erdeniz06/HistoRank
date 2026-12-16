@@ -347,7 +347,7 @@ export const CHRISTIANITY_AND_ROME: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe', 'asia', 'africa'],
-    defaultScores: { military: 76, economy: 95, societal: 93, diplomacy: 94, leadership: 91, legacy: 89 },
+    defaultScores: { military: 55, economy: 82, societal: 80, diplomacy: 80, leadership: 78, legacy: 70 },
     summary: 'Roma tarihinin en barışçıl ve müreffeh 23 yılını yöneten "Beş İyi İmparator"dan dördüncüsü. Hükümdarlığı boyunca İtalya dışına hiç çıkmadan diplomasisiyle sınırları korudu, masumiyet karinesini hukuka soktu ve halefi Marcus Aurelius’a dopdolu bir hazine bıraktı.',
     keyAchievements: [
       '23 yıllık saltanatında tek bir büyük fetih savaşı açmayarak Roma hazinesini 2.7 milyar sestertius fazlasıyla doldurması',

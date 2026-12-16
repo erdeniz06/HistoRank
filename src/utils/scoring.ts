@@ -662,6 +662,28 @@ export const CABINET_OR_COMMANDER_IDS = new Set<string>([
   'francisco-pizarro',
   'gilles-de-rais',
   'cecil-rhodes',
+  'maximilien-robespierre',
+  'hans-van-mierlo',
+  'gianfranco-fini',
+  'luigi-di-maio',
+  'pier-luigi-bersani',
+  'walter-veltroni',
+  'gianni-de-michelis',
+  'andrea-doria',
+]);
+
+/**
+ * Constitutional/ceremonial monarchs and figurehead heads of state whose personal role
+ * was symbolic rather than sovereign executive rule.
+ */
+export const CEREMONIAL_OR_FIGUREHEAD_IDS = new Set<string>([
+  'queen-victoria',
+  'elizabeth-2',
+  'emperor-meiji',
+  'king-baudouin',
+  'albert-1-belgium',
+  'tutankhamun',
+  'frank-walter-steinmeier',
 ]);
 
 export function getLeaderAuthorityTier(leader: Leader): AuthorityTier {
@@ -693,7 +715,7 @@ export function getAuthorityTierLabel(leader: Leader): string {
   if (tier === 'cabinet') {
     return 'Minister / Commander';
   }
-  if (leader.subCategory === 'christian-thinker') {
+  if (leader.subCategory === 'christian-thinker' || leader.subCategory === 'christian-pope') {
     return 'Religious Leader / Theologian';
   }
   if (
@@ -711,8 +733,16 @@ export function getAuthorityTierLabel(leader: Leader): string {
 
 export const FAMOUS_RULER_MIN_SCORE = 80;
 
+export function isCeremonialFigurehead(leader: Leader): boolean {
+  return CEREMONIAL_OR_FIGUREHEAD_IDS.has(leader.id);
+}
+
 export function hasLeaderGoverned(leader: Leader): boolean {
-  return getLeaderAuthorityTier(leader) !== 'opposition';
+  return (
+    getLeaderAuthorityTier(leader) === 'sovereign' &&
+    !isCeremonialFigurehead(leader) &&
+    leader.subCategory !== 'christian-pope'
+  );
 }
 
 export function isFamousRuler(leader: Leader): boolean {
@@ -721,13 +751,21 @@ export function isFamousRuler(leader: Leader): boolean {
 
 export function matchesLeaderboardScope(leader: Leader, scope: LeaderboardScope): boolean {
   if (scope === 'all') return true;
-  if (!hasLeaderGoverned(leader)) return false;
+  const governed = hasLeaderGoverned(leader);
+  if (scope === 'non-rulers') return !governed;
+  if (!governed) return false;
   const pop = getLeaderPopularityScore(leader);
   if (scope === 'famous-rulers') return pop >= FAMOUS_RULER_MIN_SCORE;
   return pop < FAMOUS_RULER_MIN_SCORE;
 }
 
 export function getSimpleStatusLabel(leader: Leader): string {
+  if (isCeremonialFigurehead(leader)) {
+    return 'Ceremonial / Figurehead (Non-Executive)';
+  }
+  if (leader.subCategory === 'christian-pope') {
+    return 'Papal / Religious Leader (Non-Secular Ruler)';
+  }
   const tier = getLeaderAuthorityTier(leader);
   if (tier === 'opposition') {
     if (leader.subCategory === 'christian-thinker') return 'Religious / Theologian (Non-Ruler)';
@@ -749,7 +787,7 @@ export function getSimpleStatusLabel(leader: Leader): string {
   if (tier === 'sovereign') {
     return famous ? 'World-Famous Ruler' : 'National / Lesser-Known Ruler';
   }
-  return famous ? 'Famous Minister / Commander' : 'Minister / Commander';
+  return famous ? 'Famous Minister / Commander (Non-Ruler)' : 'Minister / Commander (Non-Ruler)';
 }
 
 export function getLeaderPowerRole(leader: Leader): 'ruler' | 'non-ruler' {

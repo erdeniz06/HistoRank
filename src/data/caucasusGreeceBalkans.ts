@@ -311,7 +311,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     category: 'greece',
     subCategory: 'gr-history',
     region: 'europe',
-    defaultScores: { military: 80, economy: 84, societal: 89, diplomacy: 91, leadership: 93, legacy: 94 },
+    defaultScores: { military: 75, economy: 68, societal: 62, diplomacy: 85, leadership: 85, legacy: 80 },
     summary: 'Balkan Savaşları’yla Yunanistan topraklarını neredeyse iki katına çıkaran; 1919–1922 Anadolu işgali macerasında Atatürk karşısında ağır hezimete uğradıktan sonra 1930’da Atatürk ile tarihi Türk-Yunan Dostluk Antlaşması’nı imzalayıp Atatürk’ü Nobel Barış Ödülü’ne aday gösteren devlet adamı.',
     keyAchievements: [
       '1910 sonrası anayasa, işçi hakları, kadın eğitimi ve modern ordu/donanma reformlarını gerçekleştirmesi',

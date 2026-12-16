@@ -713,12 +713,12 @@ const RAW_INITIAL_LEADERS: Leader[] = [
     category: 'france',
     subCategory: 'fr-leader',
     defaultScores: {
-      military: 70,
-      economy: 62,
-      societal: 78,
-      diplomacy: 55,
-      leadership: 88,
-      legacy: 82,
+      military: 60,
+      economy: 40,
+      societal: 5,
+      diplomacy: 30,
+      leadership: 70,
+      legacy: 30,
     },
     summary: '"Bozulmaz" (L’Incorruptible) lakaplı Jakoben lider. Fransız İhtilali’ni monarşist istilalara karşı savundu, genel oy hakkını ve köleliğin kaldırılmasını savundu ancak "Terör Dönemi" (La Terreur) giyotiniyle tarihe geçti.',
     keyAchievements: [
