@@ -674,7 +674,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'germany',
     subCategory: 'de-party',
     region: 'europe',
-    defaultScores: { military: 84, economy: 76, societal: 80, diplomacy: 83, leadership: 86, legacy: 77 },
+    defaultScores: { military: 60, economy: 50, societal: 68, diplomacy: 62, leadership: 65, legacy: 50 },
     summary: 'Almanya’da anketlerde uzun süre ülkenin en güvenilen siyasetçisi seçilen; Bundeswehr’i modernize etmeye çalışan ve "Almanya yeniden savaşa hazır olmalı" çıkışıyla tabuları yıkan SPD’li Savunma Bakanı.',
     keyAchievements: [
       'İhmal edilmiş Alman Ordusu’nda (Bundeswehr) tedarik ve modernizasyon bürokrasisini hızlandırması',
@@ -728,7 +728,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'france',
     subCategory: 'fr-party',
     region: 'europe',
-    defaultScores: { military: 72, economy: 78, societal: 80, diplomacy: 81, leadership: 85, legacy: 76 },
+    defaultScores: { military: 45, economy: 55, societal: 62, diplomacy: 55, leadership: 58, legacy: 40 },
     summary: '34 yaşında Fransa Beşinci Cumhuriyeti’nin en genç Başbakanı olan, parlak hitabeti ve Macron sonrası merkez sağ/liberal bloğun (Ensemble) muhtemel 2027 cumhurbaşkanı adayı olarak görülen genç lider.',
     keyAchievements: [
       'Eğitim Bakanlığı döneminde okullarda abaya yasağı ve zorbalığa karşı sert önlemlerle yüksek halk desteği kazanması',
@@ -756,7 +756,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'uk',
     subCategory: 'uk-party',
     region: 'europe',
-    defaultScores: { military: 70, economy: 78, societal: 76, diplomacy: 79, leadership: 80, legacy: 77 },
+    defaultScores: { military: 45, economy: 50, societal: 60, diplomacy: 55, leadership: 52, legacy: 40 },
     summary: 'İngiltere Merkez Bankası ekonomistliğinden gelen, 800 yıllık Birleşik Krallık Maliye Bakanlığı (Chancellor of the Exchequer) makamına oturan tarihteki ilk kadın siyasetçi.',
     keyAchievements: [
       '800 yıllık makamda ilk kadın Maliye Bakanı olarak İngiltere siyasi tarihinde bir cam tavanı kırması',
@@ -784,7 +784,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'spain',
     subCategory: 'es-party',
     region: 'europe',
-    defaultScores: { military: 68, economy: 83, societal: 72, diplomacy: 74, leadership: 88, legacy: 79 },
+    defaultScores: { military: 45, economy: 62, societal: 55, diplomacy: 50, leadership: 65, legacy: 48 },
     summary: 'Pandemi döneminde Madrid’de restoran ve ekonomiyi açık tutarak salt çoğunluğu kazanan, düşük vergi politikaları ve Başbakan Pedro Sánchez’e yönelik sert muhalefetiyle İspanya siyasetinin en popüler sağ figürü.',
     keyAchievements: [
       '2023 bölgesel seçimlerinde Madrid meclisinde tek başına salt mutlak çoğunluğu kazanması',
@@ -812,7 +812,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'belgium',
     subCategory: 'be-party',
     region: 'europe',
-    defaultScores: { military: 73, economy: 84, societal: 72, diplomacy: 80, leadership: 89, legacy: 83 },
+    defaultScores: { military: 50, economy: 55, societal: 62, diplomacy: 65, leadership: 60, legacy: 50 },
     summary: 'Tarihçi kökenli Flaman milliyetçisi; Belçika’nın en büyük partisi N-VA’nın lideri, 2024 seçimleri sonrası federal hükümet kurma görevini yürüten Belçika siyasetinin en güçlü figürü.',
     keyAchievements: [
       'N-VA’yı marjinal bir hareketten Belçika ve Flandre bölgesinin açık ara 1. partisine dönüştürmesi',
@@ -838,7 +838,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'belgium',
     subCategory: 'be-party',
     region: 'europe',
-    defaultScores: { military: 72, economy: 78, societal: 83, diplomacy: 87, leadership: 81, legacy: 79 },
+    defaultScores: { military: 50, economy: 65, societal: 68, diplomacy: 65, leadership: 60, legacy: 52 },
     summary: '493 günlük hükümet krizini 7 partili "Vivaldi Koalisyonu"yla aşarak Belçika Başbakanı olan, AB Konseyi Dönem Başkanlığı’nda Avrupa’nın dijital ve sanayi stratejisine öncülük eden liberal lider.',
     keyAchievements: [
       '7 farklı partiyi (Liberaller, Sosyalistler, Yeşiller, Hristiyan Demokratlar) tek koalisyonda 4 yıl yönetmesi',
@@ -864,7 +864,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'belgium',
     subCategory: 'be-party',
     region: 'europe',
-    defaultScores: { military: 66, economy: 75, societal: 85, diplomacy: 82, leadership: 83, legacy: 79 },
+    defaultScores: { military: 45, economy: 55, societal: 65, diplomacy: 55, leadership: 62, legacy: 48 },
     summary: 'Siyaset bilimi profesörü ve Valonya’nın en güçlü sosyal demokrat lideri. AB-Kanada ticaret anlaşmasını (CETA) tek başına bloke ederek dünya çapında ses getiren Belçikalı siyasetçi.',
     keyAchievements: [
       '2016’da Valonya Başbakanı iken dev çok uluslu şirket yargılamalarına karşı AB-Kanada ticaret anlaşmasını (CETA) revize ettirmesi',
@@ -890,7 +890,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'belgium',
     subCategory: 'be-party',
     region: 'europe',
-    defaultScores: { military: 70, economy: 83, societal: 76, diplomacy: 78, leadership: 86, legacy: 77 },
+    defaultScores: { military: 45, economy: 55, societal: 58, diplomacy: 50, leadership: 58, legacy: 42 },
     summary: 'Belçika’nın Fransızca konuşulan Valonya bölgesinde yıllar süren sol tekelini yıkarak 2024 seçimlerinde MR’yi 1. parti yapan enerjik merkez-sağ liberal lider.',
     keyAchievements: [
       '2024 seçimlerinde geleneksel sosyalist kaleyi fethederek MR’yi Valonya ve Brüksel’de 1. parti yapması',
@@ -916,7 +916,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'belgium',
     subCategory: 'be-party',
     region: 'europe',
-    defaultScores: { military: 72, economy: 81, societal: 80, diplomacy: 91, leadership: 83, legacy: 84 },
+    defaultScores: { military: 50, economy: 65, societal: 68, diplomacy: 65, leadership: 58, legacy: 50 },
     summary: '38 yaşında Belçika’nın modern tarihindeki en genç Başbakanı, ardından 2019–2024 arası Avrupa Birliği Konseyi Başkanı olarak AB’nin Covid kurtarma paketi ve Ukrayna zirvelerini yöneten diplomat.',
     keyAchievements: [
       '2020’de 750 milyar Euro’luk tarihi AB Covid-19 Ortak Borçlanma ve Kurtarma Fonu müzakeresini uzlaştırması',
@@ -970,7 +970,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'netherlands',
     subCategory: 'nl-party',
     region: 'europe',
-    defaultScores: { military: 75, economy: 78, societal: 76, diplomacy: 82, leadership: 79, legacy: 75 },
+    defaultScores: { military: 50, economy: 55, societal: 55, diplomacy: 60, leadership: 45, legacy: 35 },
     summary: 'Hiçbir siyasi partiye üye olmayan eski istihbarat (AIVD) ve terörle mücadele şefi; Wilders’in başbakan olamaması üzerine 4 partili sağ koalisyonun uzlaşma adayı olarak Hollanda Başbakanı seçilen teknokrat.',
     keyAchievements: [
       'PVV, VVD, NSC ve BBB gibi çatışmalı 4 partiyi koalisyon masasında tutarak hükümetin kurulmasını sağlaması',
@@ -1023,7 +1023,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'netherlands',
     subCategory: 'nl-party',
     region: 'europe',
-    defaultScores: { military: 72, economy: 78, societal: 89, diplomacy: 91, leadership: 82, legacy: 84 },
+    defaultScores: { military: 45, economy: 55, societal: 70, diplomacy: 72, leadership: 62, legacy: 58 },
     summary: '7 dil bilen kıdemli diplomat; Avrupa Yeşil Mutabakatı’nın (European Green Deal) baş mimarı, İşçi ve Yeşil Sol ittifakını Hollanda’da 2. sıraya taşıyan sol-ekolojist lider.',
     keyAchievements: [
       'Avrupa Yeşil Mutabakatı ile AB’nin 2050 sıfır karbon hedefini ve dev iklim fonlarını yasalaştırması',
@@ -1049,7 +1049,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'netherlands',
     subCategory: 'nl-party',
     region: 'europe',
-    defaultScores: { military: 68, economy: 79, societal: 88, diplomacy: 76, leadership: 80, legacy: 79 },
+    defaultScores: { military: 45, economy: 55, societal: 78, diplomacy: 50, leadership: 65, legacy: 55 },
     summary: 'Çocuk Yardımı Skandalı’nı tek başına ortaya çıkararak Mark Rutte hükümetini deviren dürüst milletvekili; 2023’te kurduğu NSC partisiyle anayasal devlet ve iyi yönetişim akımını başlatan siyasetçi.',
     keyAchievements: [
       'Devletin sıradan vatandaşlara yaptığı haksızlığı (Toeslagenaffaire) yıllarca takip ederek ortaya çıkarması',
@@ -1075,7 +1075,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'netherlands',
     subCategory: 'nl-party',
     region: 'europe',
-    defaultScores: { military: 74, economy: 83, societal: 76, diplomacy: 78, leadership: 83, legacy: 77 },
+    defaultScores: { military: 50, economy: 55, societal: 58, diplomacy: 55, leadership: 60, legacy: 45 },
     summary: 'Ankara doğumlu siyasetçi; Hollanda Adalet ve Güvenlik Bakanlığı’nın ardından Mark Rutte’nin yerine iktidar partisi VVD’nin başına geçen ilk kadın ve Türkiye kökenli lider.',
     keyAchievements: [
       'Hollanda’nın en köklü iktidar partisi VVD’nin genel başkanlığına seçilen ilk kadın siyasetçi olması',
@@ -1129,7 +1129,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'italy',
     subCategory: 'it-party',
     region: 'europe',
-    defaultScores: { military: 66, economy: 76, societal: 88, diplomacy: 81, leadership: 82, legacy: 76 },
+    defaultScores: { military: 45, economy: 50, societal: 65, diplomacy: 50, leadership: 60, legacy: 42 },
     summary: 'İtalya’nın en köklü sol partisi Demokratik Parti’nin (PD) ilk kadın genel sekreteri. 2024 Avrupa seçimlerinde %24 oyla Meloni’nin en güçlü rakibi olarak yükselen ilerici siyasetçi.',
     keyAchievements: [
       'PD içindeki yaşlı bürokratik eliti devirip genç ve ilerici taban oylarıyla genel sekreter seçilmesi',
@@ -1181,7 +1181,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'italy',
     subCategory: 'it-party',
     region: 'europe',
-    defaultScores: { military: 68, economy: 77, societal: 83, diplomacy: 82, leadership: 84, legacy: 79 },
+    defaultScores: { military: 45, economy: 55, societal: 62, diplomacy: 62, leadership: 62, legacy: 50 },
     summary: 'Hukuk profesörü kökenli; hem sağcı Lega ile hem solcu PD ile iki farklı hükümet kurarak İtalya’yı Covid-19 pandemisinin ilk şokundan çıkaran ve AB’den 200 milyar Euro kurtarma fonu alan eski başbakan.',
     keyAchievements: [
       'Avrupa Birliği’nden İtalya için tarihi 200 milyar Euro’luk NextGenerationEU kurtarma paketini müzakere edip alması',
@@ -1264,7 +1264,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'poland',
     subCategory: 'pl-party',
     region: 'europe',
-    defaultScores: { military: 81, economy: 80, societal: 64, diplomacy: 70, leadership: 90, legacy: 84 },
+    defaultScores: { military: 50, economy: 62, societal: 45, diplomacy: 45, leadership: 70, legacy: 55 },
     summary: '2015–2023 arası Polonya’nın fiili karar vericisi. "500+" çocuk yardımıyla kırsal kesimin refahını artıran ancak yargı bağımsızlığına müdahalesi ve kürtaj yasaklarıyla Brüksel’le çatışan muhafazakar stratejist.',
     keyAchievements: [
       '500+ çocuk yardımı programı ve asgari ücret artışlarıyla Polonya’da çocuk yoksulluğunu rekor düzeyde azaltması',
@@ -1290,7 +1290,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'poland',
     subCategory: 'pl-party',
     region: 'europe',
-    defaultScores: { military: 82, economy: 78, societal: 70, diplomacy: 85, leadership: 82, legacy: 80 },
+    defaultScores: { military: 55, economy: 55, societal: 50, diplomacy: 62, leadership: 60, legacy: 50 },
     summary: 'İki dönem üst üste seçilen muhafazakar Polonya Cumhurbaşkanı. Ukrayna’nın işgalinde Kiev’in en güçlü destekçisi olan, ancak iç siyasette Tusk hükümetinin yasalarını veto yetkisiyle kilitleyen cumhurbaşkanı.',
     keyAchievements: [
       '2022 Rusya işgalinde milyonlarca Ukraynalı mülteciye sınırları açması ve tank yardımına öncülük etmesi',
@@ -1316,7 +1316,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'poland',
     subCategory: 'pl-party',
     region: 'europe',
-    defaultScores: { military: 73, economy: 83, societal: 89, diplomacy: 88, leadership: 86, legacy: 80 },
+    defaultScores: { military: 40, economy: 62, societal: 72, diplomacy: 62, leadership: 62, legacy: 50 },
     summary: 'Varşova Belediye Başkanı, eski Avrupa İşleri Bakanı ve Tusk’ın partisinin 2025 Cumhurbaşkanı adayı. Çevreci kent ulaşımı, Avrupa entegrasyonu ve sivil özgürlüklerin önde gelen savunucusu.',
     keyAchievements: [
       'Varşova’da 2018 ve 2024 seçimlerini ilk turda ezici oy oranıyla kazanması',
@@ -1342,7 +1342,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'poland',
     subCategory: 'pl-party',
     region: 'europe',
-    defaultScores: { military: 70, economy: 77, societal: 84, diplomacy: 79, leadership: 85, legacy: 77 },
+    defaultScores: { military: 45, economy: 50, societal: 68, diplomacy: 52, leadership: 60, legacy: 45 },
     summary: 'Eski televizyon sunucusu ve yazar; "Üçüncü Yol" ittifakıyla 2023’te Tusk hükümetinin kurulmasını sağlayan ve meclis oturumlarını "Sejmflix" fenomenine dönüştüren Parlamento Başkanı.',
     keyAchievements: [
       'Siyaset dışı bir isim olarak kurduğu "Polonya 2050" ve Üçüncü Yol ittifakıyla %14.4 oy alıp iktidar değişimini sağlaması',

@@ -80,7 +80,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 75,
     popularityTier: 'international',
-    defaultScores: { military: 87, economy: 88, societal: 82, diplomacy: 86, leadership: 89, legacy: 90 },
+    defaultScores: { military: 78, economy: 80, societal: 75, diplomacy: 78, leadership: 85, legacy: 88 },
     summary:
       'Architect of modern Brandenburg-Prussia ("The Great Elector") who transformed devastated Thirty Years’ War territories into a disciplined military-fiscal power, smashed Swedish supremacy at Fehrbellin (1675), and welcomed 20,000 skilled Huguenot refugees via the 1685 Edict of Potsdam.',
     keyAchievements: [
@@ -108,7 +108,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 76,
     popularityTier: 'international',
-    defaultScores: { military: 83, economy: 90, societal: 70, diplomacy: 68, leadership: 78, legacy: 88 },
+    defaultScores: { military: 80, economy: 85, societal: 55, diplomacy: 60, leadership: 82, legacy: 82 },
     summary:
       'Spartan "Soldier King" of Prussia and father of Frederick the Great who slashed court luxuries to build Europe’s most efficient civil service ("General Directory"), introduced compulsory primary education, and handed his son an 83,000-man army and brimming war chest.',
     keyAchievements: [
@@ -137,7 +137,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 70,
     popularityTier: 'national',
-    defaultScores: { military: 58, economy: 84, societal: 91, diplomacy: 83, leadership: 86, legacy: 89 },
+    defaultScores: { military: 50, economy: 78, societal: 85, diplomacy: 65, leadership: 82, legacy: 85 },
     summary:
       'Chief Prussian statesman during the existential crisis after Jena (1806) who enacted the 1807 October Edict abolishing peasant serfdom, created municipal civic self-government (1808), and rallied European resistance from Russian exile to liberate Germany from Napoleon.',
     keyAchievements: [
@@ -252,7 +252,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 71,
     popularityTier: 'national',
-    defaultScores: { military: 80, economy: 70, societal: 83, diplomacy: 80, leadership: 78, legacy: 74 },
+    defaultScores: { military: 50, economy: 50, societal: 70, diplomacy: 55, leadership: 50, legacy: 55 },
     summary:
       'Victorious Prussian Crown Prince of Königgrätz and Sedan—married to Queen Victoria’s eldest daughter—whose long-awaited accession in the "Year of the Three Emperors" (1888) ended after just 99 days from throat cancer, dashing hopes of a British-style parliamentary Germany under his rule rather than Wilhelm II.',
     keyAchievements: [
@@ -475,7 +475,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 71,
     popularityTier: 'national',
-    defaultScores: { military: 36, economy: 74, societal: 89, diplomacy: 86, leadership: 82, legacy: 86 },
+    defaultScores: { military: 45, economy: 55, societal: 82, diplomacy: 70, leadership: 80, legacy: 75 },
     summary:
       'Liberal journalist, co-drafter of Germany’s 1949 Basic Law, and first President of West Germany (1949–1959) whose dignified moral authority, rejection of "collective guilt" in favor of "collective shame", and civic speeches anchored democratic culture alongside Konrad Adenauer.',
     keyAchievements: [
@@ -613,7 +613,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 73,
     popularityTier: 'international',
-    defaultScores: { military: 52, economy: 70, societal: 88, diplomacy: 84, leadership: 85, legacy: 85 },
+    defaultScores: { military: 45, economy: 50, societal: 85, diplomacy: 65, leadership: 75, legacy: 65 },
     summary:
       'Rostock Lutheran pastor and 1989 Peaceful Revolution leader who directed the opening of the Stasi secret-police archives ("Gauck Authority") throughout the 1990s before serving as non-partisan Federal President (2012–2017), eloquently calling on Germany to accept greater global security responsibility.',
     keyAchievements: [

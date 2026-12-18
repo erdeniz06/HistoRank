@@ -27,7 +27,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 76,
     popularityTier: 'international',
-    defaultScores: { military: 87, economy: 88, societal: 64, diplomacy: 90, leadership: 91, legacy: 85 },
+    defaultScores: { military: 78, economy: 82, societal: 30, diplomacy: 65, leadership: 85, legacy: 72 },
     summary:
       'Blind nonagenarian Doge of the Venetian Republic whose dazzling ruthlessness redirected the cash-strapped Fourth Crusade to conquer Zara and sack Christian Constantinople in 1204, winning Venice a vast Mediterranean maritime empire.',
     keyAchievements: [
@@ -139,7 +139,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 73,
     popularityTier: 'international',
-    defaultScores: { military: 84, economy: 83, societal: 75, diplomacy: 86, leadership: 85, legacy: 82 },
+    defaultScores: { military: 85, economy: 75, societal: 60, diplomacy: 75, leadership: 82, legacy: 75 },
     summary:
       'Master Mediterranean admiral and Genoese liberator who freed Genoa from French domination in 1528, refused a royal crown to establish an enduring oligarchic constitutional republic, and served Charles V as rival to Ottoman Admiral Hayreddin Barbarossa.',
     keyAchievements: [
@@ -343,7 +343,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 68,
     popularityTier: 'national',
-    defaultScores: { military: 36, economy: 90, societal: 82, diplomacy: 83, leadership: 82, legacy: 85 },
+    defaultScores: { military: 45, economy: 88, societal: 78, diplomacy: 62, leadership: 78, legacy: 78 },
     summary:
       'World-renowned liberal economist, Bank of Italy Governor (1945–1948), and first fully elected President of the Italian Republic (1948–1955) whose "Einaudi Line" conquered postwar hyperinflation and laid the monetary stability for Italy’s Economic Miracle.',
     keyAchievements: [
@@ -371,7 +371,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 79,
     popularityTier: 'international',
-    defaultScores: { military: 68, economy: 70, societal: 93, diplomacy: 84, leadership: 94, legacy: 92 },
+    defaultScores: { military: 50, economy: 50, societal: 85, diplomacy: 70, leadership: 82, legacy: 72 },
     summary:
       'Lifelong socialist anti-fascist who spent 15 years in Mussolini’s prisons, escaped Nazi death row to help lead the April 1945 Milan insurrection, and became modern Italy’s most beloved President (1978–1985), restoring public faith in the Republic during terrorism, earthquakes, and the 1982 World Cup triumph.',
     keyAchievements: [
@@ -564,7 +564,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 76,
     popularityTier: 'international',
-    defaultScores: { military: 46, economy: 90, societal: 84, diplomacy: 89, leadership: 86, legacy: 88 },
+    defaultScores: { military: 45, economy: 85, societal: 75, diplomacy: 72, leadership: 80, legacy: 78 },
     summary:
       'Governor of the Bank of Italy (1979–1993), technocratic Prime Minister (1993–1994), Treasury Minister who slashed Italy’s deficit so Italy qualified as a founding member of the Eurozone, and deeply respected President of the Republic (1999–2006).',
     keyAchievements: [
@@ -1171,7 +1171,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 71,
     popularityTier: 'national',
-    defaultScores: { military: 78, economy: 74, societal: 92, diplomacy: 76, leadership: 89, legacy: 88 },
+    defaultScores: { military: 55, economy: 55, societal: 82, diplomacy: 60, leadership: 82, legacy: 75 },
     summary:
       'Corsican patriot and Enlightenment statesman who won independence from Genoa in 1755 and drafted Europe’s first written modern democratic constitution—admired by Rousseau, Voltaire, and America’s Founding Fathers—before French invasion overwhelmed his republic at Ponte Novu (1769).',
     keyAchievements: [
@@ -1859,7 +1859,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 73,
     popularityTier: 'international',
-    defaultScores: { military: 79, economy: 68, societal: 69, diplomacy: 67, leadership: 88, legacy: 81 },
+    defaultScores: { military: 75, economy: 55, societal: 40, diplomacy: 60, leadership: 78, legacy: 65 },
     summary:
       'Fierce Renaissance noblewoman ("The Tigress of Forlì") who outfaced assassins holding her own children hostage in 1488 to reclaim Imola and Forlì, negotiated directly with Niccolò Machiavelli, and personally commanded artillery defense of Ravaldino Fortress against Cesare Borgia’s overwhelming Franco-Papal army.',
     keyAchievements: [

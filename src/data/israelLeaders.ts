@@ -75,7 +75,7 @@ export const ISRAEL_LEADERS: Leader[] = [
     subCategory: 'il-leader',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 92, economy: 70, societal: 68, diplomacy: 84, leadership: 86, legacy: 85 },
+    defaultScores: { military: 88, economy: 45, societal: 50, diplomacy: 72, leadership: 78, legacy: 70 },
     summary: 'Tek göz bandıyla 20. yüzyıl askeri tarihinin en tanınan komutanlarından. 1956 Süveyş Savaşı’nı ve Savunma Bakanı olarak 1967 Altı Gün Savaşı zaferini yönetti; 1977’de ise Menachem Begin hükümetinde Dışişleri Bakanı olarak Mısır ile Camp David Barış Antlaşması’nın mimarlarından oldu.',
     keyAchievements: [
       '1967 Altı Gün Savaşı’nda İsrail ordusunun süratli manevra doktrinini ve zaferini koordine etmesi',
@@ -131,7 +131,7 @@ export const ISRAEL_LEADERS: Leader[] = [
     subCategory: 'il-leader',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 80, economy: 70, societal: 76, diplomacy: 88, leadership: 86, legacy: 87 },
+    defaultScores: { military: 70, economy: 45, societal: 50, diplomacy: 82, leadership: 72, legacy: 72 },
     summary: '30 yıllık İşçi Partisi iktidarına 1977’de son verip sağ Likud hareketini iktidara taşıyan lider. Mısır Devlet Başkanı Enver Sedat ile 1979 Camp David Barış Antlaşması’nı imzalayarak Sina’yı iade etti ve ilk Arap-İsrail barışını kurdu; ancak 1982 Lübnan Savaşı sonrası istifa etti.',
     keyAchievements: [
       'Enver Sedat ile Camp David Barış Antlaşması’nı (1978–1979) imzalayıp Mısır’la kalıcı barış ve Nobel Barış Ödülü kazanması',
@@ -159,7 +159,7 @@ export const ISRAEL_LEADERS: Leader[] = [
     subCategory: 'il-leader',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 82, economy: 88, societal: 84, diplomacy: 91, leadership: 84, legacy: 88 },
+    defaultScores: { military: 65, economy: 75, societal: 60, diplomacy: 85, leadership: 75, legacy: 78 },
     summary: 'İsrail siyasetinde 60 yılı aşkın süre iz bırakan devlet adamı. 1950’lerde Fransa ile Dimona nükleer programı ve havacılık sanayisini kurdu; 1985’te %450’lik hiperenflasyonu bitiren ekonomik istikrar planını yönetti ve Oslo Barış Anlaşmaları ile Nobel Barış Ödülü aldı.',
     keyAchievements: [
       '1985 Ekonomik İstikrar Planı ile üç haneli hiperenflasyonu durdurup İsrail’in modern teknoloji ekonomisinin önünü açması',
@@ -271,7 +271,7 @@ export const ISRAEL_LEADERS: Leader[] = [
     subCategory: 'il-leader',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 83, economy: 72, societal: 74, diplomacy: 77, leadership: 78, legacy: 73 },
+    defaultScores: { military: 72, economy: 45, societal: 55, diplomacy: 60, leadership: 55, legacy: 45 },
     summary: '2011–2015 arası İsrail Genelkurmay Başkanı; ardından Mavi-Beyaz ve Ulusal Birlik ittifaklarıyla Netanyahu karşısındaki en güçlü merkez sağ/merkez alternatifi oldu. 7 Ekim 2023 sonrası savaş kabinesine girse de Haziran 2024’te strateji anlaşmazlığıyla ayrıldı.',
     keyAchievements: [
       '2019–2020’de üç ardışık seçimde Netanyahu iktidarına denk oy alarak merkez muhalefeti birleştirmesi',

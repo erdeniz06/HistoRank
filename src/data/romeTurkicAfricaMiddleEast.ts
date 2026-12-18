@@ -81,7 +81,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'ancient',
     subCategory: 'ancient-rome',
     region: 'europe',
-    defaultScores: { military: 88, economy: 90, societal: 70, diplomacy: 85, leadership: 74, legacy: 82 },
+    defaultScores: { military: 82, economy: 85, societal: 35, diplomacy: 75, leadership: 55, legacy: 60 },
     summary: 'Augustus’un halefi ve tahta çıkmadan önce Roma’nın en parlak komutanlarından biri. İmparatorluğun maliyesini büyük tasarrufla dolduran, ancak son yıllarında Capri Adası’na çekilip ihanet davalarıyla terör estiren imparator.',
     keyAchievements: [
       'Ren ve Tuna sınırlarını tahkim edip maliyetli fetih savaşlarını durdurarak devlete muazzam bir hazine rezervi bırakması',
@@ -134,7 +134,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'ancient',
     subCategory: 'ancient-rome',
     region: 'europe',
-    defaultScores: { military: 85, economy: 87, societal: 86, diplomacy: 83, leadership: 80, legacy: 88 },
+    defaultScores: { military: 75, economy: 75, societal: 55, diplomacy: 65, leadership: 72, legacy: 70 },
     summary: 'Fiziksel engelleri nedeniyle ailesince küçümsenen ancak Caligula suikastı sonrası tahta çıkıp Britanya’yı fetheden, Ostia limanını ve dev su kemerlerini inşa ettiren dahi tarihçi imparator.',
     keyAchievements: [
       'MS 43’te Büyük Britanya adasını Roma İmparatorluğu’na katarak Caesar’ın yarım bıraktığı fethi tamamlaması',
@@ -270,7 +270,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'ancient',
     subCategory: 'ancient-rome',
     region: 'europe',
-    defaultScores: { military: 89, economy: 78, societal: 82, diplomacy: 86, leadership: 94, legacy: 93 },
+    defaultScores: { military: 78, economy: 65, societal: 25, diplomacy: 70, leadership: 88, legacy: 85 },
     summary: '3. Yüzyıl Krizi’nde dağılmak üzere olan Roma’yı "Tetrarşi" (Dörtlü Yönetim) ve İzmit (Nicomedia) başkentliğiyle kurtaran, tahtı gönüllü bırakıp bahçesinde lahana yetiştirmeye giden ilk ve tek Roma imparatoru.',
     keyAchievements: [
       'İmparatorluğu Doğu ve Batı olarak dörtlü idari mekanizmaya (Tetrarşi) bölerek 50 yıllık iç savaş ve çöküşü durdurması',
@@ -357,7 +357,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'turkey',
     subCategory: 'turkic-seljuk',
     region: 'asia',
-    defaultScores: { military: 85, economy: 74, societal: 76, diplomacy: 72, leadership: 84, legacy: 94 },
+    defaultScores: { military: 55, economy: 45, societal: 45, diplomacy: 50, leadership: 50, legacy: 45 },
     summary: 'Tarih sahnesinde Orta Asya’daki ilk büyük Türk-Hun devlet birliğini (Hiung-nu) kuran, Çin Qin Hanedanı’nı Çin Seddi’ni birleştirmeye mecbur bırakan Mete Han’ın babası kurucu şanyu.',
     keyAchievements: [
       'MÖ 220’lerde dağınık Hun boylarını Ötüken ve Ordos bozkırlarında ilk kez merkezi bir şanyuluk altında toplaması',
@@ -602,7 +602,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     subCategory: 'turkic-seljuk',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 93, economy: 76, societal: 80, diplomacy: 82, leadership: 94, legacy: 95 },
+    defaultScores: { military: 75, economy: 50, societal: 50, diplomacy: 60, leadership: 72, legacy: 70 },
     summary: 'I. Haçlı Seferi’nin yüzbinlerce kişilik zırhlı ordusuna karşı Anadolu’yu savunup başkenti İznik’ten Konya’ya taşıyan, Türklerin Anadolu’dan atılmasını engelleyen ve Habur Nehri’nde şehit düşen kahraman sultan.',
     keyAchievements: [
       '1096’da İlk Haçlı öncü ordusunu (Pierre l’Ermite) İznik önünde imha etmesi ve 1101 Haçlı ordularını Merzifon-Ereğli’de yok etmesi',
@@ -682,7 +682,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'turkey',
     subCategory: 'turkic-seljuk',
     region: 'asia',
-    defaultScores: { military: 95, economy: 62, societal: 70, diplomacy: 55, leadership: 93, legacy: 90 },
+    defaultScores: { military: 80, economy: 40, societal: 40, diplomacy: 25, leadership: 70, legacy: 60 },
     summary: 'Cengiz Han ordularını 1221 Pervan Savaşı’nda yenebilen ilk komutan; İndus Nehri’nde atıyla uçurumdan atlayıp Cengiz Han’a "Keşke böyle bir oğlum olsaydı" dedirten, ancak diplomatik hataları yüzünden Anadolu Selçukluya yenilen kahraman savaşçı.',
     keyAchievements: [
       'Pervan Muharebesi’nde yenilmez sanılan Moğol ordusunu açık meydanda mağlup etmesi',
@@ -709,7 +709,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'turkey',
     subCategory: 'turkic-seljuk',
     region: 'asia',
-    defaultScores: { military: 85, economy: 78, societal: 96, diplomacy: 82, leadership: 91, legacy: 98 },
+    defaultScores: { military: 65, economy: 55, societal: 60, diplomacy: 55, leadership: 68, legacy: 72 },
     summary: 'Anadolu Beylikleri döneminde Konya’yı Moğol-Selçuklu vezirlerinin elinden alıp 13 Mayıs 1277’de "Bugünden sonra divanda, dergahta, bargahta, mecliste ve meydanda Türkçeden başka dil kullanılmayacaktır" fermanını ilan ederek Türkçeyi devlet dili yapan lider.',
     keyAchievements: [
       '13 Mayıs 1277 tarihli tarihi fermanla Farsça ve Arapça yerine Türkçeyi resmi devlet ve edebiyat dili ilan etmesi',
@@ -765,7 +765,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'turkey',
     subCategory: 'turkic-seljuk',
     region: 'asia',
-    defaultScores: { military: 84, economy: 82, societal: 90, diplomacy: 85, leadership: 89, legacy: 88 },
+    defaultScores: { military: 72, economy: 55, societal: 55, diplomacy: 65, leadership: 72, legacy: 55 },
     summary: 'Eretna Beyliği’nde kadılık ve vezirlik yaptıktan sonra Sivas’ta kendi devletini kuran; Yıldırım Bayezid ve Memlüklere karşı Orta Anadolu’yu savunurken Türkçe Tuyuğ şiirinin kurucularından olan nadir alim-hükümdar.',
     keyAchievements: [
       'Sivas, Kayseri, Tokat ve Amasya’yı kapsayan güçlü merkezi devletini 17 yıl başarıyla yönetmesi',
@@ -905,7 +905,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'ghana',
     subCategory: 'af-leader',
     region: 'africa',
-    defaultScores: { military: 70, economy: 83, societal: 91, diplomacy: 94, leadership: 93, legacy: 96 },
+    defaultScores: { military: 45, economy: 45, societal: 35, diplomacy: 72, leadership: 78, legacy: 78 },
     summary: 'Sahra Altı Afrika’da sömürgecilikten bağımsızlığını kazanan ilk ülke olan Gana’nın kurucu lideri. Akosombo Hidroelektrik Barajı, ücretsiz ilköğretim, modern limanlar ve Afrika Birliği Örgütü (OAU) ile kıtanın uyanış sembolü.',
     keyAchievements: [
       '1957’de Gana’yı barışçıl "Pozitif Eylem" mücadelesiyle İngiliz sömürgesinden kurtarıp tüm Afrika’ya bağımsızlık dalgasını başlatması',
@@ -932,7 +932,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'tanzania',
     subCategory: 'af-leader',
     region: 'africa',
-    defaultScores: { military: 78, economy: 66, societal: 92, diplomacy: 91, leadership: 93, legacy: 94 },
+    defaultScores: { military: 65, economy: 30, societal: 55, diplomacy: 75, leadership: 82, legacy: 80 },
     summary: '120 farklı kabileyi etnik iç savaş olmadan Svahili dili ve ortak yurttaşlık etrafında birleştiren, okuryazarlığı %15’ten %85’in üzerine çıkaran, Uganda diktatörü İdi Amin’i deviren ve iktidarı kendi rızasıyla bırakan bilge lider.',
     keyAchievements: [
       'Kabile çatışmalarıyla sarsılan Afrika’da 120 etnik grubu barışçıl ulusal birlik ve ortak Svahili dili altında bütünleştirmesi',
@@ -1152,7 +1152,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'iran',
     subCategory: 'me-leader',
     region: 'asia',
-    defaultScores: { military: 66, economy: 83, societal: 92, diplomacy: 85, leadership: 94, legacy: 97 },
+    defaultScores: { military: 50, economy: 45, societal: 65, diplomacy: 50, leadership: 72, legacy: 80 },
     summary: '1951’de İngiliz tekelindeki İran petrolünü millileştirerek tüm gelişmekte olan dünyaya örnek olan; laik, anayasacı ve demokratik İran başbakanı. 1953’te CIA ve MI6’in ortak "Ajax Operasyonu" darbesiyle devrilmiştir.',
     keyAchievements: [
       'İngiliz-İran Petrol Şirketi’ni (BP) millileştirerek İran’ın yeraltı zenginliği üzerindeki ulusal egemenliğini ilan etmesi',

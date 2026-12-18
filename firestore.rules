@@ -241,7 +241,7 @@ service cloud.firestore {
 
     match /leader_stats/{leaderId} {
       allow get: if isValidId(leaderId);
-      allow list: if resource.data.voteCount is int && resource.data.voteCount >= 0;
+      allow list: if resource.data.voteCount >= 0;
 
       allow create: if isValidId(leaderId)
         && isSignedIn()

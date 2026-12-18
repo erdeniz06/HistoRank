@@ -82,7 +82,7 @@ export const CHRISTIANITY_AND_ROME: Leader[] = [
     powerRole: 'non-ruler',
     region: 'europe',
     regions: ['europe'],
-    defaultScores: { military: 15, economy: 84, societal: 94, diplomacy: 76, leadership: 90, legacy: 96 },
+    defaultScores: { military: 45, economy: 60, societal: 80, diplomacy: 55, leadership: 85, legacy: 92 },
     summary: 'Batı Roma’nın yıkıldığı karanlık çağda Monte Cassino’yu kuran ve ünlü "Aziz Benediktus Kuralı" (Regula Benedicti) ile Batı manastır sistemini yaratan keşiş. "Ora et labora" (Dua et ve çalış) ilkesiyle manastırları tarım, kütüphane, el yazması koruma ve eğitim merkezlerine dönüştürdü.',
     keyAchievements: [
       'Batı Avrupa’da bin yıl boyunca Antik Yunan–Roma el yazmalarını ve bilimi koruyan Benedikten manastır ağını kurması',
@@ -140,7 +140,7 @@ export const CHRISTIANITY_AND_ROME: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe'],
-    defaultScores: { military: 55, economy: 72, societal: 84, diplomacy: 86, leadership: 93, legacy: 91 },
+    defaultScores: { military: 40, economy: 50, societal: 65, diplomacy: 60, leadership: 85, legacy: 90 },
     summary: 'Kilise’yi kralların ve feodal beylerin atama tekelinden (Atama Kavgası) kurtaran reformcu Papa. Kutsal Roma İmparatoru IV. Heinrich’i aforoz edip 1077’de Canossa Şatosu kapısında üç gün karda yalınayak özür dilemeye mecbur bıraktı.',
     keyAchievements: [
       '"Dictatus Papae" ile Kilise’nin seküler krallardan bağımsızlığını ve Papalık üstünlüğünü ilan etmesi',
@@ -256,7 +256,7 @@ export const CHRISTIANITY_AND_ROME: Leader[] = [
     powerRole: 'non-ruler',
     region: 'europe',
     regions: ['europe'],
-    defaultScores: { military: 20, economy: 78, societal: 94, diplomacy: 76, leadership: 95, legacy: 98 },
+    defaultScores: { military: 45, economy: 50, societal: 40, diplomacy: 55, leadership: 85, legacy: 88 },
     summary: '1517’de Wittenberg’de Papalık’ın günah çıkarma belgesi (Endüljans) satışına karşı "95 Tez"i ilan ederek Protestan Reformu’nu başlatan ilahiyatçı. İncil’i halkın konuştuğu Almancaya çevirerek hem modern standart Almancayı hem Avrupa’da okuryazarlık devrimini yarattı.',
     keyAchievements: [
       '1517 Reformu ile Roma Katolik Kilisesi’nin mutlak tekelini kırıp Protestanlığı (Lüteryenizm) kurması',
@@ -285,7 +285,7 @@ export const CHRISTIANITY_AND_ROME: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe'],
-    defaultScores: { military: 45, economy: 89, societal: 86, diplomacy: 80, leadership: 90, legacy: 94 },
+    defaultScores: { military: 45, economy: 65, societal: 40, diplomacy: 55, leadership: 85, legacy: 82 },
     summary: 'Fransız hukukçu ve teolog; Cenevre şehrinde sıkı ahlaki disiplin ve eğitim kurumları (Cenevre Akademisi) kurdu. Max Weber’in ünlü tezine göre çok çalışma, tasarruf ve faize izin veren Kalvinist ahlak, modern kapitalizmin ve Amerikan Püritenliğinin zeminini hazırladı.',
     keyAchievements: [
       '*Hristiyan Dininin Kurumları* eseriyle Sistematik Protestan teolojisini (Kalvinizm / Presbiteryenizm) kurması',
@@ -376,7 +376,7 @@ export const CHRISTIANITY_AND_ROME: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe', 'africa', 'asia'],
-    defaultScores: { military: 92, economy: 76, societal: 72, diplomacy: 80, leadership: 88, legacy: 84 },
+    defaultScores: { military: 85, economy: 60, societal: 45, diplomacy: 55, leadership: 78, legacy: 65 },
     summary: 'Libya (Leptis Magna) doğumlu ilk Afrikalı Roma İmparatoru. 193 "Beş İmparator Yılı" iç savaşını kazanarak Severus Hanedanı’nı kurdu, Part başkenti Tizpon’u (Ktesifon) yağmaladı ve Hadrian Duvarı’nı onardı; ölürken oğullarına "Askerleri zengin edin, geri kalanları umursamayın" dedi.',
     keyAchievements: [
       '193–197 iç savaşlarında rakipleri Pescennius Niger ve Clodius Albinus’u yenerek imparatorluğu yeniden birleştirmesi',
@@ -405,7 +405,7 @@ export const CHRISTIANITY_AND_ROME: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe', 'asia', 'africa'],
-    defaultScores: { military: 96, economy: 79, societal: 74, diplomacy: 82, leadership: 92, legacy: 90 },
+    defaultScores: { military: 92, economy: 65, societal: 55, diplomacy: 60, leadership: 88, legacy: 85 },
     summary: 'Üçe bölünmüş ve çöküşün eşiğindeki Roma İmparatorluğu’nu sadece 5 yılda yeniden birleştiren "Restitutor Orbis" (Dünyanın Onarıcısı). Doğuda Palmira Kraliçesi Zenobia’yı, batıda Galya İmparatorluğu’nu yenip Roma şehrinin ünlü Aurelianus Surları’nı inşa ettirdi.',
     keyAchievements: [
       'Palmira (Suriye/Mısır) ve ayrılıkçı Galya İmparatorluğu’nu geri alarak 3. Yüzyıl Krizini sona erdirip Roma’yı tek çatı altında toplaması',
@@ -434,7 +434,7 @@ export const CHRISTIANITY_AND_ROME: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 84, economy: 83, societal: 78, diplomacy: 72, leadership: 85, legacy: 84 },
+    defaultScores: { military: 62, economy: 60, societal: 55, diplomacy: 45, leadership: 62, legacy: 40 },
     summary: 'Konstantin hanedanının son hükümdarı; Galya’da Germenleri (Strazburg 357) yendikten sonra tahta çıkıp Hristiyanlığı devlet dini olmaktan çıkarmaya ve Yeni-Platoncu antik paganizmi canlandırmaya çalışan "Filozof İmparator". 363 Sasani seferinde öldü.',
     keyAchievements: [
       '357 Strazburg (Argentoratum) Muharebesi’nde üstün Alaman ordusunu yenip Ren sınırını güvenceye alması',
@@ -491,7 +491,7 @@ export const CHRISTIANITY_AND_ROME: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe', 'asia', 'africa'],
-    defaultScores: { military: 92, economy: 74, societal: 82, diplomacy: 85, leadership: 89, legacy: 91 },
+    defaultScores: { military: 90, economy: 50, societal: 55, diplomacy: 65, leadership: 82, legacy: 75 },
     summary: 'Yıkılma noktasına gelen Doğu Roma’yı 626 Avar–Sasani İstanbul Kuşatması’ndan kurtarıp Ninova’da Sasani İmparatorluğu’nu dize getiren, devletin resmî dilini Latinceden Yunancaya çeviren imparator. Ancak ömrünün sonunda Yermük’te İslam ordularına Suriye ve Mısır’ı kaybetti.',
     keyAchievements: [
       '622–628 Sasani seferleriyle Kudüs, Suriye ve Mısır’ı Sasanilerden geri alıp Gerçek Haç’ı Kudüs’e iade etmesi',

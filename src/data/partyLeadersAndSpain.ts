@@ -27,7 +27,7 @@ export const PARTY_LEADERS_AND_SPAIN: Leader[] = [
     subCategory: 'tr-party',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 68, economy: 75, societal: 84, diplomacy: 77, leadership: 86, legacy: 79 },
+    defaultScores: { military: 45, economy: 50, societal: 65, diplomacy: 50, leadership: 68, legacy: 50 },
     summary: '2023 kurultayında değişim hareketiyle genel başkan seçilen, 31 Mart 2024 yerel seçimlerinde CHP’yi 47 yıl sonra Türkiye genelinde 1. parti yapan muhalefet lideri.',
     keyAchievements: [
       '31 Mart 2024 yerel seçimlerinde CHP’yi Türkiye genelinde tarihi bir zaferle 1. parti konumuna taşıması',
@@ -174,7 +174,7 @@ export const PARTY_LEADERS_AND_SPAIN: Leader[] = [
     category: 'germany',
     subCategory: 'de-party',
     region: 'europe',
-    defaultScores: { military: 74, economy: 72, societal: 86, diplomacy: 82, leadership: 79, legacy: 76 },
+    defaultScores: { military: 50, economy: 50, societal: 68, diplomacy: 62, leadership: 62, legacy: 50 },
     summary: 'Felsefeci ve yazar kimlikli Yeşiller lideri. Rus gazı krizinde Almanya’yı dondurucu kıştan kurtaran pragmatik adımlar atan ancak tartışmalı Isıtma Yasası (Heizungsgesetz) ile sert eleştirilen bakan.',
     keyAchievements: [
       'Rus gazı ambargosu sonrası rekor hızla sıvılaştırılmış doğal gaz (LNG) terminalleri kurarak ülkeyi çöküşten kurtarması',
@@ -206,7 +206,7 @@ export const PARTY_LEADERS_AND_SPAIN: Leader[] = [
     category: 'uk',
     subCategory: 'uk-party',
     region: 'europe',
-    defaultScores: { military: 72, economy: 76, societal: 74, diplomacy: 75, leadership: 81, legacy: 74 },
+    defaultScores: { military: 45, economy: 55, societal: 58, diplomacy: 50, leadership: 62, legacy: 45 },
     summary: 'İngiltere tarihinin büyük bir siyasi partiye liderlik eden ilk siyahi kadını. Kültür savaşlarında "anti-woke" tavrıyla bilinen, 2024 hezimeti sonrası partiyi toparlamaya çalışan yeni Muhafazakar lider.',
     keyAchievements: [
       'Ticaret Bakanlığı döneminde Birleşik Krallık’ın CPTPP Asya-Pasifik serbest ticaret paktına katılmasını sağlaması',
@@ -262,7 +262,7 @@ export const PARTY_LEADERS_AND_SPAIN: Leader[] = [
     category: 'uk',
     subCategory: 'uk-party',
     region: 'europe',
-    defaultScores: { military: 68, economy: 76, societal: 85, diplomacy: 82, leadership: 80, legacy: 78 },
+    defaultScores: { military: 45, economy: 55, societal: 62, diplomacy: 55, leadership: 60, legacy: 48 },
     summary: '2024 seçimlerinde 72 milletvekili çıkararak partisini 100 yılın en yüksek sandalye sayısına ulaştıran, eğlenceli seçim dublörlükleriyle ve bakım hizmetleri savunuculuğuyla dikkat çeken lider.',
     keyAchievements: [
       '2024 genel seçimlerinde partisinin sandalye sayısını 11’den 72’ye çıkararak tarihi bir rekor kırması',
@@ -352,7 +352,7 @@ export const PARTY_LEADERS_AND_SPAIN: Leader[] = [
     category: 'spain',
     subCategory: 'es-party',
     region: 'europe',
-    defaultScores: { military: 72, economy: 86, societal: 88, diplomacy: 91, leadership: 92, legacy: 86 },
+    defaultScores: { military: 50, economy: 72, societal: 70, diplomacy: 72, leadership: 70, legacy: 60 },
     summary: 'İspanya modern tarihinin en mahir taktik ustası. Güvensizlik oylamasıyla Mariano Rajoy’u devirip iktidara gelen, Katalan ayrılıkçılarla koalisyon kurarak asgari ücreti katlayan ve Filistin devletini tanıyan başbakan.',
     keyAchievements: [
       'İspanya ekonomisini AB ortalamasının üzerinde büyütmesi ve asgari ücreti %50’den fazla artırması',
@@ -381,7 +381,7 @@ export const PARTY_LEADERS_AND_SPAIN: Leader[] = [
     category: 'spain',
     subCategory: 'es-party',
     region: 'europe',
-    defaultScores: { military: 74, economy: 84, societal: 76, diplomacy: 80, leadership: 81, legacy: 78 },
+    defaultScores: { military: 45, economy: 62, societal: 62, diplomacy: 55, leadership: 62, legacy: 50 },
     summary: 'Galiçya Özerk Bölgesi’ni 4 dönem üst üste mutlak çoğunlukla yöneten ılımlı muhafazakar yönetici; 2023 genel seçimlerinde partisini 1. yapan ancak hükümet kuracak çoğunluğu bulamayan muhalefet lideri.',
     keyAchievements: [
       'Galiçya’da 13 yıl boyunca borçsuz ve istikrarlı bir bölgesel kamu maliyesi yönetmesi',
@@ -437,7 +437,7 @@ export const PARTY_LEADERS_AND_SPAIN: Leader[] = [
     category: 'spain',
     subCategory: 'es-party',
     region: 'europe',
-    defaultScores: { military: 62, economy: 78, societal: 89, diplomacy: 76, leadership: 82, legacy: 77 },
+    defaultScores: { military: 45, economy: 65, societal: 68, diplomacy: 50, leadership: 62, legacy: 50 },
     summary: 'Komünist kökenli iş hukuku avukatı. Pandemi döneminde milyonlarca istihdamı kurtaran ERTE modelini geliştiren, asgari ücreti artıran ve haftalık çalışma süresini 37.5 saate indirmeyi savunan sol koalisyon lideri.',
     keyAchievements: [
       'İş Reformu (Reforma Laboral) ile İspanya’da geçici ve güvencesiz sözleşmeli çalışan oranını tarihi dip seviyeye indirmesi',
@@ -497,7 +497,7 @@ export const PARTY_LEADERS_AND_SPAIN: Leader[] = [
     category: 'france',
     subCategory: 'fr-party',
     region: 'europe',
-    defaultScores: { military: 65, economy: 78, societal: 87, diplomacy: 79, leadership: 91, legacy: 82 },
+    defaultScores: { military: 45, economy: 45, societal: 60, diplomacy: 50, leadership: 62, legacy: 50 },
     summary: 'Fransız solunun en karizmatik hatibi. 6. Cumhuriyet anayasasını, emeklilik yaşının 60’a indirilmesini, servet vergisini savunan ve 2024’te Yeni Halk Cephesi (NFP) zaferini örgütleyen kıdemli siyasetçi.',
     keyAchievements: [
       '2024 erken seçimlerinde tüm sol partileri Yeni Halk Cephesi (NFP) altında birleştirerek mecliste 1. ittifak yapması',
@@ -530,7 +530,7 @@ export const PARTY_LEADERS_AND_SPAIN: Leader[] = [
     category: 'usa',
     subCategory: 'us-party',
     region: 'americas',
-    defaultScores: { military: 72, economy: 80, societal: 88, diplomacy: 81, leadership: 87, legacy: 81 },
+    defaultScores: { military: 45, economy: 50, societal: 65, diplomacy: 50, leadership: 60, legacy: 45 },
     summary: 'Nancy Pelosi’den sonra Demokrat Parti’nin Temsilciler Meclisi liderliğini devralan, tarihte Kongre’de bir partiye liderlik eden ilk Afro-Amerikalı siyasetçi.',
     keyAchievements: [
       'Parti içi bölünmeleri engelleyerek Demokrat Meclis grubunu tek bir fire vermeden blok halinde tutabilmesi',
@@ -558,7 +558,7 @@ export const PARTY_LEADERS_AND_SPAIN: Leader[] = [
     category: 'usa',
     subCategory: 'us-party',
     region: 'americas',
-    defaultScores: { military: 76, economy: 78, societal: 68, diplomacy: 79, leadership: 83, legacy: 79 },
+    defaultScores: { military: 45, economy: 50, societal: 55, diplomacy: 50, leadership: 50, legacy: 40 },
     summary: 'Kevin McCarthy’nin devrilmesinin ardından haftalar süren kaos sonrası sürpriz bir uzlaşmayla Meclis Başkanı seçilen, koyu Hristiyan muhafazakar ve anayasa hukukçusu Cumhuriyetçi lider.',
     keyAchievements: [
       'Cumhuriyetçilerin kıl payı meclis çoğunluğundaki fraksiyon kavgalarına rağmen 95 milyar dolarlık Ukrayna ve Tayvan yardım paketini geçirmesi',

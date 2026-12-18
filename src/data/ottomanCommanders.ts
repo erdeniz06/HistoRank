@@ -79,7 +79,7 @@ export const OTTOMAN_COMMANDERS: Leader[] = [
     powerRole: 'ruler',
     region: 'africa',
     regions: ['africa', 'europe'],
-    defaultScores: { military: 96, economy: 78, societal: 76, diplomacy: 84, leadership: 95, legacy: 92 },
+    defaultScores: { military: 85, economy: 50, societal: 40, diplomacy: 55, leadership: 75, legacy: 60 },
     summary: 'Barbaros’un en büyük halefi; Avrupalılarca "İslam’ın Çekilmiş Kılıcı" olarak anılan dâhi denizci. 1551’de Trablusgarp’ı (Libya) fethedip beylerbeyi oldu, 1560 Cerbe Deniz Zaferi’nde Piyale Paşa ile Haçlı donanmasını imha etti ve 1565 Malta Kuşatması’nda 80 yaşında şehit düştü.',
     keyAchievements: [
       '1551’de Trablusgarp’ı St. Jean Şövalyelerinden fethederek Libya’da 360 yıllık Osmanlı dönemini başlatması',
@@ -108,7 +108,7 @@ export const OTTOMAN_COMMANDERS: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe', 'africa', 'asia'],
-    defaultScores: { military: 94, economy: 83, societal: 80, diplomacy: 85, leadership: 94, legacy: 91 },
+    defaultScores: { military: 80, economy: 55, societal: 50, diplomacy: 55, leadership: 75, legacy: 65 },
     summary: '1571 İnebahtı (Lepanto) bozgununda sol kanattaki filosunu hiç kayıp vermeden ve Malta kaptan gemisinin sancağını ele geçirerek İstanbul’a getiren tek komutan. Sokullu Mehmed Paşa ile birlikte bir kış içinde 200’den fazla yeni kadırga inşa ettirip 1574’te Tunus’u fethetti.',
     keyAchievements: [
       '1571 İnebahtı faciasından hemen sonra 6 ayda yeni Osmanlı donanmasını kurup Akdeniz’de üstünlüğü geri alması',
@@ -166,7 +166,7 @@ export const OTTOMAN_COMMANDERS: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 88, economy: 83, societal: 80, diplomacy: 91, leadership: 85, legacy: 84 },
+    defaultScores: { military: 70, economy: 65, societal: 55, diplomacy: 80, leadership: 78, legacy: 65 },
     summary: 'Kanuni Sultan Süleyman’ın 13 yıl sadrazamlığını ve ordu seraskerliğini yapan dahi diplomat ve komutan. 1526 Mohaç Zaferi, 1533 İstanbul Antlaşması (Avusturya arşidükünün Osmanlı sadrazamına denk sayılması) ve Irakeyn Seferi (Bağdat fethi) mimarı; 1536’da kibir ve iktidar şüphesiyle boğduruldu.',
     keyAchievements: [
       '1526 Mohaç Zaferi, 1533 İstanbul Antlaşması ve 1534 Tebriz–Bağdat (Irakeyn) fethiyle imparatorluğu iki cephede büyütmesi',
@@ -195,7 +195,7 @@ export const OTTOMAN_COMMANDERS: Leader[] = [
     powerRole: 'ruler',
     region: 'asia',
     regions: ['asia', 'europe'],
-    defaultScores: { military: 87, economy: 89, societal: 82, diplomacy: 83, leadership: 94, legacy: 92 },
+    defaultScores: { military: 72, economy: 72, societal: 30, diplomacy: 60, leadership: 88, legacy: 80 },
     summary: '17. yüzyılda saray darbeleri, Çanakkale Boğazı Venedik ablukası ve mali iflas yüzünden çökme noktasına gelen Osmanlı’yı, 75 yaşında "koşullu sadrazamlık" kabul ederek kurtaran devlet adamı. Abaza Hasan Paşa ve yeniçeri isyanlarını bastırdı, Venedik ablukasını kırdı ve güçlü Köprülüler çağını açtı.',
     keyAchievements: [
       'Çanakkale Boğazı’ndaki Venedik donanma ablukasını kırıp Bozcaada ve Limni’yi geri alarak İstanbul’u kıtlıktan kurtarması',
@@ -224,7 +224,7 @@ export const OTTOMAN_COMMANDERS: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 89, economy: 82, societal: 88, diplomacy: 82, leadership: 93, legacy: 90 },
+    defaultScores: { military: 72, economy: 55, societal: 50, diplomacy: 55, leadership: 72, legacy: 55 },
     summary: '1770 Çeşme Deniz Faciası’nda Rus donanmasını yarmayı başaran kahraman kaptan; ardından 15 yıl Kaptan-ı Derya olarak Osmanlı donanmasını modernleştirdi ve 1773’te bugünkü İTÜ’nün temeli olan Mühendishane-i Bahr-i Hümayun’u (Deniz Harp Okulu) kurdu. Yanında gezdirdiği aslanıyla efsaneleşmiştir.',
     keyAchievements: [
       '1770’te Çeşme baskını sonrası dağılan donanmayı yeniden inşa edip Limni adasını Rus kuşatmasından kurtarması',
@@ -253,7 +253,7 @@ export const OTTOMAN_COMMANDERS: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 95, economy: 68, societal: 74, diplomacy: 75, leadership: 96, legacy: 93 },
+    defaultScores: { military: 85, economy: 50, societal: 55, diplomacy: 50, leadership: 82, legacy: 72 },
     summary: '93 Harbi (1877–1878 Osmanlı-Rus Savaşı) sırasında stratejik önemsiz görülen Plevne kasabasını sahra tahkimatları ve modern tüfek ateşiyle 145 gün savunarak üstün Rus–Rumen ordularını üç büyük taarruzda bozguna uğratan mareşal. Dünya askerlik literatüründe siper savaşının öncüsü sayılır.',
     keyAchievements: [
       '1877 Plevne Savunması’nda sayıca kat kat üstün Rus ve Rumen ordularını 5 ay durdurarak Avrupa kamuoyunun hayranlığını kazanması',

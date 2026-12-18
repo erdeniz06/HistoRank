@@ -51,7 +51,7 @@ export const JAPAN_AND_SYRIA: Leader[] = [
     subCategory: 'jp-meiji',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 92, economy: 89, societal: 82, diplomacy: 70, leadership: 94, legacy: 91 },
+    defaultScores: { military: 82, economy: 75, societal: 40, diplomacy: 35, leadership: 85, legacy: 82 },
     summary: 'Sıradan bir köylü asker (ashigaru) olarak başlayıp Oda Nobunaga’nın ölümünün ardından tüm Japonya’yı tek çatı altında birleştiren olağanüstü yükseliş figürü. "Kılıç Avı" ve ulusal arazi sayımı (Taikō Kenchi) ile modern Japon toplumsal düzeninin temelini attı.',
     keyAchievements: [
       '1590 Odawara zaferiyle yüzyıllık Sengoku iç savaşlarını bitirip tüm Japonya’yı tek elde birleştirmesi',
@@ -247,7 +247,7 @@ export const JAPAN_AND_SYRIA: Leader[] = [
     subCategory: 'jp-meiji',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 96, economy: 70, societal: 74, diplomacy: 80, leadership: 93, legacy: 90 },
+    defaultScores: { military: 95, economy: 50, societal: 55, diplomacy: 55, leadership: 82, legacy: 75 },
     summary: '"Doğu’nun Nelson’u" olarak anılan büyük amiral. 1905 Tsushima Deniz Muharebesi’nde dünyanın en büyük donanmalarından Rus Baltık Filosu’nu ünlü "T-Geçişi" (Crossing the T) manevrasıyla tamamen imha ederek modern tarihte ilk kez bir Asya ülkesinin Avrupa imparatorluğunu yenmesini sağladı.',
     keyAchievements: [
       '27–28 Mayıs 1905 Tsushima Boğazı Savaşı’nda Rus Baltık Filosu’nun neredeyse tamamını batırıp veya ele geçirip Japonya’nın 3 gemi bile kaybetmemesi',

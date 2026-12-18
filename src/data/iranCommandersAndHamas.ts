@@ -135,7 +135,7 @@ export const IRAN_COMMANDERS_AND_HAMAS: Leader[] = [
     subCategory: 'ir-commander',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 91, economy: 62, societal: 68, diplomacy: 72, leadership: 90, legacy: 88 },
+    defaultScores: { military: 75, economy: 40, societal: 35, diplomacy: 45, leadership: 70, legacy: 55 },
     summary: 'İran-Irak Savaşı’nda düzenli ordu (Arteş) ile Devrim Muhafızları’nı ilk kez ortak cephede birleştiren; Hürremşehr’in kurtarılmasını (Beytü’l-Mukaddes) ve 1988 Mersad Harekâtı zaferini planlayan profesyonel komutan. 10 Nisan 1999’da Tahran’da evinin önünde düzenlenen suikastla öldürüldü.',
     keyAchievements: [
       '1982 Beytü’l-Mukaddes Harekâtı ile Hürremşehr’i Irak işgalinden kurtaran ortak ordu stratejisini yönetmesi',
@@ -191,7 +191,7 @@ export const IRAN_COMMANDERS_AND_HAMAS: Leader[] = [
     subCategory: 'ir-commander',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 85, economy: 65, societal: 80, diplomacy: 78, leadership: 90, legacy: 87 },
+    defaultScores: { military: 72, economy: 40, societal: 45, diplomacy: 50, leadership: 72, legacy: 55 },
     summary: 'UC Berkeley’de plazma fiziği doktorası yapmış bilim insanı, eski İran Savunma Bakanı ve İran-Irak Savaşı’nın başında Ahvaz/Dehlaviyeh cephesinde gerilla taktikleriyle Irak tanklarını durduran "Düzensiz Harp Karargâhı" komutanı. 1981’de cephede şarapnel isabetiyle öldü.',
     keyAchievements: [
       '1980 Irak işgalinin en kritik ilk günlerinde Huzistan’da (Ahvaz ve Susangerd) Düzensiz Harp Karargâhı’nı kurup zırhlı ilerleyişi durdurması',

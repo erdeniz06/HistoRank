@@ -143,7 +143,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     subCategory: 'umayyad',
     region: 'asia',
     regions: ['asia', 'africa'],
-    defaultScores: { military: 87, economy: 88, societal: 76, diplomacy: 95, leadership: 91, legacy: 90 },
+    defaultScores: { military: 80, economy: 75, societal: 50, diplomacy: 80, leadership: 88, legacy: 88 },
     summary: 'Şam merkezli Emevi Devleti’ni kurarak İslam dünyasında verasete dayalı merkezi imparatorluk yönetimine geçişi sağlayan, ilk düzenli İslam donanmasını kuran ve diplomasi/hilm siyasetiyle tanınan devlet adamı.',
     keyAchievements: [
       'İslam dünyasında ilk kez merkezi posta (berid), mühür (hatem) ve donanma teşkilatını kurumsallaştırması',
@@ -423,7 +423,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     subCategory: 'az-leader',
     region: 'asia',
     regions: ['asia', 'europe'],
-    defaultScores: { military: 70, economy: 76, societal: 95, diplomacy: 87, leadership: 93, legacy: 97 },
+    defaultScores: { military: 45, economy: 45, societal: 72, diplomacy: 60, leadership: 72, legacy: 75 },
     summary: '28 Mayıs 1918’de İslam ve Türk dünyasının ilk parlamenter demokratik cumhuriyeti olan Azerbaycan Halk Cumhuriyeti’ni kuran, kadınlara Batı’dan önce seçme hakkı tanıyan ve "Bir kere yükselen bayrak bir daha inmez!" sözünün sahibi devlet kurucusu.',
     keyAchievements: [
       '1918’de Müsavat Partisi önderliğinde Türk-İslam dünyasının ilk laik parlamenter cumhuriyetini ilan etmesi',
@@ -452,7 +452,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     subCategory: 'az-leader',
     region: 'asia',
     regions: ['asia', 'europe'],
-    defaultScores: { military: 60, economy: 62, societal: 86, diplomacy: 75, leadership: 84, legacy: 88 },
+    defaultScores: { military: 30, economy: 40, societal: 65, diplomacy: 45, leadership: 50, legacy: 58 },
     summary: 'Azerbaycan Halk Cephesi kurucusu ve demokratik seçimle iş başına gelen ilk bağımsız cumhurbaşkanı. Rus ordusunu Azerbaycan topraklarından tamamen çıkaran, milli para Manat’ı ve Latin alfabesini getiren dürüstlük ve Türk birliği sembolü.',
     keyAchievements: [
       'Eski Sovyet cumhuriyetleri içinde Rus askerini ülkesinden en erken ve kan dökmeden çıkaran lider olması',
@@ -480,7 +480,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     subCategory: 'az-leader',
     region: 'asia',
     regions: ['asia', 'europe'],
-    defaultScores: { military: 76, economy: 87, societal: 70, diplomacy: 94, leadership: 93, legacy: 89 },
+    defaultScores: { military: 50, economy: 70, societal: 30, diplomacy: 78, leadership: 82, legacy: 75 },
     summary: 'Sovyet Politbüro üyeliğinden sonra 1993 iç savaş kaosunda iktidara dönüp Azerbaycan’ın bölünmesini durduran, "Asrın Mukavelesi" ve Bakü-Tiflis-Ceyhan boru hattıyla ülkeyi petrol merkezine dönüştüren güçlü devlet adamı.',
     keyAchievements: [
       '1993’te iç savaş ve ayrılıkçı darbe girişimlerini bastırarak Azerbaycan devlet bütünlüğünü kurtarması',
@@ -509,7 +509,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     subCategory: 'az-leader',
     region: 'asia',
     regions: ['asia', 'europe'],
-    defaultScores: { military: 91, economy: 84, societal: 58, diplomacy: 90, leadership: 89, legacy: 88 },
+    defaultScores: { military: 85, economy: 68, societal: 25, diplomacy: 70, leadership: 72, legacy: 65 },
     summary: 'Petrol gelirleriyle modernize ettiği ordu ve Türkiye ile stratejik ittifak sayesinde 2020’de 44 günlük İkinci Karabağ Savaşı’nı ve 2023 anti-terör operasyonunu kazanarak 30 yıllık Karabağ işgaline son veren cumhurbaşkanı.',
     keyAchievements: [
       '2020 (44 Günlük Vatan Savaşı) ve 2023’te Azerbaycan’ın toprak bütünlüğünü tamamen geri alması ve Şuşa’yı kurtarması',
@@ -541,7 +541,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     subCategory: 'ottoman-late',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 68, economy: 89, societal: 93, diplomacy: 80, leadership: 88, legacy: 94 },
+    defaultScores: { military: 40, economy: 70, societal: 78, diplomacy: 60, leadership: 82, legacy: 78 },
     summary: '1876 Kanun-i Esasi (ilk Türk anayasası) ve Meşrutiyet’in baş mimarı; Tuna ve Bağdat valiliklerinde kurduğu "Memleket Sandıkları" (bugünkü Ziraat Bankası), sanat okulları ve modern belediyecilikle tarihe geçen ıslahatçı sadrazam.',
     keyAchievements: [
       '1876 Kanun-i Esasi’yi hazırlayarak Türk tarihinin ilk anayasal ve parlamenter rejimini başlatması',
@@ -569,7 +569,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     subCategory: 'ottoman-late',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 55, economy: 72, societal: 91, diplomacy: 84, leadership: 83, legacy: 88 },
+    defaultScores: { military: 45, economy: 45, societal: 70, diplomacy: 55, leadership: 62, legacy: 62 },
     summary: 'Paris’te "Meşveret" gazetesini çıkararak Jön Türk hareketinin teorik öncülüğünü yapan, 1908 Meşrutiyet’inin ardından Meclis-i Mebusan Başkanı seçilen ve I. Dünya Savaşı sırasında Ermeni tehcirine parlamentoda tek başına itiraz eden ilkeli devlet adamı.',
     keyAchievements: [
       'İttihat ve Terakki Cemiyeti’nin sivil/entelektüel temellerini "İntizam ve Terakki" (Order & Progress) ilkeleriyle atması',
@@ -625,7 +625,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     subCategory: 'ottoman-late',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 68, economy: 72, societal: 74, diplomacy: 78, leadership: 89, legacy: 79 },
+    defaultScores: { military: 30, economy: 35, societal: 1, diplomacy: 40, leadership: 55, legacy: 10 },
     summary: 'Edirne’de posta memurluğundan Sadrazamlığa yükselen İttihat ve Terakki’nin asıl sivil ve teşkilatçı beyni. Kapitülasyonların kaldırılmasında ve milli iktisat hamlelerinde rol oynadığı gibi, 1915 Tehcir Kanunu’nun baş sorumlusu olarak Berlin’de suikasta uğradı.',
     keyAchievements: [
       '1914’te Osmanlı Devleti’ni yüzyıllardır ezen ekonomik kapitülasyonları tek taraflı olarak kaldırması',
@@ -736,7 +736,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     subCategory: 'ottoman-late',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 86, economy: 70, societal: 76, diplomacy: 75, leadership: 85, legacy: 80 },
+    defaultScores: { military: 75, economy: 55, societal: 45, diplomacy: 50, leadership: 75, legacy: 62 },
     summary: '31 Mart İsyanı’nı Selanik’ten gelen Hareket Ordusu ile bastırarak II. Meşrutiyet’i koruyan, Türk havacılığının (Tayyare Mektebi) kurucusu sayılan ve Babıali Baskını sonrası Sadrazamken suikastla şehit edilen komutan.',
     keyAchievements: [
       '1909’da 31 Mart Ayaklanması’nı bastırıp meşrutiyet rejimini güvence altına alması',
@@ -845,7 +845,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     subCategory: 'ottoman-late',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 62, economy: 68, societal: 76, diplomacy: 91, leadership: 81, legacy: 85 },
+    defaultScores: { military: 40, economy: 40, societal: 60, diplomacy: 60, leadership: 55, legacy: 50 },
     summary: 'Osmanlı İmparatorluğu’nun son sadrazamı; 1921 Londra Konferansı’nda İtilaf Devletleri’nin İstanbul ile Ankara’yı birbirine düşürme oyununu "Söz milletin hakiki vekilleri olan TBMM heyetinindir" diyerek bozan vatansever diplomat.',
     keyAchievements: [
       '1921 Londra Konferansı’nda söz hakkını TBMM delegesi Bekir Sami Bey’e devrederek milli birliği dünyaya ilan etmesi',
@@ -962,7 +962,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     subCategory: 'ru-leader',
     region: 'europe',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 84, economy: 78, societal: 88, diplomacy: 86, leadership: 85, legacy: 88 },
+    defaultScores: { military: 72, economy: 55, societal: 62, diplomacy: 62, leadership: 55, legacy: 65 },
     summary: 'Büyük Petro’nun kızı; 20 yıllık saltanatında Rusya’da tek bir ölüm cezası dahi infaz ettirmeyen, Moskova Devlet Üniversitesi’ni, Güzel Sanatlar Akademisi’ni ve Barok Kışlık Saray’ı yaptıran; Yedi Yıl Savaşları’nda Büyük Friedrich’i Berlin kapılarına dek yenen çariçe.',
     keyAchievements: [
       '20 yıllık iktidarında Rusya’da idam cezasını fiilen askıya alan tarihteki nadir mutlak hükümdarlardan biri olması',
@@ -1045,7 +1045,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     category: 'uk',
     subCategory: 'uk-monarch',
     region: 'europe',
-    defaultScores: { military: 66, economy: 77, societal: 88, diplomacy: 82, leadership: 81, legacy: 85 },
+    defaultScores: { military: 50, economy: 62, societal: 65, diplomacy: 60, leadership: 62, legacy: 60 },
     summary: '1688 Muhteşem Devrimi ile eşi III. William ile birlikte tahta çıkan ve modern anayasal monarşinin temel belgesi "1689 Haklar Bildirgesi"ni (Bill of Rights) onaylayan Protestan kraliçe.',
     keyAchievements: [
       'Parlamentonun üstünlüğünü kesinleştiren 1689 Haklar Bildirgesi’ni (Bill of Rights) kabul etmesi',
@@ -1071,7 +1071,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     category: 'uk',
     subCategory: 'uk-monarch',
     region: 'europe',
-    defaultScores: { military: 82, economy: 83, societal: 80, diplomacy: 88, leadership: 81, legacy: 90 },
+    defaultScores: { military: 82, economy: 72, societal: 62, diplomacy: 75, leadership: 62, legacy: 78 },
     summary: 'Stuart Hanedanı’nın son hükümdarı; 1707 Birlik Yasası (Acts of Union) ile İngiltere ve İskoçya’yı tek devlet çatısında birleştirerek "Büyük Britanya Krallığı"nın ilk hükümdarı olmuş, Marlborough Dükü zaferleriyle Cebelitarık’ı ve deniz üstünlüğünü kazanmıştır.',
     keyAchievements: [
       '1707 Birlik Yasası ile İngiltere ve İskoçya’yı resmen birleştirip Büyük Britanya devletini kurması',

@@ -55,7 +55,7 @@ export const IRAN_MODERN_LEADERS: Leader[] = [
     category: 'iran',
     subCategory: 'me-leader',
     region: 'asia',
-    defaultScores: { military: 76, economy: 89, societal: 93, diplomacy: 86, leadership: 90, legacy: 94 },
+    defaultScores: { military: 55, economy: 82, societal: 75, diplomacy: 70, leadership: 88, legacy: 85 },
     summary: 'İran’ın modern devletleşme ve eğitim reformlarının fikir babası. Yalnızca üç yıllık başbakanlığında İran’ın ilk modern yükseköğretim kurumu Darülfünun’u ve ilk resmi gazetesi Vakayi-i İttifakiye’yi kuran, maliyeyi düzelten ve saray yolsuzluğunu kesen ıslahatçı.',
     keyAchievements: [
       'Tahran’da İran’ın ilk modern üniversitesi/poli-teknik okulu Darülfünun’u (1851) kurması',
@@ -82,7 +82,7 @@ export const IRAN_MODERN_LEADERS: Leader[] = [
     category: 'iran',
     subCategory: 'me-leader',
     region: 'asia',
-    defaultScores: { military: 84, economy: 85, societal: 76, diplomacy: 72, leadership: 88, legacy: 85 },
+    defaultScores: { military: 70, economy: 75, societal: 30, diplomacy: 55, leadership: 82, legacy: 75 },
     summary: 'Kaçar Hanedanı’na son verip modern ulus-devlet İran’ı kuran asker kökenli Şah. Atatürk’ün Türkiye reformlarından ilham alarak Trans-İran Demiryolu’nu, Tahran Üniversitesi’ni, laik yargıyı ve merkezi orduyu inşa etti; ancak katı diktatörlüğü ve zorunlu kıyafet yasakları büyük tepki doğurdu.',
     keyAchievements: [
       'Parçalanmış aşiret yapısını ve Kapitülasyonları kaldırıp birleşik, merkezi modern İran devletini inşa etmesi',
@@ -109,7 +109,7 @@ export const IRAN_MODERN_LEADERS: Leader[] = [
     category: 'iran',
     subCategory: 'me-leader',
     region: 'asia',
-    defaultScores: { military: 79, economy: 83, societal: 71, diplomacy: 80, leadership: 73, legacy: 78 },
+    defaultScores: { military: 70, economy: 78, societal: 25, diplomacy: 72, leadership: 55, legacy: 45 },
     summary: '38 yıl İran tahtında kalan son Şah. 1953’te Musaddık’ı deviren darbeyle mutlak iktidarını kurdu; 1963 "Ak Devrim" ile toprak reformu, okuryazarlık ve kadınlara seçme hakkı getirse de SAVAK baskısı, lüks şatafat ve 1979 İslam Devrimi’yle tahtını kaybetti.',
     keyAchievements: [
       '1963 "Ak Devrim" reformlarıyla feodal toprak ağalığını kırması, kadınlara oy/boşanma hakkı tanıması ve okuryazarlığı sıçratması',
@@ -163,7 +163,7 @@ export const IRAN_MODERN_LEADERS: Leader[] = [
     category: 'iran',
     subCategory: 'me-leader',
     region: 'asia',
-    defaultScores: { military: 73, economy: 77, societal: 65, diplomacy: 83, leadership: 86, legacy: 81 },
+    defaultScores: { military: 60, economy: 68, societal: 35, diplomacy: 62, leadership: 78, legacy: 65 },
     summary: 'İran-Irak Savaşı’nın sona ermesinde kritik rol oynayan ve Humeyni sonrası Ali Hamaney’in seçilmesini sağlayan stratejist; "Yeniden İnşa" dönemi cumhurbaşkanlığında serbest piyasa, özelleştirme ve Körfez ülkeleriyle yumuşama siyasetini savundu.',
     keyAchievements: [
       '8 yıllık İran-Irak Savaşı’nın yıkımı ardından ülke altyapısını, barajları ve sanayiyi yeniden inşa etmesi',
@@ -190,7 +190,7 @@ export const IRAN_MODERN_LEADERS: Leader[] = [
     category: 'iran',
     subCategory: 'me-leader',
     region: 'asia',
-    defaultScores: { military: 60, economy: 74, societal: 82, diplomacy: 88, leadership: 81, legacy: 82 },
+    defaultScores: { military: 45, economy: 55, societal: 60, diplomacy: 78, leadership: 55, legacy: 60 },
     summary: 'Oyların %70’ini alarak seçilen reformist cumhurbaşkanı. Ülke içinde sivil toplum, basın özgürlüğü ve hukukun üstünlüğü mücadelesi verdi; BM nezdinde 2001’i "Medeniyetler Arası Diyalog Yılı" ilan ettirerek İran’ın Batı imajını yumuşattı.',
     keyAchievements: [
       '"Medeniyetler Arası Diyalog" teziyle uluslararası alanda yumuşak güç kazanması ve AB ile nükleer müzakere başlatması',

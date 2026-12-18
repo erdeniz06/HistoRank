@@ -53,7 +53,7 @@ export const BELGIUM_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 67,
     popularityTier: 'national',
-    defaultScores: { military: 68, economy: 86, societal: 79, diplomacy: 83, leadership: 84, legacy: 83 },
+    defaultScores: { military: 60, economy: 75, societal: 55, diplomacy: 75, leadership: 75, legacy: 55 },
     summary:
       'Wealthy Flemish cloth merchant and civic leader of Ghent who rescued Flanders’ vital textile economy at the dawn of the Hundred Years’ War by overthrowing pro-French Count Louis of Nevers, forming an alliance with England’s Edward III, and unifying Brabant, Hainaut, and Flanders.',
     keyAchievements: [
@@ -81,7 +81,7 @@ export const BELGIUM_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 65,
     popularityTier: 'national',
-    defaultScores: { military: 46, economy: 76, societal: 83, diplomacy: 91, leadership: 80, legacy: 82 },
+    defaultScores: { military: 55, economy: 72, societal: 72, diplomacy: 78, leadership: 75, legacy: 65 },
     summary:
       'Moderate Catholic Prime Minister for ten transformative years (1884–1894) who enacted Belgium’s first labor protection laws, pushed through universal male plural voting in 1893, and won the 1909 Nobel Peace Prize for pioneering international Hague arbitration.',
     keyAchievements: [
@@ -193,7 +193,7 @@ export const BELGIUM_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 63,
     popularityTier: 'national',
-    defaultScores: { military: 64, economy: 68, societal: 74, diplomacy: 91, leadership: 75, legacy: 82 },
+    defaultScores: { military: 55, economy: 55, societal: 70, diplomacy: 85, leadership: 68, legacy: 68 },
     summary:
       'Brief Belgian Prime Minister (1965–1966) and transformative Foreign Minister (1966–1973) who authored the landmark 1967 NATO "Harmel Report", anchoring Western Cold War strategy in the dual pillars of credible defense and East–West détente.',
     keyAchievements: [
@@ -334,7 +334,7 @@ export const BELGIUM_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 77,
     popularityTier: 'international',
-    defaultScores: { military: 42, economy: 78, societal: 77, diplomacy: 89, leadership: 80, legacy: 82 },
+    defaultScores: { military: 45, economy: 65, societal: 70, diplomacy: 82, leadership: 72, legacy: 62 },
     summary:
       'Calm consensus-builder and haiku-writing Christian Democrat who restored Belgian political stability as Prime Minister during the 2008 banking crash before becoming the European Union’s first permanent President of the European Council (2009–2014) throughout the Eurozone crisis.',
     keyAchievements: [

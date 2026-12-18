@@ -257,7 +257,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'non-ruler',
     region: 'americas',
     regions: ['americas'],
-    defaultScores: { military: 45, economy: 74, societal: 88, diplomacy: 70, leadership: 86, legacy: 85 },
+    defaultScores: { military: 45, economy: 55, societal: 72, diplomacy: 50, leadership: 70, legacy: 62 },
     summary: 'ABD Kongre tarihinin en uzun süre görev yapan bağımsız üyesi ve ilerici sol kanadın lideri. 2016 ve 2020 Demokrat başkanlık ön seçimlerinde "Herkes İçin Sağlık" (Medicare for All), ücretsiz üniversite ve milyarder vergisi gündemiyle Amerikan siyasetinin sol eksenini kökten değiştirdi.',
     keyAchievements: [
       '2016 ve 2020 ön seçimlerinde milyonlarca küçük bağışçıyla Wall Street parası olmadan genç kuşağı siyasete çekmesi',
@@ -344,7 +344,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'non-ruler',
     region: 'americas',
     regions: ['americas'],
-    defaultScores: { military: 74, economy: 80, societal: 73, diplomacy: 81, leadership: 80, legacy: 75 },
+    defaultScores: { military: 45, economy: 62, societal: 62, diplomacy: 65, leadership: 65, legacy: 48 },
     summary: 'Güney Carolina’nın ilk kadın ve azınlık kökenli Valisi, ardından Trump döneminin BM Büyükelçisi. 2024 Cumhuriyetçi ön seçimlerinde Trump’a karşı son ana kadar yarışıp yaklaşık %20 muhafazakâr merkez seçmen desteğini toplayarak parti içi ılımlı-şahin muhalefetin yüzü oldu.',
     keyAchievements: [
       '2015 Charleston kilise saldırısı sonrası Güney Carolina Eyalet Meclisi’nden Konfederasyon bayrağını indirerek eyaletler arası takdir toplaması',
@@ -402,7 +402,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'ruler',
     region: 'americas',
     regions: ['americas'],
-    defaultScores: { military: 64, economy: 78, societal: 81, diplomacy: 74, leadership: 81, legacy: 74 },
+    defaultScores: { military: 50, economy: 62, societal: 65, diplomacy: 55, leadership: 65, legacy: 48 },
     summary: 'South Bend Belediye Başkanlığı ve 2020 Iowa ön seçim zaferinin ardından ABD Senatosu’ndan onay alan ilk açık LGBTQ+ kabine üyesi olarak Ulaştırma Bakanlığı yapan Demokrat siyasetçi. 1.2 trilyon dolarlık Bipartisan Altyapı Yasası’nın ulaşım projelerini yönetti.',
     keyAchievements: [
       '1.2 trilyon dolarlık İki Partili Altyapı Yasası kapsamında binlerce köprü, demiryolu ve havalimanı projesini başlatması',
@@ -522,7 +522,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe'],
-    defaultScores: { military: 55, economy: 74, societal: 83, diplomacy: 78, leadership: 82, legacy: 77 },
+    defaultScores: { military: 45, economy: 50, societal: 62, diplomacy: 55, leadership: 72, legacy: 50 },
     summary: '8 yıl boyunca İskoçya Başbakanlığı ve SNP Genel Başkanlığı yapan en uzun süreli İskoç lider. 2015’te İskoçya’daki 59 Westminster koltuğunun 56’sını kazandı ve Brexit karşıtı güçlü ses oldu; ancak 2023’te parti finansmanı soruşturması ve ikinci bağımsızlık çıkmazıyla istifa etti.',
     keyAchievements: [
       '2015–2021 arasında İskoçya’da art arda tüm yerel ve genel seçimleri açık ara kazanarak SNP’yi egemen güç yapması',
@@ -551,7 +551,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe'],
-    defaultScores: { military: 76, economy: 78, societal: 80, diplomacy: 84, leadership: 77, legacy: 80 },
+    defaultScores: { military: 70, economy: 70, societal: 70, diplomacy: 72, leadership: 60, legacy: 62 },
     summary: 'Margaret Thatcher’ın ardından başbakan olan uzlaşmacı muhafazakâr. 1991 Körfez Savaşı ve Maastricht Antlaşması’nda İngiltere’ye Euro’dan muafiyet aldı; 1993 Downing Street Bildirgesi ile Tony Blair’in tamamlayacağı Kuzey İrlanda Barış Süreci’ni başlattı.',
     keyAchievements: [
       '1993 Downing Street Bildirgesi ile IRA ve Kuzey İrlanda barış görüşmelerinin zeminini hazırlaması',
@@ -642,7 +642,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe'],
-    defaultScores: { military: 66, economy: 81, societal: 75, diplomacy: 78, leadership: 82, legacy: 76 },
+    defaultScores: { military: 45, economy: 60, societal: 58, diplomacy: 55, leadership: 65, legacy: 48 },
     summary: 'Macron’un ilk başbakanı olarak iş hukuku ve demiryolu reformlarını yöneten, ardından Horizons partisini kurup merkez sağın 2027 cumhurbaşkanlığı için en popüler adaylarından biri haline gelen siyasetçi.',
     keyAchievements: [
       '2017–2020 başbakanlığında Fransız işgücü piyasası esnekliği ve SNCF demiryolu reformlarını geçirmesi',
@@ -762,7 +762,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'non-ruler',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 20, economy: 70, societal: 96, diplomacy: 92, leadership: 99, legacy: 99 },
+    defaultScores: { military: 45, economy: 50, societal: 85, diplomacy: 72, leadership: 95, legacy: 95 },
     summary: 'Hiçbir resmi devlet makamı üstlenmeden "Satyagraha" (şiddetsiz sivil itaatsizlik) yöntemiyle dünyanın en büyük sömürge imparatorluğu Britanya’yı Hindistan’dan çekilmeye zorlayan önder. Martin Luther King’den Nelson Mandela’ya dek 20. yüzyıl özgürlük hareketlerine ilham verdi; 1948’de Hindu aşırılıkçı suikastıyla öldürüldü.',
     keyAchievements: [
       '1930 Tuz Yürüyüşü ve "Hindistan’ı Terk Et" hareketleriyle 1947 bağımsızlığını şiddetsiz kitle gücüyle kazanması',
@@ -936,7 +936,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe'],
-    defaultScores: { military: 76, economy: 70, societal: 74, diplomacy: 80, leadership: 75, legacy: 76 },
+    defaultScores: { military: 55, economy: 55, societal: 55, diplomacy: 72, leadership: 62, legacy: 60 },
     summary: '2014 Meydan Devrimi ve Kırım’ın ilhakı sonrasında Ukrayna Devlet Başkanı seçilerek çökmüş orduyu yeniden inşa eden, AB Ortaklık Anlaşması ile vizesiz seyahati getiren ve Ukrayna Ortodoks Kilisesi’nin Fener Patrikhanesi’nden bağımsızlığını (Tomos) sağlayan lider; bugün başlıca parlamento muhalefeti lideridir.',
     keyAchievements: [
       '2014’te dağılmış Ukrayna ordusunu NATO standartlarına göre yeniden yapılandırıp Donbas cephesini dondurması',

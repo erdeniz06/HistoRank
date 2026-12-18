@@ -259,7 +259,7 @@ export const UKRAINE_AND_CENTRAL_ASIA_PRESIDENTS: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 68,
     region: 'asia',
-    defaultScores: { military: 55, economy: 66, societal: 84, diplomacy: 85, leadership: 82, legacy: 83 },
+    defaultScores: { military: 45, economy: 50, societal: 65, diplomacy: 65, leadership: 72, legacy: 72 },
     summary: 'Veteran diplomat and Central Asia’s first female president who steered Kyrgyzstan out of post-revolutionary chaos following Bakiyev’s ouster, enacted a parliamentary democracy via referendum, and stepped down peacefully on schedule in 2011.',
     keyAchievements: [
       'Passed Kyrgyzstan’s 2010 parliamentary constitution by national referendum, establishing the first competitive parliamentary republic in Central Asia',
@@ -407,7 +407,7 @@ export const UKRAINE_AND_CENTRAL_ASIA_PRESIDENTS: Leader[] = [
     popularityScore: 76,
     region: 'asia',
     regions: ['asia', 'europe'],
-    defaultScores: { military: 71, economy: 77, societal: 68, diplomacy: 89, leadership: 82, legacy: 75 },
+    defaultScores: { military: 50, economy: 65, societal: 30, diplomacy: 75, leadership: 70, legacy: 55 },
     summary: 'Polyglot veteran diplomat and former UN Geneva Director-General who took office in 2019 as Nazarbayev’s chosen successor before asserting independent authority after surviving the January 2022 uprising—dismantling Nazarbayev-era family monopolies, introducing a single 7-year presidential term, and maintaining balanced diplomacy between Russia, China, Turkey, and the West.',
     keyAchievements: [
       'Stripped Nazarbayev’s inner circle of unchecked privileges after January 2022, recovering billions in illicit assets and instituting a single-term 7-year presidential limit',

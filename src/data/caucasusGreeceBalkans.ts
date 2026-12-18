@@ -145,7 +145,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     subCategory: 'ge-leader',
     region: 'asia',
     regions: ['asia', 'europe'],
-    defaultScores: { military: 60, economy: 64, societal: 70, diplomacy: 94, leadership: 83, legacy: 83 },
+    defaultScores: { military: 30, economy: 35, societal: 50, diplomacy: 92, leadership: 65, legacy: 72 },
     summary: 'Gorbaçov döneminde Soğuk Savaş’ı ve Berlin Duvarı’nı barışçıl bitiren SSCB Dışişleri Bakanı; 1992’de iç savaş içindeki Gürcistan’a dönüp devleti ayakta tuttu, Bakü-Tiflis-Ceyhan hattını imzaladı ve 2003 Gül Devrimi’nde kan dökmeden iktidarı bıraktı.',
     keyAchievements: [
       'Soğuk Savaş’ın barışçıl sonlanmasında ve Alman birleşmesinde (2+4 Antlaşması) kilit rol oynaması',
@@ -173,7 +173,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     subCategory: 'ge-leader',
     region: 'asia',
     regions: ['asia', 'europe'],
-    defaultScores: { military: 62, economy: 88, societal: 82, diplomacy: 78, leadership: 86, legacy: 84 },
+    defaultScores: { military: 30, economy: 75, societal: 45, diplomacy: 55, leadership: 72, legacy: 68 },
     summary: '2003 Gül Devrimi ile iktidara gelip tüm rüşvetçi trafik polisini tek gecede dağıtan, bürokrasiyi ve vergileri basitleştirip Gürcistan’ı yolsuzluk bataklığından çıkaran hızlı reformcu; 2008 Rusya Savaşı ve yetki aşımı nedeniyle halen tartışılıyor.',
     keyAchievements: [
       'Post-Sovyet coğrafyada yolsuzluğu en hızlı temizleyen reform paketi (Kamu Hizmeti Evleri, şeffaf polis teşkilatı)',
@@ -258,7 +258,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     category: 'greece',
     subCategory: 'gr-history',
     region: 'europe',
-    defaultScores: { military: 92, economy: 58, societal: 74, diplomacy: 68, leadership: 94, legacy: 95 },
+    defaultScores: { military: 88, economy: 40, societal: 45, diplomacy: 50, leadership: 82, legacy: 85 },
     summary: '1821 Yunan İsyanı’nın başaskeri lideri; gerilla (Klepht) taktikleriyle Dervenakia’da Dramalı Mahmud Paşa ordusunu durdurarak Yunanistan bağımsızlığının askeri zeminini kuran ulusal kahraman.',
     keyAchievements: [
       '1821–1822’de Mora’da Tripolitsa’yı ele geçirip Dervenakia Geçidi’nde Osmanlı karşı saldırısını kırması',
@@ -284,7 +284,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     category: 'greece',
     subCategory: 'gr-history',
     region: 'europe',
-    defaultScores: { military: 70, economy: 87, societal: 90, diplomacy: 95, leadership: 89, legacy: 93 },
+    defaultScores: { military: 50, economy: 55, societal: 60, diplomacy: 75, leadership: 72, legacy: 72 },
     summary: 'Rus Çarı I. Aleksandr’ın Dışişleri Bakanı ve İsviçre konfederal anayasasının mimarlarından; 1827’de yıkılmış Yunanistan’ın başına geçip ilk parayı (Phoenix), devlet okullarını, patates tarımını ve düzenli bürokrasiyi kuran ancak 1831’de suikastla öldürülen kurucu lider.',
     keyAchievements: [
       'Yunan devletinin ilk eğitim sistemini, merkez bankası/para birimini ve diplomasi kadrosunu kurması',
@@ -338,7 +338,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     category: 'greece',
     subCategory: 'gr-current',
     region: 'europe',
-    defaultScores: { military: 76, economy: 83, societal: 74, diplomacy: 85, leadership: 82, legacy: 76 },
+    defaultScores: { military: 60, economy: 75, societal: 55, diplomacy: 72, leadership: 72, legacy: 60 },
     summary: '2019 ve 2023 seçimlerini kazanarak Yunanistan’ı uzun borç krizi sonrası yüksek büyüme ve yatırım notu (investment grade) seviyesine çıkaran merkez sağ başbakan; eşcinsel evlilik yasası gibi reformların yanı sıra Predator dinleme skandalı ve Tempi tren kazası tepkileriyle gündemde.',
     keyAchievements: [
       'Yunanistan’da kamu hizmetlerini hızla dijitalleştirmesi (gov.gr) ve vergi indirimleriyle yabancı yatırımları çekmesi',
@@ -365,7 +365,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     category: 'greece',
     subCategory: 'gr-current',
     region: 'europe',
-    defaultScores: { military: 62, economy: 66, societal: 79, diplomacy: 81, leadership: 84, legacy: 77 },
+    defaultScores: { military: 45, economy: 40, societal: 65, diplomacy: 75, leadership: 60, legacy: 58 },
     summary: 'Avrupa’da kemer sıkma karşıtı radikal sol SYRIZA dalgasıyla 40 yaşında başbakan seçildi. 2015 referandumunda "Hayır" çıkmasına rağmen Eurozone’da kalmak için kurtarma paketini kabul etti; Kuzey Makedonya ile 27 yıllık isim sorununu Prespa Antlaşmasıyla çözdü.',
     keyAchievements: [
       '2018 Prespa Antlaşması ile Yunanistan ve Kuzey Makedonya arasındaki tarihi isim krizini barışçıl biçimde çözmesi',
@@ -422,7 +422,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     category: 'serbia',
     subCategory: 'balkan-leader',
     region: 'europe',
-    defaultScores: { military: 87, economy: 65, societal: 76, diplomacy: 72, leadership: 91, legacy: 93 },
+    defaultScores: { military: 85, economy: 45, societal: 45, diplomacy: 55, leadership: 78, legacy: 82 },
     summary: '1804 Birinci Sırp İsyanı’nı başlatarak Osmanlı’dan yarı-bağımsız Sırp devletinin temellerini atan ve Karađorđević Hanedanı’nın kurucusu olan bağımsızlık önderi.',
     keyAchievements: [
       '1804’te modern Balkan tarihinde ilk büyük ulusal özerklik ayaklanmasına (Belgrad dahil) önderlik etmesi',
@@ -448,7 +448,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     category: 'serbia',
     subCategory: 'balkan-leader',
     region: 'europe',
-    defaultScores: { military: 62, economy: 83, societal: 89, diplomacy: 88, leadership: 90, legacy: 91 },
+    defaultScores: { military: 50, economy: 72, societal: 78, diplomacy: 72, leadership: 85, legacy: 80 },
     summary: 'Slobodan Milošević rejiminin 2000’de devrilmesinde kilit rol oynayan felsefe doktoru ve Başbakan. Sırbistan’ı Avrupa entegrasyonuna ve serbest piyasaya açtı; Milošević’i Lahey’e teslim etmesinin ardından Zemun mafya klanı tarafından 2003’te suikastla öldürüldü.',
     keyAchievements: [
       'Milošević sonrası uluslararası izolasyonu kırıp Sırbistan’da ilk köklü ekonomik ve demokratik reformları başlatması',
@@ -500,7 +500,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     category: 'bosnia',
     subCategory: 'balkan-leader',
     region: 'europe',
-    defaultScores: { military: 79, economy: 66, societal: 93, diplomacy: 88, leadership: 96, legacy: 97 },
+    defaultScores: { military: 55, economy: 40, societal: 70, diplomacy: 72, leadership: 75, legacy: 75 },
     summary: '1992’de bağımsızlık ilanının ardından başlayan Bosna Savaşı ve Saraybosna kuşatması boyunca halkını teslimiyete sürüklemeyen düşünür devlet adamı; savaş ahlakı ve "Bize düşmanlarımız gibi olmamak yakışır" ilkesiyle anılan Bilge Kral.',
     keyAchievements: [
       '1992–1995 Bosna Savaşı’nda ağır silah ambargosuna rağmen Bosna-Hersek devletinin varlığını ve bağımsızlığını koruması',
@@ -554,7 +554,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     category: 'croatia',
     subCategory: 'balkan-leader',
     region: 'europe',
-    defaultScores: { military: 86, economy: 68, societal: 62, diplomacy: 77, leadership: 87, legacy: 83 },
+    defaultScores: { military: 82, economy: 45, societal: 25, diplomacy: 50, leadership: 78, legacy: 80 },
     summary: 'Hırvatistan’ın Yugoslavya’dan bağımsızlığını ilan edip 1995 "Fırtına Operasyonu" (Oluja) ile ülke topraklarını bütünleştiren kurucu cumhurbaşkanı; ancak Bosna politikası ve otoriter milliyetçiliği yoğun eleştiri konusudur.',
     keyAchievements: [
       '1991’de Hırvatistan’ın bağımsızlığını tesis etmesi ve 1995 Fırtına Harekâtı ile Krajina dahil devlet sınırlarını geri alması',
@@ -580,7 +580,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     category: 'croatia',
     subCategory: 'balkan-leader',
     region: 'europe',
-    defaultScores: { military: 68, economy: 84, societal: 76, diplomacy: 88, leadership: 81, legacy: 79 },
+    defaultScores: { military: 50, economy: 72, societal: 62, diplomacy: 72, leadership: 70, legacy: 62 },
     summary: 'Üç dönem üst üste başbakanlık kazanarak Hırvatistan’ı 2023’te aynı anda hem Euro Bölgesi’ne hem de Schengen Alanı’na sokan Avrupa merkez sağ lideri.',
     keyAchievements: [
       '2023’te Hırvatistan’ın Euro para birimine ve Schengen serbest dolaşım bölgesine geçişini tamamlaması',
@@ -632,7 +632,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     category: 'bulgaria',
     subCategory: 'balkan-leader',
     region: 'europe',
-    defaultScores: { military: 76, economy: 60, societal: 90, diplomacy: 75, leadership: 93, legacy: 96 },
+    defaultScores: { military: 50, economy: 40, societal: 85, diplomacy: 55, leadership: 88, legacy: 88 },
     summary: 'Bulgar ulusal kurtuluş hareketinin en saygın ideoloğu ve örgütleyicisi. Osmanlı içinde gizli devrim komiteleri kurarken Bulgaristan’da Türkler dahil tüm etnik ve dini grupların eşit yaşadığı "Saf ve Kutsal Cumhuriyet" fikrini savundu.',
     keyAchievements: [
       'İç Devrimci Örgüt’ü (VRO) kurarak bağımsızlık fikrini Bulgaristan’ın tüm köy ve şehirlerine yayması',
@@ -710,7 +710,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     category: 'romania',
     subCategory: 'balkan-leader',
     region: 'europe',
-    defaultScores: { military: 74, economy: 83, societal: 93, diplomacy: 88, leadership: 89, legacy: 94 },
+    defaultScores: { military: 50, economy: 70, societal: 75, diplomacy: 72, leadership: 78, legacy: 85 },
     summary: '1859’da hem Eflak hem de Boğdan Beyliklerinin prensi seçilerek fiilen Birleşik Romanya devletini kuran, köylü serfliğini kaldırıp ücretsiz zorunlu eğitimi ve Yaş-Bükreş üniversitelerini açan kurucu reformcu.',
     keyAchievements: [
       'Eflak ve Boğdan’ı şahsi birlik altında birleştirerek modern Romanya ulus devletini kurması',
@@ -789,7 +789,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     category: 'albania',
     subCategory: 'balkan-leader',
     region: 'europe',
-    defaultScores: { military: 95, economy: 68, societal: 80, diplomacy: 85, leadership: 96, legacy: 97 },
+    defaultScores: { military: 85, economy: 45, societal: 55, diplomacy: 75, leadership: 88, legacy: 85 },
     summary: 'Osmanlı sarayında yetişip "İskender Bey" unvanını aldıktan sonra 1443’te Kroya (Krujë) Kalesi’ni ele geçirerek 25 yıl boyunca II. Murad ve Fatih Sultan Mehmed ordularına karşı gerilla ve dağ harbiyle Arnavut kabilelerini birleştiren ulusal kahraman.',
     keyAchievements: [
       '1444 Lezhë Birliği’ni kurarak dağınık Arnavut beyliklerini ilk kez tek komuta altında toplaması',
@@ -815,7 +815,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     category: 'albania',
     subCategory: 'balkan-leader',
     region: 'europe',
-    defaultScores: { military: 60, economy: 68, societal: 84, diplomacy: 89, leadership: 86, legacy: 93 },
+    defaultScores: { military: 40, economy: 40, societal: 70, diplomacy: 72, leadership: 78, legacy: 85 },
     summary: 'Osmanlı Meclis-i Mebusan’ında Berat mebusu ve vali olarak görev yaptıktan sonra Balkan Savaşları sırasında komşu devletlerin Arnavutluk’u bölmesini önlemek için 28 Kasım 1912’de Avlonya’da (Vlorë) Arnavutluk’un bağımsızlığını ilan eden kurucu baba.',
     keyAchievements: [
       '28 Kasım 1912’de Avlonya’da çift başlı kartallı bayrağı çekerek modern Arnavutluk devletini kurması',
@@ -867,7 +867,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     category: 'albania',
     subCategory: 'balkan-leader',
     region: 'europe',
-    defaultScores: { military: 62, economy: 78, societal: 72, diplomacy: 86, leadership: 83, legacy: 76 },
+    defaultScores: { military: 45, economy: 65, societal: 50, diplomacy: 72, leadership: 72, legacy: 60 },
     summary: 'Tiran Belediye Başkanlığı’nda şehri renklendirmesiyle tanınan ressam kökenli, 2013’ten beri aralıksız Arnavutluk Başbakanı. Ülkeyi turizm patlamasına ve AB tam üyelik müzakerelerine taşıdı; ancak yargı/medya baskısı ve muhalefet tutuklamalarıyla eleştiriliyor.',
     keyAchievements: [
       'Arnavutluk’u Akdeniz’in hızla yükselen turizm destinasyonuna dönüştürmesi ve AB müzakere fasıllarını açması',
@@ -893,7 +893,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     category: 'north-macedonia',
     subCategory: 'balkan-leader',
     region: 'europe',
-    defaultScores: { military: 68, economy: 70, societal: 84, diplomacy: 91, leadership: 89, legacy: 90 },
+    defaultScores: { military: 50, economy: 55, societal: 72, diplomacy: 80, leadership: 78, legacy: 72 },
     summary: 'Yugoslavya parçalanırken tek bir kurşun atmadan ve kan dökmeden Makedonya’yı bağımsızlığa kavuşturan (1991) bilge devlet adamı; 1995’te ağır bir bombalı suikast girişiminden sağ kurtulup görevini tamamladı.',
     keyAchievements: [
       'Yugoslavya’dan savaşsız ve barışçıl biçimde ayrılan tek cumhuriyet olma başarısını diplomatik dehasıyla sağlaması',

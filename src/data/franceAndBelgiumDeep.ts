@@ -26,7 +26,7 @@ export const FRANCE_AND_BELGIUM_DEEP: Leader[] = [
     popularityScore: 79,
     popularityTier: 'international',
     region: 'europe',
-    defaultScores: { military: 44, economy: 76, societal: 92, diplomacy: 86, leadership: 90, legacy: 91 },
+    defaultScores: { military: 45, economy: 55, societal: 85, diplomacy: 65, leadership: 80, legacy: 80 },
     summary: 'Towering philosopher-orator who united France’s fractured socialist factions into the SFIO (1905) and founded the newspaper L’Humanité. Defended Alfred Dreyfus on moral principle, championed democratic socialism alongside workers’ rights, and led the European anti-militarist campaign until a nationalist gunman assassinated him on July 31, 1914—three days before France entered WWI.',
     keyAchievements: [
       'Unified rival French socialist currents into the unified Socialist Party (SFIO) in 1905 and founded L’Humanité',
@@ -57,7 +57,7 @@ export const FRANCE_AND_BELGIUM_DEEP: Leader[] = [
     popularityScore: 76,
     popularityTier: 'international',
     region: 'europe',
-    defaultScores: { military: 72, economy: 70, societal: 84, diplomacy: 75, leadership: 89, legacy: 86 },
+    defaultScores: { military: 55, economy: 50, societal: 78, diplomacy: 55, leadership: 82, legacy: 80 },
     summary: 'Republican firebrand who proclaimed the French Third Republic on September 4, 1870 after Napoleon III’s capture at Sedan. Escaped besieged Paris by hot-air balloon to organize provincial resistance, then anchored France’s parliamentary republic against monarchist restoration in the 1870s before briefly serving as Prime Minister.',
     keyAchievements: [
       'Proclaimed the French Third Republic in 1870 and rallied new armies from Tours after escaping Prussian-besieged Paris by balloon',
@@ -183,7 +183,7 @@ export const FRANCE_AND_BELGIUM_DEEP: Leader[] = [
     popularityScore: 78,
     popularityTier: 'international',
     region: 'europe',
-    defaultScores: { military: 74, economy: 82, societal: 79, diplomacy: 91, leadership: 84, legacy: 88 },
+    defaultScores: { military: 55, economy: 78, societal: 72, diplomacy: 88, leadership: 80, legacy: 82 },
     summary: 'German prince from Saxe-Coburg elected in 1831 as the first King of the newly independent Belgians. Leveraged royal marriages across Europe (as uncle to Queen Victoria) and astute diplomacy to defend Belgium against Dutch invasion, cement the 1839 Treaty of London neutrality guarantee, and build continental Europe’s first railway network.',
     keyAchievements: [
       'Consolidated Belgian independence after the 1830 Revolution, securing the 1839 Treaty of London recognizing Belgium’s permanent neutrality',
@@ -213,7 +213,7 @@ export const FRANCE_AND_BELGIUM_DEEP: Leader[] = [
     popularityScore: 68,
     popularityTier: 'national',
     region: 'europe',
-    defaultScores: { military: 66, economy: 81, societal: 76, diplomacy: 78, leadership: 82, legacy: 83 },
+    defaultScores: { military: 50, economy: 72, societal: 75, diplomacy: 65, leadership: 78, legacy: 75 },
     summary: 'Liège-born journalist and lawyer who marched armed volunteers into Brussels in September 1830 to drive out Dutch troops, co-founded Belgium’s Provisional Government, and served three terms as Prime Minister (1847–1852, 1857–1868), championing state railways, Scheldt toll abolition, and liberal institutional stability.',
     keyAchievements: [
       'Co-led the 1830 Belgian Revolution as a key member of the Provisional Government and National Congress',
@@ -272,7 +272,7 @@ export const FRANCE_AND_BELGIUM_DEEP: Leader[] = [
     popularityScore: 64,
     popularityTier: 'national',
     region: 'europe',
-    defaultScores: { military: 54, economy: 86, societal: 76, diplomacy: 75, leadership: 78, legacy: 80 },
+    defaultScores: { military: 50, economy: 78, societal: 72, diplomacy: 60, leadership: 75, legacy: 72 },
     summary: 'Towering doctrinaire Liberal statesman who served as Finance Minister and twice as Prime Minister (1868–1870, 1878–1884). Founded the National Bank of Belgium (1850), eliminated internal municipal octroi tariffs, and passed the 1879 secular primary school law that ignited Belgium’s fierce First School War.',
     keyAchievements: [
       'Founded the National Bank of Belgium (1850) and the General Savings and Pension Fund (CGER/ASLK), modernizing Belgian public finance',
@@ -359,7 +359,7 @@ export const FRANCE_AND_BELGIUM_DEEP: Leader[] = [
     popularityScore: 70,
     popularityTier: 'national',
     region: 'europe',
-    defaultScores: { military: 52, economy: 78, societal: 89, diplomacy: 85, leadership: 86, legacy: 85 },
+    defaultScores: { military: 45, economy: 55, societal: 80, diplomacy: 70, leadership: 75, legacy: 70 },
     summary: 'Towering leader of the Belgian Labour Party (POB) known as "le Patron" and President of the Second International (1900–1918). Led general strikes winning universal male suffrage (1919), served as Minister of Justice (1918–1921) and Foreign Minister (1925–1927), signed the Locarno Treaties, and authored the landmark 1919 anti-alcoholism law.',
     keyAchievements: [
       'Led decades of peaceful general strikes and parliamentary advocacy that ended plural voting and secured universal male suffrage in 1919',
@@ -418,7 +418,7 @@ export const FRANCE_AND_BELGIUM_DEEP: Leader[] = [
     popularityScore: 70,
     popularityTier: 'national',
     region: 'europe',
-    defaultScores: { military: 54, economy: 74, societal: 76, diplomacy: 91, leadership: 81, legacy: 82 },
+    defaultScores: { military: 45, economy: 50, societal: 72, diplomacy: 80, leadership: 70, legacy: 65 },
     summary: 'Distinguished Belgian Liberal statesman and Foreign Minister who represented Belgium at the 1919 Paris Peace Conference, secured the abolition of imposed 1839 neutrality and Luxembourg’s economic union (BLEU), and was elected the very first President of the League of Nations Assembly in 1920.',
     keyAchievements: [
       'Elected the first President of the League of Nations Assembly in 1920 (and again in 1932), championing small-state international law',
@@ -447,7 +447,7 @@ export const FRANCE_AND_BELGIUM_DEEP: Leader[] = [
     popularityScore: 66,
     popularityTier: 'national',
     region: 'europe',
-    defaultScores: { military: 50, economy: 76, societal: 85, diplomacy: 79, leadership: 81, legacy: 80 },
+    defaultScores: { military: 45, economy: 55, societal: 75, diplomacy: 70, leadership: 70, legacy: 65 },
     summary: 'Longtime Secretary of the Second International (1905–1922), Mayor of Antwerp (1933–1940, 1944–1946), and Post-WWII Prime Minister (1946–1947). Paired socialist labor reform with early defense of Flemish cultural and language rights, campaigning alongside Flemish Christian Democrats to establish Dutch-medium education at Ghent University.',
     keyAchievements: [
       'Co-led the "Three Roosters" campaign for Dutchification of Ghent University and cultural parity for Flanders inside a united Belgium',
@@ -476,7 +476,7 @@ export const FRANCE_AND_BELGIUM_DEEP: Leader[] = [
     popularityScore: 67,
     popularityTier: 'national',
     region: 'europe',
-    defaultScores: { military: 68, economy: 70, societal: 72, diplomacy: 83, leadership: 78, legacy: 79 },
+    defaultScores: { military: 55, economy: 55, societal: 72, diplomacy: 72, leadership: 78, legacy: 65 },
     summary: 'Catholic Prime Minister who refused to surrender alongside King Leopold III in May 1940, escaping to London to lead Belgium’s wartime Government-in-Exile. Kept the Belgian Congo’s resources and Belgian gold reserves on the Allied side and co-signed the 1944 Benelux Customs Convention before returning to liberated Brussels.',
     keyAchievements: [
       'Preserved Belgian legal continuity in the Allied coalition from London (1940–1944), mobilizing Congolese uranium and resources for the Allied war effort',
@@ -563,7 +563,7 @@ export const FRANCE_AND_BELGIUM_DEEP: Leader[] = [
     popularityScore: 66,
     popularityTier: 'national',
     region: 'europe',
-    defaultScores: { military: 54, economy: 84, societal: 91, diplomacy: 75, leadership: 83, legacy: 86 },
+    defaultScores: { military: 45, economy: 75, societal: 80, diplomacy: 60, leadership: 78, legacy: 80 },
     summary: 'Self-educated Bruges bookbinder-turned-Socialist statesman nicknamed "Achille Coal" for winning the 1945 post-war coal production battle. As Labor Minister and four-time Prime Minister (1945–1946, 1954–1958), he enacted the 1944 Social Pact creating Belgium’s comprehensive social security, pension, and healthcare welfare system.',
     keyAchievements: [
       'Engineered Belgium’s universal Social Security Act of December 1944, establishing modern pensions, unemployment, and health coverage',
@@ -592,7 +592,7 @@ export const FRANCE_AND_BELGIUM_DEEP: Leader[] = [
     popularityScore: 67,
     popularityTier: 'national',
     region: 'europe',
-    defaultScores: { military: 50, economy: 80, societal: 82, diplomacy: 76, leadership: 80, legacy: 85 },
+    defaultScores: { military: 45, economy: 75, societal: 65, diplomacy: 55, leadership: 72, legacy: 68 },
     summary: 'Louvain economics professor and Christian Democrat who led six Belgian cabinets between 1949 and 1973. Oversaw the 1958 School Pact, Belgian Congo’s 1960 independence, the 1962–1963 linguistic border laws, and the landmark 1970 constitutional revision declaring "unitary Belgium outdated," launching Belgium’s transition to federalism.',
     keyAchievements: [
       'Enacted the 1970 constitutional reform creating Belgium’s Cultural Communities and Regions, starting the peaceful shift to a federal state',
@@ -650,7 +650,7 @@ export const FRANCE_AND_BELGIUM_DEEP: Leader[] = [
     popularityScore: 69,
     popularityTier: 'national',
     region: 'europe',
-    defaultScores: { military: 52, economy: 76, societal: 79, diplomacy: 88, leadership: 82, legacy: 83 },
+    defaultScores: { military: 45, economy: 55, societal: 70, diplomacy: 75, leadership: 65, legacy: 65 },
     summary: 'Popular Flemish Christian Democratic statesman who served as Prime Minister (1974–1978), Foreign Minister (1981–1989), and co-founder/first President of the European People’s Party (EPP). Authored the influential 1975 Tindemans Report mapping out a common European currency, foreign policy, and direct Parliament elections.',
     keyAchievements: [
       'Authored the landmark 1975 Tindemans Report on European Union, laying intellectual foundations later realized at Maastricht',
@@ -679,7 +679,7 @@ export const FRANCE_AND_BELGIUM_DEEP: Leader[] = [
     popularityScore: 70,
     popularityTier: 'national',
     region: 'europe',
-    defaultScores: { military: 54, economy: 83, societal: 82, diplomacy: 85, leadership: 85, legacy: 87 },
+    defaultScores: { military: 50, economy: 68, societal: 72, diplomacy: 72, leadership: 75, legacy: 75 },
     summary: 'Led nine successive Belgian coalition governments between 1979 and 1992, executing the 1980 and 1988–1989 state reforms that created Belgium’s Regions, Brussels-Capital Region, and devolved communities. Devalued the Belgian franc in 1982 alongside Jean Gol to rescue Belgium from severe fiscal crisis, later leading the EPP in Brussels.',
     keyAchievements: [
       'Steered the 1980 and 1988–1989 constitutional state reforms establishing autonomous Flemish, Walloon, and Brussels regional institutions',
@@ -708,7 +708,7 @@ export const FRANCE_AND_BELGIUM_DEEP: Leader[] = [
     popularityScore: 71,
     popularityTier: 'national',
     region: 'europe',
-    defaultScores: { military: 52, economy: 85, societal: 81, diplomacy: 84, leadership: 86, legacy: 85 },
+    defaultScores: { military: 45, economy: 78, societal: 68, diplomacy: 72, leadership: 78, legacy: 72 },
     summary: 'Blunt, consensus-forging Christian Democrat nicknamed "The Plumber" for fixing seemingly unsolvable Belgian political leaks. Completed the landmark 1993 Saint-Michel Agreement officially making Belgium a federal state, slashed public deficits to qualify Belgium for the 1999 Eurozone launch, and later vice-chaired the EU Constitutional Convention.',
     keyAchievements: [
       'Completed the 1993 Fourth State Reform (Saint-Michel Agreement), formally enshrining Belgium as a federal state in Article 1 of its Constitution',
@@ -738,7 +738,7 @@ export const FRANCE_AND_BELGIUM_DEEP: Leader[] = [
     popularityScore: 77,
     popularityTier: 'international',
     region: 'europe',
-    defaultScores: { military: 54, economy: 78, societal: 86, diplomacy: 84, leadership: 81, legacy: 82 },
+    defaultScores: { military: 50, economy: 68, societal: 75, diplomacy: 72, leadership: 68, legacy: 62 },
     summary: 'Flemish Liberal statesman who ended four decades of Christian Democratic premiership by leading Belgium’s "Purple" coalitions from 1999 to 2008. Legalized same-sex marriage (second country worldwide) and euthanasia, opposed the 2003 Iraq War alongside France and Germany, and later led the Liberal ALDE group and Brexit steering group in the European Parliament.',
     keyAchievements: [
       'Enacted milestone progressive social legislation, making Belgium the second nation globally to legalize same-sex marriage (2003) and legalizing euthanasia (2002)',

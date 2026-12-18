@@ -174,7 +174,7 @@ export const UK_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 76,
     popularityTier: 'international',
-    defaultScores: { military: 62, economy: 76, societal: 74, diplomacy: 88, leadership: 77, legacy: 79 },
+    defaultScores: { military: 45, economy: 55, societal: 62, diplomacy: 82, leadership: 65, legacy: 62 },
     summary:
       'Cosmopolitan son of Queen Victoria whose brief but influential Edwardian reign helped transform hostile Anglo-French relations into the 1904 Entente Cordiale and supported Royal Navy Dreadnought modernization.',
     keyAchievements: [
@@ -232,7 +232,7 @@ export const UK_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 79,
     popularityTier: 'international',
-    defaultScores: { military: 44, economy: 84, societal: 82, diplomacy: 75, leadership: 84, legacy: 89 },
+    defaultScores: { military: 45, economy: 72, societal: 30, diplomacy: 60, leadership: 82, legacy: 80 },
     summary:
       'Blacksmith’s son who rose to become Henry VIII’s brilliant Chief Minister, orchestrating England’s statutory break with Rome, the Dissolution of the Monasteries, parish birth/death registries, and the modern supremacy of King-in-Parliament before being executed by his master in 1540.',
     keyAchievements: [
@@ -261,7 +261,7 @@ export const UK_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 76,
     popularityTier: 'international',
-    defaultScores: { military: 76, economy: 68, societal: 64, diplomacy: 88, leadership: 84, legacy: 85 },
+    defaultScores: { military: 60, economy: 45, societal: 40, diplomacy: 78, leadership: 85, legacy: 75 },
     summary:
       'Elizabeth I’s formidable Principal Secretary who built Europe’s most sophisticated state intelligence network, uncovered the Throckmorton and Babington assassination plots, secured Mary, Queen of Scots’s execution, and gave early intelligence warning of the 1588 Spanish Armada.',
     keyAchievements: [
@@ -289,7 +289,7 @@ export const UK_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 76,
     popularityTier: 'international',
-    defaultScores: { military: 87, economy: 78, societal: 72, diplomacy: 86, leadership: 90, legacy: 87 },
+    defaultScores: { military: 90, economy: 75, societal: 62, diplomacy: 72, leadership: 85, legacy: 82 },
     summary:
       'The "Great Commoner" whose visionary global naval-and-subsidy strategy during the Seven Years’ War (1756–1763) won Canada, India, and maritime supremacy for Britain, and who later defended American colonial taxation rights in Parliament.',
     keyAchievements: [
@@ -345,7 +345,7 @@ export const UK_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 76,
     popularityTier: 'international',
-    defaultScores: { military: 44, economy: 76, societal: 93, diplomacy: 79, leadership: 86, legacy: 90 },
+    defaultScores: { military: 45, economy: 62, societal: 88, diplomacy: 60, leadership: 78, legacy: 85 },
     summary:
       'Whig Prime Minister (1830–1834)—also namesake of Earl Grey tea—whose historic Reform Act of 1832 abolished "rotten boroughs" to save Britain from revolution and whose ministry passed the 1833 Slavery Abolition Act freeing enslaved people across the British Empire.',
     keyAchievements: [
@@ -373,7 +373,7 @@ export const UK_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 79,
     popularityTier: 'international',
-    defaultScores: { military: 48, economy: 90, societal: 91, diplomacy: 78, leadership: 88, legacy: 92 },
+    defaultScores: { military: 45, economy: 85, societal: 75, diplomacy: 65, leadership: 82, legacy: 82 },
     summary:
       'Founder of the modern British Conservative Party and Metropolitan Police ("Bobbies"/"Peelers") who sacrificed his own premiership in 1846 to repeal the protectionist Corn Laws during the Irish Famine, inaugurating Britain’s free-trade era.',
     keyAchievements: [
@@ -403,7 +403,7 @@ export const UK_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 78,
     popularityTier: 'international',
-    defaultScores: { military: 76, economy: 78, societal: 72, diplomacy: 88, leadership: 86, legacy: 84 },
+    defaultScores: { military: 70, economy: 70, societal: 45, diplomacy: 80, leadership: 82, legacy: 75 },
     summary:
       'Dominant British Foreign Secretary and two-time Prime Minister at the height of Victorian Pax Britannica, championing Belgian independence, continental constitutional liberalism, Crimean victory, and aggressive "gunboat diplomacy" abroad.',
     keyAchievements: [
@@ -545,7 +545,7 @@ export const UK_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 76,
     popularityTier: 'international',
-    defaultScores: { military: 62, economy: 78, societal: 80, diplomacy: 83, leadership: 81, legacy: 81 },
+    defaultScores: { military: 55, economy: 72, societal: 68, diplomacy: 80, leadership: 78, legacy: 72 },
     summary:
       'One-Nation Conservative Prime Minister ("Supermac") who rebuilt Anglo-American relations after Suez, delivered the historic 1960 "Winds of Change" speech accelerating African decolonization, and oversaw post-war affluence ("You’ve never had it so good") before the 1963 Profumo Affair.',
     keyAchievements: [

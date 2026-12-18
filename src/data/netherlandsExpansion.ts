@@ -24,7 +24,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 73,
     popularityTier: 'international',
-    defaultScores: { military: 92, economy: 76, societal: 66, diplomacy: 77, leadership: 86, legacy: 88 },
+    defaultScores: { military: 92, economy: 60, societal: 40, diplomacy: 55, leadership: 75, legacy: 80 },
     summary:
       'Son of William the Silent and supreme commander of the Dutch Republic’s army who revolutionized early modern European warfare through standardized drill, volley fire, and siegecraft, winning the decisive 1600 Battle of Nieuwpoort to secure Dutch independence.',
     keyAchievements: [
@@ -52,7 +52,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 67,
     popularityTier: 'national',
-    defaultScores: { military: 87, economy: 83, societal: 77, diplomacy: 85, leadership: 84, legacy: 84 },
+    defaultScores: { military: 85, economy: 75, societal: 68, diplomacy: 72, leadership: 78, legacy: 72 },
     summary:
       'Youngest son of William the Silent and Stadtholder during the apex of the Dutch Golden Age ("The Conqueror of Cities"), whose captures of ’s-Hertogenbosch, Maastricht, and Breda paved the way for Spanish recognition at the 1648 Peace of Münster.',
     keyAchievements: [
@@ -80,7 +80,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 71,
     popularityTier: 'national',
-    defaultScores: { military: 58, economy: 91, societal: 76, diplomacy: 90, leadership: 85, legacy: 87 },
+    defaultScores: { military: 60, economy: 82, societal: 65, diplomacy: 85, leadership: 82, legacy: 78 },
     summary:
       'Master statesman and chief architect of the Dutch Republic’s constitutional governance, the 1602 Dutch East India Company (VOC), and the Twelve Years’ Truce with Spain before his tragic 1619 execution in The Hague at the hands of Maurice of Nassau.',
     keyAchievements: [
@@ -108,7 +108,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 77,
     popularityTier: 'international',
-    defaultScores: { military: 95, economy: 72, societal: 74, diplomacy: 78, leadership: 94, legacy: 92 },
+    defaultScores: { military: 95, economy: 50, societal: 60, diplomacy: 55, leadership: 85, legacy: 78 },
     summary:
       'Self-made merchant sailor turned supreme Dutch naval hero ("Bestevaêr") who led the daring 1667 Raid on the Medway burning the English fleet at anchor and repeatedly saved the Dutch Republic from combined Anglo-French invasion fleets in 1672–1673.',
     keyAchievements: [
@@ -223,7 +223,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 78,
     popularityTier: 'international',
-    defaultScores: { military: 66, economy: 74, societal: 76, diplomacy: 81, leadership: 90, legacy: 88 },
+    defaultScores: { military: 55, economy: 55, societal: 75, diplomacy: 72, leadership: 85, legacy: 80 },
     summary:
       'Longest-reigning Dutch monarch (58 years) who fiercely defended Dutch neutrality in WWI and became the indomitable voice of occupied Netherlands through wartime Radio Oranje broadcasts from London during World War II.',
     keyAchievements: [
@@ -281,7 +281,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 75,
     popularityTier: 'international',
-    defaultScores: { military: 46, economy: 80, societal: 84, diplomacy: 85, leadership: 83, legacy: 84 },
+    defaultScores: { military: 45, economy: 50, societal: 72, diplomacy: 72, leadership: 75, legacy: 65 },
     summary:
       'Highly disciplined, intellectual monarch who reigned for 33 years (1980–2013), restoring deep institutional respect for the Dutch Crown after the Lockheed era while presiding over European integration and major social liberalism.',
     keyAchievements: [
@@ -395,7 +395,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 73,
     popularityTier: 'international',
-    defaultScores: { military: 52, economy: 87, societal: 93, diplomacy: 82, leadership: 88, legacy: 91 },
+    defaultScores: { military: 50, economy: 82, societal: 62, diplomacy: 70, leadership: 80, legacy: 85 },
     summary:
       'Frugal Labour (PvdA) Prime Minister for ten pivotal postwar years ("Father Drees") who rebuilt the war-ravaged Dutch economy, created the universal old-age pension (AOW, 1957), anchored Benelux/EEC founding integration, and accepted Indonesian sovereignty in 1949.',
     keyAchievements: [
@@ -482,7 +482,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 73,
     popularityTier: 'international',
-    defaultScores: { military: 54, economy: 87, societal: 76, diplomacy: 84, leadership: 85, legacy: 84 },
+    defaultScores: { military: 50, economy: 80, societal: 72, diplomacy: 70, leadership: 80, legacy: 75 },
     summary:
       'Longest-serving Prime Minister in Dutch history (12 years, 1982–1994) whose "no-nonsense" Wassenaar Agreement launched the world-famous Polder Model economic recovery and who later served as UN High Commissioner for Refugees (2001–2005).',
     keyAchievements: [
@@ -511,7 +511,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 71,
     popularityTier: 'national',
-    defaultScores: { military: 44, economy: 86, societal: 85, diplomacy: 80, leadership: 83, legacy: 82 },
+    defaultScores: { military: 50, economy: 82, societal: 75, diplomacy: 68, leadership: 75, legacy: 70 },
     summary:
       'Former trade-union leader who led the groundbreaking "Purple" coalitions uniting Labour (PvdA) and Liberals (VVD) without Christian Democrats (1994–2002), legalizing same-sex marriage and euthanasia before resigning in 2002 to accept responsibility for the 1995 Srebrenica Dutchbat failure.',
     keyAchievements: [
@@ -875,7 +875,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 64,
     popularityTier: 'national',
-    defaultScores: { military: 80, economy: 75, societal: 69, diplomacy: 74, leadership: 78, legacy: 79 },
+    defaultScores: { military: 75, economy: 55, societal: 65, diplomacy: 60, leadership: 72, legacy: 60 },
     summary:
       'Elder brother and indispensable political partner of Grand Pensionary Johan de Witt who personally accompanied Michiel de Ruyter aboard the flagship De Zeven Provinciën during the triumphant 1667 Raid on the Medway before being lynched alongside Johan during the 1672 Rampjaar mob riot.',
     keyAchievements: [
@@ -957,7 +957,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 61,
     popularityTier: 'national',
-    defaultScores: { military: 62, economy: 71, societal: 86, diplomacy: 88, leadership: 82, legacy: 84 },
+    defaultScores: { military: 55, economy: 70, societal: 85, diplomacy: 78, leadership: 82, legacy: 78 },
     summary:
       'Liberal Prime Minister (1913–1918) whose statesmanship kept the Netherlands neutral throughout the carnage of World War I while brokering the landmark 1917 "Pacification" constitutional compromise that resolved the School Struggle and enacted universal suffrage.',
     keyAchievements: [

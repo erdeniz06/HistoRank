@@ -25,7 +25,7 @@ export const CHINA_CUBA_AND_TR_MINISTERS: Leader[] = [
     subCategory: 'turkic-seljuk',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 76, economy: 70, societal: 93, diplomacy: 85, leadership: 89, legacy: 94 },
+    defaultScores: { military: 50, economy: 40, societal: 60, diplomacy: 55, leadership: 65, legacy: 62 },
     summary: 'Başkurdistan Özerk Cumhuriyeti’nin kurucusu, Türkistan milli mücadelesinin (Basmacı Hareketi) siyasi lideri ve Türkiye’de modern Türkoloji ile Umumi Türk Tarihi ekolünün kurucu ordinaryüs profesörü.',
     keyAchievements: [
       '1917’de Başkurdistan milli hükümetini kurarak Sovyet Rusya içinde Türk halklarının özerklik mücadelesine önderlik etmesi',
@@ -57,7 +57,7 @@ export const CHINA_CUBA_AND_TR_MINISTERS: Leader[] = [
     subCategory: 'tr-minister',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 76, economy: 78, societal: 94, diplomacy: 82, leadership: 87, legacy: 91 },
+    defaultScores: { military: 40, economy: 50, societal: 60, diplomacy: 50, leadership: 65, legacy: 55 },
     summary: 'Atatürk’ün 19 Mayıs 1919’da Samsun’a çıkarken yanına aldığı tabip kurmay arkadaşı; 14 yıllık Sağlık Bakanlığı süresince sıtma, trahom, verem ve çiçekle savaşan, Hıfzıssıhha Enstitüsü’nü kuran halk sağlığı kahramanı.',
     keyAchievements: [
       'Refik Saydam Hıfzıssıhha Enstitüsü’nü kurarak Türkiye’nin kendi aşı ve serumlarını üretmesini sağlaması',
@@ -144,7 +144,7 @@ export const CHINA_CUBA_AND_TR_MINISTERS: Leader[] = [
     subCategory: 'tr-minister',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 60, economy: 76, societal: 98, diplomacy: 82, leadership: 90, legacy: 97 },
+    defaultScores: { military: 40, economy: 60, societal: 80, diplomacy: 50, leadership: 78, legacy: 85 },
     summary: 'Köy Enstitüleri’nin fikir ve uygulama mimarı; Tercüme Bürosu ile 500’den fazla Doğu ve Batı klasiğini Türkçeye kazandıran, Devlet Konservatuvarı ve İnönü Ansiklopedisi’ni kuran kültür devrimcisi bakan.',
     keyAchievements: [
       'İsmail Hakkı Tonguç ile birlikte 21 Köy Enstitüsü’nü açarak kırsal Anadolu’da okuryazarlık ve aydınlanma hamlesi başlatması',
@@ -172,7 +172,7 @@ export const CHINA_CUBA_AND_TR_MINISTERS: Leader[] = [
     subCategory: 'tr-minister',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 72, economy: 80, societal: 91, diplomacy: 85, leadership: 86, legacy: 90 },
+    defaultScores: { military: 40, economy: 55, societal: 62, diplomacy: 50, leadership: 65, legacy: 68 },
     summary: 'Türk Medeni Kanunu, Ceza Kanunu ve Borçlar Kanunu’nu hazırlayarak Türkiye’nin laik hukuk devrimini gerçekleştiren ve Bozkurt-Lotus davasında Türkiye’nin egemenliğini Lahey’de savunan Adalet Bakanı.',
     keyAchievements: [
       '1926 Türk Medeni Kanunu’nu yürürlüğe koyarak kadın-erkek eşitliği, tek eşlilik ve laik aile hukukunu tesis etmesi',
@@ -203,7 +203,7 @@ export const CHINA_CUBA_AND_TR_MINISTERS: Leader[] = [
     popularityTier: 'national',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 68, economy: 74, societal: 78, diplomacy: 96, leadership: 86, legacy: 91 },
+    defaultScores: { military: 45, economy: 50, societal: 60, diplomacy: 82, leadership: 65, legacy: 65 },
     summary: 'Atatürk döneminin tamamına yakınında (13 yıl aralıksız) Dışişleri Bakanlığı yaparak Balkan Antantı, Sadabat Paktı, Montrö Boğazlar Sözleşmesi ve Hatay sürecini yöneten, Cumhuriyet tarihinin en uzun süre görev yapan Dışişleri Bakanı ve usta diplomat.',
     keyAchievements: [
       '1936 Montrö Boğazlar Sözleşmesi ile İstanbul ve Çanakkale Boğazları üzerindeki Türk egemenliğini barışçıl diplomasiyle geri alması',
@@ -235,7 +235,7 @@ export const CHINA_CUBA_AND_TR_MINISTERS: Leader[] = [
     popularityTier: 'national',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 52, economy: 72, societal: 75, diplomacy: 94, leadership: 84, legacy: 86 },
+    defaultScores: { military: 45, economy: 50, societal: 55, diplomacy: 82, leadership: 65, legacy: 60 },
     summary: 'Atatürk döneminde Tevfik Rüştü Aras ile birlikte 1936 Montrö Boğazlar Sözleşmesi’nin ve Hatay diplomasisinin baş teknik mimarlığını yapan Hariciye Müsteşarı/Genel Sekreteri; II. Dünya Savaşı’nın en kritik yıllarında (1942–1944) Dışişleri Bakanı olarak Türkiye’nin tarafsızlık dengesini yönetti.',
     keyAchievements: [
       '1936 Montrö Boğazlar Konferansı’nda Türk heyetinin baş teknik müzakerecisi olarak Boğazlar statüsünün yeniden yazılmasını sağlaması',
@@ -262,7 +262,7 @@ export const CHINA_CUBA_AND_TR_MINISTERS: Leader[] = [
     subCategory: 'tr-minister',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 73, economy: 72, societal: 74, diplomacy: 88, leadership: 84, legacy: 81 },
+    defaultScores: { military: 50, economy: 30, societal: 35, diplomacy: 72, leadership: 62, legacy: 50 },
     summary: 'Cumhuriyet tarihinde Maliye, Adalet, Dışişleri bakanlıkları ve Başbakanlık koltuklarının tamamında görev yapmış; II. Dünya Savaşı sırasında Türkiye’yi Mihver ve Müttefik baskılarına karşı savaş dışında tutmayı başaran devlet adamı.',
     keyAchievements: [
       'II. Dünya Savaşı’nda Moskova’da Stalin ve Molotov’un Boğazlar üzerindeki toprak ve üs taleplerine direnerek ülkeyi savaşa sokmaması',
@@ -290,7 +290,7 @@ export const CHINA_CUBA_AND_TR_MINISTERS: Leader[] = [
     subCategory: 'tr-minister',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 72, economy: 75, societal: 74, diplomacy: 91, leadership: 85, legacy: 86 },
+    defaultScores: { military: 45, economy: 50, societal: 55, diplomacy: 72, leadership: 62, legacy: 55 },
     summary: 'Kıbrıs davasını Türkiye’nin ulusal ve uluslararası garantörlük hakkına dönüştüren (1959 Zürih ve Londra Antlaşmaları) ve Türkiye’nin AET (AB) başvurusunu yapan; 27 Mayıs sonrası Yassıada’da idam edilen diplomat bakan.',
     keyAchievements: [
       '1959 Zürih ve Londra Antlaşmalarıyla Türkiye’ye Kıbrıs üzerinde garantörlük ve askeri müdahale hakkı (1974 harekatının hukuki dayanağı) kazandırması',
@@ -318,7 +318,7 @@ export const CHINA_CUBA_AND_TR_MINISTERS: Leader[] = [
     subCategory: 'tr-minister',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 55, economy: 94, societal: 82, diplomacy: 91, leadership: 84, legacy: 89 },
+    defaultScores: { military: 40, economy: 85, societal: 65, diplomacy: 65, leadership: 72, legacy: 75 },
     summary: '2001 büyük bankacılık ve döviz krizi sırasında Dünya Bankası Başkan Yardımcılığı’ndan davet edilerek "Güçlü Ekonomiye Geçiş Programı"nı hazırlayan; Merkez Bankası bağımsızlığı ve BDDK reformlarıyla Türkiye ekonomisinin sonraki 15 yıllık büyüme zeminini kuran bakan.',
     keyAchievements: [
       '15 Günde 15 Yasa çıkararak Merkez Bankası’nı siyasi müdahaleden bağımsız hale getirmesi ve Kamu İhale/BDDK kurumlarını tesis etmesi',
@@ -346,7 +346,7 @@ export const CHINA_CUBA_AND_TR_MINISTERS: Leader[] = [
     subCategory: 'tr-minister',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 66, economy: 76, societal: 86, diplomacy: 96, leadership: 86, legacy: 90 },
+    defaultScores: { military: 40, economy: 55, societal: 72, diplomacy: 85, leadership: 70, legacy: 65 },
     summary: '1997–2002 yılları arasında kesintisiz Dışişleri Bakanlığı yaparak Türk dış politikasına çok boyutlu diplomasi ve diyalog vizyonu getiren; 1999 Helsinki Zirvesi’nde Türkiye’nin AB adaylığını tescilleten, Yorgo Papandreu ile Türk-Yunan yakınlaşmasını başlatan ve AB–İKÖ zirvesine öncülük eden devlet adamı.',
     keyAchievements: [
       '1999 Helsinki Zirvesi’nde Türkiye’nin Avrupa Birliği resmî aday ülke statüsünü almasını sağlayan diplomatik süreci yönetmesi',
@@ -486,7 +486,7 @@ export const CHINA_CUBA_AND_TR_MINISTERS: Leader[] = [
     category: 'china',
     subCategory: 'cn-leader',
     region: 'asia',
-    defaultScores: { military: 80, economy: 81, societal: 79, diplomacy: 98, leadership: 91, legacy: 92 },
+    defaultScores: { military: 60, economy: 60, societal: 45, diplomacy: 92, leadership: 85, legacy: 82 },
     summary: '27 yıl aralıksız başbakanlık yapan, Richard Nixon ve Henry Kissinger ile tarihi ABD-Çin açılımını gerçekleştiren; Kültür Devrimi kaosunda devlet aygıtını ve tarihi mirası ayakta tutan dahi diplomat.',
     keyAchievements: [
       '1972’de ABD Başkanı Nixon’ı Pekin’de ağırlayıp Şanghay Bildirgesi’yle Çin’i dünya ekonomisine ve BM’ye döndürmesi',
@@ -544,7 +544,7 @@ export const CHINA_CUBA_AND_TR_MINISTERS: Leader[] = [
     category: 'cuba',
     subCategory: 'cu-leader',
     region: 'americas',
-    defaultScores: { military: 74, economy: 72, societal: 94, diplomacy: 88, leadership: 93, legacy: 97 },
+    defaultScores: { military: 45, economy: 50, societal: 75, diplomacy: 70, leadership: 80, legacy: 85 },
     summary: 'Küba’nın İspanyol sömürgeciliğinden kurtuluş savaşının fikir babası, şair ve gazeteci. Irk ayrımcılığına ve emperyalizme karşı "Bizim Amerikamız" (Nuestra América) idealinin önderi.',
     keyAchievements: [
       'Küba Devrimci Partisi’ni kurarak sürgündeki Kübalıları 1895 Bağımsızlık Savaşı için birleştirmesi',
@@ -572,7 +572,7 @@ export const CHINA_CUBA_AND_TR_MINISTERS: Leader[] = [
     category: 'cuba',
     subCategory: 'cu-leader',
     region: 'americas',
-    defaultScores: { military: 83, economy: 68, societal: 69, diplomacy: 84, leadership: 80, legacy: 78 },
+    defaultScores: { military: 75, economy: 50, societal: 25, diplomacy: 62, leadership: 65, legacy: 50 },
     summary: 'Ağabeyi Fidel Castro’dan devraldığı Küba yönetiminde sınırlı özel mülkiyet ve küçük işletme reformları yapan, Barack Obama ile tarihi ABD-Küba diplomatik normalleşmesini başlatan lider.',
     keyAchievements: [
       '2014’te Barack Obama ile anlaşarak yarım asırlık ABD-Küba diplomatik ambargosunu kısmen yumuşatıp elçilikleri açması',
@@ -599,7 +599,7 @@ export const CHINA_CUBA_AND_TR_MINISTERS: Leader[] = [
     category: 'vietnam',
     subCategory: 'vn-leader',
     region: 'asia',
-    defaultScores: { military: 98, economy: 68, societal: 78, diplomacy: 80, leadership: 94, legacy: 93 },
+    defaultScores: { military: 92, economy: 40, societal: 40, diplomacy: 50, leadership: 85, legacy: 80 },
     summary: 'Hiç askeri akademi eğitimi almamış bir tarih öğretmeniyken hem Fransızları Dien Bien Phu’da hem de ABD ordusunu Vietnam Savaşı’nda mağlup eden 20. yüzyılın en büyük askeri dehalarından biri.',
     keyAchievements: [
       '1954 Dien Bien Phu Kuşatması’nda dağlardan top çekerek Fransız sömürge ordusunu kesin yenilgiye uğratması',

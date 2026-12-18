@@ -113,7 +113,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 92, economy: 78, societal: 76, diplomacy: 71, leadership: 85, legacy: 86 },
+    defaultScores: { military: 75, economy: 62, societal: 45, diplomacy: 40, leadership: 65, legacy: 55 },
     summary: 'Yıldırım hızındaki seferleriyle Anadolu Türk birliğini ilk kez geniş ölçüde sağlayan, Niğbolu’da Avrupa şövalyelerini yok eden ancak Ankara Savaşı’nda Timur’a yenilen hükümdar.',
     keyAchievements: [
       'Niğbolu Meydan Muharebesi’nde (1396) birleşik Haçlı ordusunu ezici yenilgiye uğratması',
@@ -143,7 +143,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 87, economy: 81, societal: 85, diplomacy: 91, leadership: 90, legacy: 93 },
+    defaultScores: { military: 75, economy: 62, societal: 55, diplomacy: 75, leadership: 82, legacy: 80 },
     summary: '11 yıl süren Fetret Devri kardeş kavgalarını sona erdirerek parçalanmanın eşiğindeki Osmanlı Devleti’ni yeniden ayağa kaldıran diplomat hükümdar.',
     keyAchievements: [
       'Kardeşleri Süleyman, İsa ve Musa Çelebi’yi bertaraf ederek devleti tek çatı altında yeniden birleştirmesi',
@@ -205,7 +205,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 78, economy: 85, societal: 89, diplomacy: 84, leadership: 79, legacy: 85 },
+    defaultScores: { military: 62, economy: 75, societal: 72, diplomacy: 70, leadership: 68, legacy: 70 },
     summary: 'İspanya’dan sürülen yüz binlerce Sefarad Yahudisi’ni kurtarıp imparatorluğa yerleştiren, Edirne Darüşşifası’nda müzikle tedavi uygulatan, ancak Cem Sultan kriziyle eli kolu bağlanan barışçı sultan.',
     keyAchievements: [
       '1492 Elhamra Kararnamesi ile zulüm gören Yahudi ve Müslüman mültecileri Osmanlı donanmasıyla kurtarması',
@@ -268,7 +268,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 79, economy: 83, societal: 85, diplomacy: 86, leadership: 78, legacy: 86 },
+    defaultScores: { military: 55, economy: 60, societal: 60, diplomacy: 62, leadership: 40, legacy: 50 },
     summary: 'Devlet işlerini dahi Sadrazam Sokollu Mehmed Paşa’ya emanet eden, sefere bizzat çıkmayan ilk padişah olmasına rağmen Kıbrıs’ı fetheden ve Mimar Sinan’a Selimiye Camii’ni yaptıran sultan.',
     keyAchievements: [
       'Stratejik Kıbrıs Adası’nın Venediklilerden kanlı ama kesin bir fetihle alınması (1571)',
@@ -298,7 +298,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 78, economy: 70, societal: 74, diplomacy: 80, leadership: 73, legacy: 77 },
+    defaultScores: { military: 62, economy: 35, societal: 40, diplomacy: 60, leadership: 40, legacy: 45 },
     summary: 'İmparatorluğun doğuda Hazar Denizi’ne kadar en geniş sınırlarına ulaştığı dönemi yöneten, Takiyüddin’in rasathanesini kurdurup ardından yıktıran, harem nüfuzunun arttığı saltanat.',
     keyAchievements: [
       'Safevilerle yapılan Meşaleler Savaşı ile Kafkasya, Azerbaycan ve Tebriz’in fethi (Ferhad Paşa Antlaşması)',
@@ -328,7 +328,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 82, economy: 71, societal: 72, diplomacy: 75, leadership: 78, legacy: 76 },
+    defaultScores: { military: 55, economy: 40, societal: 35, diplomacy: 45, leadership: 40, legacy: 35 },
     summary: 'Uzun bir aradan sonra ordunun başında bizzat sefere çıkarak Haçova Meydan Muharebesi’ni kazanan ve Eğri Kalesi’ni alan, ancak 19 kardeşini birden idam ettiren padişah.',
     keyAchievements: [
       'Haçova Meydan Muharebesi’nde (1596) Avusturya ordusunu imha ederek Eğri Fatihi unvanını alması',
@@ -358,7 +358,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 77, economy: 76, societal: 85, diplomacy: 81, leadership: 84, legacy: 89 },
+    defaultScores: { military: 50, economy: 55, societal: 62, diplomacy: 60, leadership: 55, legacy: 62 },
     summary: 'Kardeş katlini önlemek için "Ekber ve Erşed" (En yaşlı ve olgun) veraset sistemini getiren, İstanbul’un incisi Sultanahmet Camii’ni (Mavi Cami) inşa ettiren dindar padişah.',
     keyAchievements: [
       'Veraset sisteminde Ekber ve Erşed kuralını getirerek taht kavgalarındaki kardeş katli geleneğine son vermesi',
@@ -416,7 +416,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 79, economy: 74, societal: 88, diplomacy: 76, leadership: 85, legacy: 88 },
+    defaultScores: { military: 40, economy: 45, societal: 50, diplomacy: 45, leadership: 45, legacy: 40 },
     summary: 'Bozulan Yeniçeri Ocağı’nı kaldırmayı, başkenti Anadolu’ya taşımayı ve saray dışından evlenerek harem nüfuzunu kırmayı planlayan, ancak yeniçerilerce Yedikule zindanlarında katledilen ilk devrimci sultan.',
     keyAchievements: [
       'Hotin Seferi’nde yeniçerilerin disiplinsizliğini görerek köklü ordu reformunu ilk planlayan lider olması',
@@ -506,7 +506,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 78, economy: 75, societal: 76, diplomacy: 74, leadership: 72, legacy: 75 },
+    defaultScores: { military: 50, economy: 45, societal: 50, diplomacy: 45, leadership: 35, legacy: 40 },
     summary: 'Kanuni’den sonra en uzun süre (39 yıl) tahtta kalan, Köprülüler devriyle devleti şaha kaldıran ancak 1683 II. Viyana Kuşatması hezimetiyle tahttan indirilen hükümdar.',
     keyAchievements: [
       'Köprülü Mehmed, Fazıl Ahmed ve Fazıl Mustafa Paşaları sadarete getirerek devlete altın bir istikrar yaşatması',
@@ -623,7 +623,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 81, economy: 79, societal: 88, diplomacy: 85, leadership: 82, legacy: 89 },
+    defaultScores: { military: 55, economy: 70, societal: 62, diplomacy: 62, leadership: 55, legacy: 62 },
     summary: 'Sadrazam Nevşehirli Damat İbrahim Paşa ile Lale Devri’ni başlatan; matbaa, kütüphaneler, tulumbacılar ocağı ve çiçekaşısı gibi Batılılaşma adımlarını atan, Prut Zaferi’ni kazanan ancak Patrona Halil İsyanı ile indirilen sultan.',
     keyAchievements: [
       'İbrahim Müteferrika eliyle ilk Türk matbaasının kurulması ve Doğu/Batı klasiklerinin tercümesi',
@@ -653,7 +653,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 87, economy: 83, societal: 85, diplomacy: 88, leadership: 86, legacy: 88 },
+    defaultScores: { military: 72, economy: 60, societal: 62, diplomacy: 70, leadership: 65, legacy: 60 },
     summary: 'Patrona Halil asilerini ustaca bir tertiple ortadan kaldıran, Fransız Kont de Bonneval’e (Humbaracı Ahmed Paşa) orduda ilk Batılı askeri okulu (Hendesehane) kurduran ve Belgrad’ı geri alan başarılı lider.',
     keyAchievements: [
       '1739 Belgrad Antlaşması ile Avusturya ve Rusya’yı yenip Belgrad’ı geri alarak 18. yüzyılın en karlı barışını yapması',
@@ -712,7 +712,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 77, economy: 80, societal: 84, diplomacy: 75, leadership: 80, legacy: 83 },
+    defaultScores: { military: 30, economy: 50, societal: 60, diplomacy: 40, leadership: 55, legacy: 55 },
     summary: 'Baron de Tott eliyle sürat topçuları ocağını ve Deniz Mühendishanesi’ni kuran, maliyeyi güçlendiren ancak 1768 Rus Savaşı ve Çeşme faciasının kahrıyla vefat eden reformcu sultan.',
     keyAchievements: [
       'Mühendishane-i Bahrî-i Hümâyûn’u (İTÜ ve Deniz Harp Okulu’nun kökeni) kurması',
@@ -741,7 +741,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 72, economy: 76, societal: 82, diplomacy: 74, leadership: 79, legacy: 80 },
+    defaultScores: { military: 40, economy: 45, societal: 60, diplomacy: 40, leadership: 50, legacy: 45 },
     summary: 'Küçük Kaynarca Antlaşması ile Kırım’ın kaybedilmesinin acısını yaşayan, orduda yabancı uzmanlarla reformları sürdüren, Özi Kalesi’nin katliam haberini alınca felç geçirip ölen merhametli hükümdar.',
     keyAchievements: [
       'İstihkam okulunu açması ve yerli sürat topçularını orduya kazandırması',
@@ -770,7 +770,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 82, economy: 79, societal: 91, diplomacy: 84, leadership: 80, legacy: 92 },
+    defaultScores: { military: 50, economy: 50, societal: 60, diplomacy: 55, leadership: 62, legacy: 72 },
     summary: 'Klasik Türk müziğinde makamlar icat eden büyük bir bestekâr, Fransız tarzı üniformalı ve modern "Nizam-ı Cedid" ordusunu kuran, ancak Kabakçı Mustafa İsyanı ile tahttan indirilip şehit edilen vizyoner padişah.',
     keyAchievements: [
       'Nizam-ı Cedid ordusunu kurması ve Akka Kalesi’nde Cezzar Ahmed Paşa eliyle Napolyon Bonapart’ı durdurması',
@@ -858,7 +858,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 78, economy: 71, societal: 94, diplomacy: 89, leadership: 85, legacy: 93 },
+    defaultScores: { military: 55, economy: 50, societal: 72, diplomacy: 62, leadership: 55, legacy: 72 },
     summary: '1839 Tanzimat Fermanı (Gülhane Hatt-ı Hümayunu) ile kanun önünde eşitlik, can ve mal güvenliğini anayasal güvenceye bağlayan, Dolmabahçe Sarayı’nı yaptıran, Kırım Savaşı’nı kazanan reformcu hükümdar.',
     keyAchievements: [
       'Mustafa Reşid Paşa eliyle Tanzimat (1839) ve Islahat (1856) Fermanlarını ilan ettirerek hukuk devletine geçişi başlatması',
@@ -888,7 +888,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 84, economy: 69, societal: 85, diplomacy: 87, leadership: 83, legacy: 86 },
+    defaultScores: { military: 50, economy: 30, societal: 55, diplomacy: 50, leadership: 45, legacy: 50 },
     summary: 'Avrupa başkentlerine resmi ziyarette bulunan ilk padişah; dünyanın en büyük 3. zırhlı donanmasını kuran, Darüşşafaka, Galatasaray Lisesi ve Danıştay’ı açan, askeri darbeyle indirilip şüpheli şekilde vefat eden lider.',
     keyAchievements: [
       'Osmanlı donanmasını modern zırhlılarla güçlendirerek dünyanın en büyük 3. donanması haline getirmesi',

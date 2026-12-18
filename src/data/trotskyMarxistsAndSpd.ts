@@ -117,7 +117,7 @@ export const TROTSKY_MARXISTS_AND_SPD: Leader[] = [
     powerRole: 'non-ruler',
     region: 'europe',
     regions: ['europe'],
-    defaultScores: { military: 15, economy: 86, societal: 93, diplomacy: 75, leadership: 90, legacy: 99 },
+    defaultScores: { military: 45, economy: 45, societal: 50, diplomacy: 45, leadership: 65, legacy: 70 },
     summary: 'Trier doğumlu filozof, iktisatçı ve devrimci kuramcı. Friedrich Engels ile yazdığı *Komünist Manifesto* (1848) ve başyapıtı *Das Kapital* ile tarihsel materyalizm, artı-değer ve sınıf mücadelesi kuramını geliştirerek 19. ve 20. yüzyıl dünya siyasetini ve işçi hareketlerini kökten değiştirdi.',
     keyAchievements: [
       '*Das Kapital* ve *Komünist Manifesto* ile modern sosyoloji, iktisat eleştirisi ve sosyalizm kuramını temellendirmesi',
@@ -146,7 +146,7 @@ export const TROTSKY_MARXISTS_AND_SPD: Leader[] = [
     powerRole: 'non-ruler',
     region: 'europe',
     regions: ['europe'],
-    defaultScores: { military: 38, economy: 84, societal: 90, diplomacy: 82, leadership: 86, legacy: 94 },
+    defaultScores: { military: 45, economy: 40, societal: 55, diplomacy: 45, leadership: 65, legacy: 60 },
     summary: 'Wuppertal doğumlu filozof ve sanayici. 1845’te *İngiltere’de Emekçi Sınıfın Durumu* ile sanayi devriminin sömürüsünü belgeledi; Karl Marx’ı ömür boyu maddi olarak finanse edip *Das Kapital*in 2. ve 3. ciltlerini tamamladı ve II. Enternasyonal’in kurucularından oldu.',
     keyAchievements: [
       '*Komünist Manifesto*nun eş yazarı olup Marx’ın ölümünden sonra *Das Kapital*in 2. ve 3. ciltlerini yayına hazırlaması',
@@ -175,7 +175,7 @@ export const TROTSKY_MARXISTS_AND_SPD: Leader[] = [
     powerRole: 'non-ruler',
     region: 'europe',
     regions: ['europe'],
-    defaultScores: { military: 20, economy: 82, societal: 92, diplomacy: 78, leadership: 91, legacy: 94 },
+    defaultScores: { military: 40, economy: 45, societal: 75, diplomacy: 50, leadership: 75, legacy: 72 },
     summary: 'Almanya sosyalist hareketinin en parlak kadın düşünür ve hatibi. SPD içindeki savaş yanlısı sağ kanada karşı çıkıp Spartaküs Birliği’ni ve KPD’yi kurdu. Hem Bernstein’ın revizyonizmini hem de Lenin’in tek parti otoriterliğini ("Özgürlük her zaman farklı düşünenin özgürlüğüdür") eleştirdi; 1919’da Freikorps milislerince öldürüldü.',
     keyAchievements: [
       '1914’te I. Dünya Savaşı’na karşı barışçıl işçi direnişini örgütlemesi ve *Sermaye Birikimi* ile emperyalizm iktisadını analiz etmesi',
@@ -233,7 +233,7 @@ export const TROTSKY_MARXISTS_AND_SPD: Leader[] = [
     powerRole: 'non-ruler',
     region: 'europe',
     regions: ['europe'],
-    defaultScores: { military: 20, economy: 80, societal: 93, diplomacy: 82, leadership: 93, legacy: 92 },
+    defaultScores: { military: 45, economy: 50, societal: 82, diplomacy: 55, leadership: 82, legacy: 75 },
     summary: 'Marangozluktan yetişip 1869’da Almanya Sosyal Demokrat Partisi’ni (SPD) kuran ve 40 yılı aşkın süre yöneten efsanevi muhalefet lideri. Bismarck’ın 12 yıllık Sosyalist Yasakları’na rağmen SPD’yi 1912’de Reichstag’ın en büyük partisi yaptı; *Kadın ve Sosyalizm* kitabıyla kadın haklarının öncüsü oldu.',
     keyAchievements: [
       '1869’da Eisenach’ta SPD’nin temelini atıp Bismarck’ın baskı yasalarına karşı partiyi Almanya’nın 1. partisi haline getirmesi',
@@ -349,7 +349,7 @@ export const TROTSKY_MARXISTS_AND_SPD: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe'],
-    defaultScores: { military: 68, economy: 76, societal: 87, diplomacy: 80, leadership: 86, legacy: 85 },
+    defaultScores: { military: 50, economy: 45, societal: 55, diplomacy: 60, leadership: 80, legacy: 75 },
     summary: 'Bir eyer ustasının oğlu olarak yükseldiği SPD liderliğinin ardından 1918 İmparatorluk çöküşünde Almanya’nın ilk demokratik devlet başkanı (Reichspräsident) olan isim. Bolşevik tarzı bir iç savaşı önleyip 8 saatlik işgünü, kadınlara oy hakkı ve Weimar Cumhuriyeti’ni kurdu.',
     keyAchievements: [
       '1918 devrim kaosunda Almanya’yı parlamenter Weimar Anayasası ve genel oy hakkı zeminine oturtması',
@@ -378,7 +378,7 @@ export const TROTSKY_MARXISTS_AND_SPD: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe'],
-    defaultScores: { military: 55, economy: 72, societal: 85, diplomacy: 78, leadership: 82, legacy: 83 },
+    defaultScores: { military: 45, economy: 45, societal: 70, diplomacy: 50, leadership: 65, legacy: 70 },
     summary: '9 Kasım 1918’de Reichstag penceresinden "Yaşasın Alman Cumhuriyeti!" diyerek monarşiyi bitiren ve demokratik Weimar Cumhuriyeti’nin ilk Şansölyesi (Başbakanı) seçilen SPD lideri. Haziran 1919’da ağır Versay Antlaşması şartlarını imzalamayı reddedip istifa etti.',
     keyAchievements: [
       '9 Kasım 1918’de Karl Liebknecht’ten iki saat önce parlamento balkonundan demokratik Alman Cumhuriyeti’ni ilan etmesi',
@@ -465,7 +465,7 @@ export const TROTSKY_MARXISTS_AND_SPD: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe'],
-    defaultScores: { military: 66, economy: 84, societal: 74, diplomacy: 74, leadership: 81, legacy: 76 },
+    defaultScores: { military: 45, economy: 70, societal: 60, diplomacy: 55, leadership: 68, legacy: 50 },
     summary: 'Almanya’nın en zengin ve sanayileşmiş eyaleti Bavyera’nın Başbakanı ve Hristiyan Sosyal Birlik (CSU) lideri. Friedrich Merz liderliğindeki CDU ile 2025 federal zaferinin en güçlü ortağı; nükleer enerji dönüşü, sınır kontrolü ve teknoloji yatırımlarının sert sözcüsüdür.',
     keyAchievements: [
       'Bavyera’yı "Yüksek Teknoloji Gündemi" (High-Tech Agenda) yatırımlarıyla Avrupa’nın yapay zeka ve havacılık merkezlerinden biri tutması',

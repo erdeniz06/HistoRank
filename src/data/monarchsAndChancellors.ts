@@ -200,7 +200,7 @@ export const MONARCHS_AND_CHANCELLORS: Leader[] = [
     category: 'uk',
     subCategory: 'uk-monarch',
     region: 'europe',
-    defaultScores: { military: 82, economy: 76, societal: 88, diplomacy: 81, leadership: 92, legacy: 95 },
+    defaultScores: { military: 55, economy: 40, societal: 25, diplomacy: 50, leadership: 70, legacy: 82 },
     summary: 'Papalık ile bağları kopararak İngiltere Kilisesi’ni (Anglikanizm) kuran, kraliyet donanmasını (Royal Navy) inşa eden, 6 evliliği ve idam ettirdiği eşleriyle ünlü kudretli Tudor hükümdarı.',
     keyAchievements: [
       '1534 Üstünlük Yasası (Act of Supremacy) ile İngiltere’yi Papalık vesayetinden kurtarıp ulusal kiliseyi kurması',
@@ -345,7 +345,7 @@ export const MONARCHS_AND_CHANCELLORS: Leader[] = [
     category: 'uk',
     subCategory: 'uk-monarch',
     region: 'europe',
-    defaultScores: { military: 70, economy: 74, societal: 82, diplomacy: 88, leadership: 78, legacy: 75 },
+    defaultScores: { military: 45, economy: 50, societal: 65, diplomacy: 70, leadership: 60, legacy: 50 },
     summary: '73 yaşında tahta çıkarak İngiltere tarihinin en yaşlı taç giyen kralı. Çevre duyarlılığı, organik tarım ve monarşiyi küçültme (slimmed-down monarchy) vizyonuyla göreve başlayan hükümdar.',
     keyAchievements: [
       'Onlarca yıldır sürdürdüğü iklim değişikliği ve doğa koruma çalışmalarını küresel liderlik zirvelerine taşıması',
@@ -406,7 +406,7 @@ export const MONARCHS_AND_CHANCELLORS: Leader[] = [
     category: 'germany',
     subCategory: 'de-chancellor',
     region: 'europe',
-    defaultScores: { military: 65, economy: 96, societal: 85, diplomacy: 78, leadership: 79, legacy: 90 },
+    defaultScores: { military: 45, economy: 92, societal: 72, diplomacy: 62, leadership: 65, legacy: 88 },
     summary: '"Sosyal Piyasa Ekonomisi" modelinin teorisyeni ve uygulayıcısı. Alman Markı reformu ve fiyat kontrollerini kaldırarak "Wirtschaftswunder" (Ekonomik Mucize) efsanesini yaratan ekonomi dehası.',
     keyAchievements: [
       'Alman Sosyal Piyasa Ekonomisi (Soziale Marktwirtschaft) modelini kurarak herkes için refah vaadini gerçekleştirmesi',
@@ -464,7 +464,7 @@ export const MONARCHS_AND_CHANCELLORS: Leader[] = [
     category: 'germany',
     subCategory: 'de-chancellor',
     region: 'europe',
-    defaultScores: { military: 78, economy: 88, societal: 76, diplomacy: 86, leadership: 85, legacy: 82 },
+    defaultScores: { military: 55, economy: 75, societal: 68, diplomacy: 55, leadership: 70, legacy: 62 },
     summary: 'Almanya’yı "Avrupa’nın Hasta Adamı" olmaktan kurtaran "Agenda 2010" ve Hartz reformlarına imza atan, 2003 Irak Savaşı’na katılmayı kesin bir dille reddeden ancak Rusya ilişkileriyle eleştirilen lider.',
     keyAchievements: [
       'Agenda 2010 ve işgücü piyasası reformlarıyla Almanya’yı ihracat ve istihdam devine dönüştürmesi',
@@ -556,7 +556,7 @@ export const MONARCHS_AND_CHANCELLORS: Leader[] = [
     category: 'usa',
     subCategory: 'us-president',
     region: 'americas',
-    defaultScores: { military: 89, economy: 72, societal: 70, diplomacy: 75, leadership: 91, legacy: 86 },
+    defaultScores: { military: 85, economy: 50, societal: 22, diplomacy: 60, leadership: 80, legacy: 70 },
     summary: 'Halk adamı popülizminin babası; ABD Merkez Bankası’nı (Second Bank) kapatan, federal borcu tarihte sıfırlayan tek başkan; ancak Kızılderilileri "Gözyaşı Yolu" sürgününe gönderen sert figür.',
     keyAchievements: [
       '1815 New Orleans Savaşı kahramanı olarak İngiliz ordusunu bozguna uğratması',
@@ -615,7 +615,7 @@ export const MONARCHS_AND_CHANCELLORS: Leader[] = [
     category: 'usa',
     subCategory: 'us-president',
     region: 'americas',
-    defaultScores: { military: 82, economy: 85, societal: 84, diplomacy: 94, leadership: 86, legacy: 92 },
+    defaultScores: { military: 70, economy: 75, societal: 40, diplomacy: 72, leadership: 75, legacy: 80 },
     summary: 'ABD’yi I. Dünya Savaşı’na sokarak müttefiklerin zaferini sağlayan, 14 Maddelik Wilson İlkeleri ve Milletler Cemiyeti ile küresel barış vizyonu çizen Nobel Barış Ödüllü akademisyen başkan.',
     keyAchievements: [
       'Federal Reserve (FED) Merkez Bankası sistemini ve federal gelir vergisini yasalaştırması',
@@ -704,7 +704,7 @@ export const MONARCHS_AND_CHANCELLORS: Leader[] = [
     category: 'usa',
     subCategory: 'us-president',
     region: 'americas',
-    defaultScores: { military: 65, economy: 84, societal: 98, diplomacy: 68, leadership: 90, legacy: 87 },
+    defaultScores: { military: 35, economy: 72, societal: 82, diplomacy: 45, leadership: 80, legacy: 78 },
     summary: '1964 Medeni Haklar Yasası ve 1965 Oy Hakkı Yasası ile ırk ayrımcılığını tarihe gömen, Medicare ve Medicaid ile yoksullara sağlık hakkı getiren; ancak Vietnam bataklığı yüzünden yeniden aday olamayan trajik başkan.',
     keyAchievements: [
       '1964 Medeni Haklar Yasası (Civil Rights Act) ve Oy Hakkı Yasası ile siyahi vatandaşlara yasal eşitliği getirmesi',
@@ -733,7 +733,7 @@ export const MONARCHS_AND_CHANCELLORS: Leader[] = [
     category: 'usa',
     subCategory: 'us-president',
     region: 'americas',
-    defaultScores: { military: 78, economy: 76, societal: 82, diplomacy: 97, leadership: 84, legacy: 80 },
+    defaultScores: { military: 55, economy: 60, societal: 45, diplomacy: 88, leadership: 65, legacy: 62 },
     summary: 'Çin’e tarihi bir ziyaret yaparak Soğuk Savaş dengelerini altüst eden, Sovyetler ile nükleer silahları sınırlandıran (SALT I), Çevre Koruma Ajansı’nı (EPA) kuran; ancak Watergate skandalı sebebiyle istifa eden tek ABD başkanı.',
     keyAchievements: [
       '1972 Pekin ziyaretiyle Komünist Çin ile diplomatik ilişki kurup Sovyetleri yalnızlaştırması',

@@ -300,7 +300,7 @@ export const TURKISH_POLITICS_AND_ACTORS: Leader[] = [
     subCategory: 'tr-party',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 55, economy: 89, societal: 79, diplomacy: 86, leadership: 74, legacy: 78 },
+    defaultScores: { military: 45, economy: 78, societal: 62, diplomacy: 68, leadership: 62, legacy: 58 },
     summary: '2002–2015 arasında Ekonomi, Dışişleri ve AB Başmüzakereciliği bakanlıklarıyla Türkiye’nin düşük enflasyon ve AB müzakere yıllarını yöneten; 2020’de AK Parti’den ayrılıp DEVA Partisi’ni kuran siyasetçi.',
     keyAchievements: [
       '2002–2013 döneminde tek haneli enflasyon, bütçe disiplini, IMF borcunun kapanması ve rekor doğrudan yabancı yatırım çekilmesi',
@@ -467,7 +467,7 @@ export const TURKISH_POLITICS_AND_ACTORS: Leader[] = [
     subCategory: 'tr-actor',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 90, economy: 65, societal: 80, diplomacy: 86, leadership: 92, legacy: 88 },
+    defaultScores: { military: 70, economy: 50, societal: 55, diplomacy: 55, leadership: 72, legacy: 55 },
     summary: 'Kıbrıs Barış Harekâtı’nda üstün başarı gösteren, 1990–1993 yıllarında Jandarma Genel Komutanı olarak PKK terörüne karşı halkı kazanmaya ve bölgesel diplomasiye dayalı strateji geliştiren, Turgut Özal ile çalışan ancak 17 Şubat 1993’te Ankara’da şüpheli uçak kazasında şehit olan komutan.',
     keyAchievements: [
       'Terörle mücadelede sadece askeri operasyon değil sivil halkı kazanma, istihbarat ve Irak Kürt liderleriyle (Barzani-Talabani) diplomatik diyalog kurması',

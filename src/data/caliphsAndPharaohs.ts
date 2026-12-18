@@ -23,7 +23,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     subCategory: 'rashidun',
     region: 'asia',
     regions: ['asia', 'africa'],
-    defaultScores: { military: 70, economy: 78, societal: 90, diplomacy: 94, leadership: 88, legacy: 94 },
+    defaultScores: { military: 30, economy: 50, societal: 75, diplomacy: 80, leadership: 60, legacy: 75 },
     summary: 'Hz. Ali’nin şehadeti sonrası Kufe’de 6 ay halifelik yapan; ancak Müslümanlar arasında kardeş kanının daha fazla dökülmesini önlemek amacıyla hilafeti belirli şartlarla Muaviye’ye devrederek İslam tarihinde "Ümmeti Birleştiren" unvanıyla anılan barış öncüsü.',
     keyAchievements: [
       'İslam dünyasını parçalayan Birinci Fitne iç savaşını kendi makamından feragat ederek sona erdirmesi',
@@ -51,7 +51,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     subCategory: 'rashidun',
     region: 'asia',
     regions: ['asia', 'africa'],
-    defaultScores: { military: 83, economy: 76, societal: 84, diplomacy: 75, leadership: 88, legacy: 84 },
+    defaultScores: { military: 55, economy: 50, societal: 55, diplomacy: 50, leadership: 62, legacy: 50 },
     summary: 'Yezid bin Muaviye’nin saltanat usulüne karşı Mekke’de şûra temelli hilafetini ilan eden; Hicaz, Irak, Mısır ve Horasan’ın büyük bölümünde 9 yıl halife olarak tanınan ve 692’de Kâbe’yi savunurken şehit düşen sahabe lider.',
     keyAchievements: [
       'İkinci Fitne boyunca Hicaz, Mısır, Irak ve İran’da Emevi saltanatına karşı en güçlü meşruiyet alternatifini kurması',
@@ -139,7 +139,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     subCategory: 'umayyad',
     region: 'asia',
     regions: ['asia', 'africa'],
-    defaultScores: { military: 73, economy: 77, societal: 80, diplomacy: 72, leadership: 76, legacy: 80 },
+    defaultScores: { military: 45, economy: 55, societal: 45, diplomacy: 45, leadership: 50, legacy: 50 },
     summary: 'Haccac yanlısı sertlik politikalarını yumuşatıp binlerce siyasi mahkûmu serbest bırakan, Filistin’de Remle şehrini kuran, 717 Büyük İstanbul Kuşatması’nı düzenleyen ve ölüm döşeğinde halefi olarak adaletiyle ünlü Ömer bin Abdülaziz’i seçen halife.',
     keyAchievements: [
       'Ömer bin Abdülaziz’i veliaht tayin ederek İslam tarihinin en parlak adalet dönemlerinden birinin kapısını açması',
@@ -167,7 +167,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     subCategory: 'umayyad',
     region: 'asia',
     regions: ['asia', 'africa', 'europe'],
-    defaultScores: { military: 85, economy: 93, societal: 82, diplomacy: 86, leadership: 89, legacy: 87 },
+    defaultScores: { military: 65, economy: 78, societal: 55, diplomacy: 60, leadership: 75, legacy: 65 },
     summary: 'Şam merkezli Emevi Devleti’nin çöküş öncesi son büyük ve uzun ömürlü halifesi. 19 yıllık saltanatında mali disiplini zirveye çıkarıp hazineyi doldurdu, Arapça çeviri bürosunu kurdu ve Fransa’dan (Puvatya) Kafkasya ile Orta Asya’ya (Türgişler) dek devleti savundu.',
     keyAchievements: [
       'Devlet hazinesini rekor seviyede güçlendirmesi, sulama kanalları ve çöl sarayları (Rusafe, Hırbetü’l-Mefcer) yaptırması',
@@ -283,7 +283,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     subCategory: 'abbasid',
     region: 'asia',
     regions: ['asia', 'africa'],
-    defaultScores: { military: 85, economy: 80, societal: 72, diplomacy: 78, leadership: 86, legacy: 88 },
+    defaultScores: { military: 78, economy: 55, societal: 18, diplomacy: 50, leadership: 70, legacy: 82 },
     summary: '750 yılında Kufe’de ilk Abbasi halifesi ilan edilerek Emeviler dönemini kapatan; İslam dünyasında Arap olmayan Müslümanların (Mevâlî) devlet kademelerine yükselişini ve 500 yıllık Abbasi tarihini başlatan kurucu halife.',
     keyAchievements: [
       'Abbasi İhtilali’nin ardından Kufe ve Enbar merkezli yeni hilafet düzenini kurması',
@@ -310,7 +310,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     category: 'islamic',
     subCategory: 'abbasid',
     region: 'asia',
-    defaultScores: { military: 82, economy: 90, societal: 89, diplomacy: 86, leadership: 87, legacy: 86 },
+    defaultScores: { military: 60, economy: 75, societal: 45, diplomacy: 65, leadership: 65, legacy: 62 },
     summary: 'El-Mansur’un oğlu ve Harun Reşid’in babası. Babasının biriktirdiği muazzam hazineyi imar, Bağdat-Mekke hac yolu (Zübeyde yolu öncesi su sarnıçları), hastane, medrese ve Bizans’a karşı başarılı seferler için harcayan popüler halife.',
     keyAchievements: [
       'Bağdat’tan Mekke’ye uzanan hac yolu boyunca konaklama tesisleri, su kuyuları ve posta istasyonları kurdurması',
@@ -364,7 +364,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     category: 'islamic',
     subCategory: 'abbasid',
     region: 'asia',
-    defaultScores: { military: 92, economy: 83, societal: 80, diplomacy: 82, leadership: 90, legacy: 90 },
+    defaultScores: { military: 80, economy: 65, societal: 45, diplomacy: 60, leadership: 72, legacy: 65 },
     summary: 'Harun Reşid’in oğlu. Hilafet ordusunda Orta Asyalı Türk komutan ve askerlerden (Afşin, Eşnas, Boğa el-Kebir) oluşan profesyonel birlikler kurup onlar için Samarra şehrini inşa eden; Bizans’ın Ammoriye (Amorium) kalesini fetheden asker halife.',
     keyAchievements: [
       'Türklerin İslam ve Ortadoğu siyasetinde belirleyici askeri güç haline gelmesini sağlayan düzenli Gulam/Türk ordusunu kurması',
@@ -418,7 +418,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     category: 'islamic',
     subCategory: 'abbasid',
     region: 'asia',
-    defaultScores: { military: 89, economy: 87, societal: 80, diplomacy: 85, leadership: 90, legacy: 85 },
+    defaultScores: { military: 72, economy: 75, societal: 45, diplomacy: 65, leadership: 82, legacy: 70 },
     summary: 'Samarra Anarşisi ile dağılma noktasına gelen Abbasi Hilafeti’ni yeniden ayağa kaldıran savaşçı ve reformist halife. Başkenti tekrar Bağdat’a taşıdı, hazineyi doldurdu ve Mısır’daki Tolunoğulları ile diplomatik uzlaşı sağlayarak devlete son parlak nefesini aldırdı.',
     keyAchievements: [
       'Babasının (el-Muvaffak) başlattığı Zenc İsyanı zaferini tamamlayıp Bağdat merkezli otoriteyi yeniden kurması',
@@ -472,7 +472,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     category: 'islamic',
     subCategory: 'abbasid',
     region: 'asia',
-    defaultScores: { military: 76, economy: 83, societal: 86, diplomacy: 91, leadership: 89, legacy: 85 },
+    defaultScores: { military: 60, economy: 65, societal: 55, diplomacy: 72, leadership: 82, legacy: 65 },
     summary: '45 yıllık saltanatıyla en uzun süre hüküm süren Abbasi halifesi. Selçukluların Irak koluna son verip Bağdat hilafetini 250 yıl sonra yeniden bağımsız bölgesel güce dönüştüren, Fütüvvet (Ahilik benzeri kardeşlik) teşkilatını tüm İslam hükümdarlarına yayan usta diplomat.',
     keyAchievements: [
       'Bağdat ve Irak’ı Büveyhi-Selçuklu vesayetinden çıkarıp doğrudan hilafet yönetimine yeniden kazandırması',
@@ -558,7 +558,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     category: 'egypt',
     subCategory: 'eg-pharaoh',
     region: 'africa',
-    defaultScores: { military: 80, economy: 90, societal: 91, diplomacy: 80, leadership: 89, legacy: 95 },
+    defaultScores: { military: 50, economy: 70, societal: 50, diplomacy: 50, leadership: 70, legacy: 82 },
     summary: '3. Hanedan’ın büyük firavunu; dahi veziri ve mimarı İmhotep ile birlikte insanlık tarihinin ilk anıtsal kesme taş yapısı olan Sakkara Basamaklı Piramidi’ni inşa ettirerek Mısır Eski Krallığı’nın (Piramitler Çağı) kapısını açan kral.',
     keyAchievements: [
       'Mimar İmhotep ile birlikte dünyada ilk devasa taş yapı olan Sakkara Basamaklı Piramidi’ni inşa ettirmesi',
@@ -779,7 +779,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     subCategory: 'eg-pharaoh',
     region: 'africa',
     regions: ['africa', 'asia'],
-    defaultScores: { military: 93, economy: 76, societal: 79, diplomacy: 80, leadership: 87, legacy: 88 },
+    defaultScores: { military: 82, economy: 55, societal: 50, diplomacy: 55, leadership: 72, legacy: 65 },
     summary: 'Hitit ve Miken uygarlıklarını yıkan Geç Tunç Çağı Çöküşü ve "Deniz Kavimleri" istilasına karşı Mısır’ı hem karada (Djahy) hem Nil Deltası deniz savaşında (MÖ 1175) kurtaran son büyük savaşçı firavun.',
     keyAchievements: [
       'Akdeniz’deki diğer tüm büyük imparatorlukları yıkan Deniz Kavimleri koalisyonunu kara ve deniz savaşlarında durdurması',

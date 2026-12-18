@@ -86,7 +86,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 78,
     popularityTier: 'international',
     region: 'europe',
-    defaultScores: { military: 80, economy: 83, societal: 72, diplomacy: 71, leadership: 73, legacy: 72 },
+    defaultScores: { military: 62, economy: 72, societal: 30, diplomacy: 55, leadership: 65, legacy: 50 },
     summary:
       'Autocratic Flavian emperor admired by soldiers and provincial administrators for strengthening Rome’s silver currency, defending the Rhine-Danube limes, and rebuilding the capital after fires—yet hated by the Roman Senate for demanding the title "Dominus et Deus" (Lord and God) and executing suspected rivals.',
     keyAchievements: [
@@ -182,7 +182,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 73,
     popularityTier: 'international',
     region: 'asia',
-    defaultScores: { military: 74, economy: 81, societal: 82, diplomacy: 86, leadership: 79, legacy: 80 },
+    defaultScores: { military: 62, economy: 65, societal: 62, diplomacy: 80, leadership: 65, legacy: 60 },
     summary:
       'Reigned over the Achaemenid Empire for 41 years after surviving court intrigues following Xerxes I’s assassination. Artaxerxes I crushed an Athenian-backed revolt in Egypt, negotiated the Peace of Callias with Athens, granted refuge to Greek statesman Themistocles, and authorized Ezra and Nehemiah to rebuild Jerusalem.',
     keyAchievements: [

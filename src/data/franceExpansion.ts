@@ -24,7 +24,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 77,
     popularityTier: 'international',
-    defaultScores: { military: 68, economy: 72, societal: 74, diplomacy: 83, leadership: 80, legacy: 93 },
+    defaultScores: { military: 55, economy: 50, societal: 55, diplomacy: 62, leadership: 68, legacy: 88 },
     summary:
       'Duke of the Franks elected King in 987, establishing the Capetian Dynasty—the longest uninterrupted male-line royal dynasty in European history that ruled France directly or through cadet branches for over 800 years.',
     keyAchievements: [
@@ -52,7 +52,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 73,
     popularityTier: 'international',
-    defaultScores: { military: 80, economy: 84, societal: 82, diplomacy: 86, leadership: 84, legacy: 85 },
+    defaultScores: { military: 82, economy: 80, societal: 68, diplomacy: 75, leadership: 85, legacy: 75 },
     summary:
       'Scholarly monarch ("The Wise") who inherited a shattered kingdom after Poitiers and reversed almost every English territorial gain through Fabian strategy alongside Bertrand du Guesclin, stabilizing the franc and founding the Royal Library.',
     keyAchievements: [
@@ -80,7 +80,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 76,
     popularityTier: 'international',
-    defaultScores: { military: 82, economy: 80, societal: 76, diplomacy: 84, leadership: 78, legacy: 88 },
+    defaultScores: { military: 82, economy: 75, societal: 55, diplomacy: 75, leadership: 72, legacy: 82 },
     summary:
       'Initially mocked as the "King of Bourges", Charles VII was crowned at Reims through Joan of Arc’s inspiration, forged Europe’s first royal standing army ("Compagnies d’Ordonnance") and field artillery, and expelled the English from all of France except Calais in 1453.',
     keyAchievements: [
@@ -108,7 +108,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 76,
     popularityTier: 'international',
-    defaultScores: { military: 74, economy: 85, societal: 74, diplomacy: 94, leadership: 86, legacy: 89 },
+    defaultScores: { military: 70, economy: 78, societal: 50, diplomacy: 82, leadership: 85, legacy: 85 },
     summary:
       'Machiavellian master diplomat nicknamed "The Universal Spider" who outwitted Charles the Bold of Burgundy, neutralized rebellious feudal princes, founded France’s royal postal service, and annexed Burgundy, Provence, and Anjou into a unified kingdom.',
     keyAchievements: [
@@ -164,7 +164,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 76,
     popularityTier: 'international',
-    defaultScores: { military: 76, economy: 70, societal: 72, diplomacy: 81, leadership: 78, legacy: 82 },
+    defaultScores: { military: 72, economy: 50, societal: 40, diplomacy: 70, leadership: 60, legacy: 65 },
     summary:
       'Steadfast monarch who overthrew his mother’s Italian favorite in 1617 and loyally shielded Cardinal Richelieu during the "Day of the Dupes" (1630), laying the absolutist foundations later perfected by his son Louis XIV.',
     keyAchievements: [
@@ -192,7 +192,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 78,
     popularityTier: 'international',
-    defaultScores: { military: 68, economy: 66, societal: 72, diplomacy: 96, leadership: 86, legacy: 90 },
+    defaultScores: { military: 78, economy: 50, societal: 55, diplomacy: 90, leadership: 78, legacy: 75 },
     summary:
       'Italian-born Cardinal and Richelieu’s handpicked successor who mentored young Louis XIV alongside Regent Anne of Austria, crushed the aristocratic Fronde civil war (1648–1653), and sealed French hegemony over Europe at Westphalia (1648) and the Pyrenees (1659).',
     keyAchievements: [
@@ -220,7 +220,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 79,
     popularityTier: 'international',
-    defaultScores: { military: 66, economy: 93, societal: 82, diplomacy: 78, leadership: 86, legacy: 91 },
+    defaultScores: { military: 60, economy: 82, societal: 45, diplomacy: 55, leadership: 85, legacy: 80 },
     summary:
       'Tireless Finance and Navy Minister of Louis XIV ("Colbertism") who rescued France from bankruptcy after Fouquet, built state luxury manufactories (Gobelins, Saint-Gobain), created the Canal du Midi and Royal Navy, and codified French maritime and commercial law.',
     keyAchievements: [
@@ -392,7 +392,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 73,
     popularityTier: 'international',
-    defaultScores: { military: 92, economy: 78, societal: 78, diplomacy: 75, leadership: 88, legacy: 88 },
+    defaultScores: { military: 90, economy: 55, societal: 45, diplomacy: 55, leadership: 82, legacy: 78 },
     summary:
       'Military engineer, mathematician, and Committee of Public Safety war director hailed as the "Organizer of Victory", who built the 1793–1794 "levée en masse" citizen armies that saved Revolutionary France, promoted young Napoleon Bonaparte, and later served as Directory leader.',
     keyAchievements: [
@@ -590,7 +590,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 74,
     popularityTier: 'international',
-    defaultScores: { military: 68, economy: 83, societal: 72, diplomacy: 75, leadership: 84, legacy: 79 },
+    defaultScores: { military: 72, economy: 72, societal: 65, diplomacy: 55, leadership: 78, legacy: 68 },
     summary:
       'Austere Lorraine jurist who forged the "Union Sacrée" national truce as President of France throughout World War I (1913–1920), appointed rival Georges Clemenceau to win the war in 1917, and returned as Prime Minister (1926–1929) to rescue the French franc from collapse.',
     keyAchievements: [
@@ -618,7 +618,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 74,
     popularityTier: 'international',
-    defaultScores: { military: 44, economy: 69, societal: 88, diplomacy: 94, leadership: 81, legacy: 86 },
+    defaultScores: { military: 50, economy: 55, societal: 78, diplomacy: 88, leadership: 72, legacy: 72 },
     summary:
       'Eloquent 11-time Prime Minister who drafted France’s historic 1905 Law on the Separation of Church and State ("Laïcité"), co-authored the 1925 Locarno Treaties and 1928 Kellogg-Briand Pact with Gustav Stresemann, and proposed a "United States of Europe" in 1929.',
     keyAchievements: [
@@ -647,7 +647,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 79,
     popularityTier: 'international',
-    defaultScores: { military: 92, economy: 50, societal: 58, diplomacy: 75, leadership: 91, legacy: 87 },
+    defaultScores: { military: 92, economy: 45, societal: 55, diplomacy: 55, leadership: 85, legacy: 75 },
     summary:
       'Marshal of France, Britain, and Poland appointed Supreme Allied Commander on the Western Front in March 1918, who halted Ludendorff’s Spring Offensive, coordinated the Allied Hundred Days counteroffensive, and accepted Germany’s Armistice surrender in the Compiègne railcar.',
     keyAchievements: [
@@ -705,7 +705,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 78,
     popularityTier: 'international',
-    defaultScores: { military: 76, economy: 55, societal: 90, diplomacy: 88, leadership: 96, legacy: 94 },
+    defaultScores: { military: 55, economy: 40, societal: 85, diplomacy: 70, leadership: 92, legacy: 85 },
     summary:
       'Prefect of Eure-et-Loir who slashed his own throat in 1940 rather than sign a false Nazi document blaming Black French colonial troops for atrocities, then parachuted into occupied France for Charles de Gaulle to unite rival underground factions into the National Council of the Resistance (CNR) before dying under Gestapo torture by Klaus Barbie.',
     keyAchievements: [
@@ -733,7 +733,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 73,
     popularityTier: 'international',
-    defaultScores: { military: 58, economy: 78, societal: 84, diplomacy: 87, leadership: 86, legacy: 85 },
+    defaultScores: { military: 50, economy: 62, societal: 75, diplomacy: 80, leadership: 80, legacy: 78 },
     summary:
       'Free French bomber pilot and principled Radical Prime Minister whose whirlwind seven-month 1954–1955 government negotiated peace in Indochina within a 30-day deadline, launched Tunisian autonomy, and set France’s moral benchmark for "Governing is choosing".',
     keyAchievements: [
@@ -819,7 +819,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 79,
     popularityTier: 'international',
-    defaultScores: { military: 38, economy: 91, societal: 87, diplomacy: 95, leadership: 87, legacy: 93 },
+    defaultScores: { military: 45, economy: 85, societal: 72, diplomacy: 85, leadership: 85, legacy: 88 },
     summary:
       'French Finance Minister who steered François Mitterrand’s 1983 "tournant de la rigueur" economic pivot before serving three landmark terms as President of the European Commission (1985–1995), creating the EU Single Market, Schengen borders, Erasmus student program, and the Maastricht blueprint for the euro.',
     keyAchievements: [
@@ -906,7 +906,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 74,
     popularityTier: 'international',
-    defaultScores: { military: 54, economy: 77, societal: 85, diplomacy: 77, leadership: 76, legacy: 79 },
+    defaultScores: { military: 45, economy: 72, societal: 75, diplomacy: 62, leadership: 70, legacy: 62 },
     summary:
       'Socialist Prime Minister during France’s 1997–2002 "Cohabitation" under President Chirac who passed the 35-hour workweek, PACS civil unions, and universal health coverage (CMU) during strong economic growth—before suffering a historic shock elimination behind Jean-Marie Le Pen in the 2002 presidential first round.',
     keyAchievements: [
@@ -1328,7 +1328,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 67,
     popularityTier: 'national',
-    defaultScores: { military: 44, economy: 77, societal: 87, diplomacy: 85, leadership: 78, legacy: 81 },
+    defaultScores: { military: 45, economy: 70, societal: 75, diplomacy: 65, leadership: 70, legacy: 68 },
     summary:
       'Intellectual pioneer of France’s democratic "Second Left" and François Mitterrand’s Prime Minister (1988–1991) who averted civil war in New Caledonia via the 1988 Matignon Accords and created France’s universal minimum income safety net (RMI) and CSG social tax.',
     keyAchievements: [

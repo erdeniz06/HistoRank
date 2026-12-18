@@ -30,7 +30,7 @@ export const TURKISH_INDEPENDENCE_PASHAS: Leader[] = [
     popularityTier: 'national',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 95, economy: 68, societal: 72, diplomacy: 74, leadership: 90, legacy: 90 },
+    defaultScores: { military: 85, economy: 45, societal: 50, diplomacy: 50, leadership: 78, legacy: 65 },
     summary: 'Osmanlı Harbiye Nazırlığı’nın ardından Nisan 1920’de Ankara’ya geçerek Sakarya ve Büyük Taarruz harekât planlarını Mustafa Kemal Paşa ile birlikte yöneten komutan. 1922’de Büyük Taarruz zaferi üzerine Mareşal rütbesini aldı ve 1921–1944 arasında 23 yıl kesintisiz Genelkurmay Başkanlığı yaptı.',
     keyAchievements: [
       'Sakarya Meydan Muharebesi ve 26 Ağustos 1922 Büyük Taarruz stratejik harekât planlamasının başkomutanlıkla birlikte kilit mimarı olması',
@@ -62,7 +62,7 @@ export const TURKISH_INDEPENDENCE_PASHAS: Leader[] = [
     popularityTier: 'national',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 92, economy: 72, societal: 86, diplomacy: 85, leadership: 89, legacy: 89 },
+    defaultScores: { military: 82, economy: 50, societal: 60, diplomacy: 65, leadership: 78, legacy: 70 },
     summary: 'Erzurum’daki 15. Kolordu’yu terhis etmeyerek Mustafa Kemal Paşa’nın yanında duran, 1920’de Sarıkamış, Kars ve Ardahan’ı kurtarıp Gümrü ve Kars Antlaşmalarıyla Doğu sınırını kesinleştiren efsanevi Doğu Cephesi Komutanı. Yetim çocuklar için açtığı Gürbüzler Ordusu okullarıyla "Yetimler Babası" olarak anıldı; 1924’te TCF’yi kurdu, 1946–1948 arasında TBMM Başkanlığı yaptı.',
     keyAchievements: [
       'Temmuz 1919’da Erzurum’da Mustafa Kemal Paşa’ya "Kolordumla emrinizdeyim Paşam" diyerek Milli Mücadele’nin dönüm noktasını yaratması',
@@ -126,7 +126,7 @@ export const TURKISH_INDEPENDENCE_PASHAS: Leader[] = [
     popularityTier: 'national',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 84, economy: 70, societal: 76, diplomacy: 78, leadership: 82, legacy: 81 },
+    defaultScores: { military: 72, economy: 45, societal: 70, diplomacy: 55, leadership: 72, legacy: 68 },
     summary: 'Balkan Savaşları’nda Hamidiye kruvazörüyle destan yazan deniz subayı, 1918’de Mondros Mütarekesi’ni imzalamak zorunda kalan Bahriye Nazırı ve ardından Amasya Genelgesi ile Sivas Kongresi’nin kurucu önderlerinden. 1922–1923 arasında TBMM Başbakanı olarak görev yaptı; Cumhuriyet’in ilan usulüne ve hilafet meselesine mesafeli durup TCF kurucuları arasında yer aldı, 1942–1944’te Londra Büyükelçisi oldu.',
     keyAchievements: [
       '1912–1913 Balkan Savaşları’nda Hamidiye Akını ile Çanakkale ablukasını yarıp Yunan donanmasına karşı dünya denizcilik tarihine geçen harekâtlar yapması',
@@ -158,7 +158,7 @@ export const TURKISH_INDEPENDENCE_PASHAS: Leader[] = [
     popularityTier: 'national',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 81, economy: 68, societal: 75, diplomacy: 79, leadership: 81, legacy: 79 },
+    defaultScores: { military: 75, economy: 45, societal: 55, diplomacy: 60, leadership: 72, legacy: 60 },
     summary: 'I. Dünya Savaşı’nda Gazze savunmasındaki başarısının ardından 19 Mayıs 1919’da Bandırma Vapuru ile Samsun’a çıkan kurmay heyette yer alan, Amasya Genelgesi’ni imzalayan ve İçişleri/Milli Savunma bakanlıkları yapan komutan. Ekim 1922’de TBMM temsilcisi olarak İstanbul’a girip Osmanlı Saltanatı’nın fiili sonunu tebliğ etti.',
     keyAchievements: [
       '19 Mayıs 1919’da Mustafa Kemal Paşa ile Samsun’a çıkarak Milli Mücadele’nin ilk örgütlenme safhasında kilit komuta üstlenmesi',
@@ -219,7 +219,7 @@ export const TURKISH_INDEPENDENCE_PASHAS: Leader[] = [
     popularityTier: 'national',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 91, economy: 66, societal: 72, diplomacy: 72, leadership: 86, legacy: 84 },
+    defaultScores: { military: 82, economy: 45, societal: 55, diplomacy: 50, leadership: 75, legacy: 65 },
     summary: 'Çanakkale’den Sakarya’ya dek çarpışan ve Büyük Taarruz’da 5. Süvari Kolordusu ile Yunan hatlarının gerisine sızarak ikmal yollarını kesen efsanevi süvari komutanı. 9 Eylül 1922’de birlikleriyle İzmir’e girerek Kurtuluş Savaşı’nın askeri zaferini taçlandırdı; adını Altay tankına ve İzmir’in Altay kulübüne bıraktı.',
     keyAchievements: [
       '26 Ağustos 1922 gecesi Sincanlı Ovası üzerinden Yunan ordusunun arkasına sızıp çekilme ve ikmal hatlarını felç etmesi',
@@ -249,7 +249,7 @@ export const TURKISH_INDEPENDENCE_PASHAS: Leader[] = [
     popularityTier: 'national',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 90, economy: 64, societal: 72, diplomacy: 75, leadership: 86, legacy: 83 },
+    defaultScores: { military: 82, economy: 45, societal: 55, diplomacy: 50, leadership: 72, legacy: 65 },
     summary: '18 Mart 1915 Çanakkale Deniz Zaferi’ni kazanan Çanakkale Müstahkem Mevki Komutanı ("18 Mart Kahramanı"). Mütareke döneminde Osmanlı Genelkurmay Başkanı olarak Anadolu’ya gizlice silah ve subay sevkiyatına göz yumduğu için İngilizlerce Malta’ya sürüldü; dönüşünde Elcezire Cephesi Komutanlığı ve Musul savunması diplomasisinde görev aldı.',
     keyAchievements: [
       '18 Mart 1915’te Nusret Mayın Gemisi ve kıyı tabyalarının kusursuz koordinasyonuyla İtilaf Donanması’nı Çanakkale Boğazı’nda durdurması',

@@ -90,7 +90,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 75,
     popularityTier: 'international',
-    defaultScores: { military: 83, economy: 66, societal: 78, diplomacy: 68, leadership: 89, legacy: 88 },
+    defaultScores: { military: 78, economy: 50, societal: 50, diplomacy: 45, leadership: 78, legacy: 75 },
     summary:
       'Wealthy Spetsiot shipowner and naval commander who funded and captained her own warship, the flagship Agamemnon, during the blockades of Nafplio and Monemvasia, becoming the most celebrated female commander of the 1821 Revolution.',
     keyAchievements: [
@@ -183,7 +183,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 74,
     popularityTier: 'international',
-    defaultScores: { military: 91, economy: 58, societal: 72, diplomacy: 70, leadership: 87, legacy: 88 },
+    defaultScores: { military: 85, economy: 45, societal: 60, diplomacy: 50, leadership: 72, legacy: 75 },
     summary:
       'Daring Psariot fireship captain immortalized by Victor Hugo after destroying the Ottoman flagship off Chios in 1822 in retaliation for the Chios Massacre, later serving five times as Prime Minister of modern Greece.',
     keyAchievements: [
@@ -245,7 +245,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 67,
     popularityTier: 'national',
-    defaultScores: { military: 72, economy: 65, societal: 79, diplomacy: 78, leadership: 82, legacy: 83 },
+    defaultScores: { military: 65, economy: 55, societal: 60, diplomacy: 60, leadership: 72, legacy: 68 },
     summary:
       'Aristocratic Mykonian heroine who sacrificed her vast personal fortune to raise armed troops, defend the Cyclades against Ottoman raids, and rally European Philhellenic women’s committees to support Greek independence.',
     keyAchievements: [
@@ -361,7 +361,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 72,
     popularityTier: 'international',
-    defaultScores: { military: 66, economy: 72, societal: 78, diplomacy: 85, leadership: 81, legacy: 84 },
+    defaultScores: { military: 50, economy: 60, societal: 70, diplomacy: 75, leadership: 72, legacy: 75 },
     summary:
       'Danish Glücksburg prince whose 50-year reign (1863–1913) saw Greece transition into a stable crowned democracy, acquire the Ionian Islands, Thessaly, and Macedonia, and host the 1896 first modern Olympic Games before his assassination in Thessaloniki.',
     keyAchievements: [
@@ -392,7 +392,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 71,
     popularityTier: 'national',
-    defaultScores: { military: 62, economy: 72, societal: 86, diplomacy: 78, leadership: 84, legacy: 86 },
+    defaultScores: { military: 50, economy: 62, societal: 75, diplomacy: 62, leadership: 78, legacy: 75 },
     summary:
       'Visionary seven-time Prime Minister who introduced parliamentary majority rule ("Dedilomeni", 1875), built Greece’s national railway network, dug the Corinth Canal, and sought to transform Greece into a modern European state—ultimately declaring national bankruptcy in 1893.',
     keyAchievements: [
@@ -515,7 +515,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 69,
     popularityTier: 'national',
-    defaultScores: { military: 84, economy: 66, societal: 74, diplomacy: 71, leadership: 82, legacy: 79 },
+    defaultScores: { military: 70, economy: 50, societal: 40, diplomacy: 55, leadership: 72, legacy: 62 },
     summary:
       'Decorated cavalry officer ("The Black Rider") who salvaged the retreating Greek army in 1922, led the 1922 Revolution overthrowing King Constantine I, and later served three times as post-WWII Prime Minister advocating national reconciliation after the Greek Civil War.',
     keyAchievements: [
@@ -841,7 +841,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 71,
     popularityTier: 'national',
-    defaultScores: { military: 58, economy: 72, societal: 79, diplomacy: 86, leadership: 76, legacy: 78 },
+    defaultScores: { military: 50, economy: 72, societal: 70, diplomacy: 72, leadership: 72, legacy: 68 },
     summary:
       'Technocratic modernizer who succeeded Andreas Papandreou as PASOK Prime Minister (1996–2004), guiding Greece into the Eurozone (2001), securing Cyprus’s EU accession (2004), building Athens’s new airport and metro, and overseeing preparations for the 2004 Athens Olympics.',
     keyAchievements: [
