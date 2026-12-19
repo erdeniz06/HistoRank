@@ -243,10 +243,42 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
     () => loadAllCommunityData()
   );
 
-  // Parallel 1st vs 2nd Leader comparison state
-  const [vsLeader1Id, setVsLeader1Id] = useState<string>('octavius');
-  const [vsLeader2Id, setVsLeader2Id] = useState<string>('akbar');
+  // Parallel 1st vs 2nd Leader comparison state (persisted to localStorage)
+  const VS_STORAGE_KEY = 'historank_giants_vs_v1';
+  const [vsLeader1Id, setVsLeader1Id] = useState<string>(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(VS_STORAGE_KEY) || '{}');
+      if (typeof saved?.leader1Id === 'string' && allLeaders.some((l) => l.id === saved.leader1Id)) {
+        return saved.leader1Id;
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return 'octavius';
+  });
+  const [vsLeader2Id, setVsLeader2Id] = useState<string>(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(VS_STORAGE_KEY) || '{}');
+      if (typeof saved?.leader2Id === 'string' && allLeaders.some((l) => l.id === saved.leader2Id)) {
+        return saved.leader2Id;
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return 'akbar';
+  });
   const vsPanelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        VS_STORAGE_KEY,
+        JSON.stringify({ leader1Id: vsLeader1Id, leader2Id: vsLeader2Id })
+      );
+    } catch {
+      // ignore storage errors
+    }
+  }, [vsLeader1Id, vsLeader2Id]);
 
   const giantIdSet = useMemo(() => new Set(GIANTS_IDS), []);
 
