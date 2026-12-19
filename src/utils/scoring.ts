@@ -692,6 +692,18 @@ export const CABINET_OR_COMMANDER_IDS = new Set<string>([
   'binali-yildirim',
   'sukru-saracoglu',
   'ahmet-davutoglu',
+  'francesco-rutelli',
+  'elisabeth-borne',
+  'jean-castex',
+  'francois-fillon',
+  'manuela-schwesig',
+  'ignazio-la-russa',
+  'umberto-bossi',
+  'maurice-thorez',
+  'girolamo-savonarola',
+  'edith-cresson',
+  'marie-antoinette',
+  'mahmoud-ahmadinejad',
 ]);
 
 /**
@@ -716,6 +728,14 @@ export const CEREMONIAL_OR_FIGUREHEAD_IDS = new Set<string>([
   'queen-beatrix',
   'edward-7',
   'charles-3',
+  'prokopis-pavlopoulos',
+  'king-paul-greece',
+  'francesco-cossiga',
+  'giovanni-leone',
+  'napoleon-2',
+  'leopold-3-belgium',
+  'feodor-1-russia',
+  'romulus-augustulus',
 ]);
 
 export function getLeaderAuthorityTier(leader: Leader): AuthorityTier {

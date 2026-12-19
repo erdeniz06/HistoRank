@@ -195,7 +195,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 62,
     popularityTier: 'national',
-    defaultScores: { military: 48, economy: 62, societal: 55, diplomacy: 52, leadership: 50, legacy: 63 },
+    defaultScores: { military: 45, economy: 55, societal: 55, diplomacy: 55, leadership: 40, legacy: 40 },
     summary:
       'Temperamental 19th-century Dutch monarch whose long reign witnessed the entrenchment of parliamentary democracy against his own autocratic impulses and the abolition of slavery in Suriname and the Dutch Antilles in 1863.',
     keyAchievements: [
@@ -367,7 +367,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 62,
     popularityTier: 'national',
-    defaultScores: { military: 58, economy: 52, societal: 48, diplomacy: 55, leadership: 68, legacy: 54 },
+    defaultScores: { military: 45, economy: 40, societal: 55, diplomacy: 60, leadership: 62, legacy: 45 },
     summary:
       'Former colonial officer and Royal Dutch Shell director who served five terms as Prime Minister during the 1930s Great Depression, clinging fiercely to the Gold Standard until 1936 and advising citizens to "sleep soundly" on the eve of WWII.',
     keyAchievements: [
@@ -453,7 +453,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 64,
     popularityTier: 'national',
-    defaultScores: { military: 48, economy: 62, societal: 69, diplomacy: 71, leadership: 70, legacy: 68 },
+    defaultScores: { military: 45, economy: 55, societal: 65, diplomacy: 62, leadership: 62, legacy: 55 },
     summary:
       'Christian Democratic Appeal (CDA) pioneer and Prime Minister (1977–1982) famous for archaic eloquence, sharp rivalry with Joop den Uyl, and later post-political activism defending Palestinian human rights.',
     keyAchievements: [
@@ -569,7 +569,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 76,
     popularityTier: 'international',
-    defaultScores: { military: 22, economy: 58, societal: 55, diplomacy: 45, leadership: 87, legacy: 82 },
+    defaultScores: { military: 45, economy: 50, societal: 55, diplomacy: 45, leadership: 65, legacy: 55 },
     summary:
       'Flamboyant, openly gay sociology professor whose anti-establishment, anti-Islamization, and anti-bureaucratic campaign permanently shattered Dutch consensus politics before he was assassinated nine days prior to the May 2002 general election.',
     keyAchievements: [
@@ -683,7 +683,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 66,
     popularityTier: 'national',
-    defaultScores: { military: 32, economy: 64, societal: 58, diplomacy: 54, leadership: 79, legacy: 70 },
+    defaultScores: { military: 45, economy: 50, societal: 58, diplomacy: 50, leadership: 58, legacy: 40 },
     summary:
       'Former agricultural journalist who co-founded the Farmer–Citizen Movement (BBB) in 2019 against EU-mandated nitrogen emissions cuts, surging to first place in all 12 Dutch provinces in 2023 and joining the Schoof governing coalition in 2024.',
     keyAchievements: [
@@ -711,7 +711,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 58,
     popularityTier: 'national',
-    defaultScores: { military: 44, economy: 69, societal: 72, diplomacy: 70, leadership: 73, legacy: 63 },
+    defaultScores: { military: 45, economy: 55, societal: 65, diplomacy: 55, leadership: 58, legacy: 42 },
     summary:
       'Energy-transition strategist who took over the historic Christian Democratic Appeal (CDA) after its 2023 collapse to five seats, rebuilding the party’s reputation around civic decency, community values, and institutional stability.',
     keyAchievements: [
@@ -738,7 +738,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 62,
     popularityTier: 'national',
-    defaultScores: { military: 32, economy: 61, societal: 77, diplomacy: 69, leadership: 74, legacy: 67 },
+    defaultScores: { military: 45, economy: 50, societal: 65, diplomacy: 52, leadership: 58, legacy: 42 },
     summary:
       'Leader of GroenLinks (GreenLeft) from 2015 to 2023 who propelled his party from four to 14 parliamentary seats in 2017 and later engineered the historic 2023 GroenLinks–PvdA merger list behind Frans Timmermans.',
     keyAchievements: [
@@ -793,7 +793,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 64,
     popularityTier: 'national',
-    defaultScores: { military: 28, economy: 66, societal: 76, diplomacy: 68, leadership: 73, legacy: 69 },
+    defaultScores: { military: 45, economy: 58, societal: 68, diplomacy: 55, leadership: 62, legacy: 48 },
     summary:
       'Former GroenLinks national leader (2002–2010) and first female Mayor of Amsterdam (since 2018), guiding Europe’s prominent port metropolis through overtourism caps, anti-organized-crime security drives, and volatile Middle East-related street crises.',
     keyAchievements: [
@@ -848,7 +848,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 59,
     popularityTier: 'national',
-    defaultScores: { military: 24, economy: 61, societal: 76, diplomacy: 55, leadership: 78, legacy: 71 },
+    defaultScores: { military: 45, economy: 50, societal: 62, diplomacy: 50, leadership: 62, legacy: 48 },
     summary:
       'Factory welder turned grassroots strategist who transformed the Socialist Party (SP) from a tiny Maoist fringe into a major populist-left force reaching 25 seats in 2006 and spearheading the 2005 Dutch "No" vote to the EU Constitution.',
     keyAchievements: [
@@ -903,7 +903,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 60,
     popularityTier: 'national',
-    defaultScores: { military: 22, economy: 62, societal: 84, diplomacy: 64, leadership: 76, legacy: 77 },
+    defaultScores: { military: 45, economy: 50, societal: 80, diplomacy: 55, leadership: 75, legacy: 70 },
     summary:
       'Frisian lawyer, poet, and co-founder of the Social Democratic Workers’ Party (SDAP) who championed universal suffrage and the eight-hour workday, though his impulsive November 1918 call for a Dutch socialist revolution collapsed within days.',
     keyAchievements: [
@@ -930,7 +930,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 56,
     popularityTier: 'national',
-    defaultScores: { military: 18, economy: 54, societal: 75, diplomacy: 60, leadership: 68, legacy: 65 },
+    defaultScores: { military: 45, economy: 50, societal: 62, diplomacy: 50, leadership: 55, legacy: 40 },
     summary:
       'Parliamentary leader of the Netherlands’ pioneering Party for the Animals (Partij voor de Dieren), the first animal-rights party in the world to win national parliamentary seats, advocating strict planetary-boundary limits on livestock and fossil fuels.',
     keyAchievements: [

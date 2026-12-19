@@ -108,7 +108,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'ancient',
     subCategory: 'ancient-rome',
     region: 'europe',
-    defaultScores: { military: 42, economy: 30, societal: 35, diplomacy: 38, leadership: 40, legacy: 65 },
+    defaultScores: { military: 40, economy: 25, societal: 10, diplomacy: 30, leadership: 15, legacy: 8 },
     summary: 'İlk 6 ayında sevilen, ancak ağır bir hastalığın ardından akli dengesini yitirip mutlak despotizme savrulan; atı Incitatus’u konsül yapmaya kalkışan ve 4 yıl sonra kendi muhafızlarınca suikastla öldürülen imparator.',
     keyAchievements: [
       'Saltanatının ilk aylarında Tiberius döneminin siyasi sürgünlerini affedip ihanet davalarını kaldırması',

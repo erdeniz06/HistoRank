@@ -494,7 +494,7 @@ export const TROTSKY_MARXISTS_AND_SPD: Leader[] = [
     powerRole: 'non-ruler',
     region: 'europe',
     regions: ['europe'],
-    defaultScores: { military: 32, economy: 64, societal: 80, diplomacy: 64, leadership: 82, legacy: 70 },
+    defaultScores: { military: 45, economy: 50, societal: 62, diplomacy: 50, leadership: 60, legacy: 40 },
     summary: 'Sahra Wagenknecht’in ayrılmasıyla baraj altında kalacağı öngörülen Die Linke’yi (Sol Parti) genç seçmen ve TikTok/meclis hitabetiyle 2025 seçimlerinde %8.8’e taşıyan isim. Aşırı sağa (AfD) karşı sert parlamento konuşmasıyla Almanya’da sol muhalefetin yeni yüzü oldu.',
     keyAchievements: [
       'Bölünme sonrası %3’lere gerileyen Die Linke’yi Şubat 2025 seçimlerinde %8.8 oyla yeniden güçlü federal muhalefete çıkarması',

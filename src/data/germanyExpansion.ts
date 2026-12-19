@@ -279,7 +279,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 71,
     popularityTier: 'national',
-    defaultScores: { military: 44, economy: 58, societal: 55, diplomacy: 38, leadership: 52, legacy: 46 },
+    defaultScores: { military: 45, economy: 55, societal: 55, diplomacy: 30, leadership: 45, legacy: 30 },
     summary:
       'Well-meaning but fatalistic Imperial Chancellor who granted Austria-Hungary the 1914 "blank check", infamously dismissed Belgian neutrality as a "scrap of paper", approved the Septemberprogramm annexation aims, and was forced out by Hindenburg and Ludendorff in 1917.',
     keyAchievements: [
@@ -307,7 +307,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 81,
     popularityTier: 'international',
-    defaultScores: { military: 80, economy: 34, societal: 16, diplomacy: 22, leadership: 60, legacy: 26 },
+    defaultScores: { military: 75, economy: 40, societal: 25, diplomacy: 35, leadership: 55, legacy: 15 },
     summary:
       'Brutal, brilliant operational architect behind Germany’s Tannenberg victory (1914) and de facto military dictator alongside Hindenburg (1916–1918), who launched the ruinous 1918 Spring Offensive, invented the toxic "Stab-in-the-Back" myth to blame civilians for defeat, and marched beside Adolf Hitler in the 1923 Beer Hall Putsch.',
     keyAchievements: [
@@ -335,7 +335,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 76,
     popularityTier: 'international',
-    defaultScores: { military: 38, economy: 42, societal: 22, diplomacy: 38, leadership: 40, legacy: 16 },
+    defaultScores: { military: 40, economy: 40, societal: 30, diplomacy: 35, leadership: 35, legacy: 10 },
     summary:
       'Aristocratic Weimar intrigue politician and 1932 Chancellor who abolished Prussia’s democratic government ("Preußenschlag") and fatally persuaded President Hindenburg to appoint Adolf Hitler Chancellor in January 1933, boasting he had "hired Hitler" and "pushed him into a corner".',
     keyAchievements: [
@@ -363,7 +363,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 90,
     popularityTier: 'global-icon',
-    defaultScores: { military: 36, economy: 28, societal: 4, diplomacy: 10, leadership: 44, legacy: 5 },
+    defaultScores: { military: 45, economy: 40, societal: 0, diplomacy: 30, leadership: 55, legacy: 0 },
     summary:
       'Commander of the SS, Gestapo, and Nazi concentration/extermination camp empire (1929–1945) who directly oversaw the industrial murder of six million Jews and millions of Poles, Soviet POWs, Roma, and dissidents in the Holocaust before committing suicide in Allied captivity.',
     keyAchievements: [
@@ -391,7 +391,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 84,
     popularityTier: 'international',
-    defaultScores: { military: 44, economy: 32, societal: 5, diplomacy: 14, leadership: 50, legacy: 7 },
+    defaultScores: { military: 45, economy: 40, societal: 1, diplomacy: 30, leadership: 55, legacy: 1 },
     summary:
       'Cold, ruthlessly efficient head of the Gestapo, Kripo, and SD (RSHA) who chaired the January 1942 Wannsee Conference coordinating the "Final Solution" across occupied Europe and ruled Bohemia-Moravia with mass terror until assassinated by Czechoslovak commandos in Operation Anthropoid.',
     keyAchievements: [
@@ -419,7 +419,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 81,
     popularityTier: 'international',
-    defaultScores: { military: 54, economy: 48, societal: 14, diplomacy: 18, leadership: 52, legacy: 16 },
+    defaultScores: { military: 45, economy: 60, societal: 8, diplomacy: 35, leadership: 62, legacy: 10 },
     summary:
       'Nazi Germany’s Chief Architect and Minister of Armaments and War Production (1942–1945) who tripled German munitions output despite Allied bombing by exploiting millions of concentration-camp and forced laborers, later escaping the Nuremberg gallows via his carefully crafted "repentant technocrat" myth.',
     keyAchievements: [
@@ -447,7 +447,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 73,
     popularityTier: 'international',
-    defaultScores: { military: 50, economy: 28, societal: 12, diplomacy: 22, leadership: 54, legacy: 15 },
+    defaultScores: { military: 45, economy: 40, societal: 5, diplomacy: 40, leadership: 50, legacy: 5 },
     summary:
       'All-powerful head of East Germany’s dreaded Stasi secret police for 32 years ("The Master of Fear") who built history’s densest domestic surveillance apparatus (~91,000 full-time staff and 180,000+ informers) before awkwardly pleading "But I love everyone!" to parliament as the Berlin Wall fell in 1989.',
     keyAchievements: [
@@ -503,7 +503,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 67,
     popularityTier: 'national',
-    defaultScores: { military: 46, economy: 72, societal: 60, diplomacy: 69, leadership: 64, legacy: 58 },
+    defaultScores: { military: 45, economy: 65, societal: 50, diplomacy: 62, leadership: 58, legacy: 45 },
     summary:
       'CDU Chancellor of West Germany’s first Grand Coalition with Willy Brandt’s SPD (1966–1969) who rescued the economy from the 1966 recession and passed the Emergency Acts, yet became the focal point of 1968 student outrage over his 1933–1945 Nazi Party membership—famously slapped by Beate Klarsfeld.',
     keyAchievements: [
@@ -641,7 +641,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 71,
     popularityTier: 'national',
-    defaultScores: { military: 44, economy: 28, societal: 22, diplomacy: 35, leadership: 40, legacy: 26 },
+    defaultScores: { military: 45, economy: 40, societal: 35, diplomacy: 45, leadership: 40, legacy: 20 },
     summary:
       'Longtime Free German Youth chief and Erich Honecker’s successor who ruled East Germany for just 46 tumultuous days in autumn 1989—presiding over the accidental opening of the Berlin Wall on November 9, 1989 before resigning and later serving prison time for Berlin Wall shootings.',
     keyAchievements: [
@@ -669,7 +669,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 63,
     popularityTier: 'national',
-    defaultScores: { military: 66, economy: 52, societal: 34, diplomacy: 48, leadership: 64, legacy: 42 },
+    defaultScores: { military: 50, economy: 45, societal: 25, diplomacy: 45, leadership: 55, legacy: 30 },
     summary:
       'SPD Defense Minister during the turbulent birth of the Weimar Republic (1919–1920) who famously declared "Someone must be the bloodhound", unleashing right-wing Freikorps militias to crush the Spartacist Uprising and Bavarian Soviet Republic—leading directly to the deaths of Rosa Luxemburg and Karl Liebknecht.',
     keyAchievements: [
@@ -697,7 +697,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 66,
     popularityTier: 'national',
-    defaultScores: { military: 62, economy: 61, societal: 52, diplomacy: 67, leadership: 68, legacy: 50 },
+    defaultScores: { military: 50, economy: 50, societal: 50, diplomacy: 55, leadership: 52, legacy: 35 },
     summary:
       'Aristocratic CSU rising star who briefly stood as Germany’s most popular politician while suspending military conscription as Defense Minister (2009–2011), before his political career imploded overnight in a massive doctoral-thesis plagiarism scandal.',
     keyAchievements: [
@@ -752,7 +752,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 66,
     popularityTier: 'national',
-    defaultScores: { military: 32, economy: 60, societal: 62, diplomacy: 60, leadership: 67, legacy: 58 },
+    defaultScores: { military: 45, economy: 50, societal: 55, diplomacy: 50, leadership: 55, legacy: 40 },
     summary:
       'CDU Health Minister during the height of the COVID-19 pandemic (2018–2021) who rapidly digitalized German hospital law and drove early pandemic messaging before facing intense scrutiny over multi-billion-euro mask procurement contracts and personal villa financing.',
     keyAchievements: [
@@ -780,7 +780,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 59,
     popularityTier: 'national',
-    defaultScores: { military: 34, economy: 69, societal: 68, diplomacy: 58, leadership: 72, legacy: 63 },
+    defaultScores: { military: 45, economy: 52, societal: 62, diplomacy: 50, leadership: 55, legacy: 38 },
     summary:
       'Colorful liberal defense lawyer, longtime Schleswig-Holstein FDP powerbroker, and Vice President of the Bundestag (2017–2025) known for blunt civil-liberties critiques of COVID lockdowns, bureaucracy, and "Traffic Light" coalition policies.',
     keyAchievements: [
@@ -807,7 +807,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 60,
     popularityTier: 'national',
-    defaultScores: { military: 34, economy: 63, societal: 78, diplomacy: 70, leadership: 71, legacy: 68 },
+    defaultScores: { military: 45, economy: 50, societal: 65, diplomacy: 52, leadership: 55, legacy: 42 },
     summary:
       'East German civil-rights activist of 1989 and longtime Alliance 90/The Greens parliamentary leader and Bundestag Vice President who anchored the "Realo" moderate wing of the German Greens from the Schröder era into the Scholz coalition.',
     keyAchievements: [
@@ -834,7 +834,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 62,
     popularityTier: 'national',
-    defaultScores: { military: 30, economy: 60, societal: 73, diplomacy: 44, leadership: 73, legacy: 58 },
+    defaultScores: { military: 45, economy: 55, societal: 58, diplomacy: 45, leadership: 58, legacy: 42 },
     summary:
       'Former Federal Family Minister (2013–2017) and popular Minister-President of Mecklenburg-Vorpommern since 2017 who delivered universal childcare expansion—yet faced intense nationwide scandal in 2022 after establishing a state-backed "Climate Foundation" to shield Russia’s Nord Stream 2 pipeline from U.S. sanctions.',
     keyAchievements: [
@@ -861,7 +861,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 57,
     popularityTier: 'national',
-    defaultScores: { military: 24, economy: 60, societal: 72, diplomacy: 55, leadership: 68, legacy: 62 },
+    defaultScores: { military: 45, economy: 50, societal: 60, diplomacy: 50, leadership: 58, legacy: 40 },
     summary:
       'Pragmatic Rostock economist and Die Linke Bundestag group co-chair (2015–2023) who worked to keep Germany’s Left Party coalition-capable and anchored in eastern social policy while navigating the bitter Sahra Wagenknecht split.',
     keyAchievements: [

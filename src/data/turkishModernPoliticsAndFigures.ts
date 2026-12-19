@@ -28,7 +28,7 @@ export const TURKISH_MODERN_POLITICS_AND_FIGURES: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 76,
     popularityTier: 'international',
-    defaultScores: { military: 22, economy: 50, societal: 44, diplomacy: 42, leadership: 73, legacy: 56 },
+    defaultScores: { military: 45, economy: 40, societal: 30, diplomacy: 40, leadership: 50, legacy: 25 },
     summary:
       'Turkish media and telecommunications entrepreneur (Star TV, Telsim) who shocked the political establishment in 2002 by launching Genç Parti and winning 7.25% of the national vote in under four months. Following the collapse of İmar Bankası, massive TMSF asset seizures, and billion-dollar U.S. fraud judgments brought by Motorola and Nokia, he entered exile in France.',
     keyAchievements: [
@@ -61,7 +61,7 @@ export const TURKISH_MODERN_POLITICS_AND_FIGURES: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 67,
     popularityTier: 'national',
-    defaultScores: { military: 42, economy: 60, societal: 64, diplomacy: 60, leadership: 75, legacy: 63 },
+    defaultScores: { military: 45, economy: 45, societal: 55, diplomacy: 50, leadership: 55, legacy: 38 },
     summary:
       'Former Nizam-ı Alem Hearths chairman, senior İYİ Party spokesperson and parliamentary group deputy chair (2018–2023), and founder-chairman of Anahtar Parti (Key Party) established in October 2024. Known for nationalist-conservative rhetoric combined with institutional meritocracy slogans.',
     keyAchievements: [
@@ -94,7 +94,7 @@ export const TURKISH_MODERN_POLITICS_AND_FIGURES: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 61,
     popularityTier: 'national',
-    defaultScores: { military: 24, economy: 58, societal: 68, diplomacy: 56, leadership: 66, legacy: 63 },
+    defaultScores: { military: 45, economy: 45, societal: 50, diplomacy: 45, leadership: 55, legacy: 38 },
     summary:
       'Marxist-Leninist political theorist, author, and long-serving General Secretary of the Communist Party of Turkey (TKP). Co-founder of the Gelenek journal tradition and the Party for Socialist Power (SİP) before re-establishing TKP in 2001, advocating strict class-based anti-imperialism and uncompromising secularism.',
     keyAchievements: [
@@ -131,7 +131,7 @@ export const TURKISH_MODERN_POLITICS_AND_FIGURES: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 66,
     popularityTier: 'national',
-    defaultScores: { military: 44, economy: 64, societal: 68, diplomacy: 64, leadership: 67, legacy: 62 },
+    defaultScores: { military: 45, economy: 50, societal: 55, diplomacy: 50, leadership: 50, legacy: 35 },
     summary:
       'Turkish cabinet minister who held Tourism (1999–2001), National Education (2002–2003), and Culture & Tourism (2003–2005) portfolios under both Ecevit and early AK Party governments before resigning in 2005 to lead the Motherland Party (ANAP) until 2008.',
     keyAchievements: [
@@ -164,7 +164,7 @@ export const TURKISH_MODERN_POLITICS_AND_FIGURES: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 76,
     popularityTier: 'international',
-    defaultScores: { military: 54, economy: 42, societal: 16, diplomacy: 34, leadership: 58, legacy: 22 },
+    defaultScores: { military: 45, economy: 45, societal: 15, diplomacy: 40, leadership: 50, legacy: 20 },
     summary:
       'Former Istanbul Police Chief, General Director of Security (1993–1995), Minister of Justice and Interior (1996), and True Path Party (DYP) Chairman. Forced to resign days after the 1996 Susurluk crash exposed illicit state-mafia-paramilitary networks, he was later convicted of forming and leading an armed criminal organization.',
     keyAchievements: [
@@ -196,7 +196,7 @@ export const TURKISH_MODERN_POLITICS_AND_FIGURES: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 79,
     popularityTier: 'international',
-    defaultScores: { military: 56, economy: 45, societal: 20, diplomacy: 32, leadership: 60, legacy: 28 },
+    defaultScores: { military: 45, economy: 45, societal: 35, diplomacy: 45, leadership: 55, legacy: 35 },
     summary:
       'Democrat Party (DP) Chairman (2008–2009) who later joined the AK Party and served seven years as Turkey’s Minister of Interior (2016–2023). Oversaw domestic counter-insurgency and border operations while becoming one of modern Turkey’s most polarizing ministers due to sweeping trustee appointments, U.S. sanctions, and organized-crime allegations.',
     keyAchievements: [
@@ -232,7 +232,7 @@ export const TURKISH_MODERN_POLITICS_AND_FIGURES: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 81,
     popularityTier: 'international',
-    defaultScores: { military: 42, economy: 38, societal: 72, diplomacy: 36, leadership: 85, legacy: 82 },
+    defaultScores: { military: 45, economy: 40, societal: 40, diplomacy: 40, leadership: 65, legacy: 58 },
     summary:
       'Iconic leader of Turkey’s 1968 university student movement and co-founder of the armed People’s Liberation Army of Turkey (THKO). Arrested after the 1971 military memorandum for bank robberies and kidnapping U.S. military personnel, he was executed by hanging in Ankara alongside Yusuf Aslan and Hüseyin İnan in May 1972.',
     keyAchievements: [
@@ -265,7 +265,7 @@ export const TURKISH_MODERN_POLITICS_AND_FIGURES: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 73,
     popularityTier: 'international',
-    defaultScores: { military: 46, economy: 36, societal: 65, diplomacy: 32, leadership: 80, legacy: 76 },
+    defaultScores: { military: 45, economy: 35, societal: 25, diplomacy: 35, leadership: 65, legacy: 48 },
     summary:
       'Political theorist and founder of the People’s Liberation Party-Front of Turkey (THKP-C) who formulated the "politicized military war strategy" during the post-1968 Cold War crisis. Killed at age 26 alongside nine comrades and three foreign hostages during the March 1972 Kızıldere siege while attempting to halt Deniz Gezmiş’s execution.',
     keyAchievements: [
@@ -298,7 +298,7 @@ export const TURKISH_MODERN_POLITICS_AND_FIGURES: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 70,
     popularityTier: 'national',
-    defaultScores: { military: 44, economy: 34, societal: 62, diplomacy: 28, leadership: 78, legacy: 75 },
+    defaultScores: { military: 40, economy: 35, societal: 30, diplomacy: 35, leadership: 62, legacy: 45 },
     summary:
       'Maoist revolutionary theorist and founder of the Communist Party of Turkey/Marxist-Leninist (TKP/ML) and its armed wing TİKKO in 1972. Unlike contemporaneous Turkish left factions, he rejected any alliance with Kemalism and emphasized peasant guerrilla struggle and Kurdish national self-determination before dying under torture in Diyarbakır detention at age 24.',
     keyAchievements: [
@@ -331,7 +331,7 @@ export const TURKISH_MODERN_POLITICS_AND_FIGURES: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 69,
     popularityTier: 'national',
-    defaultScores: { military: 40, economy: 35, societal: 64, diplomacy: 32, leadership: 76, legacy: 74 },
+    defaultScores: { military: 40, economy: 35, societal: 40, diplomacy: 35, leadership: 58, legacy: 45 },
     summary:
       'METU (ODTÜ) student organizer, guerrilla theorist, and co-founder alongside Deniz Gezmiş and Sinan Cemgil of the People’s Liberation Army of Turkey (THKO). Author of the foundational THKO manifesto "Türkiye Devriminin Yolu", he was captured after the 1971 coup and executed by hanging in May 1972 at age 22.',
     keyAchievements: [

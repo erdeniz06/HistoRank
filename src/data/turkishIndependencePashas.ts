@@ -189,7 +189,7 @@ export const TURKISH_INDEPENDENCE_PASHAS: Leader[] = [
     popularityTier: 'national',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 82, economy: 55, societal: 38, diplomacy: 48, leadership: 73, legacy: 62 },
+    defaultScores: { military: 82, economy: 45, societal: 15, diplomacy: 40, leadership: 68, legacy: 50 },
     summary: 'I. Dünya Savaşı’nda Selman-ı Pak zaferi ve Kutü’l-Amare kuşatmasının başlangıç komutanı; Kurtuluş Savaşı’nda Merkez Ordusu ve ardından 26 Ağustos 1922 Büyük Taarruz’da İzmir’e yürüyen 1. Ordu’nun Komutanı. Askeri başarılarına karşın Koçgiri ve Pontus harekâtlarındaki sertliği, Ali Kemal linçindeki rolü ve otoriter çıkışlarıyla en tartışmalı paşalardan biridir.',
     keyAchievements: [
       'Kasım 1915’te Selman-ı Pak Muharebesi’nde İngiliz General Townshend’in Bağdat ilerleyişini durdurup Kutü’l-Amare’ye sıkıştırması',

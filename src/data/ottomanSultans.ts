@@ -388,7 +388,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 52, economy: 55, societal: 56, diplomacy: 58, leadership: 50, legacy: 54 },
+    defaultScores: { military: 30, economy: 35, societal: 45, diplomacy: 35, leadership: 10, legacy: 15 },
     summary: 'Kafes hayatı ve ölüm korkusu nedeniyle akli dengesi bozulan, iki kez tahta çıkarılıp iki kez akıl sağlığı yetersizliğiyle indirilen trajik hükümdar.',
     keyAchievements: [
       'Ekber ve Erşed sisteminin ilk uygulaması olarak kardeşten kardeşe intikalin ilk örneğini oluşturması',
@@ -477,7 +477,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 68, economy: 58, societal: 62, diplomacy: 71, leadership: 56, legacy: 62 },
+    defaultScores: { military: 30, economy: 35, societal: 40, diplomacy: 40, leadership: 15, legacy: 25 },
     summary: 'Kardeşi IV. Murad’ın korkusuyla kafeste geçirdiği yıllar sonrası tahta çıkan, Girit Seferi’ni başlatan ancak lüks saray harcamaları ve dengesizliği sonucu tahttan indirilip boğdurulan sultan.',
     keyAchievements: [
       '24 yıl sürecek olan stratejik Girit Seferi’ni başlatması ve Hanya Kalesi’nin fethi',
@@ -800,7 +800,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 50, economy: 56, societal: 48, diplomacy: 54, leadership: 52, legacy: 50 },
+    defaultScores: { military: 30, economy: 30, societal: 25, diplomacy: 35, leadership: 20, legacy: 10 },
     summary: 'Kabakçı Mustafa isyancılarının kuklası olarak tahta çıkan, Nizam-ı Cedid’i lağvedip reformcuları katlettiren, Alemdar Mustafa Paşa sarayı basınca tahttan indirilen 14 aylık padişah.',
     keyAchievements: [
       'Kısa saltanatında kayda değer bir reform veya askeri başarısı bulunmamaktadır.',
@@ -918,7 +918,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 55, economy: 60, societal: 72, diplomacy: 68, leadership: 54, legacy: 60 },
+    defaultScores: { military: 30, economy: 40, societal: 55, diplomacy: 40, leadership: 20, legacy: 25 },
     summary: 'Tarihin en kısa süre tahtta kalan padişahı. Amcası Abdülaziz’in ölümü ve Çerkes Hasan baskını şokuyla akli melekelerini kaybettiği için 93 gün sonra tahttan indirilen hükümdar.',
     keyAchievements: [
       'Jön Türkler ve Meşrutiyet yanlısı aydınlarla yakın fikri temasları ve sanata/piyanoya düşkünlüğü',
@@ -1005,7 +1005,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 56, economy: 54, societal: 58, diplomacy: 60, leadership: 55, legacy: 62 },
+    defaultScores: { military: 20, economy: 30, societal: 50, diplomacy: 35, leadership: 25, legacy: 15 },
     summary: 'Mondros Mütarekesi sonrası işgal altındaki İstanbul’da tahtta bulunan, Sevr Antlaşması süreci, Damat Ferid hükümetleri ve Kuva-yı İnzibatiye fetvaları nedeniyle vatan hainliği tartışmaları içinde saltanatı sona eren son Osmanlı padişahı.',
     keyAchievements: [
       'Mustafa Kemal Paşa’yı 9. Ordu Müfettişi olarak geniş yetkilerle Samsun’a görevlendirmesi',

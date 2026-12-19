@@ -433,7 +433,7 @@ export const UK_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 77,
     popularityTier: 'international',
-    defaultScores: { military: 69, economy: 52, societal: 55, diplomacy: 64, leadership: 68, legacy: 62 },
+    defaultScores: { military: 50, economy: 45, societal: 45, diplomacy: 50, leadership: 60, legacy: 40 },
     summary:
       'Commander of the British Expeditionary Force on the Western Front from 1915 to 1918—eternally controversial for the catastrophic casualties of the Somme and Passchendaele, yet credited by modern historians for the brilliant 1918 Hundred Days Offensive that defeated Imperial Germany.',
     keyAchievements: [
@@ -489,7 +489,7 @@ export const UK_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 72,
     popularityTier: 'international',
-    defaultScores: { military: 46, economy: 55, societal: 74, diplomacy: 75, leadership: 64, legacy: 68 },
+    defaultScores: { military: 45, economy: 40, societal: 65, diplomacy: 62, leadership: 55, legacy: 48 },
     summary:
       'Scottish self-educated son of a ploughman who co-founded the Labour Party and became Britain’s first Labour Prime Minister in 1924, only to be reviled by his own party in 1931 when he formed the Conservative-dominated National Government during the Great Depression.',
     keyAchievements: [
@@ -603,7 +603,7 @@ export const UK_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 70,
     popularityTier: 'national',
-    defaultScores: { military: 52, economy: 54, societal: 71, diplomacy: 74, leadership: 67, legacy: 66 },
+    defaultScores: { military: 45, economy: 40, societal: 65, diplomacy: 62, leadership: 55, legacy: 45 },
     summary:
       'Only British politician in history to hold all four Great Offices of State (Chancellor, Home Secretary, Foreign Secretary, and Prime Minister), whose pragmatic 1976–1979 Labour minority government collapsed amid the paralyzing 1978–1979 "Winter of Discontent" strikes, paving Margaret Thatcher’s triumph.',
     keyAchievements: [
@@ -632,7 +632,7 @@ export const UK_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 67,
     popularityTier: 'national',
-    defaultScores: { military: 32, economy: 48, societal: 79, diplomacy: 60, leadership: 64, legacy: 68 },
+    defaultScores: { military: 45, economy: 45, societal: 68, diplomacy: 45, leadership: 50, legacy: 40 },
     summary:
       'Principled literary journalist, nuclear-disarmament campaigner, and Employment Secretary whose 1980–1983 Labour Party leadership saw the moderate SDP split away and led to Labour’s crushing 1983 defeat against Margaret Thatcher.',
     keyAchievements: [
@@ -798,7 +798,7 @@ export const UK_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 60,
     popularityTier: 'national',
-    defaultScores: { military: 32, economy: 59, societal: 48, diplomacy: 46, leadership: 68, legacy: 57 },
+    defaultScores: { military: 45, economy: 55, societal: 50, diplomacy: 45, leadership: 52, legacy: 35 },
     summary:
       'Property businessman and co-founder of Leave.EU who led Reform UK (2021–2024) before handing the party leadership back to Nigel Farage ahead of the 2024 general election, winning a Boston and Skegness parliamentary seat.',
     keyAchievements: [

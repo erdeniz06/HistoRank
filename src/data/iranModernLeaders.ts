@@ -217,7 +217,7 @@ export const IRAN_MODERN_LEADERS: Leader[] = [
     category: 'iran',
     subCategory: 'me-leader',
     region: 'asia',
-    defaultScores: { military: 68, economy: 46, societal: 44, diplomacy: 40, leadership: 75, legacy: 58 },
+    defaultScores: { military: 45, economy: 30, societal: 20, diplomacy: 30, leadership: 55, legacy: 25 },
     summary: 'Tahran Belediye Başkanlığı’ndan popülist "petrol parasını halkın sofrasına getirme" vaadiyle cumhurbaşkanlığına yükseldi. Nükleer zenginleştirme ısrarı ve İsrail/Holokost karşıtı çıkışlarıyla İran’a tarihin en ağır BM yaptırımlarını getirdi.',
     keyAchievements: [
       'Kırsal altyapıyı geliştirmesi ve enerji sübvansiyonlarını doğrudan nakit yardıma (Yarane) dönüştüren sosyal program başlatması',

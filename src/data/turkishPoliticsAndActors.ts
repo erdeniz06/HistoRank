@@ -53,7 +53,7 @@ export const TURKISH_POLITICS_AND_ACTORS: Leader[] = [
     subCategory: 'tr-party',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 28, economy: 60, societal: 65, diplomacy: 60, leadership: 71, legacy: 64 },
+    defaultScores: { military: 45, economy: 45, societal: 60, diplomacy: 45, leadership: 55, legacy: 42 },
     summary: 'Ezilenlerin Sosyalist Partisi (ESP) kurucu genel başkanlığının ardından 2014–2017 arasında Selahattin Demirtaş ile HDP Eş Genel Başkanlığı yapan ve Kobani Davası kapsamında 2016’dan beri tutuklu bulunan siyasetçi.',
     keyAchievements: [
       '2015 seçimlerinde HDP’nin TBMM’de güçlü grup ve kadın eş başkanlık temsili kazanmasında rol oynaması',
@@ -107,7 +107,7 @@ export const TURKISH_POLITICS_AND_ACTORS: Leader[] = [
     subCategory: 'tr-party',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 25, economy: 55, societal: 71, diplomacy: 75, leadership: 76, legacy: 74 },
+    defaultScores: { military: 45, economy: 45, societal: 75, diplomacy: 55, leadership: 60, legacy: 58 },
     summary: '1991’de TBMM’de Kürtçe ek cümleyle yemin etmesi sonrası dokunulmazlığı kaldırılarak 10 yıl hapis yatan ve 1995 Sakharov Ödülü’nü alan; ancak meclis yemin krizleri ve siyasi tutumuyla Türkiye’de yoğun tartışmalar yaratan siyasetçi.',
     keyAchievements: [
       '1991 seçimlerinde Diyarbakır’dan meclise girerek Kürt kimliği ve anadili tartışmalarını TBMM gündemine taşıması',
@@ -161,7 +161,7 @@ export const TURKISH_POLITICS_AND_ACTORS: Leader[] = [
     subCategory: 'tr-party',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 28, economy: 61, societal: 72, diplomacy: 74, leadership: 75, legacy: 70 },
+    defaultScores: { military: 45, economy: 45, societal: 60, diplomacy: 52, leadership: 58, legacy: 45 },
     summary: '1994’te faili meçhul cinayete kurban giden Savaş Buldan’ın eşi; 2007’den beri TBMM’de görev yapan, 2018–2023 arasında Sezai Temelli ve Mithat Sancar ile HDP Eş Genel Başkanlığı yapan ve İmralı heyetinde yer alan siyasetçi.',
     keyAchievements: [
       '2018 ve 2023 seçim süreçlerinde HDP’nin meclis temsilini ve muhalefet blokları arasındaki stratejik ağırlığını koruması',
@@ -358,7 +358,7 @@ export const TURKISH_POLITICS_AND_ACTORS: Leader[] = [
     subCategory: 'tr-actor',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 78, economy: 55, societal: 44, diplomacy: 58, leadership: 70, legacy: 56 },
+    defaultScores: { military: 55, economy: 45, societal: 30, diplomacy: 45, leadership: 55, legacy: 35 },
     summary: '12 Mart 1971 Askeri Muhtırası’na Kara Kuvvetleri Komutanı olarak imza atan, ardından Genelkurmay Başkanı olan ve 1973’te Cumhurbaşkanı seçilebilmek için görevinden istifa edip Demirel-Ecevit uzlaşısıyla TBMM tarafından reddedilen komutan.',
     keyAchievements: [
       '1973 Cumhurbaşkanlığı seçim krizinde TBMM’nin ortak sivil direnci sonucu ordunun doğrudan aday dayatmasının önlenmesine vesile olan tarihsel sınav',
@@ -385,7 +385,7 @@ export const TURKISH_POLITICS_AND_ACTORS: Leader[] = [
     subCategory: 'tr-actor',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 81, economy: 58, societal: 48, diplomacy: 60, leadership: 73, legacy: 60 },
+    defaultScores: { military: 55, economy: 45, societal: 30, diplomacy: 45, leadership: 55, legacy: 35 },
     summary: 'Hava Kuvvetleri Komutanı olarak Türk Hava Kuvvetlerini güçlendirme vakfı ("Kendi Uçağını Kendin Yap" kampanyası) girişimine öncülük eden; ancak 9 Mart 1971 sol darbe hazırlığı ve 12 Mart 1971 Muhtırası süreçlerinin tam merkezinde yer alan komutan.',
     keyAchievements: [
       'Türk Hava Kuvvetlerini Güçlendirme Vakfı’nın ve yerli havacılık sanayii (TUSAŞ öncesi) bağış kampanyalarının öncülüğünü yapması',
@@ -412,7 +412,7 @@ export const TURKISH_POLITICS_AND_ACTORS: Leader[] = [
     subCategory: 'tr-actor',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 76, economy: 50, societal: 36, diplomacy: 56, leadership: 68, legacy: 50 },
+    defaultScores: { military: 55, economy: 40, societal: 30, diplomacy: 45, leadership: 55, legacy: 35 },
     summary: '12 Mart 1971 Muhtırası’nın başındaki Genelkurmay Başkanı. 9 Mart 1971’deki radikal sol darbe girişimini önlemek adına komuta kademesini toplayıp 12 Mart’ı başlattı; "Sosyal uyanış ekonomik gelişmeyi aştı" sözüyle hafızalara kazındı.',
     keyAchievements: [
       'TSK emir-komuta zincirinin 9 Mart 1971’de genç subayların darbesiyle dağılmasını önlemesi',
@@ -440,7 +440,7 @@ export const TURKISH_POLITICS_AND_ACTORS: Leader[] = [
     subCategory: 'tr-actor',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 74, economy: 52, societal: 45, diplomacy: 50, leadership: 75, legacy: 54 },
+    defaultScores: { military: 55, economy: 40, societal: 40, diplomacy: 45, leadership: 55, legacy: 35 },
     summary: '27 Mayıs 1960 darbesinin Ankara komutanı ve Milli Birlik Komitesi’nin en güçlü ismi; 14’ler grubunu tasfiye edip erken seçime gidilmesini sağlasa da 1971’deki "9 Mart Sol Cunta" girişiminin lideri olmak suçlamasıyla yargılandı.',
     keyAchievements: [
       '27 Mayıs 1960 sonrasında cunta içinde kalıcı diktatörlük isteyen Alparslan Türkeş kanadına (14’ler) karşı sivil seçime dönülmesini sağlaması',

@@ -279,7 +279,7 @@ export const JAPAN_AND_SYRIA: Leader[] = [
     subCategory: 'jp-modern',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 54, economy: 34, societal: 14, diplomacy: 18, leadership: 58, legacy: 22 },
+    defaultScores: { military: 35, economy: 35, societal: 5, diplomacy: 20, leadership: 45, legacy: 5 },
     summary: 'II. Dünya Savaşı’nda Aralık 1941 Pearl Harbor baskınını ve Güneydoğu Asya işgallerini başlatan savaş dönemi başbakanı ve genelkurmay başkanı. Savaşın kaybedilmesi üzerine 1944’te görevden alındı, 1948’de Tokyo Mahkemeleri’nde savaş suçlarından idam edildi.',
     keyAchievements: [
       '1941–1942 savaşın ilk aylarında Singapur, Filipinler ve Hollanda Doğu Hint Adaları’na uzanan hızlı askeri ilerleyişi koordine etmesi',
@@ -395,7 +395,7 @@ export const JAPAN_AND_SYRIA: Leader[] = [
     subCategory: 'me-leader',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 44, economy: 22, societal: 10, diplomacy: 32, leadership: 30, legacy: 16 },
+    defaultScores: { military: 35, economy: 10, societal: 2, diplomacy: 30, leadership: 25, legacy: 5 },
     summary: 'Babası Hafız Esad’ın 2000’deki ölümünün ardından Londra’daki göz doktorluğu kariyerini bırakıp tahta geçen Suriye’nin son Baas lideri. "Şam Baharı" umutlarını hızla bastırdı; 2011 Arap Baharı protestolarını kanlı iç savaşa dönüştürüp Rusya ve İran desteğiyle 13 yıl tutunsa da Aralık 2024’te Şam’ın düşmesiyle devrilip Moskova’ya kaçtı.',
     keyAchievements: [
       '2000–2010 arası sınırlı bankacılık, telekomünikasyon ve özel üniversite serbestleşmesiyle kısa süreli ekonomik büyüme başlatması',

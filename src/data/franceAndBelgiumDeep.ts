@@ -330,7 +330,7 @@ export const FRANCE_AND_BELGIUM_DEEP: Leader[] = [
     popularityScore: 89,
     popularityTier: 'international',
     region: 'europe',
-    defaultScores: { military: 36, economy: 60, societal: 6, diplomacy: 38, leadership: 44, legacy: 12 },
+    defaultScores: { military: 45, economy: 60, societal: 2, diplomacy: 50, leadership: 50, legacy: 10 },
     summary: 'Second King of the Belgians who transformed Brussels and Ostend through grand monuments and introduced social reforms at home, yet carved out the Congo Free State (1885–1908) as his personal private fiefdom. His ruthless rubber-extraction regime killed an estimated 5 to 10 million Congolese through forced labor, starvation, and mutilation—one of modern history’s worst colonial atrocities.',
     keyAchievements: [
       'Financed monumental civic architecture in Brussels and Antwerp (Parc du Cinquantenaire, Royal Museum, Ostend arcade) largely from extracted Congo wealth',
@@ -505,7 +505,7 @@ export const FRANCE_AND_BELGIUM_DEEP: Leader[] = [
     popularityScore: 76,
     popularityTier: 'international',
     region: 'europe',
-    defaultScores: { military: 46, economy: 64, societal: 52, diplomacy: 44, leadership: 48, legacy: 50 },
+    defaultScores: { military: 40, economy: 45, societal: 45, diplomacy: 40, leadership: 35, legacy: 30 },
     summary: 'Monarch whose reign was overshadowed by personal tragedy—losing Queen Astrid in 1935—and World War II controversy. After unilaterally surrendering the Belgian army on May 28, 1940 against his cabinet’s advice and meeting Hitler at Berchtesgaden, his postwar bid to reclaim the throne triggered the violent 1950 "Royal Question" crisis, forcing his 1951 abdication in favor of Baudouin.',
     keyAchievements: [
       'Attempted an "independent" neutrality policy after 1936 to spare Belgium from another front-line devastation, building defenses along the Albert Canal',

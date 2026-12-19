@@ -51,7 +51,7 @@ export const IRAN_COMMANDERS_AND_HAMAS: Leader[] = [
     subCategory: 'ir-commander',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 83, economy: 48, societal: 40, diplomacy: 64, leadership: 82, legacy: 74 },
+    defaultScores: { military: 62, economy: 40, societal: 10, diplomacy: 35, leadership: 62, legacy: 30 },
     summary: '2019’dan Haziran 2025’te öldürülene kadar İran Devrim Muhafızları Ordusu (IRGC) Başkomutanlığını yürüten isim. İran’ın "ileri savunma", balistik füze, İHA ve deniz asimetrik savaş stratejisini yönetti; 2024’teki ilk doğrudan İran–İsrail füze misillemelerini komuta etti.',
     keyAchievements: [
       '2024’te "Gerçek Vaat I ve II" operasyonlarıyla İran topraklarından İsrail’e yönelik ilk doğrudan büyük çaplı İHA/füze salvosunu yönetmesi',
@@ -251,7 +251,7 @@ export const IRAN_COMMANDERS_AND_HAMAS: Leader[] = [
     subCategory: 'ps-hamas',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 64, economy: 48, societal: 48, diplomacy: 52, leadership: 78, legacy: 72 },
+    defaultScores: { military: 45, economy: 35, societal: 5, diplomacy: 30, leadership: 60, legacy: 20 },
     summary: 'Çocuk doktoru ve İslam Üniversitesi akademisyeni; Şeyh Ahmed Yasin ile birlikte 1987’de Hamas’ı kuran yedi isimden biri. Yasin’in öldürülmesinin hemen ardından Mart 2004’te Gazze liderliğini üstlendi ve yalnızca 25 gün sonra Nisan 2004’te İsrail füze suikastıyla öldürüldü.',
     keyAchievements: [
       '1992’de Güney Lübnan’daki Marj el-Zuhur’a sürülen 415 Hamas ve İslami Cihad üyesinin sözcülüğünü üstlenip uluslararası görünürlük kazanması',
@@ -363,7 +363,7 @@ export const IRAN_COMMANDERS_AND_HAMAS: Leader[] = [
     subCategory: 'ps-hamas',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 78, economy: 38, societal: 24, diplomacy: 32, leadership: 77, legacy: 65 },
+    defaultScores: { military: 55, economy: 30, societal: 1, diplomacy: 25, leadership: 60, legacy: 10 },
     summary: '20 yılı aşkın süre Hamas’ın silahlı kanadı İzzeddin el-Kassam Tugayları’nı yöneten ve en az yedi suikast girişiminden sağ kurtulan gizemli komutan. Kassam’ı küçük hücrelerden tünel ve roket ordusuna dönüştürdü, 7 Ekim operasyonunu planladı; Temmuz 2024’te Han Yunus saldırısında öldürüldü.',
     keyAchievements: [
       'Kassam Tugayları’nı basit yeraltı hücrelerinden Gazze altında yüzlerce kilometrelik tünel ve yerli roket sistemine sahip düzenli bir gerilla gücüne dönüştürmesi',

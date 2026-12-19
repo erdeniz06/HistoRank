@@ -463,7 +463,7 @@ export const CHRISTIANITY_AND_ROME: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe'],
-    defaultScores: { military: 25, economy: 35, societal: 40, diplomacy: 38, leadership: 30, legacy: 76 },
+    defaultScores: { military: 20, economy: 30, societal: 50, diplomacy: 30, leadership: 10, legacy: 20 },
     summary: 'Yaklaşık 15 yaşında babası General Orestes tarafından tahta oturtulan "Küçük Augustus" (Augustulus). Sadece 10 ay sonra Germen komutan Odoaker tarafından Eylül 476’da tahttan indirilerek Antik Çağ’ı kapatıp Orta Çağ’ı başlatan sembolik figür oldu.',
     keyAchievements: [
       'İktidarı tamamen kaybetmesine rağmen Germen lider Odoaker tarafından öldürülmeyip Napoli’deki Lucullanum villasında ömür boyu emeklilik maaşı alması',

@@ -493,7 +493,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'non-ruler',
     region: 'europe',
     regions: ['europe'],
-    defaultScores: { military: 42, economy: 66, societal: 80, diplomacy: 58, leadership: 72, legacy: 74 },
+    defaultScores: { military: 45, economy: 50, societal: 55, diplomacy: 45, leadership: 50, legacy: 40 },
     summary: '30 yıl arka sıra milletvekilliğinin ardından 2015’te taban desteğiyle İşçi Partisi Genel Başkanı seçilen demokratik sosyalist muhalefet lideri. 2017 seçiminde %40 oy alıp partiyi büyütse de 2019’da Brexit belirsizliği ve parti içi antisemitizm krizi nedeniyle 1935’ten beri en ağır yenilgiyi aldı.',
     keyAchievements: [
       '2017 erken seçiminde Boris Johnson öncesi Muhafazakârların parlamento çoğunluğunu kaybetmesini sağlayıp %40 oy toplaması',
@@ -671,7 +671,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'non-ruler',
     region: 'europe',
     regions: ['europe'],
-    defaultScores: { military: 44, economy: 58, societal: 34, diplomacy: 42, leadership: 68, legacy: 58 },
+    defaultScores: { military: 45, economy: 50, societal: 35, diplomacy: 45, leadership: 52, legacy: 32 },
     summary: 'Eski Le Figaro yazarı ve TV yorumcusu. 2021’de Reconquête! partisini kurarak göç ve İslam karşıtı sert "Büyük Yer Değiştirme" teziyle Fransız sağının tartışmalarını radikal biçimde sağa kaydırdı; 2022’de %7 oy aldı.',
     keyAchievements: [
       'Kurduğu yeni partiyle 2022 Cumhurbaşkanlığı’nda %7 oy alarak Fransız siyasetinin kimlik ve göç gündemini belirlemesi',

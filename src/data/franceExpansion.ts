@@ -336,7 +336,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 81,
     popularityTier: 'international',
-    defaultScores: { military: 24, economy: 42, societal: 44, diplomacy: 28, leadership: 78, legacy: 74 },
+    defaultScores: { military: 45, economy: 40, societal: 15, diplomacy: 40, leadership: 62, legacy: 40 },
     summary:
       'Swiss-born physician and radical Montagnard journalist whose incendiary newspaper "L’Ami du peuple" championed the urban sans-culottes while calling for mass revolutionary executions, before his 1793 assassination in his bathtub by Charlotte Corday.',
     keyAchievements: [
@@ -364,7 +364,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 76,
     popularityTier: 'international',
-    defaultScores: { military: 72, economy: 46, societal: 40, diplomacy: 32, leadership: 78, legacy: 72 },
+    defaultScores: { military: 55, economy: 40, societal: 10, diplomacy: 40, leadership: 70, legacy: 45 },
     summary:
       'Youngest member of the Committee of Public Safety and Robespierre’s fiercely dogmatic lieutenant ("The Archangel of the Terror") who helped rally French revolutionary armies at Fleurus while drafting radical Ventôse egalitarian decrees and sending Danton and royalists to the guillotine at age 26.',
     keyAchievements: [
@@ -478,7 +478,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 71,
     popularityTier: 'national',
-    defaultScores: { military: 52, economy: 50, societal: 34, diplomacy: 55, leadership: 44, legacy: 48 },
+    defaultScores: { military: 40, economy: 45, societal: 35, diplomacy: 45, leadership: 30, legacy: 25 },
     summary:
       'Reactionary Bourbon monarch whose attempt to turn back the clock to pre-1789 clerical-aristocratic privilege—culminating in the July Ordinances suspending press freedom and dissolving parliament—ignited the 1830 July Revolution and ended senior Bourbon rule forever.',
     keyAchievements: [
@@ -677,7 +677,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 71,
     popularityTier: 'national',
-    defaultScores: { military: 46, economy: 60, societal: 58, diplomacy: 44, leadership: 52, legacy: 47 },
+    defaultScores: { military: 45, economy: 50, societal: 60, diplomacy: 30, leadership: 45, legacy: 30 },
     summary:
       'Three-time Radical-Socialist Prime Minister who co-signed the 1938 Munich Agreement ceding the Sudetenland to Hitler (famously muttering "Ah, the fools!" at cheering Paris crowds), declared war on Germany in September 1939, and was jailed at Buchenwald by Vichy.',
     keyAchievements: [
@@ -964,7 +964,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 73,
     popularityTier: 'international',
-    defaultScores: { military: 54, economy: 68, societal: 60, diplomacy: 64, leadership: 65, legacy: 56 },
+    defaultScores: { military: 45, economy: 55, societal: 50, diplomacy: 55, leadership: 58, legacy: 40 },
     summary:
       'Sarkozy’s five-year Prime Minister (2007–2012) who passed the 2010 pension age hike and ran as the clear favorite for the 2017 French Presidency—until the "Penelopegate" fake parliamentary jobs scandal derailed his campaign and resulted in a criminal embezzlement conviction.',
     keyAchievements: [
@@ -1106,7 +1106,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 67,
     popularityTier: 'national',
-    defaultScores: { military: 62, economy: 61, societal: 55, diplomacy: 64, leadership: 74, legacy: 62 },
+    defaultScores: { military: 45, economy: 50, societal: 52, diplomacy: 52, leadership: 58, legacy: 42 },
     summary:
       'Former conservative mayor turned Macronist heavyweight who served as Budget Minister, hardline Interior Minister (2020–2024) overseeing Paris 2024 Olympic security and the 2023 Nahel riots, and Justice Minister under François Bayrou.',
     keyAchievements: [
@@ -1134,7 +1134,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 84,
     popularityTier: 'international',
-    defaultScores: { military: 44, economy: 48, societal: 26, diplomacy: 36, leadership: 78, legacy: 68 },
+    defaultScores: { military: 45, economy: 45, societal: 25, diplomacy: 40, leadership: 58, legacy: 40 },
     summary:
       'Paratrooper veteran of Indochina and Algeria who co-founded France’s far-right Front National in 1972 and stunned the world in 2002 by eliminating Lionel Jospin to reach the presidential runoff against Jacques Chirac, before being expelled from his own party by daughter Marine in 2015.',
     keyAchievements: [
@@ -1162,7 +1162,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 76,
     popularityTier: 'international',
-    defaultScores: { military: 30, economy: 46, societal: 12, diplomacy: 28, leadership: 44, legacy: 12 },
+    defaultScores: { military: 40, economy: 40, societal: 8, diplomacy: 30, leadership: 40, legacy: 5 },
     summary:
       'Former socialist turned four-time Prime Minister and chief architect of Vichy France’s collaboration with Nazi Germany (1940, 1942–1944), who openly declared "I wish for Germany’s victory", organized forced French labor (STO) and Jewish deportations to death camps, and was executed for high treason in 1945.',
     keyAchievements: [
@@ -1190,7 +1190,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 63,
     popularityTier: 'national',
-    defaultScores: { military: 46, economy: 66, societal: 64, diplomacy: 64, leadership: 65, legacy: 60 },
+    defaultScores: { military: 45, economy: 55, societal: 35, diplomacy: 40, leadership: 52, legacy: 38 },
     summary:
       'Socialist (SFIO) Prime Minister (1956–1957) who signed the 1957 Treaty of Rome founding the European Common Market and expanded paid vacations, yet fatally escalated the Algerian War with conscripts and joined Britain and Israel in the humiliated 1956 Suez invasion.',
     keyAchievements: [
@@ -1218,7 +1218,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 69,
     popularityTier: 'national',
-    defaultScores: { military: 50, economy: 72, societal: 66, diplomacy: 68, leadership: 64, legacy: 63 },
+    defaultScores: { military: 50, economy: 62, societal: 65, diplomacy: 55, leadership: 55, legacy: 45 },
     summary:
       'Farsighted center-right Finance Minister and 1940 wartime Prime Minister who championed De Gaulle’s mechanized armored divisions in the 1930s and urged continuing the fight from North Africa in June 1940, before being outvoted by Pétain’s defeatists and imprisoned by Germany.',
     keyAchievements: [
@@ -1246,7 +1246,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 65,
     popularityTier: 'national',
-    defaultScores: { military: 38, economy: 60, societal: 73, diplomacy: 54, leadership: 76, legacy: 68 },
+    defaultScores: { military: 45, economy: 45, societal: 35, diplomacy: 40, leadership: 62, legacy: 45 },
     summary:
       'Charismatic coal miner who led the French Communist Party (PCF) for 34 years, forged the 1936 Popular Front with Léon Blum, fled to Moscow after the 1939 Soviet-Nazi pact, and returned after WWII as Vice-Premier building France’s postwar social security system.',
     keyAchievements: [
@@ -1274,7 +1274,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 65,
     popularityTier: 'national',
-    defaultScores: { military: 30, economy: 56, societal: 48, diplomacy: 50, leadership: 71, legacy: 58 },
+    defaultScores: { military: 45, economy: 50, societal: 50, diplomacy: 45, leadership: 55, legacy: 38 },
     summary:
       'Granddaughter of Jean-Marie Le Pen and niece of Marine Le Pen who became France’s youngest modern MP at age 22 in 2012, founded the ISSEP political academy in Lyon, and broke with Éric Zemmour’s Reconquête in 2024 to launch Identité-Libertés in the European Parliament.',
     keyAchievements: [
@@ -1301,7 +1301,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 59,
     popularityTier: 'national',
-    defaultScores: { military: 28, economy: 61, societal: 72, diplomacy: 58, leadership: 70, legacy: 61 },
+    defaultScores: { military: 45, economy: 50, societal: 62, diplomacy: 50, leadership: 55, legacy: 40 },
     summary:
       'Former journalist and National Secretary of the French Communist Party (PCF) since 2018 who revitalized the party’s identity by campaigning on industrial jobs, nuclear power, and French gastronomy ("La France des Jours Heureux"), contrasting with Jean-Luc Mélenchon’s LFI.',
     keyAchievements: [
@@ -1355,7 +1355,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 63,
     popularityTier: 'national',
-    defaultScores: { military: 44, economy: 69, societal: 71, diplomacy: 68, leadership: 71, legacy: 65 },
+    defaultScores: { military: 45, economy: 55, societal: 62, diplomacy: 52, leadership: 58, legacy: 42 },
     summary:
       'Catalan-accented mayor of Prades and veteran civil servant appointed by Emmanuel Macron to manage France’s 2020 COVID-19 reopening, €100 billion "France Relance" recovery stimulus, and nationwide vaccination rollout.',
     keyAchievements: [
@@ -1382,7 +1382,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 69,
     popularityTier: 'national',
-    defaultScores: { military: 44, economy: 67, societal: 65, diplomacy: 70, leadership: 68, legacy: 66 },
+    defaultScores: { military: 45, economy: 55, societal: 58, diplomacy: 55, leadership: 60, legacy: 42 },
     summary:
       'Engineer and former Transport/Labor Minister who became only the second woman Prime Minister of France (2022–2024), governing without a parliamentary majority by invoking Article 49.3 twenty-three times—most explosively to raise the retirement age from 62 to 64.',
     keyAchievements: [
@@ -1409,7 +1409,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 67,
     popularityTier: 'national',
-    defaultScores: { military: 38, economy: 59, societal: 68, diplomacy: 60, leadership: 62, legacy: 65 },
+    defaultScores: { military: 45, economy: 45, societal: 55, diplomacy: 45, leadership: 40, legacy: 35 },
     summary:
       'Trailblazing socialist politician who became France’s first female Prime Minister in May 1991 under François Mitterrand, enduring fierce media hostility during a brief ten-month term before later resigning in 1999 as EU Commissioner alongside the entire Santer Commission.',
     keyAchievements: [
@@ -1437,7 +1437,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 61,
     popularityTier: 'national',
-    defaultScores: { military: 56, economy: 62, societal: 64, diplomacy: 70, leadership: 66, legacy: 56 },
+    defaultScores: { military: 50, economy: 50, societal: 50, diplomacy: 62, leadership: 58, legacy: 48 },
     summary:
       'Catholic history teacher who succeeded Jean Moulin as President of the National Council of the Resistance (1943–1944) and twice served as Fourth Republic Prime Minister, before tragically breaking with De Gaulle over Algerian independence to lead the clandestine OAS opposition in exile.',
     keyAchievements: [
@@ -1492,7 +1492,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 71,
     popularityTier: 'national',
-    defaultScores: { military: 24, economy: 46, societal: 78, diplomacy: 50, leadership: 82, legacy: 79 },
+    defaultScores: { military: 45, economy: 40, societal: 40, diplomacy: 45, leadership: 72, legacy: 62 },
     summary:
       'Stammering lawyer turned electrifying orator who leaped onto a café table at the Palais-Royal on July 12, 1789 shouting "To arms!"—sparking the Storming of the Bastille—before publishing "Le Vieux Cordelier" pleading for clemency against the Terror alongside Danton, and dying on the guillotine.',
     keyAchievements: [

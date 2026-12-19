@@ -194,7 +194,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     subCategory: 'ussr-leader',
     region: 'europe',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 64, economy: 58, societal: 56, diplomacy: 63, leadership: 55, legacy: 58 },
+    defaultScores: { military: 45, economy: 35, societal: 30, diplomacy: 45, leadership: 25, legacy: 20 },
     summary: 'Ağır hastalık içinde 72 yaşında seçilen ve sadece 13 ay görev yapabilen, Sovyet gerontokrasisinin (yaşlılar yönetimi) son temsilcisi.',
     keyAchievements: [
       'Eğitim sisteminde mesleki teknik eğitimi güçlendiren reform taslağını onaylaması',

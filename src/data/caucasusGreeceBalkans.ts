@@ -32,7 +32,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     subCategory: 'am-leader',
     region: 'asia',
     regions: ['asia', 'europe'],
-    defaultScores: { military: 44, economy: 71, societal: 72, diplomacy: 64, leadership: 73, legacy: 65 },
+    defaultScores: { military: 15, economy: 62, societal: 55, diplomacy: 72, leadership: 60, legacy: 55 },
     summary: '2018 "Kadife Devrimi" ile eski oligarşik düzeni devirip iktidara gelen gazeteci kökenli başbakan. 2020 ve 2023 Karabağ yenilgilerinin ardından Rusya etkisinden uzaklaşıp Batı, Türkiye ve Azerbaycan ile sınır/barış normalleşmesi ("Gerçek Ermenistan" çizgisi) arayışına yöneldi.',
     keyAchievements: [
       '2018 barışçıl Kadife Devrimi ile Serj Sarkisyan yönetimine son verip seçim şeffaflığını artırması',
@@ -737,7 +737,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     category: 'romania',
     subCategory: 'balkan-leader',
     region: 'europe',
-    defaultScores: { military: 58, economy: 34, societal: 14, diplomacy: 70, leadership: 72, legacy: 18 },
+    defaultScores: { military: 45, economy: 20, societal: 10, diplomacy: 45, leadership: 40, legacy: 10 },
     summary: '1968 Çekoslovakya işgalini kınayarak başlangıçta Batı’nın övgüsünü kazansa da sonrasında Securitate polis devleti, aşırı dış borç ödeme kemer sıkması (elektrik ve gıda karneye bağlandı) ve "Parlamento Sarayı" israfıyla 1989 Devrimi’nde kurşuna dizilen diktatör.',
     keyAchievements: [
       'Varşova Paktı içinde Moskova’dan bağımsız dış politika izleyip 1968 Prag işgaline asker göndermeyi reddetmesi',
@@ -841,7 +841,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     category: 'albania',
     subCategory: 'balkan-leader',
     region: 'europe',
-    defaultScores: { military: 72, economy: 50, societal: 34, diplomacy: 40, leadership: 77, legacy: 35 },
+    defaultScores: { military: 40, economy: 25, societal: 8, diplomacy: 15, leadership: 60, legacy: 15 },
     summary: 'II. Dünya Savaşı’nda İtalyan-Alman işgaline karşı direnişi yönettikten sonra 40 yıl boyunca dünyanın en kapalı totaliter rejimlerinden birini kuran; sırayla Yugoslavya, SSCB ve Çin ile bozuşup ülke çapına 170 binden fazla beton sığınak inşa ettiren diktatör.',
     keyAchievements: [
       'Arnavutluk’ta okuryazarlığı %15’lerden %90’ların üzerine çıkarması, sıtmayı bitirmesi ve elektrik/sanayi kurması',

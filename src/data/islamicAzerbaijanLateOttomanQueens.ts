@@ -681,7 +681,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     subCategory: 'ottoman-late',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 79, economy: 45, societal: 40, diplomacy: 35, leadership: 74, legacy: 68 },
+    defaultScores: { military: 60, economy: 40, societal: 15, diplomacy: 35, leadership: 55, legacy: 30 },
     summary: 'İttihat ve Terakki’nin gözü kara silahşoru; Trablusgarp’tan Kafkas cephesine savaşan, 1913 Babıali Baskını’nda Harbiye Nazırı Nazım Paşa’yı vurarak darbenin seyrini değiştiren ve 1916’da kendi partisine darbe girişimi iddiasıyla kurşuna dizilen komitacı.',
     keyAchievements: [
       'Trablusgarp ve Balkan Savaşları’nda gerilla ve baskın birliklerine korkusuzca komuta etmesi',
@@ -791,7 +791,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     subCategory: 'ottoman-late',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 20, economy: 30, societal: 28, diplomacy: 32, leadership: 34, legacy: 15 },
+    defaultScores: { military: 30, economy: 35, societal: 35, diplomacy: 30, leadership: 35, legacy: 15 },
     summary: 'Mondros Mütarekesi sonrasında beş kez sadrazamlığa getirilen; Kurtuluş Savaşı’na (Kuvayi Milliye) karşı Kuvayi İnzibatiye (Halifelik Ordusu) kurup Mustafa Kemal hakkında idam fetvası çıkartan ve Sevr Antlaşması’nı imzalatan hükümetlerin başı.',
     keyAchievements: [
       'Londra ve Paris’te diplomasi görevlerinde bulunmuş, İngiliz yanlısı geleneksel bürokrasiyi temsil etmesi',
@@ -818,7 +818,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     subCategory: 'ottoman-late',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 20, economy: 45, societal: 42, diplomacy: 35, leadership: 48, legacy: 25 },
+    defaultScores: { military: 45, economy: 45, societal: 55, diplomacy: 45, leadership: 50, legacy: 35 },
     summary: 'Döneminin en keskin kalemli gazetecilerinden ve Hürriyet ve İtilaf Fırkası savunucusu; Damat Ferit hükümetinde Maarif ve Dahiliye Nazırı olarak Mustafa Kemal Paşa’nın görevden alınması emrini veren ve 1922’de İzmit’te linç edilerek öldürülen tartışmalı figür.',
     keyAchievements: [
       'Türk basın ve edebiyat tarihinde Mülkiye Mektebi ve Darülfünun hocalığıyla güçlü kalemiyle tanınması',
@@ -993,7 +993,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     category: 'uk',
     subCategory: 'uk-monarch',
     region: 'europe',
-    defaultScores: { military: 52, economy: 68, societal: 44, diplomacy: 56, leadership: 71, legacy: 65 },
+    defaultScores: { military: 30, economy: 40, societal: 25, diplomacy: 45, leadership: 45, legacy: 30 },
     summary: 'VIII. Henry’nin kızı ve İngiltere tahtına kendi hakkıyla (regnant) oturan ilk tartışmasız Kraliçe. İspanya Kralı II. Felipe ile evlenerek İngiltere’yi Katolikliğe döndürmeye çalıştı; para ve donanma reformları yapsa da yüzlerce Protestanı yaktırdığı için "Bloody Mary" lakabıyla anıldı.',
     keyAchievements: [
       'İngiltere tarihinde kendi egemenliğiyle tahta çıkan ilk meşru Kraliçe olarak kadın hükümdarlık yolunu açması (I. Elizabeth’in öncülü)',

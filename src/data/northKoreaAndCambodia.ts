@@ -47,7 +47,7 @@ export const NORTH_KOREA_AND_CAMBODIA: Leader[] = [
     subCategory: 'kp-leader',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 62, economy: 18, societal: 10, diplomacy: 40, leadership: 64, legacy: 42 },
+    defaultScores: { military: 45, economy: 10, societal: 2, diplomacy: 35, leadership: 40, legacy: 8 },
     summary: 'Babası Kim İl-sung’un ardından iktidarı devralarak "Songun" (Önce Ordu) doktrinini ilan eden; "Zorlu Yürüyüş" kıtlığında yüz binlerce yurttaş açlıktan ölürken ülkenin ilk nükleer silah denemelerini gerçekleştiren 2. lider.',
     keyAchievements: [
       'Sovyet bloğunun çöküşüne rağmen rejimin mutlak kontrolünü 17 yıl boyunca sürdürmesi',
@@ -75,7 +75,7 @@ export const NORTH_KOREA_AND_CAMBODIA: Leader[] = [
     subCategory: 'kp-leader',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 70, economy: 30, societal: 12, diplomacy: 55, leadership: 72, legacy: 50 },
+    defaultScores: { military: 55, economy: 20, societal: 2, diplomacy: 40, leadership: 45, legacy: 10 },
     summary: '27 yaşında yönetimi devraldıktan sonra eniştesi ve ağabeyi dahil elitleri tasfiye ederek iktidarı perçinleyen; ABD kıtasını vurabilen kıtalararası balistik füze (ICBM) ve hidrojen bombası kapasitesine ulaşarak Trump, Putin ve Xi ile zirveler yapan 3. lider.',
     keyAchievements: [
       'Hwasong serisi ICBM’ler ve termonükleer başlık testleriyle Kuzey Kore’yi fiili nükleer caydırıcı güç haline getirmesi',
@@ -103,7 +103,7 @@ export const NORTH_KOREA_AND_CAMBODIA: Leader[] = [
     subCategory: 'kh-leader',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 28, economy: 4, societal: 2, diplomacy: 6, leadership: 18, legacy: 4 },
+    defaultScores: { military: 15, economy: 5, societal: 1, diplomacy: 15, leadership: 15, legacy: 3 },
     summary: 'Kızıl Kmerler (Khmer Rouge) lideri. 1975’te "Sıfır Yılı"nı ilan ederek şehirleri zorla boşalttı, parayı, okulları, hastaneleri ve dini yasakladı; yalnızca 3 yıl 8 ayda Kamboçya nüfusunun yaklaşık dörtte birinin (1.7–2 milyon insan) ölümüne yol açan "Ölüm Tarlaları" soykırımının faili.',
     keyAchievements: [
       '1975’te ABD destekli Lon Nol askeri rejimini gerilla savaşıyla devirip Phnom Penh’e girmesi',

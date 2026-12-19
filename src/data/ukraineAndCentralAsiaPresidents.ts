@@ -84,7 +84,7 @@ export const UKRAINE_AND_CENTRAL_ASIA_PRESIDENTS: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 78,
     region: 'europe',
-    defaultScores: { military: 40, economy: 50, societal: 34, diplomacy: 42, leadership: 38, legacy: 30 },
+    defaultScores: { military: 45, economy: 35, societal: 20, diplomacy: 45, leadership: 35, legacy: 15 },
     summary: 'Pro-Moscow Ukrainian president who reversed constitutional checks to consolidate power, jailed rival Yulia Tymoshenko, and abruptly scrapped the EU Association Agreement in November 2013—triggering the Euromaidan Revolution before fleeing to Russia in February 2014.',
     keyAchievements: [
       'Co-hosted UEFA Euro 2012 alongside Poland, upgrading major airports, rail links, and stadiums in Kyiv, Lviv, and Donetsk',
@@ -114,7 +114,7 @@ export const UKRAINE_AND_CENTRAL_ASIA_PRESIDENTS: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 75,
     region: 'asia',
-    defaultScores: { military: 58, economy: 60, societal: 36, diplomacy: 68, leadership: 64, legacy: 62 },
+    defaultScores: { military: 40, economy: 25, societal: 5, diplomacy: 40, leadership: 40, legacy: 10 },
     summary: 'Soviet-era party chief who guided Turkmenistan into 1991 independence and secured UN-recognized Permanent Neutrality (1995), before erecting one of the modern world’s strictest authoritarian personality cults around himself as "Türkmenbaşy" (Father of All Turkmens).',
     keyAchievements: [
       'Secured United Nations recognition of Turkmenistan’s Permanent Neutrality (1995) and avoided post-Soviet civil wars',
@@ -143,7 +143,7 @@ export const UKRAINE_AND_CENTRAL_ASIA_PRESIDENTS: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 72,
     region: 'asia',
-    defaultScores: { military: 56, economy: 63, societal: 42, diplomacy: 69, leadership: 62, legacy: 60 },
+    defaultScores: { military: 45, economy: 35, societal: 8, diplomacy: 50, leadership: 45, legacy: 20 },
     summary: 'Former dentist and health minister who succeeded Niyazov in 2006, restored 10-year schooling and rural pensions, and launched the Central Asia–China gas pipeline, while gradually cultivating his own "Arkadag" (Protector) autocracy and handing power to his son in 2022.',
     keyAchievements: [
       'Reversed Niyazov’s most damaging social cuts by restoring rural clinics, pensions, and mandatory 10-year education',
@@ -172,7 +172,7 @@ export const UKRAINE_AND_CENTRAL_ASIA_PRESIDENTS: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 64,
     region: 'asia',
-    defaultScores: { military: 54, economy: 61, societal: 43, diplomacy: 67, leadership: 58, legacy: 56 },
+    defaultScores: { military: 45, economy: 35, societal: 10, diplomacy: 50, leadership: 35, legacy: 15 },
     summary: 'Succeeded his father Gurbanguly Berdimuhamedow in 2022 in Turkmenistan’s first dynastic handover; continued China and Caspian gas diplomacy, inaugurated the planned city of Arkadag, and maintained tight state control alongside his father’s formal chairmanship of the People’s Council.',
     keyAchievements: [
       'Inaugurated the $5 billion Arkadag "smart city" project and joined the Organization of Turkic States as an observer active in Caspian transit diplomacy',
@@ -231,7 +231,7 @@ export const UKRAINE_AND_CENTRAL_ASIA_PRESIDENTS: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 66,
     region: 'asia',
-    defaultScores: { military: 46, economy: 54, societal: 40, diplomacy: 58, leadership: 48, legacy: 42 },
+    defaultScores: { military: 45, economy: 35, societal: 20, diplomacy: 45, leadership: 40, legacy: 20 },
     summary: 'Rose to power on the hopes of the 2005 Tulip Revolution, renegotiating US Manas Air Base transit fees while securing Russian credit; however, pervasive family nepotism, murdered journalists, and doubled utility tariffs provoked the bloody April 2010 Revolution and his exile to Belarus.',
     keyAchievements: [
       'Rebuilt central budget revenues between 2005 and 2008 and quadrupled transit payments for the US Manas military airbase',
@@ -316,7 +316,7 @@ export const UKRAINE_AND_CENTRAL_ASIA_PRESIDENTS: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 63,
     region: 'asia',
-    defaultScores: { military: 52, economy: 61, societal: 62, diplomacy: 72, leadership: 60, legacy: 60 },
+    defaultScores: { military: 45, economy: 45, societal: 45, diplomacy: 55, leadership: 45, legacy: 35 },
     summary: 'Elected in 2017 with predecessor Atambayev’s backing before breaking with him over corruption prosecutions and Bishkek’s power crisis; improved ties with Uzbekistan and resigned in October 2020 to prevent civil bloodshed after annulled parliamentary elections sparked mass protests.',
     keyAchievements: [
       'Resigned voluntarily on October 15, 2020 to prevent armed confrontation between protesters and state forces during the post-election crisis',

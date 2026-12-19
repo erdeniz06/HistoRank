@@ -83,7 +83,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     subCategory: 'umayyad',
     region: 'asia',
     regions: ['asia', 'africa'],
-    defaultScores: { military: 62, economy: 60, societal: 22, diplomacy: 38, leadership: 40, legacy: 25 },
+    defaultScores: { military: 55, economy: 45, societal: 10, diplomacy: 40, leadership: 40, legacy: 15 },
     summary: 'Babası Muaviye tarafından verasetle tayin edilerek İslam tarihinde saltanat dönemini başlatan 2. Emevi halifesi. 3 yıllık hükümdarlığı Kerbela Faciası, Medine Harre Vakası ve Kâbe’nin kuşatılması nedeniyle tarihin en karanlık sayfalarından biri olarak anılır.',
     keyAchievements: [
       'Şam merkezli Emevi yönetim aygıtını ve Suriye kabile ordusunu kısa süreliğine konsolide etmesi',
@@ -337,7 +337,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     category: 'islamic',
     subCategory: 'abbasid',
     region: 'asia',
-    defaultScores: { military: 54, economy: 58, societal: 65, diplomacy: 52, leadership: 50, legacy: 56 },
+    defaultScores: { military: 30, economy: 40, societal: 45, diplomacy: 35, leadership: 25, legacy: 20 },
     summary: 'Harun Reşid’in büyük oğlu; kardeşi Memun’un Horasan’daki veliahtlık haklarını iptal edip yerine kendi oğlunu veliaht atamasıyla patlak veren Dördüncü Fitne iç savaşında Bağdat’ı savunurken öldürülen trajik halife.',
     keyAchievements: [
       'Bağdat halkı ve Arap elitleri arasında sevilen cömert ve şair ruhlu bir himaye ortamı sürdürmesi',
@@ -445,7 +445,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     category: 'islamic',
     subCategory: 'abbasid',
     region: 'asia',
-    defaultScores: { military: 55, economy: 52, societal: 72, diplomacy: 75, leadership: 50, legacy: 68 },
+    defaultScores: { military: 30, economy: 30, societal: 45, diplomacy: 40, leadership: 25, legacy: 25 },
     summary: '13 yaşında tahta çıkarak çocuk yaşta halife olan ilk kişi. 24 yıllık döneminde İbn Fadlan’ı İtil Bulgarlarına ve Oğuz Türklerine elçi gönderip Türklerin İslamlaşmasına katkı sağlasa da saray entrikaları, vezir kavgaları ve Karmatî baskınlarıyla Abbasi otoritesinin çöküşünü engelleyemedi.',
     keyAchievements: [
       '921’de Ahmed bin Fadlan başkanlığındaki elçilik heyetini İtil Bulgar Hanlığı’na göndererek Doğu Avrupa’da İslam’ın ve Türk tarih yazımının önünü açması',
@@ -499,7 +499,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     category: 'islamic',
     subCategory: 'abbasid',
     region: 'asia',
-    defaultScores: { military: 32, economy: 50, societal: 65, diplomacy: 34, leadership: 36, legacy: 58 },
+    defaultScores: { military: 10, economy: 35, societal: 45, diplomacy: 15, leadership: 15, legacy: 10 },
     summary: '508 yıllık Bağdat Abbasi Hilafeti’nin son hükümdarı. Hülagü Han komutasındaki Moğol tehdidine karşı orduyu dağıtarak diplomatik körlük içinde kalmış, 1258 Bağdat Kuşatması’nın ardından şehrin yakılıp yıkılmasıyla halıya sarılarak idam edilmiştir.',
     keyAchievements: [
       'Müstansıriye Medresesi ve Bağdat’taki geleneksel ilim/hat sanatları himayesini barış yıllarında sürdürmesi',

@@ -83,7 +83,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 76,
     popularityTier: 'international',
-    defaultScores: { military: 32, economy: 54, societal: 55, diplomacy: 40, leadership: 84, legacy: 77 },
+    defaultScores: { military: 40, economy: 35, societal: 35, diplomacy: 35, leadership: 72, legacy: 55 },
     summary:
       'Fiery Dominican preacher who became de facto moral dictator of Florence after the 1494 Medici expulsion, establishing a broad Grand Council republic while staging the "Bonfire of the Vanities" before clashing with Pope Alexander VI and being burned at the stake in 1498.',
     keyAchievements: [
@@ -172,7 +172,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 67,
     popularityTier: 'national',
-    defaultScores: { military: 52, economy: 52, societal: 62, diplomacy: 55, leadership: 73, legacy: 63 },
+    defaultScores: { military: 50, economy: 52, societal: 40, diplomacy: 45, leadership: 65, legacy: 50 },
     summary:
       'Sicilian republican organizer of Garibaldi’s 1860 Expedition of the Thousand who evolved into an authoritarian nationalist Prime Minister (1887–1891, 1893–1896), enacting Italy’s 1889 Zanardelli Penal Code abolishing the death penalty before his Ethiopian imperial gamble collapsed at the 1896 Battle of Adwa.',
     keyAchievements: [
@@ -256,7 +256,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 78,
     popularityTier: 'international',
-    defaultScores: { military: 58, economy: 50, societal: 26, diplomacy: 40, leadership: 44, legacy: 28 },
+    defaultScores: { military: 40, economy: 45, societal: 15, diplomacy: 30, leadership: 30, legacy: 15 },
     summary:
       'Monarch dubbed the "Soldier King" after WWI whose legacy was permanently ruined in October 1922 when he refused to sign martial law to halt Mussolini’s March on Rome, signed Fascist racial laws (1938) and WWII entry (1940), and abandoned Rome in 1943—costing the House of Savoy its throne in 1946.',
     keyAchievements: [
@@ -311,7 +311,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 73,
     popularityTier: 'international',
-    defaultScores: { military: 60, economy: 42, societal: 20, diplomacy: 48, leadership: 50, legacy: 24 },
+    defaultScores: { military: 50, economy: 40, societal: 10, diplomacy: 40, leadership: 45, legacy: 20 },
     summary:
       'Chief of Staff of Fascist Italy’s armed forces who led the brutal poison-gas conquest of Ethiopia (1935–1936), later replaced Mussolini as Prime Minister in July 1943 to sign the Allied Armistice—yet botched Rome’s defense, leaving hundreds of thousands of Italian soldiers to German capture.',
     keyAchievements: [
@@ -510,7 +510,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 70,
     popularityTier: 'national',
-    defaultScores: { military: 56, economy: 62, societal: 55, diplomacy: 70, leadership: 73, legacy: 63 },
+    defaultScores: { military: 45, economy: 55, societal: 45, diplomacy: 55, leadership: 58, legacy: 48 },
     summary:
       'Sardinian constitutional professor who resigned as Interior Minister upon Aldo Moro’s 1978 murder, became Prime Minister (1979–1980), and transformed from quiet consensus President (1985–1992) into "The Pickaxe Man" ("Il Picconatore"), tearing down First Republic party hypocrisy in his final two years.',
     keyAchievements: [
@@ -649,7 +649,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 71,
     popularityTier: 'national',
-    defaultScores: { military: 32, economy: 62, societal: 76, diplomacy: 58, leadership: 78, legacy: 74 },
+    defaultScores: { military: 45, economy: 50, societal: 72, diplomacy: 50, leadership: 62, legacy: 58 },
     summary:
       'Milan prosecutor who spearheaded the 1992–1994 "Mani Pulite" (Clean Hands) bribery investigations that brought down Italy’s corrupt First Republic political class, before entering politics as Infrastructure Minister and founder of the anti-corruption Italy of Values (IdV) party.',
     keyAchievements: [
@@ -757,7 +757,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 67,
     popularityTier: 'national',
-    defaultScores: { military: 38, economy: 48, societal: 26, diplomacy: 38, leadership: 73, legacy: 48 },
+    defaultScores: { military: 45, economy: 45, societal: 20, diplomacy: 40, leadership: 55, legacy: 35 },
     summary:
       'Former Italian Social Republic propaganda official who co-founded the neo-fascist Italian Social Movement (MSI) in 1946 and led it for decades, keeping post-fascist identity alive inside democratic parliament—leaving the political lineage later transformed into Fratelli d’Italia.',
     keyAchievements: [
@@ -788,7 +788,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 71,
     popularityTier: 'national',
-    defaultScores: { military: 24, economy: 52, societal: 44, diplomacy: 40, leadership: 78, legacy: 64 },
+    defaultScores: { military: 45, economy: 50, societal: 40, diplomacy: 45, leadership: 62, legacy: 45 },
     summary:
       'Founder of the Northern League (Lega Nord) who upended Italian politics in the 1990s rallying northern taxpayers against "Thieving Rome" ("Roma Ladrona"), serving as Berlusconi’s crucial coalition kingmaker and Reforms Minister before a 2012 party-funds scandal ended his leadership.',
     keyAchievements: [
@@ -816,7 +816,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 69,
     popularityTier: 'national',
-    defaultScores: { military: 46, economy: 64, societal: 65, diplomacy: 73, leadership: 73, legacy: 67 },
+    defaultScores: { military: 45, economy: 55, societal: 58, diplomacy: 58, leadership: 62, legacy: 55 },
     summary:
       'Successor to Giorgio Almirante who dissolved the neo-fascist MSI into the mainstream conservative National Alliance (1995), famously denounced fascism as "absolute evil" in Jerusalem (2003), and served as Berlusconi’s Deputy PM, Foreign Minister, and Chamber Speaker before breaking bitterly with Berlusconi in 2010.',
     keyAchievements: [
@@ -953,7 +953,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 79,
     popularityTier: 'international',
-    defaultScores: { military: 18, economy: 48, societal: 55, diplomacy: 42, leadership: 82, legacy: 74 },
+    defaultScores: { military: 45, economy: 45, societal: 58, diplomacy: 45, leadership: 62, legacy: 48 },
     summary:
       'Satirical comedian turned internet-populist disruptor who launched the Five Star Movement (M5S) alongside Gianroberto Casaleggio through "Vaffanculo Day" rallies, shattering Italy’s two-bloc system to win 32.7% in 2018 before losing party control to Giuseppe Conte in 2024.',
     keyAchievements: [
@@ -1009,7 +1009,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 69,
     popularityTier: 'national',
-    defaultScores: { military: 40, economy: 61, societal: 63, diplomacy: 70, leadership: 65, legacy: 60 },
+    defaultScores: { military: 45, economy: 50, societal: 58, diplomacy: 50, leadership: 55, legacy: 38 },
     summary:
       'Youthful Five Star Movement leader who propelled M5S to 32.7% in 2018, serving as Deputy PM, Labor Minister enacting the "Citizens’ Income" (Reddito di Cittadinanza), and Foreign Minister under both Conte and Draghi—before splitting M5S over Ukraine aid and losing his seat in 2022.',
     keyAchievements: [
@@ -1063,7 +1063,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 59,
     popularityTier: 'national',
-    defaultScores: { military: 42, economy: 73, societal: 69, diplomacy: 70, leadership: 66, legacy: 63 },
+    defaultScores: { military: 45, economy: 60, societal: 62, diplomacy: 58, leadership: 55, legacy: 42 },
     summary:
       'Former Ferrari executive, EU Ambassador, and Economic Development Minister (2016–2018) who authored Italy’s Industry 4.0 tax-credit program and founded the centrist liberal party Azione ("Action") advocating pro-nuclear, pro-Draghi pragmatism.',
     keyAchievements: [
@@ -1090,7 +1090,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 63,
     popularityTier: 'national',
-    defaultScores: { military: 54, economy: 68, societal: 55, diplomacy: 60, leadership: 73, legacy: 66 },
+    defaultScores: { military: 45, economy: 55, societal: 52, diplomacy: 52, leadership: 60, legacy: 45 },
     summary:
       'Co-founder and chief institutional strategist of the Northern League who served twice as Interior Minister (1994, 2008–2011)—launching major anti-Camorra operations alongside harsh immigration decrees—and later led Lombardy as Regional President (2013–2018).',
     keyAchievements: [
@@ -1117,7 +1117,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 64,
     popularityTier: 'national',
-    defaultScores: { military: 56, economy: 58, societal: 48, diplomacy: 56, leadership: 71, legacy: 60 },
+    defaultScores: { military: 45, economy: 50, societal: 50, diplomacy: 50, leadership: 55, legacy: 40 },
     summary:
       'Co-founder of Brothers of Italy (Fratelli d’Italia) alongside Giorgia Meloni, Defense Minister (2008–2011), and President of the Italian Senate since October 2022, repeatedly sparking national controversy over his nostalgia-tinged remarks on MSI/Fascist history.',
     keyAchievements: [
@@ -1144,7 +1144,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 63,
     popularityTier: 'national',
-    defaultScores: { military: 38, economy: 74, societal: 65, diplomacy: 75, leadership: 72, legacy: 68 },
+    defaultScores: { military: 45, economy: 62, societal: 62, diplomacy: 55, leadership: 60, legacy: 45 },
     summary:
       'Quiet Lombard economist and moderate Lega strategist who served as Economic Development Minister under Mario Draghi before becoming Giorgia Meloni’s Minister of Economy and Finance (2022–Present), reassuring Brussels and bond markets with disciplined budgets.',
     keyAchievements: [
@@ -1226,7 +1226,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 68,
     popularityTier: 'national',
-    defaultScores: { military: 58, economy: 62, societal: 44, diplomacy: 64, leadership: 62, legacy: 60 },
+    defaultScores: { military: 45, economy: 50, societal: 40, diplomacy: 55, leadership: 50, legacy: 40 },
     summary:
       'Second King of unified Italy who entered the Triple Alliance with Germany and Austria-Hungary, expanded disastrous colonial adventures into Eritrea and Ethiopia, and earned working-class hatred by decorating General Bava Beccaris after the 1898 Milan bread-riot massacre—leading to his assassination in Monza in 1900.',
     keyAchievements: [
@@ -1337,7 +1337,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 58,
     popularityTier: 'national',
-    defaultScores: { military: 28, economy: 64, societal: 73, diplomacy: 68, leadership: 65, legacy: 62 },
+    defaultScores: { military: 45, economy: 52, societal: 62, diplomacy: 52, leadership: 55, legacy: 40 },
     summary:
       'President of Lazio (2013–2022) and Secretary of Italy’s Democratic Party (2019–2021) who forged the unlikely 2019 Conte II governing coalition with the Five Star Movement to keep Matteo Salvini from snap elections before resigning over bitter internal PD infighting.',
     keyAchievements: [
@@ -1419,7 +1419,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 61,
     popularityTier: 'national',
-    defaultScores: { military: 36, economy: 66, societal: 69, diplomacy: 75, leadership: 70, legacy: 67 },
+    defaultScores: { military: 45, economy: 50, societal: 60, diplomacy: 55, leadership: 60, legacy: 45 },
     summary:
       'Centrist Christian Democrat survivor continuously re-elected to Parliament since 1983, who served as President of the Chamber of Deputies (2001–2006) and President of the Inter-Parliamentary Union while pivoting between Berlusconi, Monti, and center-left coalitions.',
     keyAchievements: [
@@ -1446,7 +1446,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 65,
     popularityTier: 'national',
-    defaultScores: { military: 32, economy: 64, societal: 58, diplomacy: 64, leadership: 68, legacy: 61 },
+    defaultScores: { military: 45, economy: 58, societal: 58, diplomacy: 55, leadership: 58, legacy: 45 },
     summary:
       'Tax law professor and four-time Economy and Finance Minister under Silvio Berlusconi who kept Italy’s banks largely solvent in 2008–2009 through tight fiscal restraint before sharp 2011 clashes with Berlusconi over emergency austerity during the Eurozone debt crisis.',
     keyAchievements: [
@@ -1473,7 +1473,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 63,
     popularityTier: 'national',
-    defaultScores: { military: 30, economy: 68, societal: 74, diplomacy: 72, leadership: 71, legacy: 68 },
+    defaultScores: { military: 45, economy: 58, societal: 65, diplomacy: 55, leadership: 62, legacy: 50 },
     summary:
       'First directly elected Mayor of Rome (1993–2001) who expertly modernized the Eternal City for the 2000 Catholic Jubilee, headed the center-left Olive Tree ticket against Berlusconi in 2001, and served as Deputy PM and Culture Minister (2006–2008).',
     keyAchievements: [
@@ -1501,7 +1501,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 59,
     popularityTier: 'national',
-    defaultScores: { military: 54, economy: 58, societal: 52, diplomacy: 60, leadership: 64, legacy: 57 },
+    defaultScores: { military: 45, economy: 50, societal: 50, diplomacy: 50, leadership: 52, legacy: 38 },
     summary:
       'Career prefect and former Rome Prefect appointed as technocratic-conservative Interior Minister under Giorgia Meloni in 2022, overseeing Italy’s strict NGO rescue-ship restrictions, the Albania migrant-processing protocol, and anti-Mafia arrests including Matteo Messina Denaro.',
     keyAchievements: [
@@ -1610,7 +1610,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 59,
     popularityTier: 'national',
-    defaultScores: { military: 62, economy: 60, societal: 58, diplomacy: 68, leadership: 73, legacy: 64 },
+    defaultScores: { military: 45, economy: 50, societal: 45, diplomacy: 62, leadership: 62, legacy: 45 },
     summary:
       'Calabrian intelligence overseer and Democratic Party Minister of the Interior (2016–2018) who dramatically cut Mediterranean migrant arrivals by 80% through controversial Libyan tribal/coastguard pacts and codes of conduct for rescue NGOs.',
     keyAchievements: [
@@ -1664,7 +1664,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 63,
     popularityTier: 'national',
-    defaultScores: { military: 42, economy: 60, societal: 58, diplomacy: 68, leadership: 58, legacy: 56 },
+    defaultScores: { military: 45, economy: 50, societal: 55, diplomacy: 52, leadership: 50, legacy: 35 },
     summary:
       'Distinguished Neapolitan criminal-law professor who led two caretaker Christian Democrat governments (1963, 1968) and served as President of Italy (1971–1978) until forced to resign six months early amid unsubstantiated Lockheed bribery media attacks—later publicly vindicated.',
     keyAchievements: [
@@ -1773,7 +1773,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 60,
     popularityTier: 'national',
-    defaultScores: { military: 44, economy: 58, societal: 52, diplomacy: 79, leadership: 68, legacy: 56 },
+    defaultScores: { military: 45, economy: 55, societal: 45, diplomacy: 58, leadership: 55, legacy: 40 },
     summary:
       'Flamboyant Venetian Socialist Deputy PM and Foreign Minister (1989–1992) who co-signed the 1992 Maastricht Treaty and launched the Central European Initiative after the Berlin Wall fell—while epitomizing 1980s "Milano da bere" hedonism before receiving corruption convictions in Mani Pulite.',
     keyAchievements: [

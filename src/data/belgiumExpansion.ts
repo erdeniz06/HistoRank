@@ -137,7 +137,7 @@ export const BELGIUM_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 59,
     popularityTier: 'national',
-    defaultScores: { military: 44, economy: 52, societal: 73, diplomacy: 48, leadership: 78, legacy: 75 },
+    defaultScores: { military: 45, economy: 45, societal: 70, diplomacy: 45, leadership: 62, legacy: 55 },
     summary:
       'Metalworker, Mauthausen concentration camp survivor, and Chairman of the Communist Party of Belgium who famously shouted "Vive la République!" during Prince Baudouin’s 1950 royal oath before being assassinated on his doorstep a week later by anti-communist royalists.',
     keyAchievements: [
@@ -221,7 +221,7 @@ export const BELGIUM_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 63,
     popularityTier: 'national',
-    defaultScores: { military: 54, economy: 55, societal: 36, diplomacy: 58, leadership: 67, legacy: 42 },
+    defaultScores: { military: 45, economy: 55, societal: 40, diplomacy: 50, leadership: 55, legacy: 35 },
     summary:
       'Flamboyant Brussels butcher-turned-politician ("VDB") who served twice as Belgian Prime Minister (1966–1968, 1978–1979) and Defense Minister, later becoming infamous for a 1986 tax-fraud/forgery criminal conviction and a bizarre 1989 ransom kidnapping.',
     keyAchievements: [
@@ -250,7 +250,7 @@ export const BELGIUM_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 57,
     popularityTier: 'national',
-    defaultScores: { military: 44, economy: 68, societal: 70, diplomacy: 78, leadership: 64, legacy: 67 },
+    defaultScores: { military: 45, economy: 55, societal: 65, diplomacy: 62, leadership: 55, legacy: 50 },
     summary:
       'Son of six-time PM Gaston Eyskens, economist, and cabinet heavyweight who served briefly as Prime Minister in 1981 and later as Foreign Minister (1989–1992) during the collapse of communism and the Gulf War.',
     keyAchievements: [
@@ -362,7 +362,7 @@ export const BELGIUM_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 63,
     popularityTier: 'national',
-    defaultScores: { military: 40, economy: 66, societal: 60, diplomacy: 70, leadership: 58, legacy: 59 },
+    defaultScores: { military: 45, economy: 50, societal: 58, diplomacy: 50, leadership: 45, legacy: 35 },
     summary:
       'Former Flemish Minister-President who won 800,000 preference votes in 2007 before enduring one of the most crisis-ridden twin premierships in Belgian history—resigning over the Fortis Bank judicial interference scandal and again over Brussels-Halle-Vilvoorde.',
     keyAchievements: [
@@ -446,7 +446,7 @@ export const BELGIUM_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 64,
     popularityTier: 'national',
-    defaultScores: { military: 44, economy: 66, societal: 62, diplomacy: 74, leadership: 68, legacy: 61 },
+    defaultScores: { military: 45, economy: 55, societal: 58, diplomacy: 62, leadership: 58, legacy: 45 },
     summary:
       'Long-serving liberal (MR) heavyweight who spent two consecutive decades in Belgian federal cabinets as Finance and Foreign Minister before serving as European Commissioner for Justice (2019–2024).',
     keyAchievements: [
@@ -475,7 +475,7 @@ export const BELGIUM_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 61,
     popularityTier: 'national',
-    defaultScores: { military: 58, economy: 60, societal: 50, diplomacy: 54, leadership: 73, legacy: 60 },
+    defaultScores: { military: 45, economy: 50, societal: 50, diplomacy: 50, leadership: 55, legacy: 40 },
     summary:
       'High-profile New Flemish Alliance (N-VA) figure who served as hardline State Secretary for Asylum and Migration (2014–2018) and later Belgian Minister of Defense under Bart De Wever in 2025.',
     keyAchievements: [
@@ -502,7 +502,7 @@ export const BELGIUM_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 61,
     popularityTier: 'national',
-    defaultScores: { military: 32, economy: 55, societal: 44, diplomacy: 42, leadership: 74, legacy: 58 },
+    defaultScores: { military: 45, economy: 50, societal: 45, diplomacy: 45, leadership: 55, legacy: 38 },
     summary:
       'Youthful strategist who took charge of the Flemish far-right Vlaams Belang at age 28 in 2014, softening its visual presentation while surging the party back to second place in Flanders (22.7%) in 2024 despite Belgium’s "cordon sanitaire".',
     keyAchievements: [
@@ -529,7 +529,7 @@ export const BELGIUM_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 59,
     popularityTier: 'national',
-    defaultScores: { military: 24, economy: 58, societal: 73, diplomacy: 52, leadership: 76, legacy: 62 },
+    defaultScores: { military: 45, economy: 50, societal: 60, diplomacy: 50, leadership: 58, legacy: 40 },
     summary:
       'Bilingual biologist and fiery parliamentary orator leading Belgium’s sole unified national party, the Marxist Workers’ Party of Belgium (PTB-PVDA), driving its rise to major force status in Wallonia and Brussels.',
     keyAchievements: [
@@ -584,7 +584,7 @@ export const BELGIUM_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 58,
     popularityTier: 'national',
-    defaultScores: { military: 28, economy: 64, societal: 65, diplomacy: 60, leadership: 72, legacy: 59 },
+    defaultScores: { military: 45, economy: 50, societal: 58, diplomacy: 50, leadership: 58, legacy: 38 },
     summary:
       'Youngest-ever Flemish socialist leader who rebranded sp.a into "Vooruit" in 2021, lifting social democracy back to nearly 14% in Flanders despite resigning briefly in 2023 over offensive remarks before returning to enter Bart De Wever’s 2025 federal coalition.',
     keyAchievements: [

@@ -25,7 +25,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 84,
     popularityTier: 'international',
     region: 'europe',
-    defaultScores: { military: 46, economy: 34, societal: 30, diplomacy: 42, leadership: 26, legacy: 32 },
+    defaultScores: { military: 30, economy: 30, societal: 15, diplomacy: 35, leadership: 15, legacy: 10 },
     summary:
       'Son of Marcus Aurelius whose accession ended the Golden Age of the Five Good Emperors. Obsessed with fighting in the Colosseum dressed as Hercules, Commodus renamed Rome "Colonia Commodiana," neglected administration to corrupt favorites, and plunged Rome into civil war upon his assassination.',
     keyAchievements: [
@@ -56,7 +56,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 76,
     popularityTier: 'international',
     region: 'europe',
-    defaultScores: { military: 32, economy: 30, societal: 26, diplomacy: 28, leadership: 20, legacy: 26 },
+    defaultScores: { military: 20, economy: 25, societal: 30, diplomacy: 25, leadership: 10, legacy: 5 },
     summary:
       'Teenage Syrian priest-emperor elevated to the Roman throne at age 14 by Severan intrigue. Famous for installing the Emesan sun god Elagabal above Jupiter, staging extravagant court spectacles, and provoking the Praetorian Guard into assassinating him at 18.',
     keyAchievements: [
@@ -274,7 +274,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityTier: 'national',
     region: 'europe',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 52, economy: 54, societal: 55, diplomacy: 56, leadership: 30, legacy: 48 },
+    defaultScores: { military: 40, economy: 45, societal: 50, diplomacy: 50, leadership: 15, legacy: 30 },
     summary:
       'Pious, frail son of Ivan the Terrible whose passive devotion left actual governance to his ambitious brother-in-law Boris Godunov. Although Russia gained the independent Moscow Patriarchate (1589) and expanded into Siberia during his reign, dying childless extinguished the 700-year Rurikid dynasty and triggered the Time of Troubles.',
     keyAchievements: [
@@ -337,7 +337,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 77,
     popularityTier: 'international',
     region: 'europe',
-    defaultScores: { military: 54, economy: 44, societal: 72, diplomacy: 56, leadership: 52, legacy: 68 },
+    defaultScores: { military: 45, economy: 30, societal: 45, diplomacy: 45, leadership: 35, legacy: 40 },
     summary:
       'Habsburg monarch known as the "Planet King" whose 44-year reign coincided simultaneously with Spain’s cultural zenith under Diego Velázquez and the geopolitical decline of Spanish hegemony during the Thirty Years’ War, Portuguese Independence (1640), and repeated royal bankruptcies.',
     keyAchievements: [
@@ -394,7 +394,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 72,
     popularityTier: 'international',
     region: 'europe',
-    defaultScores: { military: 62, economy: 60, societal: 62, diplomacy: 44, leadership: 48, legacy: 52 },
+    defaultScores: { military: 50, economy: 55, societal: 15, diplomacy: 35, leadership: 45, legacy: 30 },
     summary:
       'Ambitious Renaissance monarch remembered across Scandinavia in sharp contrast: in Denmark as a reformer who backed merchants and peasants against high nobility, and in Sweden as "Christian the Tyrant" for orchestrating the 1520 Stockholm Bloodbath that ended the Kalmar Union forever.',
     keyAchievements: [
@@ -452,7 +452,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 86,
     popularityTier: 'international',
     region: 'europe',
-    defaultScores: { military: 32, economy: 22, societal: 20, diplomacy: 22, leadership: 44, legacy: 24 },
+    defaultScores: { military: 35, economy: 20, societal: 8, diplomacy: 25, leadership: 45, legacy: 5 },
     summary:
       'Serbian and Yugoslav president whose nationalist mobilization during Yugoslavia’s breakup fueled devastating wars in Croatia, Bosnia, and Kosovo. Indicted by the UN War Crimes Tribunal (ICTY) for genocide and crimes against humanity, he was toppled by the 2000 Bulldozer Revolution and died in custody in The Hague.',
     keyAchievements: [
@@ -541,7 +541,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 75,
     popularityTier: 'international',
     region: 'europe',
-    defaultScores: { military: 68, economy: 18, societal: 10, diplomacy: 22, leadership: 26, legacy: 16 },
+    defaultScores: { military: 65, economy: 40, societal: 1, diplomacy: 40, leadership: 40, legacy: 1 },
     summary:
       'Wealthy Breton nobleman who fought brilliantly beside Joan of Arc at the Siege of Orléans (1429) and was named Marshal of France—before squandering his fortune on alchemy and being tried and executed in 1440 as one of medieval Europe’s most notorious serial murderers of children.',
     keyAchievements: [
@@ -603,7 +603,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 89,
     popularityTier: 'international',
     region: 'africa',
-    defaultScores: { military: 32, economy: 14, societal: 12, diplomacy: 18, leadership: 28, legacy: 20 },
+    defaultScores: { military: 40, economy: 10, societal: 2, diplomacy: 25, leadership: 30, legacy: 3 },
     summary:
       'Military dictator who seized power in Uganda via a 1971 coup, crowned himself with extravagant titles ("Conqueror of the British Empire"), expelled Uganda’s entire Asian commercial community in 1972—collapsing the economy—and oversaw mass killings of 100,000–500,000 people before Tanzanian forces ousted him in 1979.',
     keyAchievements: [
@@ -632,7 +632,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 84,
     popularityTier: 'international',
     region: 'africa',
-    defaultScores: { military: 44, economy: 18, societal: 22, diplomacy: 52, leadership: 38, legacy: 24 },
+    defaultScores: { military: 45, economy: 15, societal: 10, diplomacy: 50, leadership: 50, legacy: 10 },
     summary:
       'Cold War Western-backed strongman who renamed Congo "Zaire" and ruled for 32 years as the textbook example of kleptocracy. Wearing his trademark leopard-skin cap, Mobutu amassed billions in Swiss accounts while Zaire’s roads, schools, and clinics collapsed before Laurent Kabila overthrew him in 1997.',
     keyAchievements: [
@@ -661,7 +661,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 72,
     popularityTier: 'international',
     region: 'africa',
-    defaultScores: { military: 54, economy: 30, societal: 32, diplomacy: 36, leadership: 48, legacy: 46 },
+    defaultScores: { military: 50, economy: 25, societal: 15, diplomacy: 30, leadership: 45, legacy: 20 },
     summary:
       'Longtime Lumumbist guerrilla leader who marched across Zaire with Rwandan and Ugandan backing to topple Mobutu Sese Seko in 1997 and restore the name Democratic Republic of the Congo—before breaking with his foreign allies, igniting the devastating Second Congo War, and being assassinated by a bodyguard in 2001.',
     keyAchievements: [
@@ -690,7 +690,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 79,
     popularityTier: 'international',
     region: 'africa',
-    defaultScores: { military: 36, economy: 18, societal: 16, diplomacy: 22, leadership: 26, legacy: 20 },
+    defaultScores: { military: 40, economy: 15, societal: 5, diplomacy: 30, leadership: 30, legacy: 5 },
     summary:
       'Military dictator who seized the Central African Republic in 1966 and spent roughly a third of the impoverished country’s annual budget crowning himself "Emperor Bokassa I" in an imitation of Napoleon in 1977—before French troops deposed him in 1979 after his guards massacred schoolchildren protesting uniform costs.',
     keyAchievements: [
@@ -718,7 +718,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 87,
     popularityTier: 'international',
     region: 'africa',
-    defaultScores: { military: 52, economy: 24, societal: 44, diplomacy: 46, leadership: 58, legacy: 48 },
+    defaultScores: { military: 50, economy: 8, societal: 10, diplomacy: 40, leadership: 55, legacy: 20 },
     summary:
       'Independence liberation hero who ended white minority rule in Rhodesia (1980) and initially achieved major gains in Zimbabwean literacy and healthcare—before turning deeply authoritarian, crushing Ndebele rivals in the Gukurahundi massacres, seizing commercial farms chaotically, and unleashing historic hyperinflation.',
     keyAchievements: [
@@ -747,7 +747,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 85,
     popularityTier: 'international',
     region: 'asia',
-    defaultScores: { military: 54, economy: 42, societal: 36, diplomacy: 64, leadership: 54, legacy: 44 },
+    defaultScores: { military: 50, economy: 40, societal: 15, diplomacy: 55, leadership: 55, legacy: 25 },
     summary:
       'Charismatic Philippine president who built major highways, bridges, and geothermal plants in his first term before declaring Martial Law (1972–1981), jailing opponents, amassing an estimated $10 billion in kleptocratic wealth alongside Imelda Marcos, and being ousted by the peaceful 1986 People Power Revolution.',
     keyAchievements: [
@@ -835,7 +835,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 76,
     popularityTier: 'international',
     region: 'asia',
-    defaultScores: { military: 24, economy: 34, societal: 18, diplomacy: 38, leadership: 22, legacy: 20 },
+    defaultScores: { military: 30, economy: 35, societal: 3, diplomacy: 25, leadership: 30, legacy: 5 },
     summary:
       'Pakistani military ruler whose refusal to honor the Awami League’s 1970 election victory triggered Operation Searchlight in East Pakistan—leading to mass atrocities in Bangladesh, defeat by India in the 1971 War, and the breakup of united Pakistan.',
     keyAchievements: [
@@ -893,7 +893,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 82,
     popularityTier: 'international',
     region: 'americas',
-    defaultScores: { military: 46, economy: 48, societal: 36, diplomacy: 52, leadership: 42, legacy: 34 },
+    defaultScores: { military: 50, economy: 55, societal: 15, diplomacy: 45, leadership: 45, legacy: 15 },
     summary:
       'Cuban sergeant-turned-strongman who briefly oversaw a democratic term (1940–1944) before seizing power in a 1952 coup, turning Havana into a playground for US mafia casinos while jailing and torturing dissidents—until Fidel Castro’s 1959 Revolution drove him into permanent exile.',
     keyAchievements: [
@@ -922,7 +922,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 74,
     popularityTier: 'international',
     region: 'americas',
-    defaultScores: { military: 48, economy: 42, societal: 26, diplomacy: 52, leadership: 40, legacy: 26 },
+    defaultScores: { military: 55, economy: 50, societal: 12, diplomacy: 50, leadership: 50, legacy: 15 },
     summary:
       'US-trained National Guard commander who assassinated nationalist hero Augusto César Sandino (1934) and established a 43-year family dictatorship over Nicaragua. Mastering anti-communist diplomacy with Washington, he absorbed vast farms, airlines, and monopolies into personal family wealth until his 1956 assassination.',
     keyAchievements: [
@@ -950,7 +950,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 79,
     popularityTier: 'international',
     region: 'americas',
-    defaultScores: { military: 46, economy: 50, societal: 24, diplomacy: 44, leadership: 44, legacy: 28 },
+    defaultScores: { military: 50, economy: 50, societal: 3, diplomacy: 35, leadership: 45, legacy: 10 },
     summary:
       'Absolute dictator ("El Jefe") who ruled the Dominican Republic for 31 years with an intense personality cult—renaming the capital Santo Domingo "Ciudad Trujillo"—paid off foreign debts, yet committed the 1937 Parsley Massacre of Haitians and murdered critics like the Mirabal sisters until his 1961 assassination.',
     keyAchievements: [
@@ -983,7 +983,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 87,
     popularityTier: 'international',
     region: 'europe',
-    defaultScores: { military: 20, economy: 54, societal: 86, diplomacy: 52, leadership: 78, legacy: 92 },
+    defaultScores: { military: 45, economy: 50, societal: 40, diplomacy: 45, leadership: 62, legacy: 82 },
     summary:
       'Revolutionary German opera composer of "Der Ring des Nibelungen," "Tristan und Isolde," and "Parsifal" who transformed Western music, harmony, and theater ("Gesamtkunstwerk") while building his own custom Bayreuth Festspielhaus—infamous equally for towering personal arrogance, unpaid debts, and virulent antisemitic essays later co-opted by the Nazis.',
     keyAchievements: [
@@ -1041,7 +1041,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 89,
     popularityTier: 'international',
     region: 'europe',
-    defaultScores: { military: 10, economy: 46, societal: 88, diplomacy: 64, leadership: 70, legacy: 92 },
+    defaultScores: { military: 45, economy: 50, societal: 70, diplomacy: 45, leadership: 55, legacy: 85 },
     summary:
       'Brilliant Victorian playwright and epigrammatist ("The Picture of Dorian Gray," "The Importance of Being Earnest") celebrated for dazzling wit and unapologetic aesthetic vanity ("I have nothing to declare except my genius"). Convicted of "gross indecency" in 1895, he endured two years of hard labor before dying impoverished in Paris.',
     keyAchievements: [
@@ -1071,7 +1071,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 84,
     popularityTier: 'international',
     region: 'americas',
-    defaultScores: { military: 44, economy: 84, societal: 62, diplomacy: 52, leadership: 64, legacy: 80 },
+    defaultScores: { military: 55, economy: 72, societal: 50, diplomacy: 45, leadership: 60, legacy: 60 },
     summary:
       'Daring aviation record-breaker, Hollywood mogul ("Hell’s Angels"), and owner of TWA and Hughes Aircraft who set transcontinental and around-the-world flight records—before severe OCD and paranoia turned one of the richest men on Earth into a secretive hotel-penthouse recluse.',
     keyAchievements: [
@@ -1100,7 +1100,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 82,
     popularityTier: 'international',
     region: 'americas',
-    defaultScores: { military: 26, economy: 92, societal: 56, diplomacy: 58, leadership: 78, legacy: 82 },
+    defaultScores: { military: 45, economy: 82, societal: 40, diplomacy: 45, leadership: 72, legacy: 65 },
     summary:
       'Self-made "Commodore" of Gilded Age America who built monopolies in steamboat transport and eastern railroads (New York Central and Grand Central Depot). Known for ruthless price wars, fiery ego, and founding Vanderbilt University while leaving one of history’s largest family fortunes.',
     keyAchievements: [
@@ -1129,7 +1129,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 92,
     popularityTier: 'global-icon',
     region: 'americas',
-    defaultScores: { military: 38, economy: 40, societal: 12, diplomacy: 28, leadership: 44, legacy: 26 },
+    defaultScores: { military: 45, economy: 40, societal: 5, diplomacy: 40, leadership: 60, legacy: 15 },
     summary:
       'Infamous Prohibition-era mobster who ruled the Chicago Outfit through bootlegging, gambling, extortion, and gangland assassinations including the 1929 St. Valentine’s Day Massacre. Despite flaunting celebrity status and Great Depression soup kitchens, he was finally convicted of tax evasion in 1931 and imprisoned at Alcatraz.',
     keyAchievements: [
@@ -1157,7 +1157,7 @@ export const EGO_LIST_EXPANSION: Leader[] = [
     popularityScore: 93,
     popularityTier: 'global-icon',
     region: 'americas',
-    defaultScores: { military: 34, economy: 30, societal: 10, diplomacy: 16, leadership: 42, legacy: 18 },
+    defaultScores: { military: 45, economy: 45, societal: 3, diplomacy: 35, leadership: 60, legacy: 5 },
     summary:
       'Billionaire "King of Cocaine" whose Medellín Cartel supplied up to 80% of US cocaine in the 1980s. Though he briefly bought populist favor building housing in Medellín ("Robin Hood") and entered Congress, his narco-terrorist war ("Plata o Plomo") assassinated presidential candidates, judges, police, and bombed Avianca Flight 203 before he was killed in 1993.',
     keyAchievements: [

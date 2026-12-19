@@ -80,12 +80,12 @@ export const BESPOKE_SCORE_RATIONALES: Record<string, Partial<Record<DimensionKe
     legacy: 'Earned 85/100 because European legal codes, administrative states, and nationalism still rest on Napoleonic foundations.',
   },
   'pol-pot': {
-    military: 'Scored 28/100: seized Phnom Penh through Khmer Rouge insurgency but launched disastrous border raids that triggered rapid Vietnamese overthrow.',
-    economy: 'Scored 2/100: abolished currency, markets, and urban industry overnight, causing total economic collapse and mass famine.',
+    military: 'Scored 15/100: seized Phnom Penh through Khmer Rouge insurgency but launched disastrous border raids that triggered rapid Vietnamese overthrow.',
+    economy: 'Scored 5/100: abolished currency, markets, and urban industry overnight, causing total economic collapse and mass famine.',
     societal: 'Scored 1/100: Year Zero social engineering emptied every city, destroyed schools/hospitals, and murdered roughly a quarter of Cambodia’s population.',
-    diplomacy: 'Scored 6/100: isolated Cambodia almost completely, maintaining only narrow alignment with Maoist China while antagonizing neighbors.',
+    diplomacy: 'Scored 15/100: isolated Cambodia almost completely, maintaining only narrow alignment with Maoist China while antagonizing neighbors.',
     leadership: 'Scored 15/100: exercised paranoid terror within Angkar, purging own cadres rather than building functional governance.',
-    legacy: 'Scored 8/100: left generational trauma, killing fields, and decades of post-war reconstruction burden.',
+    legacy: 'Scored 3/100: left generational trauma, killing fields, and decades of post-war reconstruction burden.',
   },
   'abdullah-ocalan': {
     military: 'Scored 55/100: founded and sustained a decades-long guerrilla insurgency against a major regional state, though never achieved military victory and was captured in 1999.',

@@ -332,7 +332,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 71,
     popularityTier: 'national',
-    defaultScores: { military: 46, economy: 52, societal: 63, diplomacy: 60, leadership: 58, legacy: 68 },
+    defaultScores: { military: 40, economy: 35, societal: 40, diplomacy: 45, leadership: 35, legacy: 45 },
     summary:
       'Bavarian Wittelsbach prince chosen by Britain, France, and Russia as the first King of independent Greece. Though beloved for adopting Greek dress and backing the Megali Idea, his decade of absolutist rule provoked the 1843 constitutional revolt and his eventual 1862 deposition.',
     keyAchievements: [
@@ -423,7 +423,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 60,
     popularityTier: 'national',
-    defaultScores: { military: 44, economy: 46, societal: 54, diplomacy: 50, leadership: 68, legacy: 58 },
+    defaultScores: { military: 40, economy: 35, societal: 50, diplomacy: 40, leadership: 50, legacy: 35 },
     summary:
       'Arch-rival of Charilaos Trikoupis and populist five-time Prime Minister who campaigned against heavy taxation and led Greece into the disastrous 1897 Greco-Turkish War before being assassinated outside Parliament in 1905 by an angry gambler.',
     keyAchievements: [
@@ -456,7 +456,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 73,
     popularityTier: 'international',
-    defaultScores: { military: 76, economy: 50, societal: 44, diplomacy: 40, leadership: 62, legacy: 52 },
+    defaultScores: { military: 72, economy: 45, societal: 45, diplomacy: 35, leadership: 50, legacy: 40 },
     summary:
       'Commander-in-Chief during the victorious Balkan Wars (1912–1913) whose wartime glory gave way to the bitter WWI "National Schism" against Prime Minister Eleftherios Venizelos, two forced abdications, and the 1922 Asia Minor Catastrophe.',
     keyAchievements: [
@@ -575,7 +575,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 70,
     popularityTier: 'national',
-    defaultScores: { military: 83, economy: 38, societal: 55, diplomacy: 40, leadership: 86, legacy: 74 },
+    defaultScores: { military: 62, economy: 35, societal: 25, diplomacy: 30, leadership: 65, legacy: 45 },
     summary:
       'Nom de guerre of Athanasios Klaras, the charismatic and ruthless chief guerrilla commander of the left-wing Greek People’s Liberation Army (ELAS), who led major sabotage operations against Axis occupation before rejecting the 1945 Varkiza disarmament agreement and dying surrounded in Epirus.',
     keyAchievements: [
@@ -604,7 +604,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 63,
     popularityTier: 'national',
-    defaultScores: { military: 58, economy: 68, societal: 60, diplomacy: 70, leadership: 65, legacy: 64 },
+    defaultScores: { military: 45, economy: 55, societal: 50, diplomacy: 62, leadership: 55, legacy: 50 },
     summary:
       'King of Greece from 1947 until his death in 1964 whose reign spanned the end of the Greek Civil War, Marshall Plan reconstruction, NATO entry, and rising political friction between the Palace and elected governments.',
     keyAchievements: [
@@ -633,7 +633,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 65,
     popularityTier: 'national',
-    defaultScores: { military: 42, economy: 52, societal: 48, diplomacy: 64, leadership: 71, legacy: 50 },
+    defaultScores: { military: 45, economy: 50, societal: 45, diplomacy: 55, leadership: 55, legacy: 40 },
     summary:
       'German-born Queen Consort to King Paul and mother of King Constantine II whose forceful involvement in Cold War Greek politics, military patronage, and the 1965 "Apostasia" crisis alienated both Karamanlis and Papandreou.',
     keyAchievements: [
@@ -662,7 +662,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 73,
     popularityTier: 'international',
-    defaultScores: { military: 46, economy: 54, societal: 50, diplomacy: 60, leadership: 52, legacy: 53 },
+    defaultScores: { military: 40, economy: 45, societal: 35, diplomacy: 40, leadership: 35, legacy: 25 },
     summary:
       '1960 Olympic sailing gold medalist who ascended the throne at age 23 in 1964, clashed disastrously with PM Georgios Papandreou in the 1965 "Iouliana" crisis, initially swore in the 1967 military junta before launching a failed counter-coup, and lost his crown in the 1974 referendum.',
     keyAchievements: [
@@ -721,7 +721,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 75,
     popularityTier: 'international',
-    defaultScores: { military: 52, economy: 50, societal: 14, diplomacy: 28, leadership: 54, legacy: 18 },
+    defaultScores: { military: 50, economy: 50, societal: 10, diplomacy: 35, leadership: 45, legacy: 10 },
     summary:
       'Army colonel who led the April 21, 1967 military coup establishing the Regime of the Colonels, suspending civil liberties, torturing dissidents, and proclaiming himself Regent and President before being toppled by hardliner Dimitrios Ioannidis in November 1973 and sentenced to life imprisonment.',
     keyAchievements: [
@@ -875,7 +875,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 69,
     popularityTier: 'national',
-    defaultScores: { military: 54, economy: 44, societal: 60, diplomacy: 70, leadership: 62, legacy: 56 },
+    defaultScores: { military: 45, economy: 45, societal: 62, diplomacy: 60, leadership: 50, legacy: 40 },
     summary:
       'Nephew of elder statesman Konstantinos Karamanlis who led New Democracy to two consecutive election wins (2004 and 2007), hosted the successful 2004 Athens Olympics, and vetoed North Macedonia’s NATO entry before stepping down as Greece’s hidden debt crisis erupted in 2009.',
     keyAchievements: [
@@ -904,7 +904,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 73,
     popularityTier: 'international',
-    defaultScores: { military: 48, economy: 42, societal: 68, diplomacy: 74, leadership: 54, legacy: 55 },
+    defaultScores: { military: 45, economy: 30, societal: 65, diplomacy: 58, leadership: 45, legacy: 35 },
     summary:
       'Third-generation Prime Minister (2009–2011) and former Foreign Minister who revealed Greece’s true 15%+ budget deficit upon taking office, signed the first EU-IMF bailout Memorandum in May 2010 to avert sovereign default, and resigned after proposing a bailout referendum.',
     keyAchievements: [
@@ -933,7 +933,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 67,
     popularityTier: 'national',
-    defaultScores: { military: 56, economy: 58, societal: 55, diplomacy: 67, leadership: 68, legacy: 60 },
+    defaultScores: { military: 45, economy: 55, societal: 58, diplomacy: 55, leadership: 55, legacy: 45 },
     summary:
       'Conservative New Democracy Prime Minister (2012–2015) who led a grand coalition with PASOK through the depths of the Eurozone bailout crisis, achieved a primary budget surplus in 2014, and prosecuted the neo-Nazi Golden Dawn leadership before losing power to SYRIZA.',
     keyAchievements: [
@@ -962,7 +962,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 64,
     popularityTier: 'national',
-    defaultScores: { military: 42, economy: 73, societal: 62, diplomacy: 78, leadership: 67, legacy: 66 },
+    defaultScores: { military: 45, economy: 65, societal: 65, diplomacy: 68, leadership: 60, legacy: 52 },
     summary:
       'MIT-trained economist, Bank of Greece Governor (1994–2002), and Vice President of the European Central Bank (2002–2010) who stepped in as unelected technocratic Prime Minister (2011–2012) to execute the €100+ billion PSI private-debt restructuring.',
     keyAchievements: [
@@ -991,7 +991,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 62,
     popularityTier: 'national',
-    defaultScores: { military: 50, economy: 55, societal: 67, diplomacy: 72, leadership: 66, legacy: 64 },
+    defaultScores: { military: 45, economy: 50, societal: 65, diplomacy: 58, leadership: 55, legacy: 45 },
     summary:
       'Constitutional law professor and former New Democracy Interior Minister (2004–2009) elected President of the Hellenic Republic by a wide cross-party majority under Alexis Tsipras in 2015, maintaining strict institutional continuity during the 2015 Eurozone crisis.',
     keyAchievements: [
@@ -1047,7 +1047,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 66,
     popularityTier: 'national',
-    defaultScores: { military: 52, economy: 59, societal: 69, diplomacy: 75, leadership: 68, legacy: 64 },
+    defaultScores: { military: 45, economy: 55, societal: 62, diplomacy: 62, leadership: 60, legacy: 48 },
     summary:
       'Constitutional scholar and veteran PASOK heavyweight who served as Justice, Culture, Defense, Foreign, and Finance Minister during the height of Greece’s sovereign debt crisis, co-authoring the 2012 bailout and debt haircut.',
     keyAchievements: [
@@ -1076,7 +1076,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 78,
     popularityTier: 'international',
-    defaultScores: { military: 24, economy: 54, societal: 73, diplomacy: 55, leadership: 77, legacy: 70 },
+    defaultScores: { military: 45, economy: 45, societal: 62, diplomacy: 40, leadership: 55, legacy: 45 },
     summary:
       'Outspoken academic economist and Finance Minister during SYRIZA’s stormy first six months in 2015 who became a global media icon confronting Eurogroup austerity creditors before resigning after the July 2015 referendum and founding DiEM25 and MeRA25.',
     keyAchievements: [
@@ -1106,7 +1106,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 67,
     popularityTier: 'national',
-    defaultScores: { military: 46, economy: 22, societal: 20, diplomacy: 45, leadership: 58, legacy: 19 },
+    defaultScores: { military: 45, economy: 40, societal: 30, diplomacy: 45, leadership: 45, legacy: 20 },
     summary:
       'Founding PASOK co-leader and long-serving Cabinet Minister (Interior, Transport, National Defense 1996–2001) who became the symbol of Greek political corruption after being convicted in 2013 of laundering millions in kickbacks from German submarine and Russian missile procurement contracts.',
     keyAchievements: [
@@ -1193,7 +1193,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 62,
     popularityTier: 'national',
-    defaultScores: { military: 54, economy: 44, societal: 45, diplomacy: 52, leadership: 61, legacy: 48 },
+    defaultScores: { military: 45, economy: 45, societal: 45, diplomacy: 40, leadership: 45, legacy: 30 },
     summary:
       'Right-wing nationalist founder of the Independent Greeks (ANEL) who formed an unlikely coalition partnership with leftist SYRIZA (2015–2019), serving as Minister of National Defense before resigning over the Prespa Agreement with North Macedonia.',
     keyAchievements: [
@@ -1221,7 +1221,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 61,
     popularityTier: 'national',
-    defaultScores: { military: 26, economy: 55, societal: 68, diplomacy: 54, leadership: 72, legacy: 64 },
+    defaultScores: { military: 45, economy: 45, societal: 50, diplomacy: 45, leadership: 55, legacy: 40 },
     summary:
       'Long-serving General Secretary of the Communist Party of Greece (KKE) since 2013, known for maintaining an orthodox Marxist-Leninist line opposing both EU/NATO membership and coalition compromises while lifting KKE back to 7.7% in 2023.',
     keyAchievements: [
@@ -1250,7 +1250,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 63,
     popularityTier: 'national',
-    defaultScores: { military: 22, economy: 50, societal: 69, diplomacy: 52, leadership: 74, legacy: 62 },
+    defaultScores: { military: 45, economy: 45, societal: 58, diplomacy: 45, leadership: 55, legacy: 40 },
     summary:
       'Human rights lawyer and youngest-ever Speaker of the Hellenic Parliament (2015) who fiercely chaired the Debt Truth Committee before breaking with Alexis Tsipras over the third bailout and leading her populist-progressive party Course of Freedom (Plefsi Eleftherias) into Parliament in 2023.',
     keyAchievements: [
@@ -1279,7 +1279,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 59,
     popularityTier: 'national',
-    defaultScores: { military: 44, economy: 48, societal: 45, diplomacy: 44, leadership: 67, legacy: 52 },
+    defaultScores: { military: 45, economy: 45, societal: 45, diplomacy: 45, leadership: 50, legacy: 32 },
     summary:
       'Television presenter and nationalist-conservative politician who founded Greek Solution (Elliniki Lysi) in 2016, capturing disillusioned northern Greek voters after the Prespa Agreement and rising to 9.3% in the 2024 European elections.',
     keyAchievements: [
@@ -1308,7 +1308,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 63,
     popularityTier: 'national',
-    defaultScores: { military: 24, economy: 59, societal: 67, diplomacy: 60, leadership: 65, legacy: 54 },
+    defaultScores: { military: 45, economy: 50, societal: 55, diplomacy: 45, leadership: 50, legacy: 30 },
     summary:
       'Former Goldman Sachs trader and shipping entrepreneur who stunned Greek politics by winning SYRIZA’s 2023 leadership election as an outsider, becoming Greece’s first openly gay major-party leader before being ousted in 2024 amid bitter party civil war.',
     keyAchievements: [
@@ -1450,7 +1450,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 62,
     popularityTier: 'national',
-    defaultScores: { military: 52, economy: 42, societal: 48, diplomacy: 45, leadership: 73, legacy: 56 },
+    defaultScores: { military: 50, economy: 35, societal: 25, diplomacy: 30, leadership: 55, legacy: 30 },
     summary:
       'Stalinist General Secretary of the Communist Party of Greece (1931–1956) who famously issued a patriotic 1940 call from prison to resist Mussolini’s invasion, survived Dachau concentration camp, and later led the Communist Democratic Army to defeat in the 1946–1949 Greek Civil War.',
     keyAchievements: [
@@ -1479,7 +1479,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 59,
     popularityTier: 'national',
-    defaultScores: { military: 66, economy: 46, societal: 36, diplomacy: 44, leadership: 61, legacy: 42 },
+    defaultScores: { military: 55, economy: 40, societal: 30, diplomacy: 35, leadership: 45, legacy: 25 },
     summary:
       'Combat general of the Balkan Wars and Asia Minor campaign who seized power in a June 1925 military coup, ruled briefly as military dictator and President (1925–1926), provoked the "War of the Stray Dog" border clash with Bulgaria, and was later tarnished by wartime collaboration accusations.',
     keyAchievements: [
@@ -1705,7 +1705,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 57,
     popularityTier: 'national',
-    defaultScores: { military: 73, economy: 50, societal: 40, diplomacy: 48, leadership: 67, legacy: 50 },
+    defaultScores: { military: 60, economy: 40, societal: 30, diplomacy: 40, leadership: 55, legacy: 35 },
     summary:
       'Known as "The Thunderbolt" for his battlefield daring from Macedonia to Ukraine, General Kondylis overthrew Pangalos’s dictatorship in 1926 to restore parliament, then dramatically flipped from Venizelist republican to monarchist, restoring King George II via a 1935 plebiscite.',
     keyAchievements: [
@@ -1733,7 +1733,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 60,
     popularityTier: 'national',
-    defaultScores: { military: 42, economy: 54, societal: 55, diplomacy: 38, leadership: 52, legacy: 40 },
+    defaultScores: { military: 40, economy: 35, societal: 45, diplomacy: 35, leadership: 45, legacy: 25 },
     summary:
       'Founder of the People’s Party and chief conservative rival to Eleftherios Venizelos who served as Prime Minister during the catastrophic 1921–1922 Asia Minor Campaign and was executed at Goudi in November 1922 after the controversial Trial of the Six.',
     keyAchievements: [
@@ -1762,7 +1762,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 56,
     popularityTier: 'national',
-    defaultScores: { military: 44, economy: 63, societal: 68, diplomacy: 75, leadership: 68, legacy: 66 },
+    defaultScores: { military: 45, economy: 55, societal: 62, diplomacy: 62, leadership: 55, legacy: 50 },
     summary:
       'Patrician compromise statesman who served six times as Prime Minister across crises from 1897 to 1928, governed autonomous Crete as High Commissioner, and served as President of the Second Hellenic Republic (1929–1935).',
     keyAchievements: [
@@ -1818,7 +1818,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 60,
     popularityTier: 'national',
-    defaultScores: { military: 38, economy: 61, societal: 52, diplomacy: 56, leadership: 68, legacy: 54 },
+    defaultScores: { military: 45, economy: 55, societal: 48, diplomacy: 50, leadership: 55, legacy: 40 },
     summary:
       'Historian, publisher, and high-profile New Democracy cabinet minister (Health, Development & Investments, Labor) known for combative media appearances, market-friendly investment drives, and sharp ideological clashes with the Greek left.',
     keyAchievements: [
@@ -1847,7 +1847,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 61,
     popularityTier: 'national',
-    defaultScores: { military: 24, economy: 64, societal: 68, diplomacy: 73, leadership: 67, legacy: 65 },
+    defaultScores: { military: 45, economy: 45, societal: 62, diplomacy: 55, leadership: 52, legacy: 40 },
     summary:
       'Oxford-educated Marxist economist who replaced Yanis Varoufakis as Finance Minister in July 2015, restored working credibility with Eurogroup institutions, and steered Greece out of eight years of international bailout supervision in August 2018.',
     keyAchievements: [
@@ -1905,7 +1905,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 60,
     popularityTier: 'national',
-    defaultScores: { military: 34, economy: 62, societal: 74, diplomacy: 70, leadership: 75, legacy: 71 },
+    defaultScores: { military: 45, economy: 50, societal: 65, diplomacy: 55, leadership: 60, legacy: 48 },
     summary:
       'Daughter of Georgios Gennimatas who assumed leadership of a shattered PASOK in 2015, united center-left factions under Movement for Change (KINAL), and stabilized the party’s survival before her widely mourned passing from cancer in 2021.',
     keyAchievements: [
@@ -1933,7 +1933,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 56,
     popularityTier: 'national',
-    defaultScores: { military: 38, economy: 73, societal: 44, diplomacy: 56, leadership: 58, legacy: 52 },
+    defaultScores: { military: 45, economy: 55, societal: 45, diplomacy: 50, leadership: 45, legacy: 30 },
     summary:
       'Brilliant economic strategist whose 1953 drachma devaluation and currency stabilization launched Greece’s postwar "economic miracle", yet whose reputation was fatally damaged in 1973 when he accepted Papadopoulos’s invitation to head a controlled Junta transition cabinet crushed weeks later at the Polytechnic.',
     keyAchievements: [
@@ -1960,7 +1960,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 58,
     popularityTier: 'national',
-    defaultScores: { military: 34, economy: 60, societal: 65, diplomacy: 67, leadership: 64, legacy: 58 },
+    defaultScores: { military: 45, economy: 55, societal: 65, diplomacy: 50, leadership: 58, legacy: 45 },
     summary:
       'Former Mayor of Karpenisi, Governor of Central Greece, and Mayor of Athens (2019–2023) who championed green urban initiatives before suffering an upset 2023 runoff defeat to Haris Doukas.',
     keyAchievements: [

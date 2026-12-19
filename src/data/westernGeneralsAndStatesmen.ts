@@ -503,7 +503,7 @@ export const WESTERN_GENERALS_AND_STATESMEN: Leader[] = [
     popularityScore: 89,
     popularityTier: 'international',
     region: 'europe',
-    defaultScores: { military: 50, economy: 74, societal: 52, diplomacy: 26, leadership: 44, legacy: 38 },
+    defaultScores: { military: 35, economy: 60, societal: 45, diplomacy: 18, leadership: 35, legacy: 20 },
     summary: 'Final Emperor of Germany and King of Prussia whose 30-year reign saw extraordinary German industrial and scientific expansion alongside reckless Weltpolitik diplomacy. After dismissing Bismarck and triggering an Anglo-German naval arms race, he issued Austria-Hungary the July 1914 "blank check" and abdicated into Dutch exile upon Germany’s 1918 collapse.',
     keyAchievements: [
       'Presided over Germany’s pre-1914 industrial, chemical, and engineering boom, establishing the Kaiser Wilhelm Society for scientific research',
@@ -534,7 +534,7 @@ export const WESTERN_GENERALS_AND_STATESMEN: Leader[] = [
     popularityScore: 89,
     popularityTier: 'international',
     region: 'europe',
-    defaultScores: { military: 24, economy: 28, societal: 4, diplomacy: 12, leadership: 64, legacy: 8 },
+    defaultScores: { military: 40, economy: 40, societal: 1, diplomacy: 30, leadership: 55, legacy: 1 },
     summary: 'Nazi Germany’s chief propagandist and close confidant of Adolf Hitler who seized absolute state control over press, radio, film, theater, and culture through the Reich Ministry of Public Enlightenment and Propaganda. Incited antisemitic violence including Kristallnacht, proclaimed "Total War" in 1943, briefly served one day as Reich Chancellor in Hitler’s bunker, and murdered his six children before dying by suicide in May 1945.',
     keyAchievements: [
       'Built a centralized propaganda apparatus harnessing mass radio (Volksempfänger), cinema, and rallies to enforce Nazi ideological conformity',
@@ -563,7 +563,7 @@ export const WESTERN_GENERALS_AND_STATESMEN: Leader[] = [
     popularityScore: 89,
     popularityTier: 'international',
     region: 'europe',
-    defaultScores: { military: 38, economy: 34, societal: 5, diplomacy: 18, leadership: 46, legacy: 9 },
+    defaultScores: { military: 40, economy: 35, societal: 2, diplomacy: 30, leadership: 45, legacy: 2 },
     summary: 'Second-most powerful figure in Nazi Germany after Hitler, serving simultaneously as Reichstag President, Prussian Minister-President, head of the Four-Year Plan war economy, and Commander-in-Chief of the Luftwaffe. Founded the Gestapo, authorized Reinhard Heydrich in 1941 to prepare the "Final Solution," looted European art on an industrial scale, and took poison in Nuremberg hours before his scheduled hanging.',
     keyAchievements: [
       'Directed German rearmament and the Four-Year Plan war-economy autarky program from 1936 until war’s outbreak',
@@ -592,7 +592,7 @@ export const WESTERN_GENERALS_AND_STATESMEN: Leader[] = [
     popularityScore: 87,
     popularityTier: 'international',
     region: 'europe',
-    defaultScores: { military: 18, economy: 16, societal: 2, diplomacy: 10, leadership: 28, legacy: 10 },
+    defaultScores: { military: 40, economy: 40, societal: 0, diplomacy: 30, leadership: 45, legacy: 0 },
     summary: 'Senior SS officer who headed Department IV B4 (Jewish Affairs and Evacuation) in the Reich Security Main Office (RSHA), organizing the mass deportation of millions of European Jews to ghettos and extermination camps. Captured in Argentina by Mossad agents in 1960 and tried in Jerusalem—a trial immortalized by Hannah Arendt’s phrase "the banality of evil"—he was convicted of crimes against humanity and hanged in 1962.',
     keyAchievements: [
       'Administered the Central Office for Jewish Emigration in Vienna before directing continent-wide SS deportation timetables under RSHA IV B4',

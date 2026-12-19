@@ -89,12 +89,12 @@ export const ADDITIONAL_LEADERS: Leader[] = [
     subCategory: 'uk-pm',
     region: 'europe',
     defaultScores: {
-      military: 60,
-      economy: 25,
-      societal: 45,
+      military: 45,
+      economy: 10,
+      societal: 55,
       diplomacy: 50,
-      leadership: 40,
-      legacy: 20,
+      leadership: 25,
+      legacy: 15,
     },
     summary: 'İngiltere tarihinin en kısa süre görev yapan başbakanı. Finanse edilmemiş dev vergi indirimlerini içeren "mini bütçe" sterlinin tarihi çöküşüne yol açtı ve 49 günde istifa etti.',
     keyAchievements: [
