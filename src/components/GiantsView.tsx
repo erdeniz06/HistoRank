@@ -18,13 +18,11 @@ import {
   getPopularityLeagueInfo,
   getTierForScore,
 } from '../utils/scoring';
-import { RadarChart, RadarDataset } from './RadarChart';
 import { FlagIcon } from './FlagIcon';
 import { LeaderPortrait } from './LeaderPortrait';
 import { DimensionBreakdownPanel, HoverBreakdownPortal } from './DimensionBreakdown';
 import {
   Flame,
-  Swords,
   Users,
   Vote,
   Sparkles,
@@ -59,10 +57,6 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
   const [communityData, setCommunityData] = useState<Record<string, CommunityLeaderData>>(
     () => loadAllCommunityData()
   );
-
-  // Duel arena state
-  const [duelFighter1Id, setDuelFighter1Id] = useState<string>('ataturk');
-  const [duelFighter2Id, setDuelFighter2Id] = useState<string>('caesar');
 
   // Quick voting modal state
   const [votingLeader, setVotingLeader] = useState<Leader | null>(null);
@@ -200,38 +194,6 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
     }
   };
 
-  const fighter1 = giants.find((l) => l.id === duelFighter1Id) || giants[0];
-  const fighter2 = giants.find((l) => l.id === duelFighter2Id) || giants[1];
-
-  const f1Data = getLeaderLiveScores(fighter1);
-  const f2Data = getLeaderLiveScores(fighter2);
-
-  const f1Overall = calculateOverallScore(f1Data.scores);
-  const f2Overall = calculateOverallScore(f2Data.scores);
-  const f1Tier = getTierForScore(f1Overall);
-  const f2Tier = getTierForScore(f2Overall);
-  const f1PopScore = getLeaderPopularityScore(fighter1);
-  const f1PopLeague = getPopularityLeagueInfo(getLeaderPopularityTier(fighter1));
-  const f2PopScore = getLeaderPopularityScore(fighter2);
-  const f2PopLeague = getPopularityLeagueInfo(getLeaderPopularityTier(fighter2));
-
-  const duelDatasets: RadarDataset[] = [
-    {
-      label: fighter1.name,
-      scores: f1Data.scores,
-      strokeColor: '#f59e0b',
-      fillColor: 'rgba(245, 158, 11, 0.22)',
-      strokeWidth: 2.5,
-    },
-    {
-      label: fighter2.name,
-      scores: f2Data.scores,
-      strokeColor: '#06b6d4',
-      fillColor: 'rgba(6, 182, 212, 0.22)',
-      strokeWidth: 2.5,
-    },
-  ];
-
   return (
     <div className="space-y-8">
       {/* Hero Marquee for GIANTS */}
@@ -273,304 +235,6 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
             <span>{successNotice}</span>
           </div>
         )}
-      </div>
-
-      {/* DUEL ARENA */}
-      <div className="p-6 rounded-3xl bg-stone-900 border border-stone-800 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-stone-800">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-amber-500 uppercase tracking-wider mb-0.5">
-              <Swords className="w-4 h-4" />
-              <span>Giants Duel Arena</span>
-            </div>
-            <h2 className="text-xl font-serif font-bold text-stone-100">
-              Head-to-Head Live Showdown
-            </h2>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs text-stone-400">Quick Matchups:</span>
-            <button
-              onClick={() => { setDuelFighter1Id('ataturk'); setDuelFighter2Id('caesar'); }}
-              className="px-2.5 py-1 text-xs bg-stone-800 hover:bg-stone-700 text-stone-300 rounded-md transition-colors"
-            >
-              Atatürk vs Caesar
-            </button>
-            <button
-              onClick={() => { setDuelFighter1Id('napoleon'); setDuelFighter2Id('alexander-the-great'); }}
-              className="px-2.5 py-1 text-xs bg-stone-800 hover:bg-stone-700 text-stone-300 rounded-md transition-colors"
-            >
-              Napoleon vs Alexander
-            </button>
-            <button
-              onClick={() => { setDuelFighter1Id('winston-churchill'); setDuelFighter2Id('franklin-d-roosevelt'); }}
-              className="px-2.5 py-1 text-xs bg-stone-800 hover:bg-stone-700 text-stone-300 rounded-md transition-colors"
-            >
-              Churchill vs FDR
-            </button>
-            <button
-              onClick={() => { setDuelFighter1Id('george-washington'); setDuelFighter2Id('abraham-lincoln'); }}
-              className="px-2.5 py-1 text-xs bg-stone-800 hover:bg-stone-700 text-stone-300 rounded-md transition-colors"
-            >
-              Washington vs Lincoln
-            </button>
-            <button
-              onClick={() => { setDuelFighter1Id('fatih-mehmed'); setDuelFighter2Id('saladin'); }}
-              className="px-2.5 py-1 text-xs bg-stone-800 hover:bg-stone-700 text-stone-300 rounded-md transition-colors"
-            >
-              Mehmed II vs Saladin
-            </button>
-            <button
-              onClick={() => { setDuelFighter1Id('queen-elizabeth-1'); setDuelFighter2Id('queen-victoria'); }}
-              className="px-2.5 py-1 text-xs bg-stone-800 hover:bg-stone-700 text-stone-300 rounded-md transition-colors"
-            >
-              Elizabeth I vs Victoria
-            </button>
-          </div>
-        </div>
-
-        {/* Fighters Head-to-Head Card */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          {/* Fighter 1 Card */}
-          <div className="lg:col-span-4 p-5 rounded-2xl bg-stone-950/80 border border-amber-500/40 relative space-y-4">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-mono font-bold text-amber-400">
-                1ST CORNER (LEADER)
-              </span>
-              <select
-                value={duelFighter1Id}
-                onChange={(e) => setDuelFighter1Id(e.target.value)}
-                className="text-xs bg-stone-900 border border-stone-800 rounded px-2 py-1 text-stone-300 focus:outline-none"
-              >
-                {giants.map((g) => (
-                  <option key={g.id} value={g.id}>
-                    {g.flag} {g.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="flex items-center gap-3.5">
-              <LeaderPortrait
-                leader={fighter1}
-                size="md"
-                className="border-amber-500/50"
-              />
-
-              <div className="min-w-0">
-                <h3 className="text-base font-bold text-stone-100 truncate">
-                  {fighter1.name}
-                </h3>
-                <p className="text-xs text-stone-400 flex items-center gap-1.5 truncate mt-0.5">
-                  <FlagIcon
-                    flag={fighter1.flag}
-                    countryCode={fighter1.countryCode}
-                    category={fighter1.category}
-                    size="xs"
-                    title={fighter1.country}
-                  />
-                  <span className="truncate">{fighter1.country} · {fighter1.century}</span>
-                </p>
-                <div className="flex items-center flex-wrap gap-2 mt-1.5">
-                  <span className="text-2xl font-mono font-extrabold text-amber-400 tabular-nums">
-                    {formatOverallScore(f1Overall)}
-                  </span>
-                  <span className="text-xs text-stone-500">/ 100</span>
-                  <span
-                    className="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md border"
-                    style={{
-                      color: f1Tier.color,
-                      backgroundColor: f1Tier.bgColor,
-                      borderColor: f1Tier.borderColor,
-                    }}
-                  >
-                    {formatTierBadge(f1Tier.tier)}
-                  </span>
-                  {f1Data.entryCount > 0 && (
-                    <span className="text-[10px] text-stone-500">
-                      ({f1Data.entryCount} {f1Data.entryCount === 1 ? 'Entry' : 'Entries'})
-                    </span>
-                  )}
-                </div>
-                <div className={`text-[10px] font-medium mt-1 ${f1PopLeague.textClass}`}>
-                  {f1PopLeague.icon} {f1PopLeague.shortLabel} ({f1PopScore}/100)
-                </div>
-              </div>
-            </div>
-
-            {fighter1.controversies && fighter1.controversies.length > 0 && (
-              <div className="bg-stone-900/80 p-2.5 rounded-lg border border-amber-950/40 text-[11px] space-y-1">
-                <div className="flex items-center gap-1 font-semibold text-rose-400">
-                  <AlertTriangle className="w-3 h-3 text-rose-400" />
-                  <span>Top 3 Controversies:</span>
-                </div>
-                {fighter1.controversies.slice(0, 3).map((c, idx) => (
-                  <p key={idx} className="text-stone-300 leading-snug line-clamp-1">
-                    <span className="font-mono text-rose-500 font-bold mr-1">{idx + 1}.</span>
-                    {c}
-                  </p>
-                ))}
-              </div>
-            )}
-
-            <button
-              onClick={() => handleOpenVote(fighter1)}
-              className="w-full flex items-center justify-center gap-1.5 py-2 text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-stone-950 rounded-lg transition-colors shadow-sm"
-            >
-              <Vote className="w-3.5 h-3.5" />
-              <span>Rate {fighter1.name}</span>
-            </button>
-          </div>
-
-          {/* VS Center Radar */}
-          <div className="lg:col-span-4 flex flex-col items-center justify-center py-2">
-            <div className="text-center mb-1">
-              <span className="font-cinzel text-2xl font-black text-stone-600 tracking-widest">
-                VS
-              </span>
-            </div>
-            <RadarChart datasets={duelDatasets} size={280} showLabels={true} />
-          </div>
-
-          {/* Fighter 2 Card */}
-          <div className="lg:col-span-4 p-5 rounded-2xl bg-stone-950/80 border border-cyan-500/40 relative space-y-4">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-mono font-bold text-cyan-400">
-                2ND CORNER (CHALLENGER)
-              </span>
-              <select
-                value={duelFighter2Id}
-                onChange={(e) => setDuelFighter2Id(e.target.value)}
-                className="text-xs bg-stone-900 border border-stone-800 rounded px-2 py-1 text-stone-300 focus:outline-none"
-              >
-                {giants.map((g) => (
-                  <option key={g.id} value={g.id}>
-                    {g.flag} {g.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="flex items-center gap-3.5">
-              <LeaderPortrait
-                leader={fighter2}
-                size="md"
-                className="border-cyan-500/50"
-              />
-
-              <div className="min-w-0">
-                <h3 className="text-base font-bold text-stone-100 truncate">
-                  {fighter2.name}
-                </h3>
-                <p className="text-xs text-stone-400 flex items-center gap-1.5 truncate mt-0.5">
-                  <FlagIcon
-                    flag={fighter2.flag}
-                    countryCode={fighter2.countryCode}
-                    category={fighter2.category}
-                    size="xs"
-                    title={fighter2.country}
-                  />
-                  <span className="truncate">{fighter2.country} · {fighter2.century}</span>
-                </p>
-                <div className="flex items-center flex-wrap gap-2 mt-1.5">
-                  <span className="text-2xl font-mono font-extrabold text-cyan-400 tabular-nums">
-                    {formatOverallScore(f2Overall)}
-                  </span>
-                  <span className="text-xs text-stone-500">/ 100</span>
-                  <span
-                    className="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md border"
-                    style={{
-                      color: f2Tier.color,
-                      backgroundColor: f2Tier.bgColor,
-                      borderColor: f2Tier.borderColor,
-                    }}
-                  >
-                    {formatTierBadge(f2Tier.tier)}
-                  </span>
-                  {f2Data.entryCount > 0 && (
-                    <span className="text-[10px] text-stone-500">
-                      ({f2Data.entryCount} {f2Data.entryCount === 1 ? 'Entry' : 'Entries'})
-                    </span>
-                  )}
-                </div>
-                <div className={`text-[10px] font-medium mt-1 ${f2PopLeague.textClass}`}>
-                  {f2PopLeague.icon} {f2PopLeague.shortLabel} ({f2PopScore}/100)
-                </div>
-              </div>
-            </div>
-
-            {fighter2.controversies && fighter2.controversies.length > 0 && (
-              <div className="bg-stone-900/80 p-2.5 rounded-lg border border-cyan-950/40 text-[11px] space-y-1">
-                <div className="flex items-center gap-1 font-semibold text-rose-400">
-                  <AlertTriangle className="w-3 h-3 text-rose-400" />
-                  <span>Top 3 Controversies:</span>
-                </div>
-                {fighter2.controversies.slice(0, 3).map((c, idx) => (
-                  <p key={idx} className="text-stone-300 leading-snug line-clamp-1">
-                    <span className="font-mono text-rose-500 font-bold mr-1">{idx + 1}.</span>
-                    {c}
-                  </p>
-                ))}
-              </div>
-            )}
-
-            <button
-              onClick={() => handleOpenVote(fighter2)}
-              className="w-full flex items-center justify-center gap-1.5 py-2 text-xs font-semibold bg-cyan-500 hover:bg-cyan-400 text-stone-950 rounded-lg transition-colors shadow-sm"
-            >
-              <Vote className="w-3.5 h-3.5" />
-              <span>Rate {fighter2.name}</span>
-            </button>
-          </div>
-        </div>
-
-        {/* 6 Dimension Duel Bar Rows */}
-        <div className="pt-4 border-t border-stone-800/80 space-y-2.5">
-          <div className="text-xs font-semibold text-stone-400 uppercase tracking-wider mb-2">
-            Head-to-Head Difference Across 6 Dimensions
-          </div>
-
-          {DIMENSIONS.map((dim) => {
-            const v1 = f1Data.scores[dim.key];
-            const v2 = f2Data.scores[dim.key];
-            const f1Wins = v1 >= v2;
-
-            return (
-              <div
-                key={dim.key}
-                className="p-2.5 rounded-xl bg-stone-950/60 border border-stone-800/70 flex items-center justify-between text-xs"
-              >
-                <div className="flex items-center gap-2 w-32 truncate">
-                  <span className={`font-mono font-bold ${f1Wins ? 'text-amber-400' : 'text-stone-400'}`}>
-                    {v1}
-                  </span>
-                  <span className="text-stone-300 truncate">{fighter1.name.split(' ')[0]}</span>
-                </div>
-
-                <div className="flex-1 px-4 flex flex-col items-center">
-                  <span className="text-[11px] font-medium text-stone-400">{dim.shortLabel}</span>
-                  <div className="w-full flex items-center gap-1 h-1.5 bg-stone-800 rounded-full overflow-hidden mt-1 max-w-xs">
-                    <div
-                      className="h-full bg-amber-500 rounded-l-full transition-all duration-300"
-                      style={{ width: `${(v1 / (v1 + v2 || 1)) * 100}%` }}
-                    />
-                    <div
-                      className="h-full bg-cyan-500 rounded-r-full transition-all duration-300"
-                      style={{ width: `${(v2 / (v1 + v2 || 1)) * 100}%` }}
-                    />
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-end gap-2 w-32 truncate">
-                  <span className="text-stone-300 truncate">{fighter2.name.split(' ')[0]}</span>
-                  <span className={`font-mono font-bold ${!f1Wins ? 'text-cyan-400' : 'text-stone-400'}`}>
-                    {v2}
-                  </span>
-                </div>
-              </div>
-            );
-          })}
-        </div>
       </div>
 
       {/* LEAGUE OF GIANTS LEADERBOARD */}
@@ -796,24 +460,6 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
                               >
                                 <Vote className="w-3 h-3" />
                                 <span className="hidden sm:inline">Rate</span>
-                              </button>
-
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  if (duelFighter1Id === leader.id) {
-                                    setDuelFighter2Id(leader.id === 'ataturk' ? 'caesar' : 'ataturk');
-                                  } else {
-                                    setDuelFighter1Id(leader.id);
-                                  }
-                                  window.scrollTo({ top: 300, behavior: 'smooth' });
-                                }}
-                                className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium bg-stone-800 hover:bg-stone-700 text-stone-200 transition-colors"
-                                title="Send to Duel Arena"
-                              >
-                                <Swords className="w-3 h-3 text-amber-400" />
-                                <span className="hidden md:inline">Duel</span>
                               </button>
 
                               {onToggleCompare && (
@@ -1061,22 +707,6 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
                   >
                     <Vote className="w-3.5 h-3.5" />
                     <span>Enter Rating & Set Average</span>
-                  </button>
-
-                  <button
-                    onClick={() => {
-                      if (duelFighter1Id === leader.id) {
-                        setDuelFighter2Id(leader.id === 'ataturk' ? 'caesar' : 'ataturk');
-                      } else {
-                        setDuelFighter1Id(leader.id);
-                      }
-                      window.scrollTo({ top: 300, behavior: 'smooth' });
-                    }}
-                    className="flex items-center gap-1 py-2 px-3 bg-stone-800 hover:bg-stone-700 text-stone-300 text-xs font-medium rounded-lg transition-colors"
-                    title="Send to Duel Arena"
-                  >
-                    <Swords className="w-3.5 h-3.5 text-amber-400" />
-                    <span>Duel</span>
                   </button>
                 </div>
               </div>
