@@ -704,6 +704,21 @@ export const CABINET_OR_COMMANDER_IDS = new Set<string>([
   'edith-cresson',
   'marie-antoinette',
   'mahmoud-ahmadinejad',
+  'ugo-la-malfa',
+  'pietro-nenni',
+  'nilde-iotti',
+  'aram-manukyan',
+  'michel-barnier',
+  'dominique-de-villepin',
+  'alain-juppe',
+  'pierre-beregovoy',
+  'raymond-barre',
+  'luca-zaia',
+  'antonio-tajani',
+  'francois-bayrou',
+  'segolene-royal',
+  'hassan-rouhani',
+  'recep-peker',
 ]);
 
 /**

@@ -25,7 +25,7 @@ export const TURKISH_POLITICS_AND_ACTORS: Leader[] = [
     subCategory: 'tr-party',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 32, economy: 66, societal: 74, diplomacy: 72, leadership: 81, legacy: 76 },
+    defaultScores: { military: 45, economy: 45, societal: 65, diplomacy: 52, leadership: 65, legacy: 50 },
     summary: 'Halkların Demokratik Partisi’ni (HDP) 7 Haziran 2015 seçimlerinde %13.1 oyla barajı aşan Türkiye partisine dönüştüren eski eş genel başkan. Çözüm süreci sonrasındaki Kobani olayları ve terör örgütü propagandası suçlamalarıyla 2016’dan beri Edirne Cezaevi’nde tutukludur.',
     keyAchievements: [
       'Haziran 2015 genel seçimlerinde HDP’yi ilk kez %10 seçim barajının üzerine (%13.1, 80 milletvekili) taşıması',
@@ -80,7 +80,7 @@ export const TURKISH_POLITICS_AND_ACTORS: Leader[] = [
     subCategory: 'tr-party',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 30, economy: 64, societal: 72, diplomacy: 78, leadership: 77, legacy: 75 },
+    defaultScores: { military: 45, economy: 45, societal: 68, diplomacy: 58, leadership: 65, legacy: 55 },
     summary: '1973’te Demokratik Parti ve ardından SHP’den milletvekili seçildikten sonra HEP, DEP, DTP, HDP ve DEM Parti çizgisinin yarım asırlık aktörü. Üç kez seçildiği Mardin Büyükşehir Belediye Başkanlığı’na üç kez kayyum atanmıştır.',
     keyAchievements: [
       '1990’lardan 2024’e kadar HEP’ten DEM’e Kürt siyasi partilerinin parlamentodaki ve çözüm arayışlarındaki arabulucu figürü olması',
@@ -134,7 +134,7 @@ export const TURKISH_POLITICS_AND_ACTORS: Leader[] = [
     subCategory: 'tr-party',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 28, economy: 62, societal: 75, diplomacy: 80, leadership: 77, legacy: 73 },
+    defaultScores: { military: 45, economy: 45, societal: 70, diplomacy: 62, leadership: 62, legacy: 55 },
     summary: 'Adıyamanlı Türkmen kökenli sinemacı ve siyasetçi; 2013–2015 İmralı çözüm sürecinin ve 2024–2025 yeni diyalog heyetinin baş sözcülerinden biri olarak farklı siyasi kamplar arasında iletişim kurabilen TBMM Başkanvekili.',
     keyAchievements: [
       'TBMM Başkanvekili olarak farklı partiler arasında nüktedan ve uzlaşmacı meclis yönetimi sergilemesi',
@@ -188,7 +188,7 @@ export const TURKISH_POLITICS_AND_ACTORS: Leader[] = [
     subCategory: 'tr-party',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 25, economy: 66, societal: 80, diplomacy: 78, leadership: 74, legacy: 72 },
+    defaultScores: { military: 45, economy: 45, societal: 68, diplomacy: 55, leadership: 58, legacy: 45 },
     summary: 'Ankara Üniversitesi Hukuk Fakültesi eski anayasa profesörü, Akil İnsanlar Heyeti üyesi ve 2020–2023 HDP Eş Genel Başkanı; anayasal vatandaşlık ve parlamenter demokrasi vurgusuyla tanınan siyasetçi.',
     keyAchievements: [
       'HDP’nin kapatılma davası kıskacında olduğu 2023 seçimlerine Yeşil Sol Parti çatısıyla kesintisiz girmesini koordine etmesi',
@@ -219,7 +219,7 @@ export const TURKISH_POLITICS_AND_ACTORS: Leader[] = [
     subCategory: 'tr-party',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 76, economy: 66, societal: 64, diplomacy: 65, leadership: 81, legacy: 74 },
+    defaultScores: { military: 45, economy: 45, societal: 40, diplomacy: 45, leadership: 55, legacy: 35 },
     summary: 'Siyaset bilimi ve güvenlik stratejileri profesörü; MHP ve İYİ Parti’nin ardından 2021’de Zafer Partisi’ni kurarak Türkiye’deki sığınmacı/kaçak göçmenlerin gönderilmesini ve Atatürk milliyetçiliğini ülke siyasetinin merkezine taşıyan lider.',
     keyAchievements: [
       'Sığınmacı ve düzensiz göç sorununu Türkiye’de tüm partilerin gündemine taşıyan güçlü kamuoyu kampanyası yürütmesi',
@@ -246,7 +246,7 @@ export const TURKISH_POLITICS_AND_ACTORS: Leader[] = [
     subCategory: 'tr-party',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 68, economy: 71, societal: 78, diplomacy: 70, leadership: 82, legacy: 75 },
+    defaultScores: { military: 45, economy: 45, societal: 55, diplomacy: 45, leadership: 55, legacy: 35 },
     summary: 'Fizik öğretmeni, CHP Grup Başkanvekili ve 2018 seçimlerinde %30.6 oy alarak CHP’nin son yarım yüzyıldaki en yüksek cumhurbaşkanlığı oyuna ulaşan hatibi; 2021’de CHP’den ayrılıp Memleket Partisi’ni kurdu.',
     keyAchievements: [
       '2018 Cumhurbaşkanlığı seçimlerinde rekor miting kalabalıklarıyla %30.64 (15.3 milyon) oy alması',
@@ -273,7 +273,7 @@ export const TURKISH_POLITICS_AND_ACTORS: Leader[] = [
     subCategory: 'tr-party',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 64, economy: 70, societal: 68, diplomacy: 68, leadership: 78, legacy: 72 },
+    defaultScores: { military: 45, economy: 45, societal: 50, diplomacy: 45, leadership: 52, legacy: 35 },
     summary: 'Necmettin Erbakan’ın oğlu; 2018’de kurduğu Yeniden Refah Partisi ile 2023 genel seçimlerinde TBMM’ye 5 vekille girdi, 31 Mart 2024 yerel seçimlerinde ise %6.19 oy oranıyla Türkiye’nin 3. büyük partisi oldu.',
     keyAchievements: [
       '31 Mart 2024 yerel seçimlerinde Şanlıurfa ve Yozgat dahil iller kazanarak partisini %6.19 ile Türkiye 3.’sü yapması',
@@ -327,7 +327,7 @@ export const TURKISH_POLITICS_AND_ACTORS: Leader[] = [
     subCategory: 'tr-party',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 45, economy: 65, societal: 80, diplomacy: 64, leadership: 79, legacy: 71 },
+    defaultScores: { military: 45, economy: 45, societal: 58, diplomacy: 45, leadership: 55, legacy: 35 },
     summary: 'Türkiye Komünist Partisi eski genel başkanlığının ardından 2017’de yeniden kurulan Türkiye İşçi Partisi’nin (TİP) Genel Başkanı; 2018 ve 2023 seçimlerinde TBMM’ye girerek genç ve kentli sol muhalefette öne çıktı.',
     keyAchievements: [
       '2023 genel seçimlerinde TİP’i yaklaşık 1 milyon oyla (%1.76) 4 milletvekiline taşıyıp sosyalist solu mecliste görünür kılması',

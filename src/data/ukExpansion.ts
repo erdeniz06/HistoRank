@@ -317,7 +317,7 @@ export const UK_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 73,
     popularityTier: 'international',
-    defaultScores: { military: 32, economy: 62, societal: 89, diplomacy: 78, leadership: 85, legacy: 85 },
+    defaultScores: { military: 45, economy: 50, societal: 78, diplomacy: 55, leadership: 70, legacy: 68 },
     summary:
       'Brilliant parliamentary debater and rival to William Pitt the Younger who championed American independence, religious liberty, parliamentary reform, and spearheaded the 1806 resolution abolishing the British slave trade shortly before his death.',
     keyAchievements: [
@@ -659,7 +659,7 @@ export const UK_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 69,
     popularityTier: 'national',
-    defaultScores: { military: 36, economy: 66, societal: 76, diplomacy: 75, leadership: 78, legacy: 77 },
+    defaultScores: { military: 45, economy: 50, societal: 65, diplomacy: 55, leadership: 62, legacy: 52 },
     summary:
       'Fiery Welsh orator who led the Labour Party for nine years (1983–1992), bravely confronting and expelling the Trotskyist Militant Tendency to transform Labour back into an electable center-left party, even though he narrowly lost the 1992 election.',
     keyAchievements: [
@@ -687,7 +687,7 @@ export const UK_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 66,
     popularityTier: 'national',
-    defaultScores: { military: 38, economy: 73, societal: 83, diplomacy: 74, leadership: 82, legacy: 80 },
+    defaultScores: { military: 45, economy: 55, societal: 70, diplomacy: 55, leadership: 65, legacy: 55 },
     summary:
       'Scottish King’s Counsel and Labour Leader (1992–1994) widely regarded as "the best Prime Minister Britain never had", who enacted "one member, one vote" party democracy and committed Labour to Scottish and Welsh devolution before his sudden fatal heart attack in 1994.',
     keyAchievements: [
@@ -714,7 +714,7 @@ export const UK_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 69,
     popularityTier: 'national',
-    defaultScores: { military: 38, economy: 81, societal: 74, diplomacy: 79, leadership: 81, legacy: 80 },
+    defaultScores: { military: 45, economy: 68, societal: 62, diplomacy: 60, leadership: 62, legacy: 50 },
     summary:
       'Calm, authoritative Chancellor of the Exchequer (2007–2010) who engineered the 2008 UK bank recapitalization plan copied globally to avert systemic collapse, and later chaired the winning 2014 "Better Together" campaign keeping Scotland in the United Kingdom.',
     keyAchievements: [
@@ -742,7 +742,7 @@ export const UK_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 68,
     popularityTier: 'national',
-    defaultScores: { military: 52, economy: 68, societal: 71, diplomacy: 76, leadership: 73, legacy: 71 },
+    defaultScores: { military: 45, economy: 50, societal: 60, diplomacy: 65, leadership: 58, legacy: 45 },
     summary:
       'Prodigy orator who became Conservative Leader at age 36 after Tony Blair’s 1997 landslide, lost the 2001 election, and returned as Foreign Secretary (2010–2014) co-authoring the global Preventing Sexual Violence in Conflict initiative.',
     keyAchievements: [
@@ -769,7 +769,7 @@ export const UK_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 69,
     popularityTier: 'national',
-    defaultScores: { military: 36, economy: 74, societal: 64, diplomacy: 77, leadership: 78, legacy: 71 },
+    defaultScores: { military: 45, economy: 58, societal: 55, diplomacy: 58, leadership: 62, legacy: 48 },
     summary:
       'Master strategist of "New Labour" alongside Tony Blair and Alastair Campbell who twice resigned from Cabinet over personal scandals yet repeatedly returned to top office—as Northern Ireland Secretary, EU Trade Commissioner, Business Secretary, and UK Ambassador to the United States.',
     keyAchievements: [

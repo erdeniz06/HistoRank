@@ -497,12 +497,12 @@ export const RUSSIA_DEEP_LEADERS: Leader[] = [
     region: 'europe',
     regions: ['europe', 'asia'],
     defaultScores: {
-      military: 30,
-      economy: 70,
-      societal: 86,
-      diplomacy: 76,
-      leadership: 93,
-      legacy: 89,
+      military: 45,
+      economy: 50,
+      societal: 80,
+      diplomacy: 45,
+      leadership: 75,
+      legacy: 70,
     },
     summary:
       'Yolsuzlukları deşifre eden araştırmalarıyla milyonlara ulaşan baş muhalif lider. Noviçok zehirlenmesinden sonra bilerek Rusya’ya döndü ve Şubat 2024’te Arktik hapishanesinde hayatını kaybetti.',

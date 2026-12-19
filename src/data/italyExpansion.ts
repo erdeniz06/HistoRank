@@ -283,7 +283,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 76,
     popularityTier: 'international',
-    defaultScores: { military: 24, economy: 66, societal: 90, diplomacy: 72, leadership: 91, legacy: 90 },
+    defaultScores: { military: 45, economy: 50, societal: 85, diplomacy: 50, leadership: 72, legacy: 75 },
     summary:
       'Courageous Unitary Socialist Party leader who delivered a blazing May 30, 1924 speech inside the Italian Chamber exposing Fascist election fraud and Sinclair Oil corruption—telling colleagues "Now prepare my funeral oration"—before being abducted and murdered eleven days later by Mussolini’s squadristi.',
     keyAchievements: [
@@ -483,7 +483,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 67,
     popularityTier: 'national',
-    defaultScores: { military: 52, economy: 66, societal: 82, diplomacy: 75, leadership: 81, legacy: 79 },
+    defaultScores: { military: 45, economy: 50, societal: 70, diplomacy: 62, leadership: 70, legacy: 62 },
     summary:
       'Spanish Civil War International Brigades commissar and longtime Italian Socialist Party (PSI) leader who broke his party’s alliance with the Communists after the 1956 Hungarian Revolution to enter government alongside Aldo Moro in 1963.',
     keyAchievements: [
@@ -703,7 +703,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 71,
     popularityTier: 'national',
-    defaultScores: { military: 18, economy: 60, societal: 92, diplomacy: 75, leadership: 85, legacy: 86 },
+    defaultScores: { military: 45, economy: 50, societal: 80, diplomacy: 50, leadership: 70, legacy: 65 },
     summary:
       'Master of Gandhian hunger strikes and referendum politics who founded Italy’s Radical Party and forced conservative Italy to legalize divorce (1974), abortion (1978), conscientious objection, prison reform, and abolition of nuclear power.',
     keyAchievements: [
@@ -730,7 +730,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 72,
     popularityTier: 'international',
-    defaultScores: { military: 28, economy: 68, societal: 89, diplomacy: 88, leadership: 82, legacy: 83 },
+    defaultScores: { military: 45, economy: 50, societal: 80, diplomacy: 65, leadership: 65, legacy: 60 },
     summary:
       'Radical Party civil-rights campaigner who championed the UN moratorium on the death penalty and the International Criminal Court, served forcefully as EU Commissioner for Humanitarian Aid (1995–1999), and later became Italy’s Minister of Foreign Affairs (2013–2014).',
     keyAchievements: [
@@ -981,7 +981,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 73,
     popularityTier: 'international',
-    defaultScores: { military: 44, economy: 71, societal: 70, diplomacy: 83, leadership: 74, legacy: 73 },
+    defaultScores: { military: 45, economy: 55, societal: 60, diplomacy: 62, leadership: 55, legacy: 42 },
     summary:
       'Forza Italia co-founder and longtime European Commissioner/President of the European Parliament (2017–2019) who succeeded Silvio Berlusconi as Forza Italia leader in 2023 and serves as Giorgia Meloni’s pro-EU, Atlanticist Deputy Prime Minister and Foreign Minister.',
     keyAchievements: [
@@ -1036,7 +1036,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 63,
     popularityTier: 'national',
-    defaultScores: { military: 36, economy: 77, societal: 78, diplomacy: 69, leadership: 67, legacy: 71 },
+    defaultScores: { military: 45, economy: 55, societal: 62, diplomacy: 50, leadership: 55, legacy: 42 },
     summary:
       'Popular Emilia-Romagna administrator and Industry/Economic Development Minister famous for his "Bersani Decrees" breaking entrenched banking, pharmacy, and telecom monopolies—yet remembered for narrowly fumbling a massive poll lead in the deadlocked 2013 general election.',
     keyAchievements: [
@@ -1253,7 +1253,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 64,
     popularityTier: 'national',
-    defaultScores: { military: 18, economy: 72, societal: 86, diplomacy: 76, leadership: 82, legacy: 84 },
+    defaultScores: { military: 45, economy: 55, societal: 75, diplomacy: 55, leadership: 70, legacy: 68 },
     summary:
       'Sicilian Catholic priest and Mayor of Caltagirone who founded the Italian People’s Party (PPI) in 1919, breaking Vatican bans on Catholic democratic participation and laying the intellectual bedrock for postwar European Christian Democracy from 22 years of anti-fascist exile.',
     keyAchievements: [
@@ -1281,7 +1281,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 61,
     popularityTier: 'national',
-    defaultScores: { military: 38, economy: 87, societal: 79, diplomacy: 81, leadership: 77, legacy: 79 },
+    defaultScores: { military: 45, economy: 70, societal: 70, diplomacy: 60, leadership: 65, legacy: 58 },
     summary:
       'Economist, wartime Action Party leader, and longtime Italian Republican Party statesman who dismantled Italy’s autarkic tariff walls in 1951 as Foreign Trade Minister—catalyzing the Economic Miracle—and later warned presciently in 1962 against reckless public-deficit expansion.',
     keyAchievements: [
@@ -1309,7 +1309,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 68,
     popularityTier: 'national',
-    defaultScores: { military: 30, economy: 66, societal: 91, diplomacy: 78, leadership: 85, legacy: 87 },
+    defaultScores: { military: 45, economy: 50, societal: 75, diplomacy: 55, leadership: 65, legacy: 62 },
     summary:
       'WWII Resistance courier, Constituent Assembly drafter of Italy’s 1948 Constitution, and trailblazing stateswoman who served an unprecedented 13 consecutive years (three terms) as the first female President of Italy’s Chamber of Deputies (1979–1992).',
     keyAchievements: [
@@ -1364,7 +1364,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 66,
     popularityTier: 'national',
-    defaultScores: { military: 30, economy: 68, societal: 79, diplomacy: 74, leadership: 74, legacy: 72 },
+    defaultScores: { military: 45, economy: 55, societal: 65, diplomacy: 52, leadership: 58, legacy: 45 },
     summary:
       'Former Deputy Prime Minister, immensely popular Mayor of Rome (2001–2008) who founded the Rome Film Festival and Parco della Musica, and first leader of the unified Democratic Party (PD, 2007–2009) before losing the 2008 general election to Silvio Berlusconi.',
     keyAchievements: [
@@ -1391,7 +1391,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 61,
     popularityTier: 'national',
-    defaultScores: { military: 32, economy: 72, societal: 83, diplomacy: 75, leadership: 73, legacy: 74 },
+    defaultScores: { military: 45, economy: 55, societal: 62, diplomacy: 52, leadership: 55, legacy: 45 },
     summary:
       'Shrewd Ferrarese centrist strategist and Italy’s longest-serving modern Minister of Culture (2014–2018, 2019–2022), celebrated for granting autonomy to Italy’s top museums (Uffizi, Pompeii, Colosseum), launching free Sunday museum days, and orchestrating four consecutive PD coalition cabinets.',
     keyAchievements: [
@@ -1637,7 +1637,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 62,
     popularityTier: 'national',
-    defaultScores: { military: 32, economy: 76, societal: 73, diplomacy: 64, leadership: 81, legacy: 72 },
+    defaultScores: { military: 45, economy: 62, societal: 60, diplomacy: 50, leadership: 62, legacy: 45 },
     summary:
       'Former Agriculture Minister and extraordinarily popular President of the Veneto region since 2010 ("The Doge"), re-elected with 76.8% of the vote in 2020 after spearheading Veneto’s mass-testing COVID-19 response and Prosecco UNESCO branding.',
     keyAchievements: [
@@ -1691,7 +1691,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 59,
     popularityTier: 'national',
-    defaultScores: { military: 28, economy: 66, societal: 82, diplomacy: 68, leadership: 75, legacy: 76 },
+    defaultScores: { military: 45, economy: 50, societal: 72, diplomacy: 50, leadership: 60, legacy: 55 },
     summary:
       'Son of former President Antonio Segni who broke with Christian Democratic orthodoxy to lead the historic 1991 and 1993 national referendums—winning 95% and 82% majorities that abolished the First Republic’s corrupt proportional preference system and ushered in majoritarian coalitions.',
     keyAchievements: [
@@ -1801,7 +1801,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 65,
     popularityTier: 'national',
-    defaultScores: { military: 20, economy: 71, societal: 89, diplomacy: 74, leadership: 82, legacy: 84 },
+    defaultScores: { military: 45, economy: 50, societal: 75, diplomacy: 50, leadership: 68, legacy: 62 },
     summary:
       'Co-founder of the Italian Socialist Party (PSI, 1892) alongside Anna Kuliscioff who championed peaceful parliamentary labor reforms, universal suffrage, and women’s rights, fought Fascism courageously until escaping by motorboat to Corsica in 1926, and mentored Italian democratic socialism from Paris exile.',
     keyAchievements: [

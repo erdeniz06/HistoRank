@@ -85,7 +85,7 @@ export const CHINA_CUBA_AND_TR_MINISTERS: Leader[] = [
     subCategory: 'tr-minister',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 79, economy: 72, societal: 65, diplomacy: 71, leadership: 84, legacy: 76 },
+    defaultScores: { military: 45, economy: 45, societal: 30, diplomacy: 45, leadership: 55, legacy: 30 },
     summary: 'TBMM’nin ilk genel sekreteri, CHP’nin uzun yıllar genel sekreteri, İçişleri ve Savunma Bakanı, çok partili döneme geçişin sert mizaçlı başbakanı ve "İnkılap Dersleri" yazarı.',
     keyAchievements: [
       'Genç Cumhuriyet’in Maliye, İçişleri, Bayındırlık ve Milli Savunma bakanlıklarında merkezi devlet teşkilatını kurumsallaştırması',
@@ -116,7 +116,7 @@ export const CHINA_CUBA_AND_TR_MINISTERS: Leader[] = [
     popularityTier: 'national',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 58, economy: 71, societal: 64, diplomacy: 78, leadership: 82, legacy: 74 },
+    defaultScores: { military: 45, economy: 45, societal: 20, diplomacy: 45, leadership: 55, legacy: 30 },
     summary: 'Atatürk döneminin tamamına yakınında 11 yıl aralıksız İçişleri Bakanlığı, 1924–1925’te Dışişleri Bakanlığı ve 1936–1938 arası CHP Genel Sekreterliği yapan güçlü Cumhuriyet devlet adamı. Devlet teşkilatının, belediye ve köy kanunlarının ve laik inkılapların sahadaki baş uygulayıcısı oldu; 1915 İttihatçı İskân Müdürlüğü geçmişi ve 1937–1938 Dersim harekâtı sırasındaki İçişleri sorumluluğu ise ağır tartışma konusudur.',
     keyAchievements: [
       '1927–1938 arasında 11 yıl kesintisiz İçişleri Bakanı olarak genç Cumhuriyet’in il idaresi, jandarma, belediyecilik ve nüfus teşkilatını kurumsallaştırması',

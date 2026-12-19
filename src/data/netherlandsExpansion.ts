@@ -599,7 +599,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 63,
     popularityTier: 'national',
-    defaultScores: { military: 52, economy: 70, societal: 84, diplomacy: 80, leadership: 78, legacy: 79 },
+    defaultScores: { military: 45, economy: 50, societal: 72, diplomacy: 62, leadership: 62, legacy: 58 },
     summary:
       'Journalist and charismatic co-founder of the social-liberal party Democrats 66 (D66) who campaigned for constitutional modernization, served as Defense and Foreign Minister, and engineered the historic 1994 "Purple Coalition".',
     keyAchievements: [
@@ -627,7 +627,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 71,
     popularityTier: 'national',
-    defaultScores: { military: 44, economy: 74, societal: 76, diplomacy: 87, leadership: 74, legacy: 73 },
+    defaultScores: { military: 45, economy: 55, societal: 65, diplomacy: 65, leadership: 58, legacy: 45 },
     summary:
       'Polyglot former UN chemical-weapons disarmament envoy in Syria who led D66 to a near-record second place in 2021, became the Netherlands’ first female Minister of Finance and Deputy PM (2022–2024), and later served as UN Gaza Humanitarian Coordinator.',
     keyAchievements: [
@@ -765,7 +765,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 67,
     popularityTier: 'national',
-    defaultScores: { military: 46, economy: 75, societal: 65, diplomacy: 76, leadership: 69, legacy: 67 },
+    defaultScores: { military: 45, economy: 55, societal: 58, diplomacy: 58, leadership: 55, legacy: 40 },
     summary:
       'Former Finance Minister, Foreign Minister, and CDA leader who oversaw COVID-19 business rescue packages, triggered southern European ire over EU "Eurobonds" austerity in 2020, and was appointed EU Commissioner for Climate Action in 2023.',
     keyAchievements: [
@@ -821,7 +821,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 60,
     popularityTier: 'national',
-    defaultScores: { military: 34, economy: 71, societal: 79, diplomacy: 75, leadership: 77, legacy: 72 },
+    defaultScores: { military: 45, economy: 50, societal: 65, diplomacy: 55, leadership: 55, legacy: 40 },
     summary:
       'Art historian and razor-sharp parliamentary debater who rescued D66 from near-extinction in 2006 (3 seats) and rebuilt it into a 19-seat governing party by 2017, acting as Geert Wilders’s primary pro-European foil.',
     keyAchievements: [

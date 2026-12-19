@@ -700,7 +700,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'germany',
     subCategory: 'de-party',
     region: 'europe',
-    defaultScores: { military: 60, economy: 77, societal: 73, diplomacy: 70, leadership: 85, legacy: 75 },
+    defaultScores: { military: 45, economy: 45, societal: 52, diplomacy: 40, leadership: 62, legacy: 45 },
     summary: 'Die Linke’den ayrılarak kendi adıyla (BSW) kurduğu partiyle Doğu Almanya eyalet seçimlerinde sarsıcı başarılar elde eden; sosyal refah ekonomisiyle göç kısıtlamasını birleştiren karizmatik siyasetçi.',
     keyAchievements: [
       'Kuruluşundan birkaç ay sonra Thüringen ve Brandenburg’da iktidar ortağı pozisyonuna yükselerek Alman siyasetini sarsması',
@@ -944,7 +944,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'netherlands',
     subCategory: 'nl-party',
     region: 'europe',
-    defaultScores: { military: 70, economy: 73, societal: 55, diplomacy: 64, leadership: 88, legacy: 81 },
+    defaultScores: { military: 45, economy: 45, societal: 35, diplomacy: 40, leadership: 60, legacy: 45 },
     summary: '20 yıldır sıkı polis koruması altında yaşayan; göç ve İslam karşıtı PVV’yi Kasım 2023 seçimlerinde 37 sandalyeyle Hollanda’nın açık ara 1. partisi yaparak sağ koalisyonun ana mimarı olan lider.',
     keyAchievements: [
       '2023 Hollanda genel seçimlerinde tarihi bir sürprizle 1. parti çıkarak ülkenin ilk sağ-popülist hükümetini kurdurması',
@@ -1155,7 +1155,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     category: 'italy',
     subCategory: 'it-party',
     region: 'europe',
-    defaultScores: { military: 71, economy: 72, societal: 58, diplomacy: 64, leadership: 81, legacy: 74 },
+    defaultScores: { military: 45, economy: 48, societal: 42, diplomacy: 42, leadership: 60, legacy: 40 },
     summary: 'Kuzey Ligini ulusalcı sağ bir partiye dönüştüren, 2018’de göçmen gemilerine limanları kapatarak Avrupa’yı sarsan, Meloni koalisyonunun sağ ortağı ve Başbakan Yardımcısı.',
     keyAchievements: [
       'Bölgesel bir partiyi 2019’da %34 oyla İtalya’nın 1. partisi konumuna ulaştırması',

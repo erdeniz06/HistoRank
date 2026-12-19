@@ -278,7 +278,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 70,
     popularityTier: 'national',
-    defaultScores: { military: 24, economy: 88, societal: 86, diplomacy: 72, leadership: 73, legacy: 84 },
+    defaultScores: { military: 45, economy: 80, societal: 70, diplomacy: 50, leadership: 62, legacy: 68 },
     summary:
       'Physiocrat economist and Comptroller-General under young Louis XVI whose bold 1776 "Six Edicts" sought to abolish feudal guilds, end forced peasant corvée labor, and tax privileged estates—only to be dismissed under aristocratic and Marie Antoinette pressure.',
     keyAchievements: [
@@ -307,7 +307,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 77,
     popularityTier: 'international',
-    defaultScores: { military: 18, economy: 52, societal: 95, diplomacy: 68, leadership: 82, legacy: 92 },
+    defaultScores: { military: 45, economy: 45, societal: 85, diplomacy: 45, leadership: 65, legacy: 72 },
     summary:
       'Playwright, abolitionist, and feminist pioneer of the French Revolution who authored the 1791 "Declaration of the Rights of Woman and of the Female Citizen", demanding full legal equality, divorce rights, and the abolition of slavery before being guillotined by Robespierre’s Terror in 1793.',
     keyAchievements: [
@@ -562,7 +562,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 73,
     popularityTier: 'international',
-    defaultScores: { military: 54, economy: 50, societal: 87, diplomacy: 56, leadership: 86, legacy: 85 },
+    defaultScores: { military: 45, economy: 40, societal: 75, diplomacy: 40, leadership: 70, legacy: 62 },
     summary:
       'Schoolteacher, medic, and legendary fighter of the 1871 Paris Commune ("The Red Virgin") who defied military tribunals after Bloody Week, spent years deported in New Caledonia advocating Kanak rights, and became an international icon of libertarian socialism and women’s emancipation.',
     keyAchievements: [
@@ -848,7 +848,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 66,
     popularityTier: 'national',
-    defaultScores: { military: 44, economy: 76, societal: 68, diplomacy: 75, leadership: 73, legacy: 71 },
+    defaultScores: { military: 45, economy: 62, societal: 62, diplomacy: 55, leadership: 55, legacy: 45 },
     summary:
       'Respected economics professor and former European Commissioner tapped by Giscard d’Estaing as Prime Minister ("France’s best economist") to fight 1970s stagflation through wage restraint, price deregulation, and nuclear energy investment.',
     keyAchievements: [
@@ -877,7 +877,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 71,
     popularityTier: 'national',
-    defaultScores: { military: 54, economy: 70, societal: 67, diplomacy: 81, leadership: 72, legacy: 71 },
+    defaultScores: { military: 45, economy: 55, societal: 62, diplomacy: 62, leadership: 58, legacy: 50 },
     summary:
       'Brilliant technocrat and Jacques Chirac’s loyal Prime Minister (1995–1997) whose 1995 pension and welfare reform sparked paralyzing national strikes, who later reinvented Bordeaux as a model green mayor and returned as Foreign Minister under Sarkozy.',
     keyAchievements: [
@@ -935,7 +935,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 74,
     popularityTier: 'international',
-    defaultScores: { military: 48, economy: 63, societal: 68, diplomacy: 89, leadership: 78, legacy: 77 },
+    defaultScores: { military: 45, economy: 52, societal: 62, diplomacy: 75, leadership: 58, legacy: 50 },
     summary:
       'Aristocratic diplomat and poet who delivered one of the most celebrated speeches in United Nations history in February 2003 opposing the U.S. invasion of Iraq, before a stormy premiership (2005–2007) marred by the CPE youth-contract protests and Clearstream affair acquittal.',
     keyAchievements: [
@@ -1049,7 +1049,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 71,
     popularityTier: 'national',
-    defaultScores: { military: 42, economy: 65, societal: 73, diplomacy: 74, leadership: 70, legacy: 70 },
+    defaultScores: { military: 45, economy: 50, societal: 62, diplomacy: 55, leadership: 55, legacy: 42 },
     summary:
       'Veteran French centrist leader, three-time presidential candidate, Education Minister (1993–1997), and founder of MoDem whose decisive 2017 alliance helped elect Emmanuel Macron—before Macron appointed him Prime Minister in December 2024 amid a hung parliament.',
     keyAchievements: [
@@ -1078,7 +1078,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 72,
     popularityTier: 'international',
-    defaultScores: { military: 38, economy: 64, societal: 78, diplomacy: 73, leadership: 73, legacy: 74 },
+    defaultScores: { military: 45, economy: 52, societal: 62, diplomacy: 52, leadership: 55, legacy: 42 },
     summary:
       'Socialist Party candidate who broke a historic barrier in 2007 as the first woman to reach the second round of a French presidential election, later serving as Minister of Ecology (2014–2017) helping steer the 2015 Paris Climate Agreement.',
     keyAchievements: [
@@ -1520,7 +1520,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 64,
     popularityTier: 'national',
-    defaultScores: { military: 36, economy: 81, societal: 74, diplomacy: 75, leadership: 73, legacy: 74 },
+    defaultScores: { military: 45, economy: 62, societal: 62, diplomacy: 55, leadership: 58, legacy: 45 },
     summary:
       'Self-taught railway fitter’s son and WWII Resistance veteran who modernized French financial markets, championed the "strong franc" (franc fort) policy as Finance Minister, and served as Prime Minister (1992–1993) before tragically taking his own life amid a minor personal-loan controversy.',
     keyAchievements: [

@@ -57,7 +57,7 @@ export const PARTY_LEADERS_AND_SPAIN: Leader[] = [
     subCategory: 'tr-party',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 58, economy: 68, societal: 82, diplomacy: 72, leadership: 76, legacy: 70 },
+    defaultScores: { military: 45, economy: 45, societal: 62, diplomacy: 55, leadership: 58, legacy: 45 },
     summary: 'Türkiye Büyük Millet Meclisi’nin 3. büyük grubu olan DEM Parti’nin eş başkanları; Kürt meselesi, yerel yönetimler ve barış çağrıları ekseninde siyaset yürüten figürler.',
     keyAchievements: [
       '31 Mart 2024 yerel seçimlerinde Güneydoğu ve Doğu Anadolu’da birçok büyükşehir ve ili yeniden kazanmaları',
@@ -86,7 +86,7 @@ export const PARTY_LEADERS_AND_SPAIN: Leader[] = [
     subCategory: 'tr-party',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 74, economy: 70, societal: 76, diplomacy: 71, leadership: 78, legacy: 72 },
+    defaultScores: { military: 45, economy: 45, societal: 52, diplomacy: 45, leadership: 52, legacy: 35 },
     summary: 'Meral Akşener’in istifası sonrası çekişmeli kurultayda İYİ Parti Genel Başkanı seçilen, milliyetçi ve cumhuriyetçi değerleri sert meclis konuşmalarıyla savunan siyasetçi.',
     keyAchievements: [
       'Partisinin 2024 yerel seçim hezimeti sonrası dağılma riskini önleyerek meclis grubunu bir arada tutması',
@@ -146,7 +146,7 @@ export const PARTY_LEADERS_AND_SPAIN: Leader[] = [
     category: 'germany',
     subCategory: 'de-party',
     region: 'europe',
-    defaultScores: { military: 70, economy: 78, societal: 54, diplomacy: 65, leadership: 82, legacy: 68 },
+    defaultScores: { military: 45, economy: 50, societal: 40, diplomacy: 40, leadership: 58, legacy: 38 },
     summary: 'Eski Goldman Sachs ekonomisti; göç karşıtı, aşırı sağcı AfD’yi Doğu Almanya eyalet seçimlerinde 1. parti yapan ve ülke genelinde %20 bandına taşıyan tartışmalı lider.',
     keyAchievements: [
       'AfD’yi Thüringen ve Saksonya eyaletlerinde tarihi oy oranlarıyla 1. ve 2. parti konumuna getirmesi',
@@ -234,7 +234,7 @@ export const PARTY_LEADERS_AND_SPAIN: Leader[] = [
     category: 'uk',
     subCategory: 'uk-party',
     region: 'europe',
-    defaultScores: { military: 70, economy: 73, societal: 58, diplomacy: 71, leadership: 88, legacy: 86 },
+    defaultScores: { military: 45, economy: 45, societal: 48, diplomacy: 40, leadership: 65, legacy: 55 },
     summary: '2016 Brexit referandumunun baş mimarı. 2024 genel seçimlerinde 4 milyondan fazla oy alarak Avam Kamarası’na giren, göç karşıtı sağ popülist hareketin küresel sembolü.',
     keyAchievements: [
       'Yıllarca yürüttüğü UKIP kampanyasıyla İngiltere’yi Avrupa Birliği’nden ayıran Brexit sürecini tetiklemesi',
@@ -409,7 +409,7 @@ export const PARTY_LEADERS_AND_SPAIN: Leader[] = [
     category: 'spain',
     subCategory: 'es-party',
     region: 'europe',
-    defaultScores: { military: 72, economy: 74, societal: 55, diplomacy: 68, leadership: 83, legacy: 70 },
+    defaultScores: { military: 45, economy: 45, societal: 42, diplomacy: 40, leadership: 58, legacy: 38 },
     summary: 'Franco dönemi sonrasında İspanya parlamentosuna giren ilk aşırı sağ partinin kurucusu; Katolik milliyetçiliği, yasa dışı göç karşıtlığı ve özerk bölgelerin lağvedilmesini savunan hatip.',
     keyAchievements: [
       'Sıfırdan kurduğu Vox partisini Endülüs ve İspanya genelinde 3. büyük siyasi güç haline getirmesi',
@@ -469,7 +469,7 @@ export const PARTY_LEADERS_AND_SPAIN: Leader[] = [
     category: 'france',
     subCategory: 'fr-party',
     region: 'europe',
-    defaultScores: { military: 72, economy: 75, societal: 62, diplomacy: 74, leadership: 88, legacy: 76 },
+    defaultScores: { military: 45, economy: 50, societal: 48, diplomacy: 45, leadership: 58, legacy: 40 },
     summary: '28 yaşında Marine Le Pen’in veliahtı olarak partinin başına geçen; TikTok ve sosyal medyayı ustaca kullanarak RN’yi 2024 Avrupa seçimlerinde %31 oyla Fransa 1.si yapan genç aşırı sağ lider.',
     keyAchievements: [
       '2024 Avrupa Parlamentosu seçimlerinde Fransa tarihinin en yüksek oyunu (%31.4) alarak Macron’u erken seçime zorlaması',

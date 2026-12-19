@@ -653,7 +653,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     subCategory: 'ottoman-late',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 74, economy: 71, societal: 70, diplomacy: 72, leadership: 83, legacy: 75 },
+    defaultScores: { military: 40, economy: 40, societal: 10, diplomacy: 35, leadership: 55, legacy: 20 },
     summary: 'Üç Paşalar iktidarının üçüncü ayağı; I. Dünya Savaşı’nda Suriye-Filistin cephesi (4. Ordu) komutanı ve Bahriye Nazırı. Şam ve Kudüs’te modern imar ve kültür eserleri yaptırsa da Arap milliyetçilerine yönelik idamlarla anıldı.',
     keyAchievements: [
       'İstanbul Belediye ve Muhafızlığı döneminde şehir altyapısını modernize etmesi ve Şam/Halep/Kudüs imar projeleri',
@@ -708,7 +708,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     subCategory: 'ottoman-late',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 85, economy: 55, societal: 60, diplomacy: 70, leadership: 82, legacy: 76 },
+    defaultScores: { military: 60, economy: 35, societal: 30, diplomacy: 40, leadership: 60, legacy: 45 },
     summary: 'Osmanlı özel istihbarat ve gerilla teşkilatı Teşkilat-ı Mahsusa’nın efsanevi başkanı; 1913’te tarihin ilk Türk cumhuriyetlerinden "Garbi Trakya Hükümet-i Müstakillesi"nin kurucularından ve Arabistan cephesinin Lawrence karşıtı savaşçısı.',
     keyAchievements: [
       '1913’te Batı Trakya Türk Cumhuriyeti’nin kuruluşunda öncü gerilla liderliği yapması',
@@ -764,7 +764,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     subCategory: 'ottoman-late',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 55, economy: 68, societal: 81, diplomacy: 64, leadership: 72, legacy: 76 },
+    defaultScores: { military: 40, economy: 40, societal: 30, diplomacy: 40, leadership: 45, legacy: 25 },
     summary: 'Kavalalı Mehmed Ali Paşa torunu; "Buhranlarımız" ve "İslamlaşmak" eserlerinin yazarı entelektüel Sadrazam. I. Dünya Savaşı’na girişteki gizli Alman ittifakına imza atmış, ancak ordu üzerindeki kontrolü Enver-Talat’a kaptırarak 1921’de Roma’da suikastla öldürülmüştür.',
     keyAchievements: [
       '"Buhranlarımız" eseriyle Osmanlı modernleşmesi ve İslam düşüncesi üzerine derin sosyolojik analizler üretmesi',

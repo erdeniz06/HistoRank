@@ -165,7 +165,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 79,
     popularityTier: 'international',
-    defaultScores: { military: 89, economy: 48, societal: 58, diplomacy: 64, leadership: 93, legacy: 86 },
+    defaultScores: { military: 88, economy: 45, societal: 50, diplomacy: 45, leadership: 80, legacy: 72 },
     summary:
       'Indomitable 72-year-old Prussian Field Marshal ("Marshal Forward") who defeated Ney at Katzbach, forced the Elbe at Leipzig (1813), and—despite being trampled under a horse at Ligny—rallied the Prussian army to arrive on Napoleon’s flank at Waterloo and seal victory alongside Wellington.',
     keyAchievements: [
@@ -724,7 +724,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 63,
     popularityTier: 'national',
-    defaultScores: { military: 58, economy: 68, societal: 67, diplomacy: 72, leadership: 71, legacy: 68 },
+    defaultScores: { military: 45, economy: 52, societal: 60, diplomacy: 55, leadership: 58, legacy: 45 },
     summary:
       'Angela Merkel’s calm crisis manager ("the Federal All-Purpose Tool") who served successively as Chancellery Chief of Staff, Minister of Interior (2009–2011, 2013–2018), and Minister of Defense (2011–2013), executing Germany’s transition to a volunteer army and managing the 2015–2016 migration crisis.',
     keyAchievements: [

@@ -23,7 +23,7 @@ export const IRAN_COMMANDERS_AND_HAMAS: Leader[] = [
     subCategory: 'ir-commander',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 85, economy: 52, societal: 44, diplomacy: 72, leadership: 84, legacy: 76 },
+    defaultScores: { military: 62, economy: 40, societal: 20, diplomacy: 35, leadership: 58, legacy: 30 },
     summary: '2016’dan 2025’e kadar hem düzenli ordu (Arteş) hem Devrim Muhafızları üzerindeki en üst askeri komuta makamı olan İran Genelkurmay Başkanlığını yürüten komutan. Haziran 2025’te Tahran’a düzenlenen İsrail hava saldırısında öldürüldü.',
     keyAchievements: [
       'İran’ın düzenli ordusu (Arteş) ile Devrim Muhafızları arasındaki ortak harekât ve hava savunma doktrinini koordine etmesi',
@@ -79,7 +79,7 @@ export const IRAN_COMMANDERS_AND_HAMAS: Leader[] = [
     subCategory: 'ir-commander',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 86, economy: 55, societal: 42, diplomacy: 60, leadership: 82, legacy: 79 },
+    defaultScores: { military: 62, economy: 40, societal: 20, diplomacy: 30, leadership: 55, legacy: 25 },
     summary: '16 yıl boyunca İran’ın balistik füze, hipersonik füze, SİHA (Şahid-136) ve askeri uydu programının başkomutanı olan isim. 2020’de Irak’taki ABD Ayn el-Esad üssüne yapılan misilleme saldırısını yönetti; Haziran 2025’te öldürüldü.',
     keyAchievements: [
       'Yaptırımlar altında İran’ın "Fettah" hipersonik füzeleri, "Şahid" İHA ailesi ve yeraltı "füze şehirleri" altyapısını kurması',
@@ -107,7 +107,7 @@ export const IRAN_COMMANDERS_AND_HAMAS: Leader[] = [
     subCategory: 'ir-commander',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 81, economy: 50, societal: 44, diplomacy: 74, leadership: 83, legacy: 76 },
+    defaultScores: { military: 60, economy: 40, societal: 20, diplomacy: 35, leadership: 55, legacy: 25 },
     summary: 'Kasım Süleymani sonrası İran’ın yurtdışı operasyonlarındaki en kıdemli saha komutanlarından; Devrim Muhafızları Kara ve Hava Kuvvetleri eski komutanı ile Lübnan/Suriye Kudüs Gücü başsorumlusu. 1 Nisan 2024’te Şam’daki İran konsolosluk binasına düzenlenen hava saldırısında öldürüldü.',
     keyAchievements: [
       'İran-Irak Savaşı’nda 14. İmam Hüseyin Tümeni’ni kurup komuta etmesi ve ardından Devrim Muhafızları Kara/Hava kuvvetlerini yönetmesi',
@@ -163,7 +163,7 @@ export const IRAN_COMMANDERS_AND_HAMAS: Leader[] = [
     subCategory: 'ir-commander',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 88, economy: 60, societal: 55, diplomacy: 58, leadership: 86, legacy: 86 },
+    defaultScores: { military: 70, economy: 40, societal: 35, diplomacy: 35, leadership: 62, legacy: 45 },
     summary: '"İran Füze Programının Babası" olarak bilinen mühendis komutan. 1980’lerde Saddam Hüseyin’in Şehirler Savaşı bombardımanlarına karşılık İran’ın ilk topçu ve Scud/Şahab balistik füze birliklerini kurdu; 2011’de katı yakıtlı füze testi sırasında Bid Kaneh üssündeki patlamada öldü.',
     keyAchievements: [
       'Sıfır noktasından başlayarak İran’ın Şahab-3, Siccil (katı yakıtlı) ve kıtalararası menzile yaklaşan yerli füze teknolojisini geliştirmesi',
@@ -223,7 +223,7 @@ export const IRAN_COMMANDERS_AND_HAMAS: Leader[] = [
     subCategory: 'ps-hamas',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 68, economy: 52, societal: 54, diplomacy: 64, leadership: 86, legacy: 82 },
+    defaultScores: { military: 45, economy: 40, societal: 8, diplomacy: 35, leadership: 65, legacy: 30 },
     summary: 'Çocukluğundan itibaren tekerlekli sandalyeye mahkûm olmasına rağmen 1987 Birinci İntifada’nın başında Gazze’de Hamas hareketini ve sosyal yardım ağını (Mücamma el-İslami) kuran kurucu lider. Mart 2004’te Gazze’de sabah namazı çıkışında İsrail helikopter füze saldırısıyla öldürüldü.',
     keyAchievements: [
       '1987’de Hamas’ı kurarak Gazze ve Batı Şeria’da FKÖ/El-Fetih karşısında güçlü İslamcı siyasi ve sosyal alternatif oluşturması',
@@ -279,7 +279,7 @@ export const IRAN_COMMANDERS_AND_HAMAS: Leader[] = [
     subCategory: 'ps-hamas',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 66, economy: 62, societal: 55, diplomacy: 78, leadership: 82, legacy: 76 },
+    defaultScores: { military: 45, economy: 35, societal: 10, diplomacy: 40, leadership: 60, legacy: 30 },
     summary: '21 yıl boyunca Hamas Siyasi Büro Başkanlığını yürüten dış lider. 1997’de Ürdün’ün başkenti Amman’da Mossad ajanlarının kulağına zehir sıkmasıyla yapılan suikast girişiminden Kral Hüseyin’in panzehir ültimatomuyla kurtuldu; 2017’de 1967 sınırlarını fiilen kabul eden revize Hamas belgesini açıkladı.',
     keyAchievements: [
       '1997 Amman Mossad suikast girişiminden sağ kurtulup Şeyh Ahmed Yasin dahil onlarca Filistinli mahkûmun takasını sağlaması',

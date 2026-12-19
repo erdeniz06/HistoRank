@@ -109,7 +109,7 @@ export const BELGIUM_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 62,
     popularityTier: 'national',
-    defaultScores: { military: 24, economy: 62, societal: 88, diplomacy: 92, leadership: 74, legacy: 81 },
+    defaultScores: { military: 45, economy: 50, societal: 78, diplomacy: 75, leadership: 60, legacy: 62 },
     summary:
       'Socialist Belgian Senator for nearly four decades, co-creator of the Universal Decimal Classification (Mundaneum), and 1913 Nobel Peace Prize laureate hailed as the foremost leader of Europe’s pre-WWI international peace movement.',
     keyAchievements: [
@@ -556,7 +556,7 @@ export const BELGIUM_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 63,
     popularityTier: 'national',
-    defaultScores: { military: 32, economy: 68, societal: 83, diplomacy: 75, leadership: 73, legacy: 74 },
+    defaultScores: { military: 45, economy: 50, societal: 68, diplomacy: 55, leadership: 55, legacy: 40 },
     summary:
       'Gynecology professor, Groen politician, and Europe’s first openly transgender Deputy Prime Minister and Cabinet Minister (2020–2025), overseeing civil service modernization and telecommunications before being elected Rector of Ghent University in 2025.',
     keyAchievements: [

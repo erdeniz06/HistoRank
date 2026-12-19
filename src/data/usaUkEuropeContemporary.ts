@@ -199,7 +199,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'non-ruler',
     region: 'americas',
     regions: ['americas'],
-    defaultScores: { military: 62, economy: 79, societal: 65, diplomacy: 68, leadership: 76, legacy: 72 },
+    defaultScores: { military: 45, economy: 55, societal: 55, diplomacy: 50, leadership: 58, legacy: 42 },
     summary: 'Cumhuriyetçi Parti’nin mali muhafazakâr ve serbest piyasa kanadının ("Path to Prosperity" bütçe mimarı) önde gelen figürü. 2012’de Mitt Romney’nin Başkan Yardımcısı adayı oldu, 2015–2019 arası Temsilciler Meclisi Başkanı olarak 2017 büyük vergi reformunu geçirdi.',
     keyAchievements: [
       '2017 Vergi Kesintisi ve İstihdam Yasası’nı (Tax Cuts and Jobs Act) Temsilciler Meclisi’nden geçirerek kurumlar vergisini %35’ten %21’e indirmesi',
@@ -228,7 +228,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'non-ruler',
     region: 'americas',
     regions: ['americas'],
-    defaultScores: { military: 52, economy: 76, societal: 80, diplomacy: 72, leadership: 79, legacy: 74 },
+    defaultScores: { military: 45, economy: 62, societal: 62, diplomacy: 50, leadership: 62, legacy: 45 },
     summary: 'San Francisco Belediye Başkanlığı ve Kaliforniya Valiliği ile dünyanın en büyük 5. ekonomisini yöneten Demokrat siyasetçi. 2021 azil (recall) oylamasını açık ara kazandı; iklim, kürtaj hakları ve Trump yönetimine karşı ulusal Demokrat muhalefetin önde gelen isimlerindendir.',
     keyAchievements: [
       '2004’te San Francisco Belediye Başkanı olarak ABD’de eşcinsel evlilik hakları mücadelesinin öncülüğünü yapması',
@@ -286,7 +286,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'non-ruler',
     region: 'americas',
     regions: ['americas'],
-    defaultScores: { military: 40, economy: 68, societal: 82, diplomacy: 64, leadership: 84, legacy: 74 },
+    defaultScores: { military: 45, economy: 52, societal: 65, diplomacy: 48, leadership: 62, legacy: 45 },
     summary: '2018’de henüz 29 yaşındayken güçlü Demokrat parti yöneticisini devirerek ABD Kongresi’ne seçilen en genç kadın milletvekili. "Green New Deal" (Yeşil Yeni Düzen) iklim paketinin mimarı ve Demokrat Parti’nin genç, ilerici kanadının en yüksek profilli muhalefet figürüdür.',
     keyAchievements: [
       '2018’de kurumsal bağışçıların desteklediği 10 dönemlik Kongre üyesi Joe Crowley’i sürpriz şekilde yenerek siyasete girmesi',
@@ -315,7 +315,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'non-ruler',
     region: 'americas',
     regions: ['americas'],
-    defaultScores: { military: 58, economy: 78, societal: 72, diplomacy: 64, leadership: 76, legacy: 73 },
+    defaultScores: { military: 45, economy: 52, societal: 58, diplomacy: 45, leadership: 55, legacy: 40 },
     summary: 'Göz doktoru ve ünlü özgürlükçü Ron Paul’ün oğlu. Senato’da NSA kitlesel dinlemelerine, bitmeyen yurtdışı savaşlara (Patriot Act) ve trilyonluk bütçe açıklarına karşı iki partinin çoğunluğuna tek başına direnen liberteryen Cumhuriyetçi kanadın önde gelen temsilcisi.',
     keyAchievements: [
       '2013’te 13 saatlik filibuster (kürsü işgali) konuşmasıyla ABD topraklarında SİHA suikastlarına ve NSA izlemelerine karşı anayasal sınırları savunması',
@@ -373,7 +373,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'non-ruler',
     region: 'americas',
     regions: ['americas'],
-    defaultScores: { military: 66, economy: 82, societal: 58, diplomacy: 64, leadership: 78, legacy: 74 },
+    defaultScores: { military: 45, economy: 60, societal: 48, diplomacy: 45, leadership: 60, legacy: 42 },
     summary: '2022 ara seçimlerinde Florida’yı yaklaşık 20 puan farkla kazanarak Cumhuriyetçi Parti’nin parlayan yıldızı haline gelen vali. Pandemi sırasında okulları ve işletmeleri erken açarak eyaletine rekor iç göç ve vergi büyümesi sağlasa da 2024 başkanlık yarışında Trump karşısında başarısız oldu.',
     keyAchievements: [
       'Gelir vergisiz ekonomi ve erken COVID-19 açılımıyla Florida’yı ABD’nin en hızlı büyüyen eyaletlerinden biri yapması',

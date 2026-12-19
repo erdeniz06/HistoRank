@@ -87,7 +87,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     subCategory: 'am-leader',
     region: 'asia',
     regions: ['asia', 'europe'],
-    defaultScores: { military: 73, economy: 60, societal: 74, diplomacy: 71, leadership: 85, legacy: 84 },
+    defaultScores: { military: 55, economy: 40, societal: 55, diplomacy: 50, leadership: 75, legacy: 70 },
     summary: '1918’de Birinci Ermenistan Cumhuriyeti’nin kuruluşunu ve ilk İçişleri Bakanlığını yöneten, Erivan’da açlık ve tifüs salgınlarıyla mücadele ederken 1919’da tifüsten hayatını kaybeden Taşnak önderi.',
     keyAchievements: [
       'Mayıs 1918’de modern Ermeni devletinin ilk hükümet ve idari kurumlarını Erivan’da örgütlemesi',
@@ -392,7 +392,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     category: 'greece',
     subCategory: 'gr-current',
     region: 'europe',
-    defaultScores: { military: 60, economy: 71, societal: 77, diplomacy: 75, leadership: 72, legacy: 68 },
+    defaultScores: { military: 45, economy: 50, societal: 60, diplomacy: 50, leadership: 55, legacy: 38 },
     summary: 'Avrupa Parlamentosu üyeliğinden merkez sol PASOK’un genel başkanlığına seçilen ve SYRIZA’daki dağılmanın ardından Yunanistan parlamentosunda ana muhalefet lideri konumuna yükselen güncel sosyal demokrat siyasetçi.',
     keyAchievements: [
       'Borç kriziyle eriyen köklü PASOK partisini yeniden toparlayarak Yunanistan’ın ana muhalefet partisi haline getirmesi',

@@ -27,7 +27,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 73,
     popularityTier: 'international',
-    defaultScores: { military: 28, economy: 48, societal: 86, diplomacy: 72, leadership: 84, legacy: 91 },
+    defaultScores: { military: 45, economy: 40, societal: 82, diplomacy: 55, leadership: 72, legacy: 80 },
     summary:
       'Greek writer, political thinker, and revolutionary pioneer of the Balkan Enlightenment whose constitutional drafts and stirring anthem "Thourios" inspired the 1821 Greek War of Independence before his execution by Ottoman authorities in Belgrade in 1798.',
     keyAchievements: [
@@ -58,7 +58,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 71,
     popularityTier: 'national',
-    defaultScores: { military: 58, economy: 46, societal: 68, diplomacy: 64, leadership: 78, legacy: 82 },
+    defaultScores: { military: 55, economy: 40, societal: 55, diplomacy: 45, leadership: 62, legacy: 65 },
     summary:
       'Russian Imperial cavalry general of Phanariot Greek nobility who assumed leadership of the secret society Filiki Eteria and crossed the Prut River in February 1821 to ignite the Greek War of Independence.',
     keyAchievements: [
@@ -121,7 +121,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 72,
     popularityTier: 'international',
-    defaultScores: { military: 89, economy: 48, societal: 64, diplomacy: 62, leadership: 90, legacy: 87 },
+    defaultScores: { military: 82, economy: 40, societal: 50, diplomacy: 45, leadership: 80, legacy: 75 },
     summary:
       'Klepht leader and tactical mastermind who turned the tide in Continental Greece after the fall of Missolonghi, winning brilliant mountain victories at Arachova and Distomo before falling mortally wounded near Athens in 1827.',
     keyAchievements: [
@@ -152,7 +152,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 69,
     popularityTier: 'national',
-    defaultScores: { military: 88, economy: 58, societal: 66, diplomacy: 65, leadership: 86, legacy: 84 },
+    defaultScores: { military: 85, economy: 45, societal: 55, diplomacy: 50, leadership: 78, legacy: 72 },
     summary:
       'Hydriot sea captain and supreme commander of the revolutionary Greek navy who outmaneuvered vastly larger Ottoman-Egyptian fleets across the Aegean using agile merchant brigs and fireships.',
     keyAchievements: [
@@ -214,7 +214,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 70,
     popularityTier: 'national',
-    defaultScores: { military: 87, economy: 44, societal: 68, diplomacy: 64, leadership: 88, legacy: 86 },
+    defaultScores: { military: 80, economy: 40, societal: 50, diplomacy: 45, leadership: 78, legacy: 72 },
     summary:
       'Chivalrous Souliote warrior-chieftain of Western Greece whose legendary 1823 night raid at Karpenisi halted a superior Ottoman advance at the cost of his own life, inspiring Philhellenes across Europe and America.',
     keyAchievements: [
@@ -1135,7 +1135,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 67,
     popularityTier: 'national',
-    defaultScores: { military: 48, economy: 66, societal: 73, diplomacy: 78, leadership: 76, legacy: 73 },
+    defaultScores: { military: 45, economy: 55, societal: 62, diplomacy: 62, leadership: 58, legacy: 45 },
     summary:
       'Senior conservative stateswoman who served as the first female Mayor of Athens (2003–2006) hosting the 2004 Olympics, and Greece’s first female Minister of Foreign Affairs (2006–2009), later representing Greece at the Council of Europe.',
     keyAchievements: [
@@ -1164,7 +1164,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 65,
     popularityTier: 'national',
-    defaultScores: { military: 73, economy: 63, societal: 66, diplomacy: 80, leadership: 74, legacy: 70 },
+    defaultScores: { military: 50, economy: 50, societal: 62, diplomacy: 65, leadership: 58, legacy: 45 },
     summary:
       'Corfu lawyer and senior New Democracy cabinet minister who directed Greece’s East Mediterranean maritime delimitation deals (Italy, Egypt) as Foreign Minister (2019–2023) before spearheading Greece’s "Agenda 2030" armed-forces modernization as Defense Minister.',
     keyAchievements: [
@@ -1421,7 +1421,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 64,
     popularityTier: 'national',
-    defaultScores: { military: 66, economy: 55, societal: 71, diplomacy: 64, leadership: 79, legacy: 75 },
+    defaultScores: { military: 45, economy: 45, societal: 62, diplomacy: 50, leadership: 62, legacy: 50 },
     summary:
       'Veteran WWII ELAS and Civil War commander ("Kapetan Yiotis") who led the Communist Party of Greece (KKE) out of 27 years of illegality in 1974 and forged the historic 1989 Synaspismos coalition with New Democracy to prosecute the Koskotas scandal.',
     keyAchievements: [
@@ -1508,7 +1508,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'non-ruler',
     popularityScore: 62,
     popularityTier: 'national',
-    defaultScores: { military: 56, economy: 58, societal: 76, diplomacy: 73, leadership: 78, legacy: 76 },
+    defaultScores: { military: 50, economy: 40, societal: 55, diplomacy: 50, leadership: 62, legacy: 55 },
     summary:
       'Aristocratic diplomat, writer, and co-organizer of the Macedonian Struggle (1904–1908) alongside Pavlos Melas who championed a decentralized eastern confederation model before being assassinated in Athens by Venizelist paramilitaries in 1920.',
     keyAchievements: [
@@ -1536,7 +1536,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 68,
     popularityTier: 'national',
-    defaultScores: { military: 76, economy: 48, societal: 70, diplomacy: 64, leadership: 86, legacy: 85 },
+    defaultScores: { military: 65, economy: 40, societal: 50, diplomacy: 40, leadership: 70, legacy: 65 },
     summary:
       'Hellenic Army artillery officer who resigned his commission under a pseudonym ("Kapetan Mikis Zezas") to lead armed bands protecting Greek communities in Ottoman Macedonia, becoming the national martyr of the Macedonian Struggle upon his death at Statitsa in 1904.',
     keyAchievements: [
@@ -1545,35 +1545,6 @@ export const GREECE_EXPANSION: Leader[] = [
     ],
     controversies: [
       'Brief 1904 field expedition was militarily ill-prepared and quickly surrounded by Ottoman troops near Kastoria',
-    ],
-  },
-  {
-    id: 'adamantios-korais',
-    name: 'Adamantios Korais',
-    originalName: 'Αδαμάντιος Κοραής',
-    title: 'Chief Scholar of the Modern Greek Enlightenment (1788 – 1833)',
-    country: 'Greece',
-    countryCode: 'GR',
-    flag: '🇬🇷',
-    century: '18th – 19th c.',
-    era: '19th',
-    yearsActive: '1788 – 1833',
-    category: 'greece',
-    subCategory: 'gr-history',
-    region: 'europe',
-    powerRole: 'non-ruler',
-    popularityScore: 67,
-    popularityTier: 'national',
-    defaultScores: { military: 18, economy: 55, societal: 90, diplomacy: 78, leadership: 76, legacy: 88 },
-    summary:
-      'Paris-based philologist, political philosopher, and leading figure of the Modern Greek Enlightenment whose editions of classical texts ("Hellenic Library"), linguistic synthesis, and correspondence with Thomas Jefferson shaped the intellectual foundation of independent Greece.',
-    keyAchievements: [
-      'Forged modern Greek civic, educational, and Enlightenment vocabulary bridging Ancient Greece and modern European liberalism',
-      'Advised American and European thinkers including Thomas Jefferson on Greek constitutional republicanism',
-    ],
-    controversies: [
-      'His purified middle-way language proposal ("Katharevousa") sparked a century-long "Language Question" conflict against spoken Demotic Greek',
-      'Criticized Ioannis Kapodistrias’s authoritarian centralization from Paris without returning to wartime Greece',
     ],
   },
   {
@@ -1790,7 +1761,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 60,
     popularityTier: 'national',
-    defaultScores: { military: 44, economy: 66, societal: 88, diplomacy: 68, leadership: 78, legacy: 81 },
+    defaultScores: { military: 45, economy: 50, societal: 72, diplomacy: 50, leadership: 65, legacy: 60 },
     summary:
       'Civil engineer and widely admired PASOK Minister of Health, Interior, Labor, and National Economy who founded Greece’s universal National Health System (ESY) in 1983, bringing free public medical care to rural and working-class Greeks.',
     keyAchievements: [
@@ -1876,7 +1847,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 61,
     popularityTier: 'national',
-    defaultScores: { military: 44, economy: 58, societal: 69, diplomacy: 82, leadership: 71, legacy: 74 },
+    defaultScores: { military: 45, economy: 45, societal: 60, diplomacy: 72, leadership: 55, legacy: 48 },
     summary:
       'Political theorist and Foreign Minister (2015–2018) who negotiated the historic 2018 Prespa Agreement with North Macedonia resolving a 27-year naming dispute before resigning after a cabinet clash with Defense Minister Panos Kammenos.',
     keyAchievements: [

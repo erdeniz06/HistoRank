@@ -244,7 +244,7 @@ export const IRAN_MODERN_LEADERS: Leader[] = [
     category: 'iran',
     subCategory: 'me-leader',
     region: 'asia',
-    defaultScores: { military: 66, economy: 68, societal: 69, diplomacy: 86, leadership: 77, legacy: 74 },
+    defaultScores: { military: 45, economy: 45, societal: 45, diplomacy: 70, leadership: 55, legacy: 45 },
     summary: 'Ilımlı-pragmatist siyasetçi; 2015 yılında P5+1 ülkeleriyle tarihi Nükleer Anlaşma’yı (JCPOA) imzalayarak İran’ı yaptırımlardan kurtarıp ekonomiyi canlandırdı; ancak 2018’de ABD’nin anlaşmadan çekilmesiyle ağır ekonomik bunalım içinde görevini tamamladı.',
     keyAchievements: [
       '2015 Viyana Nükleer Anlaşması (JCPOA) ile uluslararası yaptırımları kaldırıp petrol ihracatını ve dış ticareti yeniden başlatması',
