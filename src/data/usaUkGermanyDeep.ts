@@ -210,12 +210,12 @@ export const USA_UK_GERMANY_DEEP: Leader[] = [
     popularityTier: 'national',
     region: 'americas',
     defaultScores: {
-      military: 58,
-      economy: 78,
-      societal: 74,
-      diplomacy: 74,
-      leadership: 72,
-      legacy: 74,
+      military: 45,
+      economy: 65,
+      societal: 50,
+      diplomacy: 55,
+      leadership: 55,
+      legacy: 50,
     },
     summary:
       'Harding dönemi yolsuzluklarından sonra dürüstlüğüyle güven tazeleyen, kamu borcunu ve vergileri düşürerek "Kükreyen Yirmiler" refahını yöneten, ayrıca 1924’te tüm Amerikan yerlilerine vatandaşlık veren Başkan.',

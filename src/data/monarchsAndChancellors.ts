@@ -113,7 +113,7 @@ export const MONARCHS_AND_CHANCELLORS: Leader[] = [
     category: 'uk',
     subCategory: 'uk-monarch',
     region: 'europe',
-    defaultScores: { military: 62, economy: 65, societal: 88, diplomacy: 64, leadership: 63, legacy: 92 },
+    defaultScores: { military: 25, economy: 35, societal: 30, diplomacy: 30, leadership: 25, legacy: 45 },
     summary: '1215 yılında baronların baskısıyla kralın yetkilerini tarihte ilk kez hukuka bağlayan Magna Carta’yı mühürlemek zorunda kalan, Normandiya topraklarını Fransa’ya kaybeden tartışmalı hükümdar.',
     keyAchievements: [
       '1215 Magna Carta Libertatum’u imzalayarak hukukun üstünlüğü ve anayasal monarşi ilkesini doğurması',
@@ -229,7 +229,7 @@ export const MONARCHS_AND_CHANCELLORS: Leader[] = [
     category: 'uk',
     subCategory: 'uk-monarch',
     region: 'europe',
-    defaultScores: { military: 68, economy: 62, societal: 70, diplomacy: 67, leadership: 64, legacy: 82 },
+    defaultScores: { military: 35, economy: 40, societal: 35, diplomacy: 40, leadership: 30, legacy: 30 },
     summary: 'Kralların Tanrısal Hakkı inancıyla parlamentoyu 11 yıl kapatan, İngiliz İç Savaşı’na yol açan ve Oliver Cromwell komutasındaki parlamento ordusu tarafından vatana ihanetle yargılanıp başı kesilen kral.',
     keyAchievements: [
       'Sanat ve resim koleksiyonculuğuyla Kraliyet Sanat Koleksiyonu’nu dünyanın en zenginlerinden biri yapması',

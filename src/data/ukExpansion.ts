@@ -461,7 +461,7 @@ export const UK_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 73,
     popularityTier: 'international',
-    defaultScores: { military: 54, economy: 80, societal: 89, diplomacy: 72, leadership: 69, legacy: 80 },
+    defaultScores: { military: 45, economy: 65, societal: 75, diplomacy: 55, leadership: 55, legacy: 65 },
     summary:
       'Eight-year Liberal Prime Minister who built the foundations of the British welfare state (Old Age Pensions, National Insurance), broke the House of Lords’ legislative veto in 1911, and led Britain into World War I before being displaced by Lloyd George in 1916.',
     keyAchievements: [
@@ -517,7 +517,7 @@ export const UK_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 72,
     popularityTier: 'international',
-    defaultScores: { military: 45, economy: 69, societal: 77, diplomacy: 58, leadership: 76, legacy: 69 },
+    defaultScores: { military: 45, economy: 55, societal: 70, diplomacy: 50, leadership: 62, legacy: 55 },
     summary:
       'Dominant interwar Conservative Prime Minister who peacefully defused the 1926 General Strike, granted equal voting rights to women in 1928, preserved Indian self-rule progress, and masterfully managed King Edward VIII’s 1936 Abdication Crisis.',
     keyAchievements: [
@@ -574,7 +574,7 @@ export const UK_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 73,
     popularityTier: 'international',
-    defaultScores: { military: 54, economy: 58, societal: 68, diplomacy: 84, leadership: 64, legacy: 74 },
+    defaultScores: { military: 45, economy: 40, societal: 55, diplomacy: 72, leadership: 55, legacy: 55 },
     summary:
       'Pro-European Conservative Prime Minister (1970–1974) who achieved his lifelong goal of bringing Britain into the European Economic Community in 1973, yet saw his premiership derailed by the Three-Day Week miners’ strikes and Northern Ireland Troubles.',
     keyAchievements: [

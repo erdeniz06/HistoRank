@@ -60,7 +60,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     subCategory: 'am-leader',
     region: 'asia',
     regions: ['asia', 'europe'],
-    defaultScores: { military: 70, economy: 58, societal: 69, diplomacy: 75, leadership: 77, legacy: 76 },
+    defaultScores: { military: 70, economy: 35, societal: 50, diplomacy: 55, leadership: 62, legacy: 55 },
     summary: 'SSCB dağılırken bağımsız Ermenistan’ın ilk cumhurbaşkanı seçilen tarihçi ve filolog. 1997’de Karabağ sorununda Azerbaycan ile "aşamalı uzlaşma" barış planını savunduğu için kendi kabinesindeki Robert Koçaryan ve Vazgen Sarkisyan tarafından istifaya zorlandı.',
     keyAchievements: [
       '1991’de Sovyetler Birliği’nden kansız bağımsızlık geçişini ve ilk demokratik anayasal devlet kurumlarını kurması',
@@ -118,7 +118,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     subCategory: 'ge-leader',
     region: 'asia',
     regions: ['asia', 'europe'],
-    defaultScores: { military: 55, economy: 52, societal: 71, diplomacy: 60, leadership: 81, legacy: 82 },
+    defaultScores: { military: 25, economy: 25, societal: 35, diplomacy: 35, leadership: 40, legacy: 40 },
     summary: 'Sovyet muhalifi yazar ve insan hakları savunucusu; 9 Nisan 1991’de Gürcistan’ın bağımsızlığını ilan edip halk oyuyla seçilen ilk cumhurbaşkanı oldu. Kısa süre sonra askeri darbeyle devrildi ve iç savaş sırasında hayatını kaybetti.',
     keyAchievements: [
       '1991’de Gürcistan’ın Sovyetler Birliği’nden bağımsızlık referandumunu ve ilanını gerçekleştirmesi',
@@ -201,7 +201,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     subCategory: 'ge-leader',
     region: 'asia',
     regions: ['asia', 'europe'],
-    defaultScores: { military: 58, economy: 76, societal: 55, diplomacy: 64, leadership: 82, legacy: 70 },
+    defaultScores: { military: 45, economy: 55, societal: 20, diplomacy: 35, leadership: 60, legacy: 25 },
     summary: 'Gürcistan’ın en zengin iş insanı ve "Gürcü Rüyası" partisinin kurucusu. 2012 seçimlerinde Saakaşvili’yi sandıkta yenerek iktidarı aldı; hem resmi başbakanlığı sonrası hem perde arkasındaki en güçlü siyasi aktör olarak Rusya-Batı dengesi ve "yabancı etki yasası" tartışmalarının odağındadır.',
     keyAchievements: [
       '2012’de Gürcistan tarihinde ilk kez iktidarın seçim sandığıyla barışçıl biçimde el değiştirmesini sağlaması',
@@ -228,7 +228,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     subCategory: 'ge-leader',
     region: 'asia',
     regions: ['asia', 'europe'],
-    defaultScores: { military: 55, economy: 66, societal: 80, diplomacy: 86, leadership: 78, legacy: 76 },
+    defaultScores: { military: 45, economy: 50, societal: 70, diplomacy: 65, leadership: 62, legacy: 55 },
     summary: 'Fransız diplomatlık kariyerinin ardından Gürcistan Dışişleri Bakanı ve ülkenin halk tarafından seçilen son/ilk kadın Cumhurbaşkanı oldu. Başlangıçta Gürcü Rüyası desteğiyle seçilse de sonradan AB yanlısı sokak muhalefetinin ve anayasal direnişin sembolüne dönüştü.',
     keyAchievements: [
       '2005’te Dışişleri Bakanı olarak Rus askeri üslerinin Gürcistan’dan çekilmesi anlaşmasını imzalaması',
@@ -474,7 +474,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     category: 'serbia',
     subCategory: 'balkan-leader',
     region: 'europe',
-    defaultScores: { military: 73, economy: 79, societal: 54, diplomacy: 81, leadership: 84, legacy: 73 },
+    defaultScores: { military: 50, economy: 60, societal: 25, diplomacy: 55, leadership: 65, legacy: 35 },
     summary: 'Hem Başbakanlık hem Cumhurbaşkanlığı dönemleriyle son on yılın Sırbistan’ında mutlak siyasi hakimiyet kuran lider. AB adaylığı ile Rusya-Çin-Türkiye yatırımları arasında çok yönlü denge siyaseti yürütürken basın özgürlüğü ve seçim protestolarıyla eleştirilmektedir.',
     keyAchievements: [
       'Belgrad-Novi Sad hızlı tren hattı, otoyollar ve sanayi yatırımlarıyla Sırbistan’ın altyapı ve GSYH büyümesini hızlandırması',
@@ -528,7 +528,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     category: 'bosnia',
     subCategory: 'balkan-leader',
     region: 'europe',
-    defaultScores: { military: 58, economy: 68, societal: 78, diplomacy: 81, leadership: 74, legacy: 70 },
+    defaultScores: { military: 45, economy: 50, societal: 62, diplomacy: 60, leadership: 55, legacy: 40 },
     summary: '2022 seçimlerinde Bakir İzetbegoviç’i yenerek Bosna-Hersek Sosyal Demokrat Partisi (SDP) ve 11 partili koalisyon adına Cumhurbaşkanlığı Konseyi’ne seçilen tarihçi ve güncel siyasetçi.',
     keyAchievements: [
       'Sivil ve çok etnikli devlet bütünlüğü çizgisiyle Bosna-Hersek’in AB adaylık ve NATO reform sürecini hızlandırması',
@@ -606,7 +606,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     category: 'croatia',
     subCategory: 'balkan-leader',
     region: 'europe',
-    defaultScores: { military: 66, economy: 70, societal: 73, diplomacy: 68, leadership: 82, legacy: 74 },
+    defaultScores: { military: 45, economy: 55, societal: 62, diplomacy: 55, leadership: 55, legacy: 45 },
     summary: '2011–2016 arası sosyal demokrat başbakanlık yaptıktan sonra 2020 ve 2025’te Cumhurbaşkanı seçilen; keskin ve popülist çıkışları, NATO/Ukrayna yardımlarına mesafeli duruşu ve Plenković ile açık çatışmasıyla tanınan siyasetçi.',
     keyAchievements: [
       'Başbakanlığı döneminde Hırvatistan’ın 2013’te Avrupa Birliği’ne tam üyelik girişini tamamlaması',
@@ -658,7 +658,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     category: 'bulgaria',
     subCategory: 'balkan-leader',
     region: 'europe',
-    defaultScores: { military: 66, economy: 76, societal: 59, diplomacy: 82, leadership: 83, legacy: 74 },
+    defaultScores: { military: 45, economy: 62, societal: 45, diplomacy: 60, leadership: 62, legacy: 45 },
     summary: 'Eski itfaiyeci, Sofya Belediye Başkanı ve üç dönem Bulgaristan Başbakanı; AB fonlarıyla otoyollar ve Sofya metrosunu büyütürken adı yıllarca yolsuzluk protestolarıyla anılan GERB lideri.',
     keyAchievements: [
       'AB fonlarıyla Bulgaristan’da otoyol ağları, Sofya metrosu ve düşük kamu borcu disiplinini sağlaması',
@@ -684,7 +684,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     category: 'bulgaria',
     subCategory: 'balkan-leader',
     region: 'europe',
-    defaultScores: { military: 80, economy: 68, societal: 73, diplomacy: 72, leadership: 80, legacy: 73 },
+    defaultScores: { military: 50, economy: 55, societal: 60, diplomacy: 62, leadership: 65, legacy: 55 },
     summary: 'Savaş pilotu ve Hava Kuvvetleri Komutanı kökenli Bulgaristan Cumhurbaşkanı. Yolsuzluk karşıtı sokak protestolarına destek vererek büyük popülarite kazandı; ancak Ukrayna’ya silah yardımına karşı çıkan çizgisiyle tartışılıyor.',
     keyAchievements: [
       '2020 yolsuzluk karşıtı halk hareketine verdiği açık destekle parlamenter temizlenme sürecini hızlandırması',
@@ -763,7 +763,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     category: 'romania',
     subCategory: 'balkan-leader',
     region: 'europe',
-    defaultScores: { military: 62, economy: 71, societal: 69, diplomacy: 78, leadership: 72, legacy: 66 },
+    defaultScores: { military: 45, economy: 40, societal: 55, diplomacy: 60, leadership: 50, legacy: 35 },
     summary: 'Sosyal Demokrat Parti (PSD) lideri ve 2023’ten bu yana Romanya Başbakanı; ülkenin 2025’te tam kara Schengen üyeliğine kabulü ve büyük AB altyapı yatırımları sürecine liderlik ederken bütçe açığı ve 2024 seçim iptali kriziyle karşı karşıya.',
     keyAchievements: [
       'Romanya’nın 1 Ocak 2025 itibarıyla kara sınırlarıyla birlikte tam Schengen Alanı’na kabul edilmesini sağlaması',
@@ -919,7 +919,7 @@ export const CAUCASUS_GREECE_BALKANS: Leader[] = [
     category: 'north-macedonia',
     subCategory: 'balkan-leader',
     region: 'europe',
-    defaultScores: { military: 60, economy: 72, societal: 68, diplomacy: 69, leadership: 76, legacy: 68 },
+    defaultScores: { military: 45, economy: 55, societal: 55, diplomacy: 50, leadership: 60, legacy: 45 },
     summary: '2024 seçimlerini büyük farkla kazanarak Başbakan seçilen VMRO-DPMNE lideri; Prespa Antlaşması’ndaki "Kuzey" sıfatına mesafeli milliyetçi duruşu ve Bulgaristan’ın AB üyelik şartlarına karşı direnciyle güncel Balkan siyasetinin önde gelen aktörü.',
     keyAchievements: [
       '2024 genel ve yerel seçimlerinde partisinin ezici parlamento çoğunluğuyla iktidara dönmesini sağlaması',

@@ -536,7 +536,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 72, economy: 71, societal: 75, diplomacy: 74, leadership: 70, legacy: 72 },
+    defaultScores: { military: 50, economy: 45, societal: 55, diplomacy: 45, leadership: 45, legacy: 35 },
     summary: '40 yıl kafeste yaşadıktan sonra tahta çıkan, Fazıl Mustafa Paşa’yı sadarete getirerek Belgrad’ı geri alan dindar ve sade hükümdar.',
     keyAchievements: [
       'Köprülüzade Fazıl Mustafa Paşa eliyle Belgrad, Niş ve Semendire’nin Avusturya’dan geri alınması',
@@ -565,7 +565,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 66, economy: 68, societal: 72, diplomacy: 71, leadership: 67, legacy: 68 },
+    defaultScores: { military: 40, economy: 40, societal: 55, diplomacy: 45, leadership: 40, legacy: 30 },
     summary: 'Salankamen hezimetinde Fazıl Mustafa Paşa’nın şehadetiyle sarsılan, Kutsal İttifak savaşlarının en buhranlı yıllarında 4 yıl hüküm süren padişah.',
     keyAchievements: [
       'Devlet hazinesini korumak için kişisel servetini orduya bağışlaması',
@@ -594,7 +594,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 76, economy: 72, societal: 73, diplomacy: 75, leadership: 74, legacy: 76 },
+    defaultScores: { military: 40, economy: 45, societal: 55, diplomacy: 40, leadership: 55, legacy: 40 },
     summary: '"Gazi" unvanı almak için bizzat 3 kez Avusturya seferine çıkan, ancak Zenta faciası sonrası tarihin ilk büyük toprak kaybı olan Karlofça Antlaşması’na imza atan sultan.',
     keyAchievements: [
       'Bizzat ordunun başına geçerek Sakız Adası’nı Venediklilerden geri alması ve Lippa fethi',
@@ -683,7 +683,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 65, economy: 72, societal: 74, diplomacy: 76, leadership: 68, legacy: 72 },
+    defaultScores: { military: 45, economy: 45, societal: 50, diplomacy: 50, leadership: 40, legacy: 30 },
     summary: '51 yıl kafeste kaldıktan sonra 3 yıl tahtta oturan, Nuruosmaniye Camii’ni tamamlayan, kadınların çarşaflarına ve gayrimüslim kıyafetlerine katı nizam getiren hükümdar.',
     keyAchievements: [
       'Nuruosmaniye Camii ve Külliyesi’nin inşasını tamamlatarak ibadete açması',
@@ -976,7 +976,7 @@ export const OTTOMAN_SULTANS: Leader[] = [
     subCategory: 'ottoman-sultan',
     region: 'asia',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 72, economy: 65, societal: 73, diplomacy: 68, leadership: 66, legacy: 70 },
+    defaultScores: { military: 30, economy: 30, societal: 40, diplomacy: 35, leadership: 20, legacy: 20 },
     summary: 'İkinci Meşrutiyet’in sembolik padişahı. İttihat ve Terakki Triumvirliği’nin (Enver, Talat, Cemal Paşalar) gölgesinde Trablusgarp, Balkan ve I. Dünya Savaşı felaketlerini yaşayan sultan.',
     keyAchievements: [
       'Çanakkale Zaferi’nden sonra "Gazi" unvanı alması ve orduya moral ziyaretleri',

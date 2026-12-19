@@ -274,7 +274,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 66,
     popularityTier: 'national',
-    defaultScores: { military: 48, economy: 64, societal: 75, diplomacy: 83, leadership: 71, legacy: 74 },
+    defaultScores: { military: 45, economy: 45, societal: 70, diplomacy: 70, leadership: 62, legacy: 62 },
     summary:
       'Western-educated Phanariot diplomat and chief architect of Greece’s 1822 Provisional Constitution at Epidaurus, later serving four times as Prime Minister and leading the pro-British "English Party".',
     keyAchievements: [
@@ -303,7 +303,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 65,
     popularityTier: 'national',
-    defaultScores: { military: 54, economy: 55, societal: 60, diplomacy: 74, leadership: 78, legacy: 77 },
+    defaultScores: { military: 45, economy: 45, societal: 55, diplomacy: 55, leadership: 62, legacy: 55 },
     summary:
       'Former personal physician to Ali Pasha’s son and dominant leader of the pro-French party who coined the irredentist "Megali Idea" (Great Idea) doctrine in 1844, shaping Greek foreign policy for nearly a century.',
     keyAchievements: [
@@ -485,7 +485,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 63,
     popularityTier: 'national',
-    defaultScores: { military: 48, economy: 69, societal: 84, diplomacy: 75, leadership: 74, legacy: 78 },
+    defaultScores: { military: 45, economy: 55, societal: 72, diplomacy: 55, leadership: 65, legacy: 60 },
     summary:
       'Sociologist, democratic socialist reformer, and two-time Prime Minister who led the parliamentary proclamation of Greece’s Second Republic in 1924, championed land reform and workers’ rights, and promoted the Balkan Pact.',
     keyAchievements: [
@@ -545,7 +545,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 77,
     popularityTier: 'international',
-    defaultScores: { military: 79, economy: 66, societal: 44, diplomacy: 64, leadership: 78, legacy: 63 },
+    defaultScores: { military: 75, economy: 55, societal: 20, diplomacy: 55, leadership: 65, legacy: 55 },
     summary:
       'German-trained general who suspended parliament in August 1936 to establish an authoritarian fascist-styled dictatorship ("4th of August Regime"), yet paradoxically aligned Greece with Britain and delivered the iconic "OXI" ("No") rejecting Mussolini’s October 1940 ultimatum.',
     keyAchievements: [
@@ -691,7 +691,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 70,
     popularityTier: 'national',
-    defaultScores: { military: 54, economy: 68, societal: 83, diplomacy: 72, leadership: 85, legacy: 82 },
+    defaultScores: { military: 45, economy: 45, societal: 65, diplomacy: 55, leadership: 65, legacy: 60 },
     summary:
       'Master orator, founder of the Center Union, and three-time Prime Minister who led the 1944 National Unity government into liberated Athens and later championed free public education and democratic reform before his 1965 ouster by King Constantine II.',
     keyAchievements: [
@@ -812,7 +812,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 68,
     popularityTier: 'national',
-    defaultScores: { military: 54, economy: 72, societal: 70, diplomacy: 75, leadership: 73, legacy: 74 },
+    defaultScores: { military: 45, economy: 55, societal: 65, diplomacy: 62, leadership: 55, legacy: 50 },
     summary:
       'Cretan centrist and later New Democracy Prime Minister (1990–1993) who championed privatization, market liberalization, and early pragmatic compromise on the Macedonia naming dispute before his slim majority collapsed in 1993.',
     keyAchievements: [
@@ -1019,7 +1019,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 63,
     popularityTier: 'national',
-    defaultScores: { military: 46, economy: 62, societal: 80, diplomacy: 74, leadership: 69, legacy: 74 },
+    defaultScores: { military: 45, economy: 50, societal: 72, diplomacy: 60, leadership: 60, legacy: 45 },
     summary:
       'Former President of the Council of State (Greece’s supreme administrative court) who made history in 2020 as the first woman elected President of the Hellenic Republic, supported by 261 out of 300 MPs.',
     keyAchievements: [
@@ -1337,7 +1337,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 64,
     popularityTier: 'national',
-    defaultScores: { military: 54, economy: 60, societal: 72, diplomacy: 80, leadership: 73, legacy: 72 },
+    defaultScores: { military: 45, economy: 45, societal: 65, diplomacy: 55, leadership: 55, legacy: 45 },
     summary:
       'Teenage WWII anti-Nazi resistance fighter, jurist, long-serving Foreign Minister under Andreas Papandreou, and two-term President of the Hellenic Republic (2005–2015) who guided Greece’s institutional presidency through the worst years of the sovereign debt crisis.',
     keyAchievements: [
@@ -1365,7 +1365,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 59,
     popularityTier: 'national',
-    defaultScores: { military: 52, economy: 66, societal: 76, diplomacy: 78, leadership: 71, legacy: 70 },
+    defaultScores: { military: 45, economy: 55, societal: 65, diplomacy: 62, leadership: 55, legacy: 45 },
     summary:
       'Moderate conservative Prime Minister (1980–1981) who oversaw Greece’s official entry into the European Economic Community on January 1, 1981, reintegrated Greece into NATO’s military structure, and earlier enacted the historic 1976 Demotic Greek language reform as Education Minister.',
     keyAchievements: [
@@ -1393,7 +1393,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 63,
     popularityTier: 'national',
-    defaultScores: { military: 46, economy: 65, societal: 78, diplomacy: 79, leadership: 78, legacy: 77 },
+    defaultScores: { military: 45, economy: 50, societal: 72, diplomacy: 60, leadership: 65, legacy: 55 },
     summary:
       'Two-term President of the Hellenic Republic (1995–2005) renowned across the Greek political spectrum for personal modesty, constitutional impartiality, and dignified representation at the 2004 Athens Olympic Games.',
     keyAchievements: [
@@ -1593,7 +1593,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 58,
     popularityTier: 'national',
-    defaultScores: { military: 54, economy: 71, societal: 65, diplomacy: 78, leadership: 70, legacy: 68 },
+    defaultScores: { military: 45, economy: 50, societal: 65, diplomacy: 62, leadership: 55, legacy: 45 },
     summary:
       'Bank of Greece Governor and Cretan liberal statesman appointed Prime Minister on the eve of the 1941 German invasion who led the Greek government-in-exile across Crete, London, and Cairo alongside King George II until 1944.',
     keyAchievements: [
@@ -1621,7 +1621,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 60,
     popularityTier: 'national',
-    defaultScores: { military: 44, economy: 64, societal: 82, diplomacy: 79, leadership: 75, legacy: 76 },
+    defaultScores: { military: 45, economy: 50, societal: 72, diplomacy: 55, leadership: 62, legacy: 55 },
     summary:
       'Legal philosopher, academician, and trusted collaborator of Konstantinos Karamanlis who chaired the drafting of Greece’s democratic 1975 Constitution and served as the first full-term President of the Third Hellenic Republic (1975–1980).',
     keyAchievements: [
@@ -1649,7 +1649,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 64,
     popularityTier: 'national',
-    defaultScores: { military: 42, economy: 58, societal: 83, diplomacy: 68, leadership: 76, legacy: 77 },
+    defaultScores: { military: 45, economy: 50, societal: 70, diplomacy: 55, leadership: 55, legacy: 45 },
     summary:
       'Courageous Thessaloniki investigating magistrate (immortalized in Costa-Gavras’s Oscar-winning film "Z") who uncovered the state-linked 1963 assassination of MP Grigoris Lambrakis, survived Junta torture, and served as President of Greece (1985–1990).',
     keyAchievements: [
@@ -1677,7 +1677,7 @@ export const GREECE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 61,
     popularityTier: 'national',
-    defaultScores: { military: 56, economy: 63, societal: 69, diplomacy: 76, leadership: 68, legacy: 69 },
+    defaultScores: { military: 45, economy: 45, societal: 62, diplomacy: 55, leadership: 55, legacy: 45 },
     summary:
       'Second son of Eleftherios Venizelos who served three terms as post-WWII Prime Minister (1944, 1950, 1950–1951), oversaw Greece’s dispatch of an expeditionary force to the Korean War, and helped merge liberal factions into the Center Union in 1961.',
     keyAchievements: [

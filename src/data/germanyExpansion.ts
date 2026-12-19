@@ -52,7 +52,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 76,
     popularityTier: 'international',
-    defaultScores: { military: 68, economy: 66, societal: 64, diplomacy: 72, leadership: 71, legacy: 84 },
+    defaultScores: { military: 55, economy: 45, societal: 45, diplomacy: 40, leadership: 50, legacy: 45 },
     summary:
       'Salian Holy Roman Emperor locked in the epic Investiture Controversy against Pope Gregory VII, famously standing barefoot in the snow outside Canossa Castle in 1077 to lift his excommunication before later marching on Rome and driving Gregory into exile.',
     keyAchievements: [
@@ -530,7 +530,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 65,
     popularityTier: 'national',
-    defaultScores: { military: 38, economy: 75, societal: 85, diplomacy: 80, leadership: 79, legacy: 79 },
+    defaultScores: { military: 45, economy: 50, societal: 78, diplomacy: 62, leadership: 70, legacy: 60 },
     summary:
       'Former President of the Federal Constitutional Court who served as German Federal President (1994–1999), established January 27 as Germany’s official Holocaust Remembrance Day, and delivered the famous 1997 "Berlin Speech" urging Germany to shake off reform paralysis ("Es muss ein Ruck durch Deutschland gehen").',
     keyAchievements: [
@@ -558,7 +558,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 67,
     popularityTier: 'national',
-    defaultScores: { military: 36, economy: 71, societal: 86, diplomacy: 85, leadership: 81, legacy: 80 },
+    defaultScores: { military: 45, economy: 50, societal: 75, diplomacy: 62, leadership: 65, legacy: 55 },
     summary:
       'Beloved SPD Premier of North Rhine-Westphalia for 20 years and Federal President (1999–2004) guided by the motto "Reconcile rather than divide", who became the first German head of state to address Israel’s Knesset in German asking forgiveness for the Shoah (2000).',
     keyAchievements: [
@@ -586,7 +586,7 @@ export const GERMANY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 69,
     popularityTier: 'national',
-    defaultScores: { military: 44, economy: 83, societal: 76, diplomacy: 80, leadership: 73, legacy: 74 },
+    defaultScores: { military: 45, economy: 55, societal: 70, diplomacy: 62, leadership: 60, legacy: 45 },
     summary:
       'Chief German negotiator of the Maastricht Treaty and former Managing Director of the IMF (2000–2004) elected Federal President (2004–2010), who dissolved the Bundestag for snap elections in 2005 before abruptly resigning in 2010 after a storm over Bundeswehr trade-route comments.',
     keyAchievements: [

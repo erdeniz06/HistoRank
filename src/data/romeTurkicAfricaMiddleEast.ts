@@ -656,7 +656,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'turkey',
     subCategory: 'turkic-seljuk',
     region: 'asia',
-    defaultScores: { military: 80, economy: 76, societal: 72, diplomacy: 45, leadership: 64, legacy: 74 },
+    defaultScores: { military: 50, economy: 55, societal: 35, diplomacy: 10, leadership: 30, legacy: 15 },
     summary: 'Harzemşahlar Devleti’ni İran’dan Maveraünnehir’e en geniş sınırlarına ulaştıran ancak 1218 Otrar Faciası’nda Cengiz Han’ın elçilerini ve tüccarlarını öldürterek İslam ve Türk dünyasına tarihin en büyük Moğol yıkımını getiren sultan.',
     keyAchievements: [
       'Karahanlılar ve Gurluları yenerek Maveraünnehir, Horasan ve İran’ı tek devlette birleştirmesi',
@@ -877,7 +877,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'burkina-faso',
     subCategory: 'af-leader',
     region: 'africa',
-    defaultScores: { military: 74, economy: 68, societal: 64, diplomacy: 66, leadership: 82, legacy: 65 },
+    defaultScores: { military: 45, economy: 40, societal: 25, diplomacy: 40, leadership: 60, legacy: 35 },
     summary: '2022’de 34 yaşında iktidara gelerek dönemin en genç devlet başkanı olan Burkinabé subay. Fransa ile askeri anlaşmaları feshedip Mali ve Nijer ile Sahel Devletleri İttifakı’nı (AES) kurmuş, altın madenciliğinde devlet kontrolünü artıran Pan-Afrikanist bir politika izlemiştir.',
     keyAchievements: [
       'Fransız askeri varlığına son vererek güvenlik ve kaynak egemenliğini merkeze alan dış politika dönüşümü başlatması',
@@ -1071,7 +1071,7 @@ export const ROME_TURKIC_AFRICA_MIDDLE_EAST: Leader[] = [
     category: 'syria',
     subCategory: 'me-leader',
     region: 'asia',
-    defaultScores: { military: 72, economy: 61, societal: 50, diplomacy: 86, leadership: 82, legacy: 72 },
+    defaultScores: { military: 50, economy: 45, societal: 3, diplomacy: 60, leadership: 65, legacy: 20 },
     summary: 'Darbe üstüne darbe yaşayan istikrarsız Suriye’yi 30 yıl demir yumruk ve kurnaz Ortadoğu diplomasisiyle yöneten, Lübnan üzerinde kontrol kuran, ancak 1982 Hama Katliamı ve hanedan diktatörlüğü bırakan lider.',
     keyAchievements: [
       '1946–1970 arasında sürekli darbelerle sarsılan Suriye’de merkezi devlet otoritesini ve altyapıyı (Fırat Tabka Barajı) sağlamlaştırması',

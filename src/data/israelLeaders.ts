@@ -187,7 +187,7 @@ export const ISRAEL_LEADERS: Leader[] = [
     subCategory: 'il-leader',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 89, economy: 78, societal: 55, diplomacy: 66, leadership: 83, legacy: 76 },
+    defaultScores: { military: 75, economy: 62, societal: 40, diplomacy: 60, leadership: 78, legacy: 60 },
     summary: '1973 Yom Kippur Savaşı’nda Süveyş Kanalı’nı geçerek savaşın kaderini değiştiren komutan, ardından Likud ve Kadima lideri başbakan. İkinci İntifada’yı sert askeri operasyonlarla bastırdı; 2005’te ise tüm İsrail yerleşimcilerini ve ordusunu Gazze’den tek taraflı çekerek siyasi depremi tetikledi.',
     keyAchievements: [
       '1973 Yom Kippur Savaşı’nda Süveyş’i geçip Mısır 3. Ordusu’nu kuşatarak askeri dengeleri tersine çevirmesi',
@@ -243,7 +243,7 @@ export const ISRAEL_LEADERS: Leader[] = [
     subCategory: 'il-leader',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 66, economy: 75, societal: 78, diplomacy: 80, leadership: 76, legacy: 72 },
+    defaultScores: { military: 45, economy: 55, societal: 65, diplomacy: 62, leadership: 50, legacy: 35 },
     summary: 'Eski gazeteci ve Yesh Atid (Gelecek Var) partisi kurucusu. 2021’de Netanyahu’yu 12 yılın ardından iktidardan düşüren geniş koalisyonu mimarlığını yaptı; 2022’de Başbakanlık görevini üstlenip Lübnan ile deniz sınırı anlaşmasını imzaladı.',
     keyAchievements: [
       '2021’de sağdan Arap partilerine (Ra’am) dek uzanan tarihi "Değişim Koalisyonu"nu kurarak Netanyahu dönemine geçici son vermesi',

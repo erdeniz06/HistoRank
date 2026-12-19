@@ -361,12 +361,12 @@ export const BRAZIL_UKRAINE_POLAND_NL_JP_DEEP: Leader[] = [
     popularityTier: 'international',
     region: 'europe',
     defaultScores: {
-      military: 50,
-      economy: 64,
-      societal: 72,
-      diplomacy: 76,
-      leadership: 84,
-      legacy: 74,
+      military: 45,
+      economy: 50,
+      societal: 55,
+      diplomacy: 55,
+      leadership: 62,
+      legacy: 45,
     },
     summary:
       '2004 Turuncu Devrimi’nin sembol lideri ve iki kez Ukrayna Başbakanı. Yanukoviç döneminde 2009 Rusya gaz anlaşması nedeniyle hapse atıldı; 2014 Euromaidan Devrimi’nde serbest kalarak siyasi sahneye döndü.',

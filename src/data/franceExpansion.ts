@@ -450,7 +450,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 73,
     popularityTier: 'international',
-    defaultScores: { military: 44, economy: 74, societal: 71, diplomacy: 83, leadership: 74, legacy: 75 },
+    defaultScores: { military: 40, economy: 60, societal: 62, diplomacy: 72, leadership: 60, legacy: 55 },
     summary:
       'Pragmatic younger brother of guillotined Louis XVI who restored the Bourbon throne after Napoleon’s fall under the constitutional Charter of 1814, resisting ultra-royalist fanaticism to preserve the Napoleonic Code and parliamentary stability.',
     keyAchievements: [
@@ -506,7 +506,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 76,
     popularityTier: 'international',
-    defaultScores: { military: 58, economy: 77, societal: 64, diplomacy: 75, leadership: 67, legacy: 71 },
+    defaultScores: { military: 50, economy: 70, societal: 55, diplomacy: 65, leadership: 55, legacy: 45 },
     summary:
       'Orléanist "King of the French" installed by the 1830 Revolution who wore a business suit and carried an umbrella, oversaw France’s early railway and industrial takeoff and Algeria’s conquest, before refusing suffrage expansion and falling in the 1848 Revolution.',
     keyAchievements: [
@@ -534,7 +534,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 73,
     popularityTier: 'international',
-    defaultScores: { military: 58, economy: 78, societal: 52, diplomacy: 80, leadership: 73, legacy: 74 },
+    defaultScores: { military: 50, economy: 70, societal: 15, diplomacy: 60, leadership: 72, legacy: 70 },
     summary:
       'Veteran liberal historian and statesman who negotiated the end of the Franco-Prussian War, swiftly paid off Bismarck’s massive 5-billion-franc indemnity to liberate French soil, and founded the Third Republic—while ordering the brutal crushing of the 1871 Paris Commune.',
     keyAchievements: [
@@ -1021,7 +1021,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 65,
     popularityTier: 'national',
-    defaultScores: { military: 50, economy: 74, societal: 65, diplomacy: 73, leadership: 69, legacy: 66 },
+    defaultScores: { military: 45, economy: 62, societal: 62, diplomacy: 60, leadership: 58, legacy: 45 },
     summary:
       'İzmir-born Gaullist Finance Minister and Prime Minister (1993–1995) who directed major French privatizations (Renault, BNP, Elf) during the second cohabitation before breaking with mentor Jacques Chirac in the bitter 1995 presidential race.',
     keyAchievements: [
@@ -1464,7 +1464,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 65,
     popularityTier: 'national',
-    defaultScores: { military: 48, economy: 68, societal: 72, diplomacy: 74, leadership: 78, legacy: 75 },
+    defaultScores: { military: 45, economy: 50, societal: 65, diplomacy: 55, leadership: 62, legacy: 55 },
     summary:
       'Self-effacing Normandy senator elected President of the Fourth Republic after 13 rounds of voting in 1953 who saved France from military civil war in May 1958 by threatening to resign unless parliament called upon General Charles de Gaulle.',
     keyAchievements: [
@@ -1547,7 +1547,7 @@ export const FRANCE_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 71,
     popularityTier: 'national',
-    defaultScores: { military: 79, economy: 64, societal: 58, diplomacy: 76, leadership: 74, legacy: 75 },
+    defaultScores: { military: 65, economy: 50, societal: 30, diplomacy: 60, leadership: 55, legacy: 45 },
     summary:
       'Athletic Valois monarch—husband of Catherine de’ Medici—who checked Habsburg encirclement, recaptured Calais (ending England’s last foothold on the French mainland in 1558) and secured Metz, Toul, and Verdun before dying in a tragic 1559 royal jousting accident.',
     keyAchievements: [

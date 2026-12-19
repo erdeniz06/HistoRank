@@ -24,7 +24,7 @@ export const BELGIUM_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 71,
     popularityTier: 'national',
-    defaultScores: { military: 83, economy: 45, societal: 55, diplomacy: 64, leadership: 87, legacy: 86 },
+    defaultScores: { military: 65, economy: 35, societal: 45, diplomacy: 40, leadership: 70, legacy: 55 },
     summary:
       'Chieftain of the Belgic Eburones tribe immortalized in Julius Caesar’s "Commentarii de Bello Gallico" as the bravest of the Belgae after wiping out fifteen Roman cohorts (a full legion) in a brilliant 54 BCE ambush at Atuatuca.',
     keyAchievements: [
@@ -165,7 +165,7 @@ export const BELGIUM_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 58,
     popularityTier: 'national',
-    defaultScores: { military: 42, economy: 71, societal: 72, diplomacy: 75, leadership: 70, legacy: 74 },
+    defaultScores: { military: 45, economy: 60, societal: 65, diplomacy: 55, leadership: 60, legacy: 50 },
     summary:
       'Christian Social Prime Minister (1961–1965) governing in coalition with Paul-Henri Spaak who fixed Belgium’s permanent linguistic borders (1962–1963), introduced Belgium’s modern medical-insurance system, and championed early European space cooperation.',
     keyAchievements: [
@@ -278,7 +278,7 @@ export const BELGIUM_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 71,
     popularityTier: 'national',
-    defaultScores: { military: 44, economy: 70, societal: 75, diplomacy: 79, leadership: 73, legacy: 74 },
+    defaultScores: { military: 45, economy: 50, societal: 70, diplomacy: 60, leadership: 60, legacy: 50 },
     summary:
       'Unexpected successor to his brother King Baudouin in 1993 whose 20-year reign coincided with federal state reforms, the Marc Dutroux scandal outcry, and Belgium’s world-record 541-day government-formation crisis (2010–2011) before he abdicated in 2013.',
     keyAchievements: [
@@ -306,7 +306,7 @@ export const BELGIUM_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 70,
     popularityTier: 'national',
-    defaultScores: { military: 48, economy: 71, societal: 78, diplomacy: 81, leadership: 76, legacy: 74 },
+    defaultScores: { military: 45, economy: 50, societal: 70, diplomacy: 62, leadership: 60, legacy: 50 },
     summary:
       'Seventh King of the Belgians since July 2013 who surprised skeptics by growing into a steady, unifying constitutional monarch and issuing Belgium’s first royal expression of "deepest regrets" for Leopold II’s colonial atrocities in the Congo in 2020.',
     keyAchievements: [
@@ -390,7 +390,7 @@ export const BELGIUM_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 73,
     popularityTier: 'international',
-    defaultScores: { military: 42, economy: 67, societal: 80, diplomacy: 78, leadership: 79, legacy: 77 },
+    defaultScores: { military: 45, economy: 60, societal: 65, diplomacy: 60, leadership: 62, legacy: 50 },
     summary:
       'Son of Italian coal-miner immigrants and long-time Parti Socialiste leader who broke Belgium’s world-record 541-day government-formation crisis in 2011, becoming Belgium’s first French-speaking PM in over 30 years and Europe’s first openly gay male Prime Minister.',
     keyAchievements: [
@@ -418,7 +418,7 @@ export const BELGIUM_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 67,
     popularityTier: 'national',
-    defaultScores: { military: 40, economy: 68, societal: 76, diplomacy: 75, leadership: 74, legacy: 74 },
+    defaultScores: { military: 45, economy: 50, societal: 62, diplomacy: 55, leadership: 60, legacy: 40 },
     summary:
       'Liberal (MR) Budget Minister who made history in October 2019 as Belgium’s first female Prime Minister, steering a caretaker and special-powers minority cabinet through the initial wave of the COVID-19 pandemic before serving as Foreign Minister.',
     keyAchievements: [

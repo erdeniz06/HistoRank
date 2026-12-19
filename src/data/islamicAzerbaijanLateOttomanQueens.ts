@@ -906,7 +906,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     subCategory: 'ru-leader',
     region: 'europe',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 68, economy: 69, societal: 73, diplomacy: 77, leadership: 75, legacy: 79 },
+    defaultScores: { military: 45, economy: 45, societal: 50, diplomacy: 50, leadership: 40, legacy: 40 },
     summary: 'Litvanyalı bir köylü kızıyken Büyük Petro’nun eşi ve en yakın sırdaşı olan; Prut Savaşı’nda mücevherlerini feda ederek Petro’yu esaretten kurtardığı rivayet edilen ve Petro’nun ölümünün ardından Rusya tahtına çıkan ilk kadın hükümdar.',
     keyAchievements: [
       'Rus tarihinde tahta kendi adına oturan ilk kadın imparatoriçe olarak Çariçeler Yüzyılı’nı başlatması',
@@ -934,7 +934,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     subCategory: 'ru-leader',
     region: 'europe',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 76, economy: 67, societal: 58, diplomacy: 78, leadership: 74, legacy: 72 },
+    defaultScores: { military: 55, economy: 45, societal: 25, diplomacy: 50, leadership: 35, legacy: 30 },
     summary: 'Tahta çıkarken aristokratların önüne koyduğu "anayasal kısıtlama şartlarını" (Konditsii) muhafız alaylarının desteğiyle yırtıp atarak mutlak çarlık otoritesini kurtaran; 1735–1739 Osmanlı-Rus Savaşı’nda Azak’ı geri alan çariçe.',
     keyAchievements: [
       'Rusya’da aristokrat oligarşisinin devleti parçalamasını önleyip merkezi mutlak monarşiyi yeniden tesis etmesi',
@@ -1019,7 +1019,7 @@ export const ISLAMIC_AZ_OTTOMAN_QUEENS: Leader[] = [
     category: 'uk',
     subCategory: 'uk-monarch',
     region: 'europe',
-    defaultScores: { military: 56, economy: 60, societal: 68, diplomacy: 64, leadership: 71, legacy: 84 },
+    defaultScores: { military: 30, economy: 40, societal: 50, diplomacy: 35, leadership: 30, legacy: 40 },
     summary: 'Doğumundan altı gün sonra İskoçya Kraliçesi ilan edilen, Fransa Kraliçesi de olmuş trajik Tudor varisi. Katoliklerin meşru İngiltere kraliçesi gördüğü Mary, kuzeni I. Elizabeth tarafından 19 yıl esir tutulduktan sonra idam edildi; ancak oğlu VI. James hem İskoçya hem İngiltere tahtını birleştirdi.',
     keyAchievements: [
       'İngiltere ve İskoçya tahtlarını nihayetinde birleştiren Stuart Hanedanı’nın annesi olması (oğlu I. James)',

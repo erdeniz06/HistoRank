@@ -25,7 +25,7 @@ export const UKRAINE_AND_CENTRAL_ASIA_PRESIDENTS: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 73,
     region: 'europe',
-    defaultScores: { military: 58, economy: 48, societal: 72, diplomacy: 82, leadership: 74, legacy: 80 },
+    defaultScores: { military: 50, economy: 30, societal: 60, diplomacy: 70, leadership: 55, legacy: 62 },
     summary: 'First President of independent Ukraine who presided over the December 1991 independence referendum (92.3% approval), co-signed the Belavezha Accords formally dissolving the Soviet Union, and later accepted peaceful electoral defeat in 1994—setting Ukraine’s democratic precedent.',
     keyAchievements: [
       'Co-signed the December 1991 Belavezha Accords alongside Yeltsin and Shushkevich, peacefully ending the USSR and securing Ukrainian statehood',
@@ -55,7 +55,7 @@ export const UKRAINE_AND_CENTRAL_ASIA_PRESIDENTS: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 76,
     region: 'europe',
-    defaultScores: { military: 56, economy: 65, societal: 80, diplomacy: 78, leadership: 73, legacy: 76 },
+    defaultScores: { military: 45, economy: 55, societal: 70, diplomacy: 62, leadership: 45, legacy: 55 },
     summary: 'Former central banker and hero of the 2004 Orange Revolution who survived a near-fatal dioxin poisoning assassination attempt to lead Ukraine toward press freedom, WTO accession, European integration, and historical recognition of the 1932–1933 Holodomor.',
     keyAchievements: [
       'Overturned fraudulent 2004 election results via peaceful Orange Revolution mass protests, ushering in media pluralism and competitive elections',
@@ -202,7 +202,7 @@ export const UKRAINE_AND_CENTRAL_ASIA_PRESIDENTS: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 69,
     region: 'asia',
-    defaultScores: { military: 54, economy: 66, societal: 76, diplomacy: 80, leadership: 68, legacy: 71 },
+    defaultScores: { military: 45, economy: 45, societal: 45, diplomacy: 60, leadership: 50, legacy: 40 },
     summary: 'Laser physicist and academic who championed free markets and open society in the 1990s—earning Kyrgyzstan the nickname "Central Asia’s Island of Democracy" and first post-Soviet WTO membership—before growing authoritarianism and corruption sparked his ouster in the 2005 Tulip Revolution.',
     keyAchievements: [
       'Supported Mikhail Gorbachev against the 1991 Soviet coup, steering Kyrgyzstan safely into independence and introducing the national som currency (1993)',
@@ -287,7 +287,7 @@ export const UKRAINE_AND_CENTRAL_ASIA_PRESIDENTS: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 67,
     region: 'asia',
-    defaultScores: { military: 58, economy: 68, societal: 70, diplomacy: 69, leadership: 71, legacy: 69 },
+    defaultScores: { military: 45, economy: 45, societal: 45, diplomacy: 55, leadership: 55, legacy: 40 },
     summary: 'Winner of Kyrgyzstan’s landmark 2011 election and the first elected Central Asian president to step down voluntarily at term end (2017); brought Kyrgyzstan into the Eurasian Economic Union, upgraded national highways and power lines, and closed the US Manas base.',
     keyAchievements: [
       'Became Kyrgyzstan’s first elected president to complete a single constitutional term and hand power peacefully to an elected successor in 2017',
@@ -344,7 +344,7 @@ export const UKRAINE_AND_CENTRAL_ASIA_PRESIDENTS: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 67,
     region: 'asia',
-    defaultScores: { military: 68, economy: 73, societal: 55, diplomacy: 75, leadership: 77, legacy: 68 },
+    defaultScores: { military: 45, economy: 55, societal: 25, diplomacy: 60, leadership: 62, legacy: 40 },
     summary: 'Populist nationalist leader freed from prison during the October 2020 uprising and elected president in January 2021; restored a strong executive presidency by referendum, brought the giant Kumtor gold mine under full state ownership, and signed historic border treaties with Uzbekistan and Tajikistan.',
     keyAchievements: [
       'Resolved long-disputed Kumtor gold mine ownership, bringing the country’s largest strategic resource fully under Kyrgyz state control',

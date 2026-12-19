@@ -166,11 +166,11 @@ export const GERMANY_DEEP_POLITICS: Leader[] = [
     region: 'europe',
     defaultScores: {
       military: 45,
-      economy: 74,
-      societal: 82,
-      diplomacy: 87,
-      leadership: 80,
-      legacy: 80,
+      economy: 55,
+      societal: 75,
+      diplomacy: 80,
+      leadership: 72,
+      legacy: 65,
     },
     summary:
       '1969’da FDP’yi Willy Brandt’ın SPD’siyle koalisyona sokarak Batı Almanya’da ilk sosyal-liberal reform iktidarını kuran Dışişleri Bakanı ve ardından 4. Cumhurbaşkanı. Moskova ve Varşova Antlaşmalarını imzalayarak Doğu ile barışmayı sağladı.',

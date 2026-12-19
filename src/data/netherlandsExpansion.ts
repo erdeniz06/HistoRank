@@ -138,7 +138,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 69,
     popularityTier: 'national',
-    defaultScores: { military: 58, economy: 81, societal: 64, diplomacy: 64, leadership: 73, legacy: 79 },
+    defaultScores: { military: 50, economy: 80, societal: 55, diplomacy: 45, leadership: 65, legacy: 65 },
     summary:
       'First King of the United Kingdom of the Netherlands after Napoleon’s fall, nicknamed the "Merchant King" for pioneering canals, railways, and the Nederlandsche Handel-Maatschappij, though his autocratic policies provoked the 1830 Belgian Revolution.',
     keyAchievements: [
@@ -167,7 +167,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 63,
     popularityTier: 'national',
-    defaultScores: { military: 73, economy: 66, societal: 79, diplomacy: 72, leadership: 74, legacy: 77 },
+    defaultScores: { military: 55, economy: 45, societal: 70, diplomacy: 55, leadership: 55, legacy: 62 },
     summary:
       'Wounded commander at the Battle of Waterloo who famously transformed "from conservative to liberal in 24 hours" during the 1848 revolutions, commissioning Johan Thorbecke to draft the Netherlands’ modern parliamentary constitution.',
     keyAchievements: [
@@ -252,7 +252,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 71,
     popularityTier: 'national',
-    defaultScores: { military: 44, economy: 75, societal: 82, diplomacy: 76, leadership: 77, legacy: 79 },
+    defaultScores: { military: 45, economy: 55, societal: 75, diplomacy: 62, leadership: 65, legacy: 62 },
     summary:
       'Down-to-earth postwar Dutch monarch ("the cycling queen") who signed the formal transfer of sovereignty to Indonesia in 1949, comforted victims of the devastating 1953 North Sea flood, and modernized royal modesty.',
     keyAchievements: [
@@ -310,7 +310,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 74,
     popularityTier: 'international',
-    defaultScores: { military: 48, economy: 74, societal: 76, diplomacy: 80, leadership: 73, legacy: 72 },
+    defaultScores: { military: 45, economy: 55, societal: 70, diplomacy: 62, leadership: 60, legacy: 50 },
     summary:
       'First male Dutch monarch in over a century upon taking the throne in 2013, recognized for expertise in international water-management diplomacy and issuing historic state apologies in 2020 and 2023 for colonial violence in Indonesia and the transatlantic slave trade.',
     keyAchievements: [
@@ -338,7 +338,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 67,
     popularityTier: 'national',
-    defaultScores: { military: 44, economy: 68, societal: 83, diplomacy: 70, leadership: 82, legacy: 83 },
+    defaultScores: { military: 45, economy: 60, societal: 70, diplomacy: 55, leadership: 75, legacy: 70 },
     summary:
       'Neo-Calvinist theologian, journalist, founder of the Vrije Universiteit Amsterdam and the Netherlands’ first modern mass political party (ARP, 1879), and Prime Minister (1901–1905) who institutionalized "pillarization" (verzuiling) and religious school equality.',
     keyAchievements: [
@@ -424,7 +424,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 67,
     popularityTier: 'national',
-    defaultScores: { military: 44, economy: 65, societal: 85, diplomacy: 72, leadership: 81, legacy: 79 },
+    defaultScores: { military: 45, economy: 45, societal: 72, diplomacy: 55, leadership: 62, legacy: 55 },
     summary:
       'Charismatic Labour Prime Minister (1973–1977) who led the Netherlands’ most progressive postwar cabinet under the motto "spreading knowledge, power, and income", introduced car-free Sundays during the 1973 Arab oil embargo, and handled the 1976 Lockheed royal scandal.',
     keyAchievements: [
@@ -540,7 +540,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 68,
     popularityTier: 'national',
-    defaultScores: { military: 52, economy: 73, societal: 69, diplomacy: 76, leadership: 71, legacy: 70 },
+    defaultScores: { military: 50, economy: 62, societal: 65, diplomacy: 60, leadership: 55, legacy: 45 },
     summary:
       'CDA Prime Minister across four turbulent cabinets (2002–2010) who restored fiscal discipline after the Fortuyn shock, modernized Dutch healthcare into managed competition, and steered the Netherlands through the 2008 financial crisis.',
     keyAchievements: [
@@ -655,7 +655,7 @@ export const NETHERLANDS_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 63,
     popularityTier: 'national',
-    defaultScores: { military: 38, economy: 69, societal: 76, diplomacy: 73, leadership: 73, legacy: 66 },
+    defaultScores: { military: 50, economy: 55, societal: 65, diplomacy: 60, leadership: 58, legacy: 45 },
     summary:
       'Leader of social-liberal D66 since 2023 and former Deputy Prime Minister and Minister for Climate and Energy Policy (2022–2024) who oversaw the Netherlands’ multibillion-euro North Sea offshore wind and grid transition.',
     keyAchievements: [

@@ -729,7 +729,7 @@ export const USA_UK_EUROPE_CONTEMPORARY: Leader[] = [
     powerRole: 'ruler',
     region: 'europe',
     regions: ['europe'],
-    defaultScores: { military: 58, economy: 74, societal: 76, diplomacy: 73, leadership: 75, legacy: 70 },
+    defaultScores: { military: 45, economy: 60, societal: 65, diplomacy: 62, leadership: 62, legacy: 45 },
     summary: '39 yaşında İtalya’nın en genç Başbakanı olarak iş piyasası reformu (Jobs Act) ve eşcinsel medeni birliktelik yasalarını çıkardı; ancak 2016 Anayasa Referandumu’nu kaybedince istifa edip Italia Viva partisiyle merkez muhalefete geçti.',
     keyAchievements: [
       '2014 Avrupa Parlamentosu seçimlerinde %40.8 oyla merkez solu tarihi zirveye taşıması',

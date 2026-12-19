@@ -195,7 +195,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     subCategory: 'umayyad',
     region: 'asia',
     regions: ['asia', 'africa'],
-    defaultScores: { military: 84, economy: 66, societal: 62, diplomacy: 64, leadership: 78, legacy: 70 },
+    defaultScores: { military: 65, economy: 35, societal: 35, diplomacy: 40, leadership: 50, legacy: 20 },
     summary: 'Kafkasya cephesinin başarılı komutanı olarak Üçüncü Fitne kaosunda başa geçen son Şam Emevi halifesi. Savaş meydanlarındaki kişisel cesaretine ("el-Hımâr") rağmen Abbasi İhtilali’ni durduramayıp 750 Büyük Zap Savaşı sonrası yıkılışı engelleyemedi.',
     keyAchievements: [
       'Halife olmadan önce Hazar Kağanlığı’na karşı Kafkasya cephesinde parlak askeri zaferler kazanması',
@@ -391,7 +391,7 @@ export const CALIPHS_AND_PHARAOHS: Leader[] = [
     category: 'islamic',
     subCategory: 'abbasid',
     region: 'asia',
-    defaultScores: { military: 70, economy: 74, societal: 73, diplomacy: 75, leadership: 69, legacy: 82 },
+    defaultScores: { military: 40, economy: 45, societal: 25, diplomacy: 40, leadership: 40, legacy: 30 },
     summary: 'Memun döneminde başlatılan Mutezile ve Mihne engizisyonuna son vererek geleneksel Ehl-i Sünnet fıkıh ve hadis ekollerini yeniden devlet katında ihya eden; ancak Samarra’daki Türk komutanlarla yaşadığı gerilim sonunda kendi muhafızlarınca suikasta uğrayan halife.',
     keyAchievements: [
       '15 yıl süren Mihne baskısını tamamen kaldırıp alimlerin serbest kalmasını ve Sünni akidenin kurumsallaşmasını sağlaması',

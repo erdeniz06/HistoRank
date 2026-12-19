@@ -179,12 +179,12 @@ export const RUSSIA_DEEP_LEADERS: Leader[] = [
     region: 'europe',
     regions: ['europe', 'asia'],
     defaultScores: {
-      military: 74,
-      economy: 78,
-      societal: 46,
-      diplomacy: 83,
-      leadership: 78,
-      legacy: 68,
+      military: 55,
+      economy: 70,
+      societal: 25,
+      diplomacy: 70,
+      leadership: 70,
+      legacy: 55,
     },
     summary:
       'Babasının suikastla öldürülmesi üzerine anayasa tasarılarını iptal edip "Otokrasi, Ortodoksluk, Milliyet" çizgisine dönen "Barışçı Çar". Saltanatında Rusya büyük savaşa girmedi ve Fransa ile ittifak kurdu, ancak sansür ve Ruslaştırma öfkeyi büyüttü.',

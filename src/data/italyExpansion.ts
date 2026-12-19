@@ -200,7 +200,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 73,
     popularityTier: 'international',
-    defaultScores: { military: 58, economy: 78, societal: 82, diplomacy: 75, leadership: 78, legacy: 76 },
+    defaultScores: { military: 50, economy: 75, societal: 70, diplomacy: 62, leadership: 80, legacy: 70 },
     summary:
       'Master parliamentary tactician who served five times as Prime Minister (1892–1921), transforming Italy into an industrializing democracy by enacting universal male suffrage (1912), legalizing labor strikes, and launching social pensions—while fatally miscalculating that he could tame Mussolini’s fascists inside parliament.',
     keyAchievements: [
@@ -229,7 +229,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 71,
     popularityTier: 'national',
-    defaultScores: { military: 68, economy: 60, societal: 68, diplomacy: 64, leadership: 76, legacy: 71 },
+    defaultScores: { military: 60, economy: 50, societal: 62, diplomacy: 45, leadership: 60, legacy: 55 },
     summary:
       'Sicilian constitutional jurist appointed Prime Minister in the dark hours after Caporetto (1917) who rallied Italian morale to victory at Vittorio Veneto (1918), represented Italy among the Paris "Big Four", and dramatically walked out over Woodrow Wilson’s refusal of Fiume—fueling the "Mutilated Victory" myth.',
     keyAchievements: [
@@ -429,7 +429,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 68,
     popularityTier: 'national',
-    defaultScores: { military: 44, economy: 83, societal: 76, diplomacy: 78, leadership: 79, legacy: 77 },
+    defaultScores: { military: 45, economy: 70, societal: 68, diplomacy: 60, leadership: 68, legacy: 60 },
     summary:
       'Economic historian and five-time Christian Democrat Prime Minister who built postwar social housing ("INA-Casa"), engineered Italy’s historic 1962–1963 "Opening to the Left" with the Socialist Party, and later served as President of the UN General Assembly.',
     keyAchievements: [
@@ -456,7 +456,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 65,
     popularityTier: 'national',
-    defaultScores: { military: 54, economy: 72, societal: 80, diplomacy: 79, leadership: 78, legacy: 77 },
+    defaultScores: { military: 45, economy: 55, societal: 72, diplomacy: 62, leadership: 62, legacy: 55 },
     summary:
       'Historian, Corriere della Sera editor, and Republican Party leader who broke 36 years of uninterrupted Christian Democratic monopoly in 1981 to become Italy’s first lay Prime Minister, dismantling the secret P2 Masonic Lodge and establishing Italy’s Ministry of Cultural Heritage.',
     keyAchievements: [
@@ -537,7 +537,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 65,
     popularityTier: 'national',
-    defaultScores: { military: 46, economy: 68, societal: 78, diplomacy: 77, leadership: 79, legacy: 77 },
+    defaultScores: { military: 45, economy: 50, societal: 70, diplomacy: 55, leadership: 62, legacy: 55 },
     summary:
       'Devout Catholic magistrate elected President in May 1992 right after Judge Giovanni Falcone’s assassination, who preserved Italy’s constitutional order through the collapse of the First Republic, the Mani Pulite corruption wave, and bitter clashes with Silvio Berlusconi.',
     keyAchievements: [
@@ -592,7 +592,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 75,
     popularityTier: 'international',
-    defaultScores: { military: 46, economy: 74, societal: 78, diplomacy: 86, leadership: 82, legacy: 79 },
+    defaultScores: { military: 45, economy: 55, societal: 72, diplomacy: 70, leadership: 75, legacy: 65 },
     summary:
       'Moderate PCI reformer ("King George") who became Italy’s first former Communist and first ever re-elected President (2006–2015), intervening decisively in November 2011 to appoint Mario Monti during Italy’s sovereign-debt meltdown.',
     keyAchievements: [
@@ -676,7 +676,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 69,
     popularityTier: 'national',
-    defaultScores: { military: 42, economy: 78, societal: 80, diplomacy: 85, leadership: 76, legacy: 77 },
+    defaultScores: { military: 45, economy: 72, societal: 65, diplomacy: 62, leadership: 62, legacy: 55 },
     summary:
       'Constitutional scholar ("Doctor Subtle") who stepped in as Socialist PM during the 1992 currency meltdown—ordering a shocking overnight 0.6% levy on every Italian bank account to save the state from default—before serving a second premiership (2000–2001) and leading Italy’s Constitutional Court.',
     keyAchievements: [
@@ -843,7 +843,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 70,
     popularityTier: 'national',
-    defaultScores: { military: 58, economy: 68, societal: 70, diplomacy: 76, leadership: 74, legacy: 70 },
+    defaultScores: { military: 50, economy: 60, societal: 65, diplomacy: 62, leadership: 55, legacy: 45 },
     summary:
       'Sharp-tongued former PCI youth leader who became the first ex-Communist Prime Minister of a Western NATO country (1998–2000), authorizing Italian bases for NATO’s 1999 Kosovo air campaign, and later served as Foreign Minister driving Italy’s 2006 UN Lebanon peacekeeping mission.',
     keyAchievements: [
@@ -870,7 +870,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 77,
     popularityTier: 'international',
-    defaultScores: { military: 40, economy: 72, societal: 60, diplomacy: 83, leadership: 72, legacy: 71 },
+    defaultScores: { military: 45, economy: 62, societal: 65, diplomacy: 65, leadership: 55, legacy: 50 },
     summary:
       'Former EU Competition Commissioner who took down Microsoft/GE monopolies and stepped in as Italy’s emergency technocratic Prime Minister (2011–2013) at the peak of the Eurozone bond crisis, rescuing Italy from default via painful pension and tax austerity ("Save Italy").',
     keyAchievements: [
@@ -898,7 +898,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 69,
     popularityTier: 'national',
-    defaultScores: { military: 44, economy: 69, societal: 74, diplomacy: 82, leadership: 65, legacy: 68 },
+    defaultScores: { military: 45, economy: 50, societal: 65, diplomacy: 62, leadership: 55, legacy: 40 },
     summary:
       'Pro-European Christian-socialist Democrat who steered an unprecedented 2013–2014 left-right grand coalition and launched Italy’s life-saving Mare Nostrum Mediterranean sea-rescue operation before being ousted by rival Matteo Renzi ("Enrico stai sereno") and later leading the PD and EU Single Market Report.',
     keyAchievements: [
@@ -925,7 +925,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 71,
     popularityTier: 'national',
-    defaultScores: { military: 46, economy: 76, societal: 76, diplomacy: 84, leadership: 75, legacy: 75 },
+    defaultScores: { military: 45, economy: 55, societal: 65, diplomacy: 65, leadership: 60, legacy: 45 },
     summary:
       'Soft-spoken nobleman and former Foreign Minister who brought unexpected calm to Italian governance as Prime Minister (2016–2018) after Matteo Renzi’s referendum defeat, enacting Italy’s living-will law and later serving as EU Commissioner for Economy overseeing the €800 billion NextGenerationEU recovery fund.',
     keyAchievements: [
@@ -1199,7 +1199,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 75,
     popularityTier: 'international',
-    defaultScores: { military: 54, economy: 80, societal: 86, diplomacy: 48, leadership: 67, legacy: 76 },
+    defaultScores: { military: 50, economy: 70, societal: 50, diplomacy: 45, leadership: 62, legacy: 65 },
     summary:
       'Renaissance Duke of Milan ("The Moor") whose brilliant court employed Leonardo da Vinci ("The Last Supper") and Donato Bramante, yet whose fatal 1494 invitation of French King Charles VIII into Italy triggered the catastrophic 65-year Italian Wars and ended his own reign in a French dungeon.',
     keyAchievements: [
@@ -1528,7 +1528,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 61,
     popularityTier: 'national',
-    defaultScores: { military: 72, economy: 62, societal: 85, diplomacy: 71, leadership: 78, legacy: 79 },
+    defaultScores: { military: 45, economy: 45, societal: 75, diplomacy: 55, leadership: 55, legacy: 55 },
     summary:
       'Anti-fascist Resistance leader ("Maurizio") who united northern partisans in the CLNAI and served as Italy’s first post-WWII Prime Minister (June–November 1945), striving for sweeping democratic renewal before conservative coalition allies pushed him aside for Alcide De Gasperi.',
     keyAchievements: [
@@ -1555,7 +1555,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 63,
     popularityTier: 'national',
-    defaultScores: { military: 38, economy: 69, societal: 80, diplomacy: 82, leadership: 76, legacy: 76 },
+    defaultScores: { military: 45, economy: 55, societal: 72, diplomacy: 62, leadership: 65, legacy: 62 },
     summary:
       'Constituent Assembly President who split from Pietro Nenni’s PSI in 1947 ("Palazzo Barberini Split") to found Italy’s pro-Western Democratic Socialist Party (PSDI), served as Foreign Minister, and became the first social-democratic President of the Italian Republic (1964–1971).',
     keyAchievements: [
@@ -1583,7 +1583,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 60,
     popularityTier: 'national',
-    defaultScores: { military: 46, economy: 63, societal: 73, diplomacy: 74, leadership: 69, legacy: 70 },
+    defaultScores: { military: 45, economy: 45, societal: 62, diplomacy: 55, leadership: 55, legacy: 45 },
     summary:
       'Reformist socialist who brokered the abortive 1921 Pacification Pact as Prime Minister right before Mussolini’s rise, withdrew into quiet anti-fascist opposition for 20 years, and returned in June 1944 as Prime Minister of liberated Rome guiding Italy’s institutional truce.',
     keyAchievements: [
@@ -1718,7 +1718,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 63,
     popularityTier: 'national',
-    defaultScores: { military: 42, economy: 81, societal: 72, diplomacy: 80, leadership: 74, legacy: 75 },
+    defaultScores: { military: 45, economy: 65, societal: 62, diplomacy: 60, leadership: 55, legacy: 45 },
     summary:
       'Former IMF Executive Director and Bank of Italy Director-General who stepped in after Berlusconi’s 1994 collapse to lead an all-technocratic cabinet (1995–1996), passing the landmark 1995 Dini pension overhaul linking pensions to lifetime contributions before serving five years as Foreign Minister.',
     keyAchievements: [
@@ -1746,7 +1746,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 62,
     popularityTier: 'national',
-    defaultScores: { military: 42, economy: 71, societal: 73, diplomacy: 78, leadership: 64, legacy: 68 },
+    defaultScores: { military: 45, economy: 62, societal: 65, diplomacy: 55, leadership: 55, legacy: 45 },
     summary:
       'Sardinian Christian Democrat jurist who championed Italy’s 1950 post-war agrarian land reform, co-signed the 1957 Treaties of Rome as Prime Minister, and served as fourth President of Italy (1962–1964) before suffering a severe stroke amid the shadowy 1964 "Piano Solo" coup allegations.',
     keyAchievements: [
@@ -1915,7 +1915,7 @@ export const ITALY_EXPANSION: Leader[] = [
     powerRole: 'ruler',
     popularityScore: 63,
     popularityTier: 'national',
-    defaultScores: { military: 36, economy: 68, societal: 86, diplomacy: 78, leadership: 81, legacy: 82 },
+    defaultScores: { military: 45, economy: 50, societal: 75, diplomacy: 55, leadership: 65, legacy: 60 },
     summary:
       'Distinguished Neapolitan jurist and former monarchist respected across every party from Liberals to Communists, elected Provisional Head of State after the June 1946 Republic referendum to heal North–South tensions and promulgate Italy’s democratic 1948 Constitution.',
     keyAchievements: [

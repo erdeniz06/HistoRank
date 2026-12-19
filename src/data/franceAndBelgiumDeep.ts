@@ -243,7 +243,7 @@ export const FRANCE_AND_BELGIUM_DEEP: Leader[] = [
     popularityScore: 60,
     popularityTier: 'national',
     region: 'europe',
-    defaultScores: { military: 52, economy: 64, societal: 76, diplomacy: 72, leadership: 73, legacy: 76 },
+    defaultScores: { military: 45, economy: 50, societal: 70, diplomacy: 60, leadership: 55, legacy: 45 },
     summary: 'President of the National Congress who served as Belgium’s very first Head of State (Regent) from February to July 1831 after France barred Louis de Nemours from accepting the Belgian throne. Oversaw the promulgation of Belgium’s landmark 1831 Constitution and handed power smoothly to King Leopold I.',
     keyAchievements: [
       'Served as independent Belgium’s first Head of State (Regent) during its precarious founding five months in 1831',
@@ -301,7 +301,7 @@ export const FRANCE_AND_BELGIUM_DEEP: Leader[] = [
     popularityScore: 60,
     popularityTier: 'national',
     region: 'europe',
-    defaultScores: { military: 50, economy: 78, societal: 70, diplomacy: 72, leadership: 75, legacy: 74 },
+    defaultScores: { military: 45, economy: 65, societal: 65, diplomacy: 55, leadership: 62, legacy: 55 },
     summary: 'Influential financier and leader of Belgium’s moderate Catholic Party who served twice as Prime Minister (1871–1878, 1884) and helped shape Belgium’s decentralized municipal governance, secret ballot law of 1877, and 1884 Catholic school settlement ending three decades of Liberal dominance.',
     keyAchievements: [
       'Introduced the secret ballot and anti-fraud voting booths in 1877 (Malou Law), modernizing Belgian election integrity',

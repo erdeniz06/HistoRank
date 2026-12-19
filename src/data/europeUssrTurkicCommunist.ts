@@ -83,7 +83,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     subCategory: 'ussr-leader',
     region: 'europe',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 66, economy: 74, societal: 64, diplomacy: 72, leadership: 62, legacy: 60 },
+    defaultScores: { military: 45, economy: 55, societal: 45, diplomacy: 55, leadership: 45, legacy: 35 },
     summary: 'Stalin’in ölümünün hemen ardından Sovyet liderliğini devralan; ağır sanayi yerine tüketim mallarına ve tarıma yönelmeyi öneren ancak Kruşçev ile güç mücadelesini kaybeden geçiş dönemi lideri.',
     keyAchievements: [
       'Stalin sonrası Lavrenti Beria’nın tasfiyesinde rol oynayarak gizli polis terörünü frenlemesi',
@@ -167,7 +167,7 @@ export const EUROPE_USSR_TURKIC_COMMUNIST: Leader[] = [
     subCategory: 'ussr-leader',
     region: 'europe',
     regions: ['europe', 'asia'],
-    defaultScores: { military: 77, economy: 70, societal: 58, diplomacy: 72, leadership: 78, legacy: 71 },
+    defaultScores: { military: 40, economy: 40, societal: 20, diplomacy: 40, leadership: 50, legacy: 25 },
     summary: '15 yıl KGB Başkanlığı yaptıktan sonra Genel Sekreter olan; yolsuzluk ve iş disiplinine karşı sert kampanya başlatan, Gorbaçov’u siyasete kazandıran ancak böbrek yetmezliğinden 15 ayda vefat eden lider.',
     keyAchievements: [
       'Bürokrasi ve parti içindeki rüşvet ağlarına karşı sert yolsuzluk operasyonları başlatması',

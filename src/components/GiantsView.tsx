@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { Leader, LeaderScores } from '../types';
 import { DIMENSIONS } from '../data/leaders';
 import {
@@ -22,7 +22,9 @@ import { FlagIcon } from './FlagIcon';
 import { LeaderPortrait } from './LeaderPortrait';
 import { DimensionBreakdownPanel, HoverBreakdownPortal } from './DimensionBreakdown';
 import {
+  ArrowLeftRight,
   Flame,
+  Search,
   Users,
   Vote,
   Sparkles,
@@ -44,6 +46,189 @@ interface GiantsViewProps {
   onSelectLeader: (leader: Leader) => void;
 }
 
+function normalizeSearchText(str: string): string {
+  return str
+    .replace(/İ/g, 'i')
+    .replace(/ı/g, 'i')
+    .replace(/[łŁ]/g, 'l')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
+interface LeaderPickerProps {
+  label: string;
+  accent: 'amber' | 'cyan';
+  selectedLeader: Leader;
+  allLeaders: Leader[];
+  giantIdSet: Set<string>;
+  getScore: (leader: Leader) => number;
+  onSelect: (leaderId: string) => void;
+}
+
+const LeaderPicker: React.FC<LeaderPickerProps> = ({
+  label,
+  accent,
+  selectedLeader,
+  allLeaders,
+  giantIdSet,
+  getScore,
+  onSelect,
+}) => {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const containerRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  }, []);
+
+  useEffect(() => {
+    if (open) {
+      setTimeout(() => inputRef.current?.focus(), 0);
+    } else {
+      setQuery('');
+    }
+  }, [open]);
+
+  const results = useMemo(() => {
+    const q = normalizeSearchText(query.trim());
+    const pool = q
+      ? allLeaders.filter((l) =>
+          normalizeSearchText(`${l.name} ${l.originalName || ''} ${l.country} ${l.title} ${l.century}`).includes(q)
+        )
+      : allLeaders.filter((l) => giantIdSet.has(l.id));
+
+    return [...pool]
+      .sort((a, b) => {
+        if (q) {
+          const na = normalizeSearchText(a.name);
+          const nb = normalizeSearchText(b.name);
+          const ra = na === q ? 3 : na.startsWith(q) ? 2 : na.includes(q) ? 1 : 0;
+          const rb = nb === q ? 3 : nb.startsWith(q) ? 2 : nb.includes(q) ? 1 : 0;
+          if (rb !== ra) return rb - ra;
+        }
+        const aGiant = giantIdSet.has(a.id) ? 1 : 0;
+        const bGiant = giantIdSet.has(b.id) ? 1 : 0;
+        if (bGiant !== aGiant) return bGiant - aGiant;
+        return getScore(b) - getScore(a);
+      })
+      .slice(0, 20);
+  }, [query, allLeaders, giantIdSet, getScore]);
+
+  const labelClass = accent === 'amber' ? 'text-amber-400' : 'text-cyan-400';
+  const focusBorder = accent === 'amber' ? 'border-amber-500/50' : 'border-cyan-500/50';
+
+  return (
+    <div ref={containerRef} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen((prev) => !prev)}
+        className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-stone-900/90 hover:bg-stone-800/90 border text-left transition-colors ${
+          open ? focusBorder : 'border-stone-800'
+        }`}
+      >
+        <div className="min-w-0">
+          <span className={`block text-[10px] font-bold uppercase tracking-wider ${labelClass}`}>
+            {label}
+          </span>
+          <span className="block text-xs font-semibold text-stone-100 truncate">
+            {selectedLeader.name}
+          </span>
+        </div>
+        <ChevronDown className={`w-4 h-4 text-stone-400 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
+      </button>
+
+      {open && (
+        <div className="absolute left-0 right-0 top-full mt-1.5 z-30 rounded-xl bg-stone-900 border border-stone-700 shadow-2xl overflow-hidden">
+          <div className="p-2 border-b border-stone-800">
+            <div className="relative">
+              <Search className="w-3.5 h-3.5 text-stone-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                ref={inputRef}
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape') setOpen(false);
+                }}
+                placeholder="Search any leader..."
+                className="w-full pl-8 pr-7 py-1.5 text-xs bg-stone-950 border border-stone-800 rounded-lg text-stone-200 placeholder:text-stone-500 focus:outline-none focus:border-amber-500/60"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery('')}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-stone-500 hover:text-stone-200"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="max-h-60 overflow-y-auto divide-y divide-stone-800/60">
+            {results.length === 0 ? (
+              <div className="px-3 py-4 text-center text-xs text-stone-500">
+                No leaders found for &ldquo;{query}&rdquo;.
+              </div>
+            ) : (
+              results.map((leader) => {
+                const isSelected = leader.id === selectedLeader.id;
+                const score = getScore(leader);
+                return (
+                  <button
+                    key={leader.id}
+                    type="button"
+                    onClick={() => {
+                      onSelect(leader.id);
+                      setOpen(false);
+                    }}
+                    className={`w-full flex items-center justify-between gap-2 px-3 py-2 text-left transition-colors ${
+                      isSelected ? 'bg-stone-800/90' : 'hover:bg-stone-800/60'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2 min-w-0">
+                      <LeaderPortrait leader={leader} size="xs" zoomable={false} />
+                      <div className="min-w-0">
+                        <div className="text-xs font-semibold text-stone-100 truncate">
+                          {leader.name}
+                        </div>
+                        <div className="text-[10px] text-stone-400 truncate flex items-center gap-1">
+                          <FlagIcon
+                            flag={leader.flag}
+                            countryCode={leader.countryCode}
+                            category={leader.category}
+                            size="xs"
+                          />
+                          <span>{leader.country}</span>
+                          {giantIdSet.has(leader.id) && (
+                            <span className="text-amber-500/80">· Giant</span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                    <span className={`text-xs font-mono font-bold tabular-nums shrink-0 ${labelClass}`}>
+                      {formatOverallScore(score)}
+                    </span>
+                  </button>
+                );
+              })
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
 export const GiantsView: React.FC<GiantsViewProps> = ({
   allLeaders,
   comparedLeaders = [],
@@ -57,6 +242,13 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
   const [communityData, setCommunityData] = useState<Record<string, CommunityLeaderData>>(
     () => loadAllCommunityData()
   );
+
+  // Parallel 1st vs 2nd Leader comparison state
+  const [vsLeader1Id, setVsLeader1Id] = useState<string>('octavius');
+  const [vsLeader2Id, setVsLeader2Id] = useState<string>('akbar');
+  const vsPanelRef = useRef<HTMLDivElement>(null);
+
+  const giantIdSet = useMemo(() => new Set(GIANTS_IDS), []);
 
   // Quick voting modal state
   const [votingLeader, setVotingLeader] = useState<Leader | null>(null);
@@ -194,6 +386,28 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
     }
   };
 
+  const vsLeader1 = allLeaders.find((l) => l.id === vsLeader1Id) || giants[0];
+  const vsLeader2 = allLeaders.find((l) => l.id === vsLeader2Id) || giants[1] || giants[0];
+  const vsData1 = getLeaderLiveScores(vsLeader1);
+  const vsData2 = getLeaderLiveScores(vsLeader2);
+  const vsOverall1 = calculateOverallScore(vsData1.scores);
+  const vsOverall2 = calculateOverallScore(vsData2.scores);
+  const vsTier1 = getTierForScore(vsOverall1);
+  const vsTier2 = getTierForScore(vsOverall2);
+  const vsDiff = vsOverall1 - vsOverall2;
+
+  const getLeaderOverall = (leader: Leader) =>
+    calculateOverallScore(getLeaderLiveScores(leader).scores);
+
+  const handleAssignVsSlot = (slot: 1 | 2, leaderId: string) => {
+    if (slot === 1) {
+      setVsLeader1Id(leaderId);
+    } else {
+      setVsLeader2Id(leaderId);
+    }
+    vsPanelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <div className="space-y-8">
       {/* Hero Marquee for GIANTS */}
@@ -235,6 +449,234 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
             <span>{successNotice}</span>
           </div>
         )}
+      </div>
+
+      {/* PARALLEL 1ST LEADER VS 2ND LEADER COMPARISON */}
+      <div
+        ref={vsPanelRef}
+        className="scroll-mt-20 p-5 sm:p-6 rounded-3xl bg-stone-900 border border-stone-800 space-y-5"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-stone-800">
+          <div>
+            <h2 className="text-lg sm:text-xl font-serif font-bold text-stone-100">
+              1st Leader vs 2nd Leader
+            </h2>
+            <p className="text-xs text-stone-400">
+              Pick any two leaders to compare their scores side by side.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setVsLeader1Id(vsLeader2.id);
+              setVsLeader2Id(vsLeader1.id);
+            }}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-medium transition-colors"
+            title="Swap 1st and 2nd Leader"
+          >
+            <ArrowLeftRight className="w-3.5 h-3.5 text-amber-400" />
+            <span>Swap</span>
+          </button>
+        </div>
+
+        {/* Parallel Selector + Profile Header */}
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-4 items-stretch">
+          {/* 1st Leader */}
+          <div className="p-4 rounded-2xl bg-stone-950/80 border border-amber-500/35 space-y-3">
+            <LeaderPicker
+              label="1st Leader"
+              accent="amber"
+              selectedLeader={vsLeader1}
+              allLeaders={allLeaders}
+              giantIdSet={giantIdSet}
+              getScore={getLeaderOverall}
+              onSelect={setVsLeader1Id}
+            />
+            <div
+              onClick={() => onSelectLeader(vsLeader1)}
+              className="flex items-center gap-3 cursor-pointer group"
+            >
+              <LeaderPortrait leader={vsLeader1} size="md" className="border-amber-500/50 shrink-0" />
+              <div className="min-w-0 flex-1">
+                <div className="text-sm sm:text-base font-bold text-stone-100 group-hover:text-amber-400 transition-colors truncate">
+                  {vsLeader1.name}
+                </div>
+                <div className="text-xs text-stone-400 flex items-center gap-1.5 truncate mt-0.5">
+                  <FlagIcon
+                    flag={vsLeader1.flag}
+                    countryCode={vsLeader1.countryCode}
+                    category={vsLeader1.category}
+                    size="xs"
+                  />
+                  <span className="truncate">{vsLeader1.country} · {vsLeader1.century}</span>
+                </div>
+                <div className="flex items-center gap-2 mt-1.5">
+                  <span className="text-2xl font-mono font-black text-amber-400 tabular-nums">
+                    {formatOverallScore(vsOverall1)}
+                  </span>
+                  <span
+                    className="text-[10px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded border"
+                    style={{
+                      color: vsTier1.color,
+                      backgroundColor: vsTier1.bgColor,
+                      borderColor: vsTier1.borderColor,
+                    }}
+                  >
+                    {formatTierBadge(vsTier1.tier)}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Center VS Divider */}
+          <div className="flex md:flex-col items-center justify-center gap-2 py-1 md:px-2">
+            <span className="font-cinzel text-xl sm:text-2xl font-black text-stone-500 tracking-widest">
+              VS
+            </span>
+          </div>
+
+          {/* 2nd Leader */}
+          <div className="p-4 rounded-2xl bg-stone-950/80 border border-cyan-500/35 space-y-3">
+            <LeaderPicker
+              label="2nd Leader"
+              accent="cyan"
+              selectedLeader={vsLeader2}
+              allLeaders={allLeaders}
+              giantIdSet={giantIdSet}
+              getScore={getLeaderOverall}
+              onSelect={setVsLeader2Id}
+            />
+            <div
+              onClick={() => onSelectLeader(vsLeader2)}
+              className="flex items-center gap-3 cursor-pointer group"
+            >
+              <LeaderPortrait leader={vsLeader2} size="md" className="border-cyan-500/50 shrink-0" />
+              <div className="min-w-0 flex-1">
+                <div className="text-sm sm:text-base font-bold text-stone-100 group-hover:text-cyan-400 transition-colors truncate">
+                  {vsLeader2.name}
+                </div>
+                <div className="text-xs text-stone-400 flex items-center gap-1.5 truncate mt-0.5">
+                  <FlagIcon
+                    flag={vsLeader2.flag}
+                    countryCode={vsLeader2.countryCode}
+                    category={vsLeader2.category}
+                    size="xs"
+                  />
+                  <span className="truncate">{vsLeader2.country} · {vsLeader2.century}</span>
+                </div>
+                <div className="flex items-center gap-2 mt-1.5">
+                  <span className="text-2xl font-mono font-black text-cyan-400 tabular-nums">
+                    {formatOverallScore(vsOverall2)}
+                  </span>
+                  <span
+                    className="text-[10px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded border"
+                    style={{
+                      color: vsTier2.color,
+                      backgroundColor: vsTier2.bgColor,
+                      borderColor: vsTier2.borderColor,
+                    }}
+                  >
+                    {formatTierBadge(vsTier2.tier)}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Parallel 6-Dimension Comparison Rows */}
+        <div className="space-y-2">
+          {DIMENSIONS.map((dim) => {
+            const v1 = vsData1.scores[dim.key];
+            const v2 = vsData2.scores[dim.key];
+            const diff = v1 - v2;
+
+            return (
+              <div
+                key={dim.key}
+                className="grid grid-cols-[3rem_1fr_3rem] sm:grid-cols-[3.5rem_1fr_3.5rem] items-center gap-3 px-3 py-2 rounded-xl bg-stone-950/60 border border-stone-800/70"
+              >
+                <span
+                  className={`text-sm font-mono font-extrabold tabular-nums text-left ${
+                    diff > 0 ? 'text-amber-400' : 'text-stone-400'
+                  }`}
+                >
+                  {formatDimensionScore(v1)}
+                </span>
+
+                <div className="space-y-1">
+                  <div className="flex items-center justify-center gap-2 text-[11px]">
+                    <span className="font-medium text-stone-300">{dim.shortLabel}</span>
+                    {diff !== 0 && (
+                      <span
+                        className={`font-mono text-[10px] font-bold ${
+                          diff > 0 ? 'text-amber-400' : 'text-cyan-400'
+                        }`}
+                      >
+                        ({diff > 0 ? `+${diff}` : `${diff}`})
+                      </span>
+                    )}
+                  </div>
+                  <div className="grid grid-cols-2 gap-1 h-1.5">
+                    <div className="bg-stone-800 rounded-l-full overflow-hidden flex justify-end">
+                      <div
+                        className="h-full bg-amber-500 rounded-l-full transition-all duration-300"
+                        style={{ width: `${Math.min(100, Math.max(0, v1))}%` }}
+                      />
+                    </div>
+                    <div className="bg-stone-800 rounded-r-full overflow-hidden flex justify-start">
+                      <div
+                        className="h-full bg-cyan-500 rounded-r-full transition-all duration-300"
+                        style={{ width: `${Math.min(100, Math.max(0, v2))}%` }}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <span
+                  className={`text-sm font-mono font-extrabold tabular-nums text-right ${
+                    diff < 0 ? 'text-cyan-400' : 'text-stone-400'
+                  }`}
+                >
+                  {formatDimensionScore(v2)}
+                </span>
+              </div>
+            );
+          })}
+
+          {/* Overall Average Parallel Row */}
+          <div className="grid grid-cols-[3rem_1fr_3rem] sm:grid-cols-[3.5rem_1fr_3.5rem] items-center gap-3 px-3 py-2.5 rounded-xl bg-stone-950 border border-stone-700/80">
+            <span
+              className={`text-base font-mono font-black tabular-nums text-left ${
+                vsDiff > 0 ? 'text-amber-400' : 'text-stone-300'
+              }`}
+            >
+              {formatOverallScore(vsOverall1)}
+            </span>
+            <div className="text-center text-xs font-semibold text-stone-200">
+              Overall Average{' '}
+              {Math.abs(vsDiff) < 0.05 ? (
+                <span className="text-stone-400 font-mono text-[11px]">(Tie)</span>
+              ) : (
+                <span
+                  className={`font-mono text-[11px] font-bold ${
+                    vsDiff > 0 ? 'text-amber-400' : 'text-cyan-400'
+                  }`}
+                >
+                  ({vsDiff > 0 ? `${vsLeader1.name.split(' ')[0]} +${vsDiff.toFixed(1)}` : `${vsLeader2.name.split(' ')[0]} +${Math.abs(vsDiff).toFixed(1)}`})
+                </span>
+              )}
+            </div>
+            <span
+              className={`text-base font-mono font-black tabular-nums text-right ${
+                vsDiff < 0 ? 'text-cyan-400' : 'text-stone-300'
+              }`}
+            >
+              {formatOverallScore(vsOverall2)}
+            </span>
+          </div>
+        </div>
       </div>
 
       {/* LEAGUE OF GIANTS LEADERBOARD */}
@@ -461,6 +903,43 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
                                 <Vote className="w-3 h-3" />
                                 <span className="hidden sm:inline">Rate</span>
                               </button>
+
+                              <div
+                                className="inline-flex items-center rounded-md border border-stone-700/80 bg-stone-900 overflow-hidden"
+                                role="group"
+                                aria-label={`Compare ${leader.name} in 1st vs 2nd slot`}
+                              >
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleAssignVsSlot(1, leader.id);
+                                  }}
+                                  title="Set as 1st Leader"
+                                  className={`px-2 py-1 text-[10px] font-mono font-bold transition-colors ${
+                                    vsLeader1Id === leader.id
+                                      ? 'bg-amber-500 text-stone-950'
+                                      : 'text-stone-400 hover:bg-stone-800 hover:text-amber-300'
+                                  }`}
+                                >
+                                  1
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleAssignVsSlot(2, leader.id);
+                                  }}
+                                  title="Set as 2nd Leader"
+                                  className={`px-2 py-1 text-[10px] font-mono font-bold border-l border-stone-700/80 transition-colors ${
+                                    vsLeader2Id === leader.id
+                                      ? 'bg-cyan-500 text-stone-950'
+                                      : 'text-stone-400 hover:bg-stone-800 hover:text-cyan-300'
+                                  }`}
+                                >
+                                  2
+                                </button>
+                              </div>
 
                               {onToggleCompare && (
                                 <button
@@ -708,6 +1187,37 @@ export const GiantsView: React.FC<GiantsViewProps> = ({
                     <Vote className="w-3.5 h-3.5" />
                     <span>Enter Rating & Set Average</span>
                   </button>
+
+                  <div
+                    className="inline-flex items-center rounded-lg border border-stone-700/80 bg-stone-950 overflow-hidden shrink-0"
+                    role="group"
+                    aria-label={`Compare ${leader.name} in 1st vs 2nd slot`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => handleAssignVsSlot(1, leader.id)}
+                      title="Set as 1st Leader"
+                      className={`px-2.5 py-2 text-[11px] font-mono font-bold transition-colors ${
+                        vsLeader1Id === leader.id
+                          ? 'bg-amber-500 text-stone-950'
+                          : 'text-stone-400 hover:bg-stone-800 hover:text-amber-300'
+                      }`}
+                    >
+                      VS 1
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleAssignVsSlot(2, leader.id)}
+                      title="Set as 2nd Leader"
+                      className={`px-2.5 py-2 text-[11px] font-mono font-bold border-l border-stone-700/80 transition-colors ${
+                        vsLeader2Id === leader.id
+                          ? 'bg-cyan-500 text-stone-950'
+                          : 'text-stone-400 hover:bg-stone-800 hover:text-cyan-300'
+                      }`}
+                    >
+                      VS 2
+                    </button>
+                  </div>
                 </div>
               </div>
             );

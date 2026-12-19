@@ -363,7 +363,7 @@ export const JAPAN_AND_SYRIA: Leader[] = [
     subCategory: 'jp-modern',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 78, economy: 72, societal: 75, diplomacy: 78, leadership: 73, legacy: 72 },
+    defaultScores: { military: 50, economy: 55, societal: 65, diplomacy: 62, leadership: 45, legacy: 35 },
     summary: 'Eski Savunma ve Tarım Bakanı; beşinci denemesinde 2024’te LDP lideri seçilerek Japonya Başbakanı oldu. "Asya NATO’su" fikrini ve kırsal kalkınmayı savunsa da erken seçimde iktidar koalisyonunun parlamento çoğunluğunu kaybetmesiyle azınlık hükümeti yönetmektedir.',
     keyAchievements: [
       'Savunma Bakanlığı döneminde Japonya’nın füze savunma, uzay/siber güvenlik ve bölgesel caydırıcılık politikalarını şekillendirmesi',
@@ -423,7 +423,7 @@ export const JAPAN_AND_SYRIA: Leader[] = [
     subCategory: 'me-leader',
     region: 'asia',
     regions: ['asia'],
-    defaultScores: { military: 58, economy: 72, societal: 76, diplomacy: 80, leadership: 78, legacy: 82 },
+    defaultScores: { military: 45, economy: 45, societal: 55, diplomacy: 65, leadership: 60, legacy: 65 },
     summary: 'Osmanlı ve Fransız manda yönetimine karşı bağımsızlık mücadelesinin ardından 1946’da Fransız askerlerinin Suriye’den tamamen çekilmesini sağlayan sivil demokrat kurucu cumhurbaşkanı. 1949 askeri darbesiyle devrilse de 1955’te yeniden seçildi ve 1958’de Mısır ile Birleşik Arap Cumhuriyeti birleşmesini imzaladı.',
     keyAchievements: [
       '1943–1946 arasında diplomatik ve halk direnişiyle Fransız mandasına son verip Suriye’nin tam bağımsızlığını kazanması',
